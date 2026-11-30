@@ -17,11 +17,19 @@ interface NavbarProps {
 const isExternalHref = (href: string) =>
   href.startsWith("http") || href.startsWith("mailto:")
 
+const EMPLOYER_NAV = [
+  { label: "How it works?", href: "#how-it-works" },
+  { label: "Features", href: "#features" },
+  { label: "Pricing", href: "/employers/pricing", external: true },
+  { label: "For Job Seekers", href: "/" },
+]
+
 export function Navbar({ className }: NavbarProps) {
   const pathname = usePathname()
   // Detect the rendered page from the root layout, including during prerendering.
   const segment = useSelectedLayoutSegment()
   const isHome = segment === null
+  const isEmployersPage = segment === "employers" || pathname === "/employers" || pathname?.startsWith("/employers")
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileJobsOpen, setMobileJobsOpen] = useState(false)
@@ -133,169 +141,211 @@ export function Navbar({ className }: NavbarProps) {
               />
             </Link>
 
-            <div
-              className="hidden items-center gap-1 lg:flex"
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              {siteConfig.nav.map((item, index) => {
-                const external = "external" in item && item.external
-                const hasSubNav = "subNav" in item && item.subNav
-                const isActive = pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href))
-                const linkClass = cn(
-                  "relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40",
-                  isActive
-                    ? "text-blue-600 font-semibold dark:text-blue-400"
-                    : "text-muted-foreground hover:text-foreground"
-                )
-
-                const label = (
-                  <>
-                    {hoveredIndex === index && (
-                      <motion.span
-                        layoutId="navbar-hover-bg"
-                        className="absolute inset-0 -z-10 rounded-full bg-brand-500/8"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 350,
-                          damping: 30,
-                        }}
-                      />
-                    )}
-                    <span className="relative z-10">{item.label}</span>
-                    {isActive && (
-                      <span className="absolute bottom-0 left-3 right-3 h-[2.5px] rounded-full bg-blue-600" />
-                    )}
-                  </>
-                )
-
-                if (external || isExternalHref(item.href)) {
+            {isEmployersPage ? (
+              <div
+                className="hidden items-center gap-1 lg:flex"
+                onMouseLeave={() => setHoveredIndex(null)}
+              >
+                {EMPLOYER_NAV.map((item, index) => {
+                  const isActive = pathname === item.href
+                  const isExternal = "external" in item && item.external
                   return (
-                    <a
-                      key={item.href}
+                    <div key={item.label} onMouseEnter={() => setHoveredIndex(index)}>
+                      <Link
+                        href={item.href}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                        className={cn(
+                          "relative rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40",
+                          isActive
+                            ? "text-blue-600 font-semibold dark:text-blue-400"
+                            : "text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+                        )}
+                        tabIndex={0}
+                      >
+                        {hoveredIndex === index && (
+                          <motion.span
+                            layoutId="navbar-hover-bg"
+                            className="absolute inset-0 -z-10 rounded-full bg-brand-500/8"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{
+                              type: "spring",
+                              stiffness: 350,
+                              damping: 30,
+                            }}
+                          />
+                        )}
+                        <span className="relative z-10">{item.label}</span>
+                      </Link>
+                    </div>
+                  )
+                })}
+              </div>
+            ) : (
+              <div
+                className="hidden items-center gap-1 lg:flex"
+                onMouseLeave={() => setHoveredIndex(null)}
+              >
+                {siteConfig.nav.map((item, index) => {
+                  const external = "external" in item && item.external
+                  const hasSubNav = "subNav" in item && item.subNav
+                  const isActive = pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href))
+                  const linkClass = cn(
+                    "relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40",
+                    isActive
+                      ? "text-blue-600 font-semibold dark:text-blue-400"
+                      : "text-muted-foreground hover:text-foreground"
+                  )
+
+                  const label = (
+                    <>
+                      {hoveredIndex === index && (
+                        <motion.span
+                          layoutId="navbar-hover-bg"
+                          className="absolute inset-0 -z-10 rounded-full bg-brand-500/8"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 350,
+                            damping: 30,
+                          }}
+                        />
+                      )}
+                      <span className="relative z-10">{item.label}</span>
+                      {isActive && (
+                        <span className="absolute bottom-0 left-3 right-3 h-[2.5px] rounded-full bg-blue-600" />
+                      )}
+                    </>
+                  )
+
+                  if (external || isExternalHref(item.href)) {
+                    return (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onMouseEnter={() => setHoveredIndex(index)}
+                        className={linkClass}
+                        aria-label={`${item.label} — open in new tab`}
+                        tabIndex={0}
+                      >
+                        {label}
+                      </a>
+                    )
+                  }
+
+                  const linkElement = (
+                    <Link
                       href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onMouseEnter={() => setHoveredIndex(index)}
                       className={linkClass}
-                      aria-label={`${item.label} — open in new tab`}
                       tabIndex={0}
                     >
                       {label}
-                    </a>
+                    </Link>
                   )
-                }
 
-                const linkElement = (
-                  <Link
-                    href={item.href}
-                    className={linkClass}
-                    tabIndex={0}
-                  >
-                    {label}
-                  </Link>
-                )
-
-
-
-                if (hasSubNav) {
-                  return (
-                    <div
-                      key={item.href}
-                      className="relative group"
-                      onMouseEnter={() => setHoveredIndex(index)}
-                    >
-                      {linkElement}
-                      <div className="absolute top-full left-0 pt-2 hidden group-hover:block z-50">
-                        <div className="flex w-[500px] bg-white rounded-2xl shadow-xl border border-border/50 p-5 divide-x divide-border/40 relative">
-                          <div className="flex-1 flex flex-col gap-3.5 pr-4">
-                            {item.subNav.leftSections ? (
-                              item.subNav.leftSections.map((sec: any, secIdx: number) => (
-                                <div key={secIdx} className="flex flex-col gap-1.5">
-                                  <h4 className="text-sm font-bold text-slate-900 tracking-tight">
-                                    {sec.title}
-                                  </h4>
-                                  <div className="flex flex-col gap-1">
-                                    {sec.items.map((subItem: any) => (
-                                      <Link
-                                        key={subItem.href}
-                                        href={subItem.href}
-                                        className="text-xs font-medium text-slate-600 hover:text-brand-600 hover:translate-x-0.5 transition-all flex items-center justify-between"
-                                      >
-                                        <span>{subItem.label}</span>
-                                      </Link>
-                                    ))}
-                                  </div>
-                                </div>
-                              ))
-                            ) : null}
-                          </div>
-                          <div className="flex-1 flex flex-col gap-2 pl-4">
-                            <h4 className="text-sm font-bold text-slate-900 tracking-tight mb-1">
-                              Browse Directories
-                            </h4>
-                            <div className="flex flex-col gap-1.5">
-                              {item.subNav.right.map((subItem: any) => (
-                                <div key={subItem.href} className="relative group/rightItem">
-                                  <Link
-                                    href={subItem.href}
-                                    className="flex items-center justify-between text-xs font-medium text-slate-600 hover:text-brand-600 hover:translate-x-0.5 transition-all"
-                                  >
-                                    <span>{subItem.label}</span>
-                                    {subItem.hasArrow && (
-                                      <ChevronRight className="h-3.5 w-3.5 opacity-50 group-hover/rightItem:opacity-100 group-hover/rightItem:translate-x-0.5 transition-all text-slate-400" />
-                                    )}
-                                  </Link>
-
-                                  {subItem.flyoutItems && (
-                                    <div className="absolute top-0 left-full pl-2 hidden group-hover/rightItem:block z-50">
-                                      <div className="w-[230px] bg-white rounded-xl shadow-xl border border-border/50 p-3 flex flex-col gap-1.5">
-                                        <h5 className="text-xs font-bold text-slate-900 tracking-tight mb-0.5">
-                                          Popular {subItem.label.replace(/^Jobs By /, "")}
-                                        </h5>
-                                        {subItem.flyoutItems.map((flyItem: any) => (
-                                          <Link
-                                            key={flyItem.href}
-                                            href={flyItem.href}
-                                            className="text-xs font-medium text-slate-600 hover:text-brand-600 hover:translate-x-0.5 transition-all py-0.5"
-                                          >
-                                            {flyItem.label}
-                                          </Link>
-                                        ))}
-
-                                        {subItem.viewAllText && (
-                                          <div className="pt-2 mt-1 border-t border-slate-100 flex justify-center">
-                                            <Link
-                                              href={subItem.viewAllHref || subItem.href}
-                                              className="inline-flex items-center justify-between w-full rounded-2xl border border-blue-200/80 dark:border-blue-800/50 bg-blue-50/80 hover:bg-blue-100/80 dark:bg-blue-950/40 dark:hover:bg-blue-900/60 text-blue-600 dark:text-blue-300 font-semibold text-xs py-2 px-3.5 transition-all hover:scale-[1.01] active:scale-[0.99]"
-                                            >
-                                              <span>{subItem.viewAllText}</span>
-                                              <ArrowRight className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400 ml-1.5" />
-                                            </Link>
-                                          </div>
-                                        )}
-                                      </div>
+                  if (hasSubNav) {
+                    return (
+                      <div
+                        key={item.href}
+                        className="relative group"
+                        onMouseEnter={() => setHoveredIndex(index)}
+                      >
+                        {linkElement}
+                        <div className="absolute top-full left-0 pt-2 hidden group-hover:block z-50">
+                          <div className="flex w-[500px] bg-white rounded-2xl shadow-xl border border-border/50 p-5 divide-x divide-border/40 relative">
+                            <div className="flex-1 flex flex-col gap-3.5 pr-4">
+                              {item.subNav.leftSections ? (
+                                item.subNav.leftSections.map((sec: any, secIdx: number) => (
+                                  <div key={secIdx} className="flex flex-col gap-1.5">
+                                    <h4 className="text-sm font-bold text-slate-900 tracking-tight">
+                                      {sec.title}
+                                    </h4>
+                                    <div className="flex flex-col gap-1">
+                                      {sec.items.map((subItem: any) => (
+                                        <Link
+                                          key={subItem.href}
+                                          href={subItem.href}
+                                          className="text-xs font-medium text-slate-600 hover:text-brand-600 hover:translate-x-0.5 transition-all flex items-center justify-between"
+                                        >
+                                          <span>{subItem.label}</span>
+                                        </Link>
+                                      ))}
                                     </div>
-                                  )}
-                                </div>
-                              ))}
+                                  </div>
+                                ))
+                              ) : null}
+                            </div>
+                            <div className="flex-1 flex flex-col gap-2 pl-4">
+                              <h4 className="text-sm font-bold text-slate-900 tracking-tight mb-1">
+                                Browse Directories
+                              </h4>
+                              <div className="flex flex-col gap-1.5">
+                                {item.subNav.right.map((subItem: any) => (
+                                  <div key={subItem.href} className="relative group/rightItem">
+                                    <Link
+                                      href={subItem.href}
+                                      className="flex items-center justify-between text-xs font-medium text-slate-600 hover:text-brand-600 hover:translate-x-0.5 transition-all"
+                                    >
+                                      <span>{subItem.label}</span>
+                                      {subItem.hasArrow && (
+                                        <ChevronRight className="h-3.5 w-3.5 opacity-50 group-hover/rightItem:opacity-100 group-hover/rightItem:translate-x-0.5 transition-all text-slate-400" />
+                                      )}
+                                    </Link>
+
+                                    {subItem.flyoutItems && (
+                                      <div className="absolute top-0 left-full pl-2 hidden group-hover/rightItem:block z-50">
+                                        <div className="w-[230px] bg-white rounded-xl shadow-xl border border-border/50 p-3 flex flex-col gap-1.5">
+                                          <h5 className="text-xs font-bold text-slate-900 tracking-tight mb-0.5">
+                                            Popular {subItem.label.replace(/^Jobs By /, "")}
+                                          </h5>
+                                          {subItem.flyoutItems.map((flyItem: any) => (
+                                            <Link
+                                              key={flyItem.href}
+                                              href={flyItem.href}
+                                              className="text-xs font-medium text-slate-600 hover:text-brand-600 hover:translate-x-0.5 transition-all py-0.5"
+                                            >
+                                              {flyItem.label}
+                                            </Link>
+                                          ))}
+
+                                          {subItem.viewAllText && (
+                                            <div className="pt-2 mt-1 border-t border-slate-100 flex justify-center">
+                                              <Link
+                                                href={subItem.viewAllHref || subItem.href}
+                                                className="inline-flex items-center justify-between w-full rounded-2xl border border-blue-200/80 dark:border-blue-800/50 bg-blue-50/80 hover:bg-blue-100/80 dark:bg-blue-950/40 dark:hover:bg-blue-900/60 text-blue-600 dark:text-blue-300 font-semibold text-xs py-2 px-3.5 transition-all hover:scale-[1.01] active:scale-[0.99]"
+                                              >
+                                                <span>{subItem.viewAllText}</span>
+                                                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400 ml-1.5" />
+                                              </Link>
+                                            </div>
+                                          )}
+                                        </div>
+                                      </div>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
                             </div>
                           </div>
                         </div>
                       </div>
+                    )
+                  }
+
+                  return (
+                    <div key={item.href} onMouseEnter={() => setHoveredIndex(index)}>
+                      {linkElement}
                     </div>
                   )
-                }
-
-                return (
-                  <div key={item.href} onMouseEnter={() => setHoveredIndex(index)}>
-                    {linkElement}
-                  </div>
-                )
-              })}
-            </div>
+                })}
+              </div>
+            )}
           </div>
 
           {/* Spacer to reserve layout space for the fixed desktop action buttons */}
@@ -320,42 +370,51 @@ export function Navbar({ className }: NavbarProps) {
             : "border border-transparent bg-transparent shadow-none"
         )}
       >
-        {candidate && (
-          <a
-            href={candidate.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 items-center justify-center rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40"
-            aria-label="Download the Hirance App on Google Play"
-            tabIndex={0}
-          >
-            {candidate.cta}
-          </a>
-        )}
-        {employer &&
-          (employer.external || isExternalHref(employer.href) ? (
+        {isEmployersPage ? (
+          <div className="flex items-center gap-2">
             <a
-              href={employer.href}
+              href={siteConfig.links.employer}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-1.5 px-3.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40"
-              aria-label="For Employers – open the Hirance employer platform"
+              className="inline-flex h-10 items-center justify-center rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40 shadow-xs"
+              aria-label="Post Jobs on Hirance"
               tabIndex={0}
             >
-              {employer.cta}
-              <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
+              Post Jobs
             </a>
-          ) : (
             <Link
-              href={employer.href}
+              href="/request-demo"
+              className="inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-semibold text-slate-800 hover:text-slate-950 dark:text-slate-200 dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40"
+              tabIndex={0}
+            >
+              Get Demo
+            </Link>
+          </div>
+        ) : (
+          <>
+            {candidate && (
+              <a
+                href={candidate.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center justify-center rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40"
+                aria-label="Download the Hirance App on Google Play"
+                tabIndex={0}
+              >
+                {candidate.cta}
+              </a>
+            )}
+            <Link
+              href="/employers"
               className="inline-flex h-10 items-center gap-1.5 px-3.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40"
               aria-label="For Employers – open the Hirance employer platform"
               tabIndex={0}
             >
-              {employer.cta}
+              For Employers
               <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
             </Link>
-          ))}
+          </>
+        )}
       </div>
 
       {/* Mobile & Tablet hamburger button — Always fixed on screen */}
@@ -401,144 +460,188 @@ export function Navbar({ className }: NavbarProps) {
               className="fixed inset-x-4 top-16 z-[65] flex flex-col max-h-[calc(100dvh-5rem)] sm:max-h-[calc(100dvh-6.5rem)] overflow-hidden rounded-2xl border border-border/50 bg-white dark:bg-slate-900 p-4 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.3)] sm:inset-x-10 sm:top-20 lg:hidden"
             >
               <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <p className="px-3 pb-2 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                  Choose your path
-                </p>
-
-              <div className="grid gap-2">
-                {siteConfig.audiences.map((audience) => {
-                  const content = (
-                    <>
-                      <span className="flex flex-col gap-0.5">
-                        <span className="text-sm sm:text-base font-semibold text-foreground">
-                          {audience.label}
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                          {audience.hint} · {audience.cta}
-                        </span>
-                      </span>
-                      <ArrowUpRight
-                        className="h-4 w-4 shrink-0 text-muted-foreground"
-                        aria-hidden="true"
-                      />
-                    </>
-                  )
-
-                  const itemClass =
-                    "flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-muted/40 px-4 py-3.5 transition-colors hover:border-brand-500/30 hover:bg-brand-50/60 dark:hover:bg-brand-950/30 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40"
-
-                  if (audience.external) {
-                    return (
-                      <a
-                        key={audience.id}
-                        href={audience.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={handleMenuClose}
-                        className={itemClass}
-                        aria-label={`${audience.label}: ${audience.hint}`}
-                        tabIndex={0}
-                      >
-                        {content}
-                      </a>
-                    )
-                  }
-
-                  return (
-                    <Link
-                      key={audience.id}
-                      href={audience.href}
-                      onClick={handleMenuClose}
-                      className={itemClass}
-                      aria-label={`${audience.label}: ${audience.hint}`}
-                      tabIndex={0}
-                    >
-                      {content}
-                    </Link>
-                  )
-                })}
-              </div>
-
-              <div className="mt-2 sm:mt-3 flex flex-col gap-0.5 sm:gap-1 border-t border-border/60 pt-1.5 sm:pt-3">
-                {siteConfig.nav.map((item) => {
-                  if ("subNav" in item && item.subNav) {
-                    return (
-                      <div key={item.href} className="flex flex-col">
-                        <button
-                          type="button"
-                          onClick={() => setMobileJobsOpen((v) => !v)}
-                          className="flex items-center justify-between rounded-xl px-3.5 sm:px-4 py-2 sm:py-3 text-sm sm:text-base font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                {isEmployersPage ? (
+                  <div className="flex flex-col gap-1 py-1">
+                    <p className="px-3 pb-2 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                      Employers Navigation
+                    </p>
+                    {EMPLOYER_NAV.map((item) => {
+                      const isExternal = "external" in item && item.external
+                      return (
+                        <Link
+                          key={item.label}
+                          href={item.href}
+                          target={isExternal ? "_blank" : undefined}
+                          rel={isExternal ? "noopener noreferrer" : undefined}
+                          onClick={handleMenuClose}
+                          className="rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 hover:bg-muted transition-colors"
                         >
-                          <span>{item.label}</span>
-                          <ChevronDown
-                            className={cn(
-                              "h-4 w-4 transition-transform duration-200",
-                              mobileJobsOpen && "rotate-180 text-brand-600"
-                            )}
-                          />
-                        </button>
-                        {mobileJobsOpen && (
-                          <div
-                            data-lenis-prevent
-                            className="pl-3 pb-2 flex flex-col gap-2 border-l-2 border-brand-500/20 ml-4 mt-1 max-h-[200px] sm:max-h-[220px] overflow-y-auto no-scrollbar touch-pan-y overscroll-contain pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                          {item.label}
+                        </Link>
+                      )
+                    })}
+                  </div>
+                ) : (
+                  <>
+                    <p className="px-3 pb-2 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                      Choose your path
+                    </p>
+
+                    <div className="grid gap-2">
+                      {siteConfig.audiences.map((audience) => {
+                        const content = (
+                          <>
+                            <span className="flex flex-col gap-0.5">
+                              <span className="text-sm sm:text-base font-semibold text-foreground">
+                                {audience.label}
+                              </span>
+                              <span className="text-xs text-muted-foreground">
+                                {audience.hint} · {audience.cta}
+                              </span>
+                            </span>
+                            <ArrowUpRight
+                              className="h-4 w-4 shrink-0 text-muted-foreground"
+                              aria-hidden="true"
+                            />
+                          </>
+                        )
+
+                        const itemClass =
+                          "flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-muted/40 px-4 py-3.5 transition-colors hover:border-brand-500/30 hover:bg-brand-50/60 dark:hover:bg-brand-950/30 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40"
+
+                        if (audience.external) {
+                          return (
+                            <a
+                              key={audience.id}
+                              href={audience.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={handleMenuClose}
+                              className={itemClass}
+                              aria-label={`${audience.label}: ${audience.hint}`}
+                              tabIndex={0}
+                            >
+                              {content}
+                            </a>
+                          )
+                        }
+
+                        return (
+                          <Link
+                            key={audience.id}
+                            href={audience.href}
+                            onClick={handleMenuClose}
+                            className={itemClass}
+                            aria-label={`${audience.label}: ${audience.hint}`}
+                            tabIndex={0}
                           >
-                            {item.subNav.leftSections ? (
-                              item.subNav.leftSections.map((sec: any, secIdx: number) => (
-                                <div key={secIdx} className="flex flex-col gap-1 pt-1">
-                                  <span className="text-sm font-bold text-slate-900 dark:text-slate-100 px-3">
-                                    {sec.title}
+                            {content}
+                          </Link>
+                        )
+                      })}
+                    </div>
+
+                    <div className="mt-2 sm:mt-3 flex flex-col gap-0.5 sm:gap-1 border-t border-border/60 pt-1.5 sm:pt-3">
+                      {siteConfig.nav.map((item) => {
+                        if ("subNav" in item && item.subNav) {
+                          return (
+                            <div key={item.href} className="flex flex-col">
+                              <button
+                                type="button"
+                                onClick={() => setMobileJobsOpen((v) => !v)}
+                                className="flex items-center justify-between rounded-xl px-3.5 sm:px-4 py-2 sm:py-3 text-sm sm:text-base font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                              >
+                                <span>{item.label}</span>
+                                <ChevronDown
+                                  className={cn(
+                                    "h-4 w-4 transition-transform duration-200",
+                                    mobileJobsOpen && "rotate-180 text-brand-600"
+                                  )}
+                                />
+                              </button>
+                              {mobileJobsOpen && (
+                                <div
+                                  data-lenis-prevent
+                                  className="pl-3 pb-2 flex flex-col gap-2 border-l-2 border-brand-500/20 ml-4 mt-1 max-h-[200px] sm:max-h-[220px] overflow-y-auto no-scrollbar touch-pan-y overscroll-contain pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                                >
+                                  {item.subNav.leftSections ? (
+                                    item.subNav.leftSections.map((sec: any, secIdx: number) => (
+                                      <div key={secIdx} className="flex flex-col gap-1 pt-1">
+                                        <span className="text-sm font-bold text-slate-900 dark:text-slate-100 px-3">
+                                          {sec.title}
+                                        </span>
+                                        {sec.items.map((sub: any) => (
+                                          <Link
+                                            key={sub.href}
+                                            href={sub.href}
+                                            onClick={handleMenuClose}
+                                            className="rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+                                          >
+                                            {sub.label}
+                                          </Link>
+                                        ))}
+                                      </div>
+                                    ))
+                                  ) : null}
+                                  <span className="text-sm font-bold text-slate-900 dark:text-slate-100 pt-2 px-3">
+                                    Browse Directories
                                   </span>
-                                  {sec.items.map((sub: any) => (
+                                  {item.subNav.right.map((sub: any) => (
                                     <Link
                                       key={sub.href}
                                       href={sub.href}
                                       onClick={handleMenuClose}
-                                      className="rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+                                      className="rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors flex items-center justify-between"
                                     >
-                                      {sub.label}
+                                      <span>{sub.label}</span>
+                                      <ChevronRight className="h-3.5 w-3.5 opacity-50" />
                                     </Link>
                                   ))}
                                 </div>
-                              ))
-                            ) : null}
-                            <span className="text-sm font-bold text-slate-900 dark:text-slate-100 pt-2 px-3">
-                              Browse Directories
-                            </span>
-                            {item.subNav.right.map((sub: any) => (
-                              <Link
-                                key={sub.href}
-                                href={sub.href}
-                                onClick={handleMenuClose}
-                                className="rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors flex items-center justify-between"
-                              >
-                                <span>{sub.label}</span>
-                                <ChevronRight className="h-3.5 w-3.5 opacity-50" />
-                              </Link>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    )
-                  }
+                              )}
+                            </div>
+                          )
+                        }
 
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={handleMenuClose}
-                      className="rounded-xl px-3.5 sm:px-4 py-2 sm:py-3 text-sm sm:text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40"
-                      tabIndex={0}
-                    >
-                      {item.label}
-                    </Link>
-                  )
-                })}
-              </div>
-
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={handleMenuClose}
+                            className="rounded-xl px-3.5 sm:px-4 py-2 sm:py-3 text-sm sm:text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40"
+                            tabIndex={0}
+                          >
+                            {item.label}
+                          </Link>
+                        )
+                      })}
+                    </div>
+                  </>
+                )}
               </div>
 
               <div className="mt-2 sm:mt-3 shrink-0 border-t border-border/60 pt-2.5 sm:pt-3">
-                <GooglePlayButton className="w-full justify-center" />
+                {isEmployersPage ? (
+                  <div className="flex flex-col gap-2">
+                    <a
+                      href={siteConfig.links.employer}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-slate-900 text-sm font-semibold text-white hover:bg-slate-800 transition-colors"
+                    >
+                      Post Jobs
+                    </a>
+                    <Link
+                      href="/request-demo"
+                      onClick={handleMenuClose}
+                      className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-50 transition-colors"
+                    >
+                      Get Demo
+                    </Link>
+                  </div>
+                ) : (
+                  <GooglePlayButton className="w-full justify-center" />
+                )}
               </div>
             </motion.div>
           </>

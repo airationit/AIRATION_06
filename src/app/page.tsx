@@ -6,6 +6,7 @@ import {
   JobSwipeShowcase,
   BrandStatement,
   SwipePlayground,
+  AppPromoBanner,
 } from "@/components/sections";
 import {
   Footer,
@@ -58,6 +59,8 @@ export default async function Home() {
       <JobSwipeShowcase />
 
       <SwipePlayground initialJobs={liveJobs ? liveJobs.slice(0, 5) : undefined} />
+
+      <AppPromoBanner />
 
       <JobSeoLinks />
       <BrandStatement />

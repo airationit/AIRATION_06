@@ -20,10 +20,10 @@ export const siteConfig = {
     {
       id: "employers",
       label: "Employers",
-      href: "https://employer.hirance.com/",
+      href: "/employers",
       hint: "Web platform",
       cta: "For Employers",
-      external: true,
+      external: false,
     },
     {
       id: "candidates",

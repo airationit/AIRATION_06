@@ -11,5 +11,6 @@ export { BrandStatement } from "./brand-statement";
 export { JobPostDemo } from "./job-post-demo";
 export { CandidatePhoneMockup } from "./candidate-phone-mockup";
 export { SwipePlayground } from "./swipe-playground";
+export { AppPromoBanner } from "./app-promo-banner";
 export { PricingModal } from "./pricing-modal";
 export { HeroVideoCard } from "./hero-video-card";
