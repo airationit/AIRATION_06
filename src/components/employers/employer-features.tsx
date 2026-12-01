@@ -35,33 +35,26 @@ export function EmployerFeatures() {
   const [activeTab, setActiveTab] = useState("analytics");
 
   return (
-    <section id="features" className="scroll-mt-24 pt-2 pb-12 sm:pt-4 sm:pb-16 lg:pt-4 lg:pb-20 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl flex flex-col gap-6 sm:gap-8">
+    <section id="features" className="scroll-mt-24 pt-5 pb-12 sm:pt-6 sm:pb-16 lg:pt-6 lg:pb-20 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl flex flex-col gap-6 sm:gap-8">
         {/* Top Banner: "Hire faster on the go" matching Image 3 */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="rounded-2xl sm:rounded-3xl border border-blue-100/80 dark:border-slate-800 bg-[#F6F9FD] dark:bg-slate-900/60 px-4 py-1.5 sm:px-5 sm:py-2 lg:px-6 lg:py-2 shadow-sm"
+          className="mb-4 rounded-2xl sm:rounded-3xl border border-blue-100/80 dark:border-slate-800 bg-[#FAFCFF] dark:bg-slate-900/60 px-4 py-1.5 sm:px-5 sm:py-2 lg:px-6 lg:py-2 "
         >
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-5">
-            {/* Left: Laptop Screen Mockup */}
+            {/* Left: Banner Illustration */}
             <div className="relative shrink-0 w-full max-w-[140px] sm:max-w-[160px] md:max-w-[145px]">
-              <div className="relative mx-auto rounded-t-lg border-[3px] border-slate-800 bg-slate-900 p-0.5 shadow-md">
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-sm bg-slate-900">
-                  <Image
-                    src="/images/employer-handshake.jpg"
-                    alt="Employers and candidates connecting on Hirance"
-                    fill
-                    className="object-cover"
-                    sizes="160px"
-                  />
-                </div>
-              </div>
-              <div className="mx-auto h-1.5 w-full max-w-[160px] sm:max-w-[180px] md:max-w-[165px] rounded-b-md bg-slate-700 shadow-sm flex justify-center">
-                <div className="h-0.5 w-8 rounded-full bg-slate-500 mt-0.5" />
-              </div>
+              <Image
+                src="/pics/banner_pic.svg"
+                alt="Employers and candidates connecting on Hirance"
+                width={160}
+                height={96}
+                className="w-full h-auto object-contain"
+              />
             </div>
 
             {/* Center: Title & Description */}
@@ -132,7 +125,7 @@ export function EmployerFeatures() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Feature Info */}
             <div className="lg:col-span-5 flex flex-col gap-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-2xs">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 shadow-2xs">
                 {activeTab === "jobs" ? (
                   <Briefcase className="h-6 w-6" />
                 ) : activeTab === "matches" ? (
@@ -176,7 +169,7 @@ export function EmployerFeatures() {
                       : ["Hiring overview", "Job & candidate performance", "Actionable insights"]
                 ).map((item) => (
                   <div key={item} className="flex items-center gap-2.5 text-sm font-medium text-slate-800 dark:text-slate-200">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
                       <Check className="h-3 w-3 stroke-[2.5]" />
                     </span>
                     <span>{item}</span>

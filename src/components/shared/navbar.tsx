@@ -392,27 +392,27 @@ export function Navbar({ className }: NavbarProps) {
           </div>
         ) : (
           <>
-            {candidate && (
-              <a
-                href={candidate.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-10 items-center justify-center rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40"
-                aria-label="Download the Hirance App on Google Play"
-                tabIndex={0}
-              >
-                {candidate.cta}
-              </a>
-            )}
             <Link
               href="/employers"
-              className="inline-flex h-10 items-center gap-1.5 px-3.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40"
+              className="inline-flex h-10 items-center gap-1.5 px-3.5 text-sm font-medium text-slate-700 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40"
               aria-label="For Employers – open the Hirance employer platform"
               tabIndex={0}
             >
               For Employers
               <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
             </Link>
+            {candidate && (
+              <a
+                href={candidate.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center justify-center rounded-xl bg-black px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40"
+                aria-label="Download the Hirance App on Google Play"
+                tabIndex={0}
+              >
+                {candidate.cta}
+              </a>
+            )}
           </>
         )}
       </div>

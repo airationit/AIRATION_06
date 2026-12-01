@@ -5,7 +5,9 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, ShieldCheck, Zap, Sparkles } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { EmployerHero } from "./employer-hero";
+import { EmployerJobRoles } from "./employer-job-roles";
 import { EmployerFeatures } from "./employer-features";
+import { EmployerCandidatesReview } from "./employer-candidates-review";
 import { PricingModal } from "@/components/sections/pricing-modal";
 import { Footer } from "@/components/shared";
 
@@ -32,10 +34,16 @@ export function EmployersContent() {
 
   return (
     <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-white dark:bg-background">
-      {/* 1. Hero Section matching Image 2 */}
+      {/* 1. Hero Section */}
       <EmployerHero />
 
-      {/* 2. Core Features matching Image 3 */}
+      {/* 2. Hire across popular Job roles (just above Hire faster banner) */}
+      <EmployerJobRoles />
+
+      {/* 4. Review & take action on candidates */}
+      <EmployerCandidatesReview />
+
+      {/* 3. Hire faster banner & Core Features */}
       <EmployerFeatures />
 
 
