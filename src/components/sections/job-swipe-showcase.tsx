@@ -540,7 +540,7 @@ export function JobSwipeShowcase() {
             Your Job Application{" "}
             <br className="sm:hidden" />
             Is Just One{" "}
-            <span className="font-lora italic font-normal text-[#15803d] dark:text-emerald-400">
+            <span className="font-lora font-normal text-[#15803d] dark:text-emerald-400">
               Swipe
             </span>{" "}
             Away
