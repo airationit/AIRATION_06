@@ -1165,7 +1165,7 @@ export function SwipePlayground({ initialJobs }: SwipePlaygroundProps = {}) {
                 id="playground-heading"
                 className="order-1 sm:order-none font-montserrat text-xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight text-slate-900 dark:text-white leading-[1.15] text-center sm:text-left"
               >
-                One <span className="font-lora italic font-medium text-[#16A34A] dark:text-[#22C55E]">Swipe,</span>
+                One <span className="font-lora font-medium text-[#16A34A] dark:text-[#22C55E]">Swipe,</span>
                 <br />
                 Every Kind of Job
               </h2>
