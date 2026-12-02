@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import {
   Check,
   Zap,
@@ -13,6 +14,18 @@ import {
   RefreshCw,
   Clock,
   Receipt,
+  Star,
+  Briefcase,
+  Coins,
+  FileText,
+  Sparkles,
+  Building2,
+  Database,
+  User,
+  Mail,
+  Phone,
+  X,
+  CheckCircle2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
@@ -32,12 +45,23 @@ const PLAN_TAGLINES: Record<string, string> = {
   EMP_CONFIDENCE: "For 1–2 roles",
   EMP_LITE: "For small teams",
   EMP_PRO: "For regular hiring",
-  EMP_MAX: "For bulk / continuous hiring",
+  EMP_MAX: "For bulk & continuous hiring",
 };
 
-/* ── Helper: format price to ₹X,XXX ── */
+/* ── Static features list (same for all plans) ── */
+const STATIC_PLAN_FEATURES = [
+  "Unlimited Free Job Posting",
+  "Unlimited Candidate Applications",
+  "One-Click AI Job Description",
+  "One-Click Shortlist & Reject",
+  "One-Click Bulk Interview Scheduling",
+  "Bulk Selection & Rejection Messages",
+  "AI Match Percentage on Every Candidate Profile",
+];
+
+/* ── Helper: format price to ₹XXXX ── */
 function formatPrice(displayPrice: number): string {
-  return `₹${Math.round(displayPrice).toLocaleString("en-IN")}`;
+  return `₹${Math.round(displayPrice)}`;
 }
 
 /* ── Helper: build feature strings from API data ── */
@@ -127,14 +151,25 @@ function PlanCard({ plan }: { plan: SubscriptionPlan }) {
   const isPopular = plan.is_recommended;
   const icon = PLAN_ICONS[plan.plan_code] ?? <Zap className="h-5 w-5" />;
   const tagline = PLAN_TAGLINES[plan.plan_code] ?? plan.description;
-  const featureList = buildFeatureList(plan);
-  const months = plan.validity_days ? Math.round(plan.validity_days / 30) : 1;
-  const periodLabel = months <= 1 ? "per month" : `per ${months} months`;
+
+  const totalTokens = plan.token_amount + plan.bonus_token_amount;
+  const unlockCost = plan.profile_unlock_token_cost || 40;
+  const shortlists = Math.floor(totalTokens / unlockCost);
+
+  const empFeatures = plan.features as EmployerPlanFeatures;
+  const activeJobs =
+    empFeatures?.valued_features?.find((f) => f.key === "job_posts_active")?.value ?? 0;
+
+  const validityLabel = plan.duration_label
+    ? `${plan.duration_label} Validity`
+    : plan.validity_days
+      ? `${plan.validity_days} Days Validity`
+      : "1 Month Validity";
 
   return (
     <div
       className={cn(
-        "relative flex flex-col min-h-[390px] rounded-2xl border bg-white px-6 py-7 shadow-sm transition-shadow hover:shadow-md",
+        "relative flex flex-col rounded-2xl border bg-white px-5 py-6 shadow-sm transition-shadow hover:shadow-md",
         isPopular ? "border-[#15803D] shadow-md" : "border-slate-200"
       )}
     >
@@ -146,52 +181,65 @@ function PlanCard({ plan }: { plan: SubscriptionPlan }) {
         </div>
       )}
 
-      <div
-        className={cn(
-          "mb-4 flex h-10 w-10 items-center justify-center rounded-xl",
-          isPopular ? "bg-[#15803D]/10 text-[#15803D]" : "bg-slate-100 text-slate-600"
-        )}
-      >
-        {icon}
-      </div>
-
-      <h3 className="text-lg font-bold text-slate-900">{plan.name}</h3>
-      <p className="mt-0.5 text-xs text-slate-500">{tagline}</p>
-
-      <div className="mt-3.5">
-        <div className="text-2xl font-extrabold text-slate-900 leading-tight">
-          {formatPrice(plan.display_price)}*
+      {/* Header: Icon + Name & Tagline */}
+      <div className="flex items-center gap-3">
+        <div
+          className={cn(
+            "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
+            isPopular ? "bg-[#15803D]/10 text-[#15803D]" : "bg-slate-100 text-slate-600"
+          )}
+        >
+          {icon}
         </div>
-        <div className="mt-0.5 text-xs text-slate-500">{periodLabel}</div>
+        <div className="min-w-0">
+          <h3 className="text-base font-bold text-slate-900 leading-tight">{plan.name}</h3>
+          <p className="mt-0.5 text-xs text-slate-500 truncate">{tagline}</p>
+        </div>
       </div>
 
-      <div className="my-5 border-t border-slate-100" />
+      {/* Price + Validity on same line */}
+      <div className="mt-4 flex items-baseline gap-1.5">
+        <span className="text-2xl font-extrabold text-slate-900 leading-none">
+          {formatPrice(plan.display_price)}
+        </span>
+        <span className="text-xs text-slate-500">/ {validityLabel}</span>
+      </div>
 
-      <ul className="flex flex-col gap-3">
-        {featureList.map((f) => (
-          <li key={f} className="flex items-start gap-2 text-xs text-slate-700">
-            <span
-              className={cn(
-                "mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full",
-                isPopular
-                  ? "bg-[#15803D]/10 text-[#15803D]"
-                  : "bg-slate-100 text-slate-500"
-              )}
-            >
-              <Check className="h-2 w-2 stroke-[3]" />
-            </span>
-            {f}
+      {/* 3-Column Metrics Strip */}
+      <div className="mt-4 grid grid-cols-3 divide-x divide-slate-200 border-b border-slate-100 pb-4">
+        <div className="pr-2">
+          <div className="text-xs font-bold text-slate-900">
+            {totalTokens.toLocaleString("en-IN")}
+          </div>
+          <div className="text-[11px] text-slate-500">Tokens</div>
+        </div>
+        <div className="px-2.5">
+          <div className="text-xs font-bold text-slate-900">{shortlists}</div>
+          <div className="text-[11px] text-slate-500">Shortlists</div>
+        </div>
+        <div className="pl-2.5">
+          <div className="text-xs font-bold text-slate-900">{activeJobs}</div>
+          <div className="text-[11px] text-slate-500">Active Jobs</div>
+        </div>
+      </div>
+
+      {/* Static Features List */}
+      <ul className="mt-4 flex flex-col gap-2.5">
+        {STATIC_PLAN_FEATURES.map((f) => (
+          <li key={f} className="flex items-start gap-2 text-xs text-slate-700 leading-snug">
+            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#15803D] stroke-[2.5]" />
+            <span>{f}</span>
           </li>
         ))}
       </ul>
 
-      <div className="mt-auto pt-5">
+      <div className="mt-auto pt-6">
         <a
           href={siteConfig.links.employer}
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            "flex w-full items-center justify-center rounded-full py-2 text-xs font-semibold transition-all",
+            "flex w-full items-center justify-center rounded-full py-2.5 text-xs font-semibold transition-all",
             isPopular
               ? "bg-[#15803D] text-white hover:bg-[#166534]"
               : "border border-slate-300 text-slate-800 hover:bg-slate-50"
@@ -209,20 +257,202 @@ interface EmployerPricingPageProps {
   plans: SubscriptionPlan[];
 }
 
+const FAQ_CATEGORIES = [
+  {
+    id: "job-posting",
+    label: "Job posting",
+    icon: <Briefcase className="h-4 w-4" />,
+    items: [
+      {
+        question: "Is job posting free on Hirance?",
+        answer: "Yes, posting jobs on Hirance is completely free across all plans.",
+      },
+      {
+        question: "How long does it take to post a job?",
+        answer: "You can create and publish a job post in under 60 seconds with AI assistance.",
+      },
+      {
+        question: "How many active jobs can I have at once?",
+        answer: "Depending on your plan, you can have 5, 10, 25, or 50 active job posts at a time.",
+      },
+      {
+        question: "Can I edit a job post after publishing?",
+        answer: "Yes, you can edit job details, requirements, or pause/close a listing anytime.",
+      },
+      {
+        question: "How long does each job stay live?",
+        answer: "Every job listing stays live for 15 days per post.",
+      },
+      {
+        question: "Do I pay to receive candidate applications?",
+        answer: "No, receiving applications is unlimited and completely free.",
+      },
+    ],
+  },
+  {
+    id: "tokens-shortlisting",
+    label: "Tokens & Shortlisting",
+    icon: <Coins className="h-4 w-4" />,
+    items: [
+      {
+        question: "What are tokens on Hirance?",
+        answer: "Tokens are used to unlock and shortlist candidates.",
+      },
+      {
+        question: "How many tokens to shortlist one candidate?",
+        answer: "Shortlisting one candidate uses 40 tokens.",
+      },
+      {
+        question: "How many candidates can I shortlist with each plan?",
+        answer:
+          "Confidence offers 25 shortlists, Lite offers 60, Pro offers 160, and Max offers 325 shortlists.",
+      },
+      {
+        question: "What happens when my tokens run out?",
+        answer: "You can top up or upgrade your plan anytime to continue shortlisting candidates.",
+      },
+      {
+        question: "Do unused tokens carry forward after plan expiry?",
+        answer: "Yes, unused tokens carry forward when you renew within 30 days of expiry.",
+      },
+      {
+        question: "Can I redeem unused tokens without a new plan?",
+        answer: "An active plan is required to use carried-forward tokens for shortlisting.",
+      },
+      {
+        question: "What if I don't buy a new plan within 3 months?",
+        answer: "Unused tokens expire if not renewed within the carry-forward window.",
+      },
+    ],
+  },
+  {
+    id: "plans-validity",
+    label: "Plans validity & Benefits",
+    icon: <FileText className="h-4 w-4" />,
+    items: [
+      {
+        question: "What is the validity of each plan?",
+        answer: "Plans range from 1 month (Confidence) up to 6 months (Max).",
+      },
+      {
+        question: "Can I upgrade my plan mid-cycle?",
+        answer: "Yes, you can upgrade anytime and your remaining tokens are preserved.",
+      },
+      {
+        question: "Are there any hidden charges?",
+        answer: "No hidden charges. Only 18% GST applies at checkout.",
+      },
+    ],
+  },
+  {
+    id: "ai-hiring",
+    label: "AI & Hiring Features",
+    icon: <Sparkles className="h-4 w-4" />,
+    items: [
+      {
+        question: "How does AI Match Percentage work?",
+        answer:
+          "Our AI scores every applicant from 0–100% against your role's skills, experience, and requirements.",
+      },
+      {
+        question: "What is One-Click AI Job Description?",
+        answer:
+          "Generate a structured, role-specific job description in one click and customize it before publishing.",
+      },
+    ],
+  },
+  {
+    id: "pricing-gst",
+    label: "Pricing & GST",
+    icon: <Receipt className="h-4 w-4" />,
+    items: [
+      {
+        question: "Are prices inclusive of GST?",
+        answer: "No, displayed prices exclude 18% GST, which is added at checkout.",
+      },
+      {
+        question: "Do I get a GST invoice?",
+        answer: "Yes, a GST-compliant tax invoice is generated for every purchase.",
+      },
+      {
+        question: "What payment methods are accepted?",
+        answer: "UPI, credit/debit cards, net banking, and corporate cards are supported.",
+      },
+      {
+        question: "Is there a refund policy?",
+        answer: "Please refer to our refund policy or contact support for billing assistance.",
+      },
+      {
+        question: "Can I get custom pricing for bulk hiring?",
+        answer: "Yes, use the Request a call back option in the custom plan section above.",
+      },
+    ],
+  },
+  {
+    id: "enterprise",
+    label: "Enterprise Solutions",
+    icon: <Building2 className="h-4 w-4" />,
+    items: [
+      {
+        question: "What is included in Enterprise / Custom plans?",
+        answer:
+          "Custom token limits, volume pricing, dedicated account support, and flexible billing.",
+      },
+      {
+        question: "How do I request a custom plan?",
+        answer: "Click Request a call back above and our team will reach out personally.",
+      },
+    ],
+  },
+  {
+    id: "job-validity-data",
+    label: "Job validity & Candidate data",
+    icon: <Database className="h-4 w-4" />,
+    items: [
+      {
+        question: "Is candidate contact data verified?",
+        answer: "Yes, candidate profiles and contact details are verified before onboarding.",
+      },
+      {
+        question: "How long can I access shortlisted candidates?",
+        answer: "Shortlisted candidate details remain accessible in your employer dashboard.",
+      },
+    ],
+  },
+];
+
 export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
+  const [activeFaqCat, setActiveFaqCat] = useState("tokens-shortlisting");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [enterpriseOpen, setEnterpriseOpen] = useState(false);
+  const [companySize, setCompanySize] = useState("1 – 50");
+  const [rolesToHire, setRolesToHire] = useState("10 – 25");
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (enterpriseOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [enterpriseOpen]);
+
+  const currentCategory =
+    FAQ_CATEGORIES.find((c) => c.id === activeFaqCat) ?? FAQ_CATEGORIES[1];
 
   return (
     <main className="min-h-screen bg-white text-foreground">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-12 sm:pt-8 sm:pb-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-[40px] sm:pt-8 sm:pb-[40px]">
         {/* Heading */}
         <div className="text-center mb-10">
-          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight">
-            Begin Hiring{" "}
-            <span className="font-serif  font-normal">Efficiently</span>
+          <h1 className="font-montserrat text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight">
+            Post Jobs for Free. Pay Only to Shortlist.
           </h1>
-          <p className="mt-2.5 text-sm text-slate-500">
-            Simple, flexible plans for your hiring needs
+          <p className="mt-2.5 text-sm font-medium font-montserrat text-slate-500">
+            Unlimited posts & applicants on every plan · 40 tokens/candidate
           </p>
         </div>
 
@@ -233,87 +463,498 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
           ))}
         </div>
 
-        {/* Enterprise banner */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4">
-          <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-100">
-              <Headphones className="h-6 w-6 text-blue-600" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-slate-900">For Large Enterprises</p>
-              <p className="text-xs text-slate-500">
-                Leave your contact details for customized solutions.
-              </p>
-            </div>
+        {/* 4-item Info Bar */}
+        <div className="mt-8 rounded-2xl border border-slate-200/90 bg-white px-4 py-3.5 shadow-2xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-0 lg:divide-x lg:divide-slate-200">
+            {[
+              { icon: <Receipt className="h-3.5 w-3.5" />, text: "Excl. 18% GST" },
+              { icon: <ShieldCheck className="h-3.5 w-3.5" />, text: "All Jobs Live For 15 days" },
+              { icon: <RefreshCw className="h-3.5 w-3.5" />, text: "Renew Within 30 Days" },
+              { icon: <Clock className="h-3.5 w-3.5" />, text: "Unused Tokens Carry Forward" },
+            ].map((item) => (
+              <div
+                key={item.text}
+                className="flex items-center justify-start lg:justify-center gap-2.5 lg:px-4 text-xs font-medium text-slate-700"
+              >
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-600">
+                  {item.icon}
+                </span>
+                <span>{item.text}</span>
+              </div>
+            ))}
           </div>
-          <a
-            href={siteConfig.links.employer}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-black transition-colors"
-          >
-            Request a call back
-          </a>
         </div>
 
-        {/* Footer notes */}
-        <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {FOOTERS.map((f) => (
-            <div key={f.text} className="flex items-center gap-2 text-xs text-slate-500">
-              <span className="shrink-0 text-slate-400">{f.icon}</span>
-              {f.text}
+        {/* Dark Custom Plan Banner */}
+        <div
+          className="mt-[80px] rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:px-10 lg:py-9 text-white shadow-lg"
+          style={{
+            background:
+              "linear-gradient(115deg, #071316 0%, #0A1E1E 55%, #07291E 100%)",
+          }}
+        >
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-950/60 px-3 py-1 text-[10px] font-semibold tracking-wider text-emerald-400 uppercase">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span>TAILORED TO YOU</span>
+              </div>
+
+              <h2 className="font-montserrat mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                Build your{" "}
+                <span className="italic font-normal text-emerald-400">
+                  custom plan
+                </span>
+              </h2>
+
+              <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Hiring beyond our standard plans? Share your scale and we&apos;ll design
+                token limits, pricing, and support around the way you hire.
+              </p>
+
+              <div className="mt-5 flex flex-wrap lg:flex-nowrap items-center gap-2">
+                {[
+                  "Custom token limits",
+                  "Volume pricing",
+                  "Dedicated support",
+                  "Flexible billing",
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg border border-white/10 bg-[#1D2831] px-3 py-1 text-[11px] font-medium text-slate-200"
+                  >
+                    <Check className="h-3 w-3 text-emerald-400" />
+                    <span>{tag}</span>
+                  </span>
+                ))}
+              </div>
             </div>
-          ))}
+
+            <div className="shrink-0 flex flex-col items-start lg:items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setSubmitted(false);
+                  setEnterpriseOpen(true);
+                }}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#15803D] hover:bg-[#166534] px-6 py-3 text-xs sm:text-sm font-semibold text-white transition-colors shadow-sm cursor-pointer"
+              >
+                <span>Request a call back</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <span className="text-[11px] text-slate-400">
+                Personal reply from our team
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* FAQ Section */}
-      <section className="border-t border-slate-100 py-14 sm:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight">
-              Frequently Asked Questions
-
+      {/* Earn Free Tokens Section */}
+      <section className="pt-[40px] pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[10px] font-bold tracking-wider text-amber-700 uppercase">
+              <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+              <span>BONUS TOKENS</span>
+            </div>
+            <h2 className="font-montserrat mt-3 text-[1.875rem] font-bold tracking-tight text-slate-900">
+              Earn{" "}
+              <span className="italic font-normal text-[#15803D]">
+                free tokens
+              </span>
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-slate-500">
-              Everything you need to know about finding jobs on Hirance.
+              Help us grow and unlock bonus tokens for candidate shortlisting.
             </p>
           </div>
 
-          <div className="divide-y divide-slate-100">
-            {EMPLOYER_FAQS.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={idx}>
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between py-4 text-left"
-                    aria-expanded={isOpen}
-                  >
-                    <span className="text-[16px] font-semibold text-slate-900 pr-4">
-                      {faq.question}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {/* Card 1: Follow us */}
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xs">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-50 text-xs font-bold text-[#15803D]">
+                      1
                     </span>
-                    <ChevronDown
-                      className={cn(
-                        "h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200",
-                        isOpen && "rotate-180"
-                      )}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="pb-4 pr-8">
-                      <p className="text-[14px] text-slate-600 leading-relaxed">
-                        {faq.answer}
-                      </p>
-                    </div>
-                  )}
+                    <h3 className="text-base font-bold text-slate-900">Follow us</h3>
+                  </div>
+                  <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700">
+                    Up to +200
+                  </span>
                 </div>
-              );
-            })}
+                <p className="mt-2 text-xs text-slate-500">
+                  Get <span className="font-semibold text-slate-800">50 tokens</span> for every
+                  platform you follow. Follow all four to unlock the full 200.
+                </p>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {[
+                  { name: "Instagram", icon: "/icons/instagram.png" },
+                  { name: "LinkedIn", icon: "/icons/linkedin.png" },
+                  { name: "Facebook", icon: "/icons/facebook.png" },
+                  { name: "YouTube", icon: "/icons/youtube.png" },
+                ].map((platform) => (
+                  <a
+                    key={platform.name}
+                    href={siteConfig.links.employer}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-[50px] items-center justify-between rounded-xl border border-slate-200 px-3.5 text-xs font-medium text-slate-800 hover:bg-slate-50 transition-colors"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Image
+                        src={platform.icon}
+                        alt={platform.name}
+                        width={18}
+                        height={18}
+                        className="h-[18px] w-[18px] shrink-0 object-contain"
+                      />
+                      <span>{platform.name}</span>
+                    </span>
+                    <span className="font-bold text-[#15803D]">+50</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Card 2: Refer a company */}
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xs">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-50 text-xs font-bold text-[#15803D]">
+                      2
+                    </span>
+                    <h3 className="text-base font-bold text-slate-900">Refer a company</h3>
+                  </div>
+                  <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700">
+                    +400
+                  </span>
+                </div>
+                <p className="mt-2 text-xs text-slate-500">
+                  Know a company that&apos;s hiring? Refer them to Hirance and earn{" "}
+                  <span className="font-semibold text-slate-800">400 tokens</span> when they
+                  post their first job.
+                </p>
+
+              <div className="mt-5 flex flex-col gap-3">
+                <div className="flex h-[50px] items-center gap-2.5 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-3.5">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white border border-emerald-200 text-[#15803D]">
+                    <Check className="h-3 w-3 stroke-[2.5]" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[12.5px] font-semibold text-[#15803D] leading-tight">
+                      400 tokens credited instantly
+                    </p>
+                    <p className="text-[11px] text-slate-600 leading-tight truncate">
+                      When they sign up and post their first job
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href={siteConfig.links.employer}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-[50px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-xs font-semibold text-white transition-colors"
+                >
+                  <span>Refer now</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      {/* FAQ Section with Left Category Sidebar */}
+      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+              Frequently asked questions
+            </h2>
+            <p className="mt-2 text-xs sm:text-sm text-slate-500">
+              Everything you need to know about hiring on Hirance
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6 lg:gap-10 items-start">
+            {/* Left Categories */}
+            <div className="flex flex-col gap-1">
+              {FAQ_CATEGORIES.map((cat) => {
+                const isActive = cat.id === activeFaqCat;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveFaqCat(cat.id);
+                      setOpenFaq(0);
+                    }}
+                    className={cn(
+                      "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-medium transition-colors text-left",
+                      isActive
+                        ? "bg-[#1D63ED] text-white font-semibold shadow-xs"
+                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    )}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      {cat.icon}
+                      <span>{cat.label}</span>
+                    </span>
+                    <span
+                      className={cn(
+                        "text-[11px]",
+                        isActive ? "text-blue-100" : "text-slate-400"
+                      )}
+                    >
+                      {cat.items.length}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right Accordion Cards */}
+            <div className="flex flex-col gap-2.5">
+              {currentCategory.items.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={faq.question}
+                    className={cn(
+                      "rounded-xl border bg-white transition-colors",
+                      isOpen
+                        ? "border-blue-400/80 shadow-2xs"
+                        : "border-slate-200/80"
+                    )}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="flex w-full items-center justify-between px-4 py-3.5 text-left"
+                      aria-expanded={isOpen}
+                    >
+                      <span className="text-xs sm:text-sm font-semibold text-slate-900 pr-4">
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        className={cn(
+                          "h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200",
+                          isOpen && "rotate-180 text-blue-600"
+                        )}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-4 pb-3.5 pr-8">
+                        <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
+
+      {/* Enterprise Plan Request Modal */}
+      {enterpriseOpen && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4"
+          onClick={() => setEnterpriseOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setEnterpriseOpen(false)}
+              aria-label="Close modal"
+              className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <h3 className="text-lg font-bold text-slate-900">
+              Contact us for an Enterprise Plan
+            </h3>
+            <p className="mt-1 text-xs text-slate-500">
+              Tell us about your hiring needs and we&apos;ll get in touch shortly.
+            </p>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setSubmitted(true);
+              }}
+              className="mt-5 space-y-4"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-800 mb-1">
+                    Name <span className="text-rose-500">*</span>
+                  </label>
+                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 focus-within:border-blue-500">
+                    <User className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                    <input
+                      type="text"
+                      required
+                      placeholder="Enter your name"
+                      className="w-full text-xs text-slate-800 placeholder:text-slate-400 outline-none bg-transparent"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-800 mb-1">
+                    Work Email <span className="text-rose-500">*</span>
+                  </label>
+                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 focus-within:border-blue-500">
+                    <Mail className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                    <input
+                      type="email"
+                      required
+                      placeholder="Enter your work email"
+                      className="w-full text-xs text-slate-800 placeholder:text-slate-400 outline-none bg-transparent"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-800 mb-1">
+                    Phone (WhatsApp) <span className="text-rose-500">*</span>
+                  </label>
+                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 focus-within:border-blue-500">
+                    <Phone className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                    <input
+                      type="tel"
+                      required
+                      placeholder="Enter your phone number"
+                      className="w-full text-xs text-slate-800 placeholder:text-slate-400 outline-none bg-transparent"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-800 mb-1">
+                    Company Name <span className="text-rose-500">*</span>
+                  </label>
+                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 focus-within:border-blue-500">
+                    <Building2 className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                    <input
+                      type="text"
+                      required
+                      placeholder="Enter your company name"
+                      className="w-full text-xs text-slate-800 placeholder:text-slate-400 outline-none bg-transparent"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-800 mb-1.5">
+                  Company Size <span className="text-rose-500">*</span>
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {["1 – 50", "51 – 200", "201 – 1000", "1000+"].map((size) => {
+                    const active = companySize === size;
+                    return (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => setCompanySize(size)}
+                        className={cn(
+                          "flex items-center gap-2 rounded-lg border px-3 py-2 text-xs transition-colors",
+                          active
+                            ? "border-blue-500 bg-blue-50/50 text-blue-700 font-semibold"
+                            : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "h-3.5 w-3.5 rounded-full border flex items-center justify-center shrink-0",
+                            active ? "border-blue-600" : "border-slate-300"
+                          )}
+                        >
+                          {active && <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />}
+                        </span>
+                        <span>{size}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-800 mb-1.5">
+                  Roles to Hire (next 3 months) <span className="text-rose-500">*</span>
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {["10 – 25", "25 – 50", "50 – 100", "100+"].map((roles) => {
+                    const active = rolesToHire === roles;
+                    return (
+                      <button
+                        key={roles}
+                        type="button"
+                        onClick={() => setRolesToHire(roles)}
+                        className={cn(
+                          "flex items-center gap-2 rounded-lg border px-3 py-2 text-xs transition-colors",
+                          active
+                            ? "border-blue-500 bg-blue-50/50 text-blue-700 font-semibold"
+                            : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "h-3.5 w-3.5 rounded-full border flex items-center justify-center shrink-0",
+                            active ? "border-blue-600" : "border-slate-300"
+                          )}
+                        >
+                          {active && <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />}
+                        </span>
+                        <span>{roles}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-800 mb-1">
+                  Message (optional)
+                </label>
+                <textarea
+                  rows={3}
+                  placeholder="Tell us more about your hiring needs..."
+                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 outline-none focus:border-blue-500 resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1D63ED] hover:bg-[#1E4FD6] py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer"
+              >
+                <span>{submitted ? "Request Submitted" : "Submit Request"}</span>
+                <span aria-hidden="true">→</span>
+              </button>
+
+              <div className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2.5 text-xs text-slate-600">
+                <CheckCircle2 className="h-4 w-4 text-[#15803D] shrink-0" />
+                <span>Thanks! Our team will contact you within 24 hours.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Footer */}
       <Footer />
