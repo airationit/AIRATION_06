@@ -86,7 +86,7 @@ export function EmployerFeatures() {
         <div className="text-center">
           <h2 className="font-montserrat text-3xl sm:text-4xl lg:text-[2.3rem] font-semibold tracking-tight text-slate-900 dark:text-white">
             Explore Our Core{" "}
-            <span className="font-lora italic font-normal text-[#15803D] dark:text-emerald-400">
+            <span className="font-lora font-medium text-[#15803D] dark:text-emerald-400">
               Features
             </span>
           </h2>

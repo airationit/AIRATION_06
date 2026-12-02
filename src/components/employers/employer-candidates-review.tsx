@@ -239,7 +239,20 @@ function MatchRing({ percent, tone }: { percent: number; tone: MatchTone }) {
   );
 }
 
+function getActionForMatch(matchPercent: number): {
+  actionKind: ActionKind;
+  actionLabel: string;
+} {
+  if (matchPercent >= 80) return { actionKind: "hire", actionLabel: "Hire" };
+  if (matchPercent >= 70)
+    return { actionKind: "interview", actionLabel: "Schedule Interview" };
+  if (matchPercent >= 60)
+    return { actionKind: "shortlist", actionLabel: "Shortlist" };
+  return { actionKind: "review", actionLabel: "Under Review" };
+}
+
 function CandidateCard({ c }: { c: CandidateCardData }) {
+  const { actionKind, actionLabel } = getActionForMatch(c.matchPercent);
   return (
     <div className="flex w-[285px] sm:w-[300px] shrink-0 flex-col justify-between rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 shadow-2xs select-none">
       <div>
@@ -348,24 +361,24 @@ function CandidateCard({ c }: { c: CandidateCardData }) {
         <span
           className={cn(
             "inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold whitespace-nowrap",
-            c.actionKind === "hire" &&
+            actionKind === "hire" &&
             "bg-[#15803D] text-white",
-            c.actionKind === "shortlist" &&
+            actionKind === "shortlist" &&
             "bg-[#1D63ED] text-white",
-            c.actionKind === "interview" &&
+            actionKind === "interview" &&
             "border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200",
-            c.actionKind === "review" &&
+            actionKind === "review" &&
             "border border-purple-200 dark:border-purple-800 bg-purple-50/70 dark:bg-purple-950/30 text-purple-700 dark:text-purple-300"
           )}
         >
-          {c.actionKind === "hire" || c.actionKind === "shortlist" ? (
+          {actionKind === "hire" || actionKind === "shortlist" ? (
             <Check className="h-3 w-3 stroke-[2.5]" />
-          ) : c.actionKind === "interview" ? (
+          ) : actionKind === "interview" ? (
             <Calendar className="h-3 w-3" />
           ) : (
             <Clock className="h-3 w-3" />
           )}
-          <span>{c.actionLabel}</span>
+          <span>{actionLabel}</span>
         </span>
       </div>
     </div>
@@ -416,7 +429,7 @@ export function EmployerCandidatesReview() {
         <div className="text-center mb-8 sm:mb-10">
           <h2 className="font-montserrat text-4xl sm:text-[30px] font-semibold tracking-tight text-slate-900 dark:text-white">
             Review &amp; take action on{" "}
-            <span className="font-lora text-3xl font-normal text-[#15803D] dark:text-emerald-400">
+            <span className="font-lora text-3xl font-medium text-[#15803D] dark:text-emerald-400">
               Candidates
             </span>
           </h2>

@@ -18,10 +18,9 @@ const isExternalHref = (href: string) =>
   href.startsWith("http") || href.startsWith("mailto:")
 
 const EMPLOYER_NAV = [
-  { label: "How it works?", href: "#how-it-works" },
   { label: "Features", href: "#features" },
   { label: "Pricing", href: "/employers/pricing", external: true },
-  { label: "For Job Seekers", href: "/" },
+  { label: "Get Demo", href: "/request-demo" },
 ]
 
 export function Navbar({ className }: NavbarProps) {
@@ -376,18 +375,19 @@ export function Navbar({ className }: NavbarProps) {
               href={siteConfig.links.employer}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40 shadow-xs"
+              className="inline-flex h-10 items-center justify-center rounded-xl bg-black px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40 shadow-xs"
               aria-label="Post Jobs on Hirance"
               tabIndex={0}
             >
               Post Jobs
             </a>
             <Link
-              href="/request-demo"
-              className="inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-semibold text-slate-800 hover:text-slate-950 dark:text-slate-200 dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40"
+              href="/"
+              className="inline-flex h-10 items-center gap-1.5 px-3.5 text-sm font-medium text-slate-700 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40"
               tabIndex={0}
             >
-              Get Demo
+              For Candidates
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
             </Link>
           </div>
         ) : (

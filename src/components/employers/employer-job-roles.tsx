@@ -124,7 +124,7 @@ export function EmployerJobRoles() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                  "group flex items-center gap-3 rounded-xl px-4 py-3.5 transition-all",
+                  "group flex items-center gap-3 rounded-xl px-4 py-3.5 transition-all duration-300 ease-out hover:scale-[1.03]",
                   role.bgClass
                 )}
               >
