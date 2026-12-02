@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
@@ -120,7 +120,7 @@ export function JobSeoLinks({ currentRoleSlug, currentCitySlug }: JobSeoLinksPro
   return (
     <section
       aria-labelledby="career-directory-heading"
-      className="w-full border-t border-border/60 py-5 sm:py-10"
+      className="w-full border-t border-border/60 pt-[40px] pb-5 sm:pb-10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-3 sm:gap-4">
 

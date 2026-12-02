@@ -35,7 +35,7 @@ export function EmployerFeatures() {
   const [activeTab, setActiveTab] = useState("analytics");
 
   return (
-    <section id="features" className="scroll-mt-24 pt-5 pb-12 sm:pt-6 sm:pb-16 lg:pt-6 lg:pb-20 px-4 sm:px-6 lg:px-8">
+    <section id="features" className="scroll-mt-24 pt-[35px] pb-12 sm:pb-16 lg:pb-20 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl flex flex-col gap-6 sm:gap-8">
         {/* Top Banner: "Hire faster on the go" matching Image 3 */}
         <motion.div
@@ -43,7 +43,7 @@ export function EmployerFeatures() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-4 rounded-2xl sm:rounded-3xl border border-blue-100/80 dark:border-slate-800 bg-[#FAFCFF] dark:bg-slate-900/60 px-4 py-1.5 sm:px-5 sm:py-2 lg:px-6 lg:py-2 "
+          className="mb-[56px] sm:mb-[48px] rounded-2xl sm:rounded-3xl border border-blue-100/80 dark:border-slate-800 bg-[#FAFCFF] dark:bg-slate-900/60 px-4 py-1.5 sm:px-5 sm:py-2 lg:px-6 lg:py-2 "
         >
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-5">
             {/* Left: Banner Illustration */}
@@ -340,6 +340,32 @@ export function EmployerFeatures() {
             </div>
           </div>
         </motion.div>
+
+        {/* Bottom CTA Buttons */}
+        <div className="mt-8 sm:mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <a
+            href={siteConfig.links.employer}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-12 items-center gap-3.5 rounded-full bg-[#15803D] hover:bg-[#166534] pl-6 pr-2.5 text-sm font-semibold text-white transition-colors shadow-xs"
+          >
+            <Briefcase className="h-[18px] w-[18px] shrink-0" />
+            <span>Post Jobs</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#15803D]">
+              <ArrowRight className="h-4 w-4" />
+            </span>
+          </a>
+
+          <Link
+            href="/employers/pricing"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-12 items-center gap-2.5 rounded-full border border-slate-900 dark:border-slate-300 bg-white dark:bg-transparent px-6 text-sm font-semibold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
+          >
+            <span>View Plans</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
     </section>
   );

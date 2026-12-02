@@ -5,7 +5,7 @@ import Image from "next/image";
 export function AppPromoBanner() {
   return (
     <section
-      className="relative w-full py-2 sm:py-4 lg:py-6"
+      className="relative w-full py-[40px]"
       aria-label="Download Hirance App"
     >
       <div className="mx-auto max-w-7xl px-3 xs:px-4 sm:px-6 lg:px-8 w-full">

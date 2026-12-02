@@ -41,7 +41,7 @@ export function EmployerHero() {
   };
 
   return (
-    <section className="relative overflow-x-clip pt-12 pb-5 sm:pt-11 sm:pb-6 md:pt-13 lg:pt-18 lg:pb-6 px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-x-clip pt-12 pb-[45px] sm:pt-11 md:pt-13 lg:pt-18 px-4 sm:px-6 lg:px-8">
       {/* Background radial glow */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 opacity-60 dark:opacity-20 blur-3xl"

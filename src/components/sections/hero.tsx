@@ -118,11 +118,11 @@ export function Hero({ initialJobs }: HeroProps = {}) {
             initial={reducedMotion ? false : { opacity: 0, y: 20, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.65, delay: reducedMotion ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 sm:mt-10 w-full max-w-4xl lg:max-w-5xl px-4 sm:px-0"
+            className="mt-8 sm:mt-10 w-full max-w-[1065px] px-4 sm:px-0"
           >
             <form
               onSubmit={handleSearch}
-              className="flex flex-col sm:flex-row items-stretch gap-0 rounded-2xl sm:rounded-full border border-border/60 bg-white dark:bg-slate-900 shadow-lg shadow-black/5 p-2"
+              className="flex flex-col sm:flex-row items-stretch gap-0 rounded-xl sm:rounded-2xl border border-[#C7C7C7] bg-white dark:bg-slate-900 p-2"
             >
               {/* Job title input */}
               <div className="flex flex-1 items-center gap-2.5 px-4 py-3 sm:py-2">
@@ -155,7 +155,7 @@ export function Hero({ initialJobs }: HeroProps = {}) {
               {/* Search Button */}
               <button
                 type="submit"
-                className="mt-2 sm:mt-0 shrink-0 rounded-xl sm:rounded-full bg-[#15803D] hover:bg-[#166534] active:bg-green-500 px-7 py-3 sm:py-2.5 text-sm font-bold text-white transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-yellow-400/50 w-full sm:w-auto cursor-pointer"
+                className="mt-2 sm:mt-0 shrink-0 rounded-lg sm:rounded-xl bg-[#15803D] hover:bg-[#166534] active:bg-green-500 px-12 sm:min-w-[160px] py-3 sm:py-2.5 text-sm font-bold text-white transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-yellow-400/50 w-full sm:w-auto cursor-pointer"
               >
                 Search
               </button>

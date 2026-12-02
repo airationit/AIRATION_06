@@ -16,6 +16,8 @@ import {
   AlertCircle,
   CheckCircle2,
   Box,
+  Copy,
+  Target,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -524,7 +526,7 @@ export function JobSwipeShowcase() {
   return (
     <section
       id="swipe-job-application"
-      className="relative w-full overflow-x-clip py-10 sm:py-14 lg:py-12"
+      className="relative w-full overflow-x-clip py-[45px]"
       aria-label="Job Application Swipe Showcase"
     >
       <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 w-full">
@@ -534,17 +536,40 @@ export function JobSwipeShowcase() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center w-full max-w-6xl mx-auto mb-8 sm:mb-12 lg:mb-16"
+          className="flex justify-center w-full max-w-6xl mx-auto mb-8 sm:mb-12 lg:mb-16"
         >
-          <h2 className="font-montserrat text-[22px] xs:text-[26px] sm:text-2xl md:text-3xl lg:text-[2.5rem] font-semibold text-slate-900 dark:text-white tracking-tight leading-[1.2] sm:leading-tight text-center">
-            Your Job Application{" "}
-            <br className="sm:hidden" />
-            Is Just One{" "}
-            <span className="font-lora font-normal text-[#15803d] dark:text-emerald-400">
-              Swipe
-            </span>{" "}
-            Away
-          </h2>
+          <div className="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 rounded-full border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 sm:px-6 py-2.5 shadow-sm">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                <Copy className="h-4 w-4" />
+              </span>
+              <span className="font-montserrat text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                Swipe
+              </span>
+            </div>
+
+            <span className="h-5 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
+
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                <Target className="h-4 w-4" />
+              </span>
+              <span className="font-montserrat text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                Match
+              </span>
+            </div>
+
+            <span className="h-5 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
+
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                <Briefcase className="h-4 w-4" />
+              </span>
+              <span className="font-montserrat text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                Get Hired
+              </span>
+            </div>
+          </div>
         </motion.div>
 
         {/* DESKTOP 3-CARD SHOWCASE (lg:flex, 1024px and up) */}

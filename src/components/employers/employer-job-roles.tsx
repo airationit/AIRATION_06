@@ -103,7 +103,7 @@ const ROLE_CATEGORIES: RoleCategory[] = [
 
 export function EmployerJobRoles() {
   return (
-    <section className="py-5 sm:py-6 px-4 sm:px-6 lg:px-8">
+    <section className="py-[45px] px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div>
           <h2 className="font-montserrat text-2xl sm:text-[30px] font-semibold tracking-tight text-slate-900 dark:text-white">

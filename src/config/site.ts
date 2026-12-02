@@ -124,7 +124,7 @@ export const siteConfig = {
     },
 
 
-    { label: "Why Hirance?", href: "/about-us" },
+    // { label: "Why Hirance?", href: "/about-us" },
     { label: "Blog", href: "/blog" },
     { label: "Resume Builder", href: "/download-app" },
   ],
