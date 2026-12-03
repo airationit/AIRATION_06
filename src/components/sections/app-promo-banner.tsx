@@ -14,7 +14,7 @@ export function AppPromoBanner() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Apply with a swipe, stay ahead — Get Hirance on Google Play"
-          className="group flex flex-col md:flex-row items-center md:items-stretch justify-between gap-4 md:gap-6 rounded-2xl sm:rounded-[16px] border border-slate-500/20 bg-[#fbfbfb] hover:border-slate-400/50 dark:border-slate-800 dark:bg-slate-900 px-5 pt-4 pb-4 sm:px-8 sm:pt-3 sm:pb-0 md:py-0 lg:px-10 overflow-hidden transition-colors cursor-pointer"
+          className="group flex flex-col md:flex-row items-center md:items-stretch justify-between gap-4 md:gap-6 rounded-2xl sm:rounded-[16px] border border-blue-100/80 bg-[#FAFCFF] hover:border-blue-200 dark:border-slate-800 dark:bg-slate-900 px-5 py-4 sm:px-8 lg:px-10 overflow-hidden transition-colors cursor-pointer"
         >
           {/* Left: App Preview Image + Copy */}
           <div className="flex flex-col sm:flex-row items-center sm:items-stretch gap-3.5 sm:gap-6 text-center sm:text-left">

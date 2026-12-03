@@ -519,9 +519,9 @@ export function TrustedBy({ initialCompanies }: TrustedByProps) {
           <div className="flex-1 border-t border-slate-200 dark:border-slate-800" />
           <h2
             id="trusted-by-heading"
-            className="px-6 text-lg sm:text-xl md:text-[22px] font-medium text-slate-700 dark:text-slate-300 tracking-tight text-center whitespace-nowrap"
+            className="px-6 text-lg sm:text-xl md:text-[22px] font-semibold text-slate-900 dark:text-white tracking-tight text-center whitespace-nowrap"
           >
-            Trusted companies ready to hire
+            Partnered With <span className="text-blue-600 dark:text-blue-400">Hirance</span>
           </h2>
           <div className="flex-1 border-t border-slate-200 dark:border-slate-800" />
         </div>

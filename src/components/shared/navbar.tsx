@@ -381,14 +381,16 @@ export function Navbar({ className }: NavbarProps) {
             >
               Post Jobs
             </a>
-            <Link
-              href="/"
+            <a
+              href="https://play.google.com/store/apps/details?id=com.hirance"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex h-10 items-center gap-1.5 px-3.5 text-sm font-medium text-slate-700 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40"
               tabIndex={0}
             >
               For Candidates
               <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
-            </Link>
+            </a>
           </div>
         ) : (
           <>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
@@ -508,6 +508,14 @@ function SingleCard({
 
 export function JobSwipeShowcase() {
   const reducedMotion = useReducedMotion();
+  const [activeStep, setActiveStep] = useState(1);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % 3);
+    }, 2500);
+    return () => clearInterval(timer);
+  }, []);
   const [activeCardIndex, setActiveCardIndex] = useState(1);
   const [savedCards, setSavedCards] = useState<Record<string, boolean>>({});
 
@@ -538,37 +546,50 @@ export function JobSwipeShowcase() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="flex justify-center w-full max-w-6xl mx-auto mb-8 sm:mb-12 lg:mb-16"
         >
-          <div className="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 rounded-full border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 sm:px-6 py-2.5 shadow-sm">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
-                <Copy className="h-4 w-4" />
-              </span>
-              <span className="font-montserrat text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
-                Swipe
-              </span>
-            </div>
+          <div className="relative flex w-full max-w-xl items-start justify-between px-4">
+            {/* Connecting horizontal line */}
+            <div
+              className="absolute left-12 right-12 top-6 h-px bg-slate-200 dark:bg-slate-800"
+              aria-hidden="true"
+            />
 
-            <span className="h-5 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
-
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
-                <Target className="h-4 w-4" />
-              </span>
-              <span className="font-montserrat text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
-                Match
-              </span>
-            </div>
-
-            <span className="h-5 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
-
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
-                <Briefcase className="h-4 w-4" />
-              </span>
-              <span className="font-montserrat text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
-                Get Hired
-              </span>
-            </div>
+            {[
+              { label: "Swipe", icon: Copy },
+              { label: "Match", icon: Target },
+              { label: "Get hired", icon: Briefcase },
+            ].map((step, idx) => {
+              const Icon = step.icon;
+              const isActive = activeStep === idx;
+              return (
+                <button
+                  key={step.label}
+                  type="button"
+                  onClick={() => setActiveStep(idx)}
+                  className="relative z-10 flex flex-col items-center gap-2.5 cursor-pointer"
+                >
+                  <span
+                    className={cn(
+                      "flex h-12 w-12 items-center justify-center rounded-full border transition-all duration-300",
+                      isActive
+                        ? "border-blue-500 bg-blue-50 text-blue-600 shadow-xs dark:border-blue-400 dark:bg-blue-950/60 dark:text-blue-400"
+                        : "border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                    )}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span
+                    className={cn(
+                      "font-montserrat text-md sm:text-sm transition-colors duration-300",
+                      isActive
+                        ? "font-semibold text-slate-900 dark:text-white"
+                        : "font-medium text-slate-500 dark:text-slate-400"
+                    )}
+                  >
+                    {step.label}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </motion.div>
 

@@ -122,7 +122,7 @@ export function Hero({ initialJobs }: HeroProps = {}) {
           >
             <form
               onSubmit={handleSearch}
-              className="flex flex-col sm:flex-row items-stretch gap-0 rounded-xl sm:rounded-2xl border border-[#C7C7C7] bg-white dark:bg-slate-900 p-2"
+              className="flex flex-col sm:flex-row items-stretch gap-0 sm:h-[74px] rounded-xl sm:rounded-2xl border border-[#C7C7C7] bg-white dark:bg-slate-900 p-2"
             >
               {/* Job title input */}
               <div className="flex flex-1 items-center gap-2.5 px-4 py-3 sm:py-2">
@@ -170,13 +170,13 @@ export function Hero({ initialJobs }: HeroProps = {}) {
             className="mt-4 sm:mt-6 flex flex-col items-center gap-2 sm:gap-3 px-2 sm:px-0"
           >
             <p className="text-[0.825rem] text-slate-400 font-medium tracking-wide">Popular searches</p>
-            <div className="flex flex-wrap justify-center gap-2 max-w-xs sm:max-w-xl mx-auto">
+            <div className="flex flex-wrap justify-center gap-x-[12px] gap-y-2.5 max-w-sm sm:max-w-3xl mx-auto">
               {POPULAR_SEARCHES.map((term) => (
                 <button
                   key={term}
                   type="button"
                   onClick={() => handlePopularSearch(term)}
-                  className="rounded-full border border-border/70 bg-white dark:bg-slate-900 px-2.5 xs:px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] xs:text-[11.5px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 transition-colors hover:border-slate-400 hover:text-slate-900 dark:hover:text-white active:scale-95 shrink-0 shadow-xs"
+                  className="rounded-[16px] border border-border/70 bg-white dark:bg-slate-900 px-2.5 xs:px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] xs:text-[11.5px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 transition-colors hover:border-slate-400 hover:text-slate-900 dark:hover:text-white active:scale-95 shrink-0 shadow-xs"
                 >
                   {term}
                 </button>

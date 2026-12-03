@@ -168,9 +168,17 @@ function PlanCard({ plan }: { plan: SubscriptionPlan }) {
 
   return (
     <div
+      style={
+        !isPopular
+          ? {
+            background:
+              "linear-gradient(180deg, #FFFFFF 0%, #FCFFFD 52%, #FDFFFE 100%)",
+          }
+          : undefined
+      }
       className={cn(
         "relative flex flex-col rounded-2xl border bg-white px-5 py-6 shadow-sm transition-shadow hover:shadow-md",
-        isPopular ? "border-[#15803D] shadow-md" : "border-slate-200"
+        isPopular ? "border-[#15803D] shadow-md" : "border-[#77A387]"
       )}
     >
       {isPopular && (
@@ -199,7 +207,7 @@ function PlanCard({ plan }: { plan: SubscriptionPlan }) {
 
       {/* Price + Validity on same line */}
       <div className="mt-4 flex items-baseline gap-1.5">
-        <span className="text-2xl font-extrabold text-slate-900 leading-none">
+        <span className="text-2xl font-semibold text-slate-900 leading-none">
           {formatPrice(plan.display_price)}
         </span>
         <span className="text-xs text-slate-500">/ {validityLabel}</span>
@@ -239,7 +247,7 @@ function PlanCard({ plan }: { plan: SubscriptionPlan }) {
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            "flex w-full items-center justify-center rounded-full py-2.5 text-xs font-semibold transition-all",
+            "flex w-full items-center justify-center rounded-xl py-3 text-xs font-semibold transition-all",
             isPopular
               ? "bg-[#15803D] text-white hover:bg-[#166534]"
               : "border border-slate-300 text-slate-800 hover:bg-slate-50"
@@ -260,32 +268,38 @@ interface EmployerPricingPageProps {
 const FAQ_CATEGORIES = [
   {
     id: "job-posting",
-    label: "Job posting",
+    label: "Job Posting & Applications",
     icon: <Briefcase className="h-4 w-4" />,
     items: [
       {
         question: "Is job posting free on Hirance?",
-        answer: "Yes, posting jobs on Hirance is completely free across all plans.",
+        answer:
+          "Yes! Hirance offers 100% free and unlimited job posting across all plans. You only pay when you shortlist candidates.",
       },
       {
-        question: "How long does it take to post a job?",
-        answer: "You can create and publish a job post in under 60 seconds with AI assistance.",
+        question: "Are candidate applications unlimited?",
+        answer:
+          "Yes. You can receive unlimited applications for your job postings without any additional charges.",
       },
       {
-        question: "How many active jobs can I have at once?",
-        answer: "Depending on your plan, you can have 5, 10, 25, or 50 active job posts at a time.",
+        question: "Do I need to pay for every job posting?",
+        answer:
+          "No. Job posting is completely free. You only use tokens when shortlisting candidates.",
       },
       {
-        question: "Can I edit a job post after publishing?",
-        answer: "Yes, you can edit job details, requirements, or pause/close a listing anytime.",
+        question: "How many active jobs can I post at a time?",
+        answer:
+          "Each plan has a limit on the number of active jobs you can keep at one time:\n• Confidence: 10 active jobs\n• Lite: 10 active jobs\n• Pro: 25 active jobs\n• Max: 50 active jobs",
       },
       {
-        question: "How long does each job stay live?",
-        answer: "Every job listing stays live for 15 days per post.",
+        question: "Why is there a limit on active jobs?",
+        answer:
+          "The active job limit helps prevent spam and maintain genuine job listings on Hirance.",
       },
       {
-        question: "Do I pay to receive candidate applications?",
-        answer: "No, receiving applications is unlimited and completely free.",
+        question: "Can I post new jobs after reaching my active job limit?",
+        answer:
+          "Yes. Simply close or deactivate an existing active job to make space for a new job posting.",
       },
     ],
   },
@@ -296,51 +310,54 @@ const FAQ_CATEGORIES = [
     items: [
       {
         question: "What are tokens on Hirance?",
-        answer: "Tokens are used to unlock and shortlist candidates.",
+        answer:
+          "Tokens are used to unlock and shortlist candidates. You can use tokens to access candidate shortlisting features.",
       },
       {
-        question: "How many tokens to shortlist one candidate?",
-        answer: "Shortlisting one candidate uses 40 tokens.",
+        question: "How many tokens are required to shortlist one candidate?",
+        answer: "Each candidate shortlist costs 40 tokens.",
       },
       {
         question: "How many candidates can I shortlist with each plan?",
         answer:
-          "Confidence offers 25 shortlists, Lite offers 60, Pro offers 160, and Max offers 325 shortlists.",
+          "• Confidence: 1,000 tokens — Approx. 25 shortlists\n• Lite: 2,400 tokens — Approx. 60 shortlists\n• Pro: 6,400 tokens — Approx. 160 shortlists\n• Max: 13,000 tokens — Approx. 325 shortlists",
       },
       {
         question: "What happens when my tokens run out?",
-        answer: "You can top up or upgrade your plan anytime to continue shortlisting candidates.",
+        answer:
+          "You can purchase an additional token plan to continue shortlisting candidates.",
       },
       {
         question: "Do unused tokens carry forward after plan expiry?",
-        answer: "Yes, unused tokens carry forward when you renew within 30 days of expiry.",
+        answer:
+          "Yes. Unused tokens can be redeemed as an add-on with a new plan purchased within 3 months (90 days) of your previous plan's expiry.",
       },
       {
-        question: "Can I redeem unused tokens without a new plan?",
-        answer: "An active plan is required to use carried-forward tokens for shortlisting.",
+        question: "Can I redeem unused tokens without purchasing a new plan?",
+        answer:
+          "No. You need to purchase a new plan to redeem your unused tokens as an add-on.",
       },
       {
-        question: "What if I don't buy a new plan within 3 months?",
-        answer: "Unused tokens expire if not renewed within the carry-forward window.",
+        question: "What happens if I don't purchase a new plan within 3 months of expiry?",
+        answer:
+          "Any remaining unused tokens will expire after the 3-month redemption window.",
       },
     ],
   },
   {
     id: "plans-validity",
-    label: "Plans validity & Benefits",
+    label: "Plan Validity & Benefits",
     icon: <FileText className="h-4 w-4" />,
     items: [
       {
-        question: "What is the validity of each plan?",
-        answer: "Plans range from 1 month (Confidence) up to 6 months (Max).",
+        question: "How long are the plan benefits valid?",
+        answer:
+          "• Confidence: 15 Days\n• Lite: 1 month\n• Pro: 3 months\n• Max: 6 months",
       },
       {
-        question: "Can I upgrade my plan mid-cycle?",
-        answer: "Yes, you can upgrade anytime and your remaining tokens are preserved.",
-      },
-      {
-        question: "Are there any hidden charges?",
-        answer: "No hidden charges. Only 18% GST applies at checkout.",
+        question: "Can I upgrade my current plan?",
+        answer:
+          "You can choose a higher plan based on your hiring requirements. The applicable upgrade terms will be shown during the purchase process.",
       },
     ],
   },
@@ -350,14 +367,14 @@ const FAQ_CATEGORIES = [
     icon: <Sparkles className="h-4 w-4" />,
     items: [
       {
-        question: "How does AI Match Percentage work?",
+        question: "What is the AI Candidate Match % Score?",
         answer:
-          "Our AI scores every applicant from 0–100% against your role's skills, experience, and requirements.",
+          "Hirance AI evaluates candidate profiles against your job requirements and displays a match percentage to help you identify relevant candidates.",
       },
       {
-        question: "What is One-Click AI Job Description?",
+        question: "What hiring tools are included in the plans?",
         answer:
-          "Generate a structured, role-specific job description in one click and customize it before publishing.",
+          "All plans include:\n• Unlimited Free Job Posting\n• Unlimited Candidate Applications\n• AI Job Description Generator\n• One-Click Shortlist & Reject\n• Bulk Interview Scheduling\n• Bulk Selection & Rejection Messaging\n• AI Match Percentage on Every Candidate Profile",
       },
     ],
   },
@@ -367,24 +384,9 @@ const FAQ_CATEGORIES = [
     icon: <Receipt className="h-4 w-4" />,
     items: [
       {
-        question: "Are prices inclusive of GST?",
-        answer: "No, displayed prices exclude 18% GST, which is added at checkout.",
-      },
-      {
-        question: "Do I get a GST invoice?",
-        answer: "Yes, a GST-compliant tax invoice is generated for every purchase.",
-      },
-      {
-        question: "What payment methods are accepted?",
-        answer: "UPI, credit/debit cards, net banking, and corporate cards are supported.",
-      },
-      {
-        question: "Is there a refund policy?",
-        answer: "Please refer to our refund policy or contact support for billing assistance.",
-      },
-      {
-        question: "Can I get custom pricing for bulk hiring?",
-        answer: "Yes, use the Request a call back option in the custom plan section above.",
+        question: "Are the plan prices inclusive of GST?",
+        answer:
+          "No. All plan prices are exclusive of 18% GST. GST will be added separately at checkout.",
       },
     ],
   },
@@ -394,28 +396,46 @@ const FAQ_CATEGORIES = [
     icon: <Building2 className="h-4 w-4" />,
     items: [
       {
-        question: "What is included in Enterprise / Custom plans?",
+        question: "Do you offer customized plans for enterprises?",
         answer:
-          "Custom token limits, volume pricing, dedicated account support, and flexible billing.",
+          "Yes. Enterprises with specific hiring requirements can request customized solutions.",
       },
       {
-        question: "How do I request a custom plan?",
-        answer: "Click Request a call back above and our team will reach out personally.",
+        question: "How can I get an enterprise plan?",
+        answer:
+          "Leave your contact details using the Request a Call Back option. Our team will contact you to discuss your requirements.",
       },
     ],
   },
   {
     id: "job-validity-data",
-    label: "Job validity & Candidate data",
+    label: "Job Validity & Candidate Data",
     icon: <Database className="h-4 w-4" />,
     items: [
       {
-        question: "Is candidate contact data verified?",
-        answer: "Yes, candidate profiles and contact details are verified before onboarding.",
+        question: "How long will a job posting remain live on Hirance?",
+        answer:
+          "Every job posting will remain live for 15 days from the date of posting.",
       },
       {
-        question: "How long can I access shortlisted candidates?",
-        answer: "Shortlisted candidate details remain accessible in your employer dashboard.",
+        question: "What happens to my job postings after 15 days?",
+        answer:
+          "After 15 days, the job posting will expire and will no longer be live on Hirance. You can post a new job as per your plan's active job limit.",
+      },
+      {
+        question: "How long can I access candidate data after my plan expires?",
+        answer:
+          "You can access candidate data and applications received during your plan validity for up to 1 month after your plan expires.",
+      },
+      {
+        question: "What happens to candidate data after 1 month of plan expiry?",
+        answer:
+          "After the 1-month post-expiry access period, your access to the candidate data will end.",
+      },
+      {
+        question: "What happens if I purchase the same plan again?",
+        answer:
+          "If you purchase the same plan again, your remaining unused tokens will be added to the new plan's tokens. Your new plan validity will start from the date of the new purchase.\n\nExample:\n• Existing unused tokens: 300\n• New plan tokens: 1,000\n• Total available tokens: 1,300\n• New validity: Starts from the new purchase date.",
       },
     ],
   },
@@ -551,16 +571,16 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
       </div>
 
       {/* Earn Free Tokens Section */}
-      <section className="pt-[40px] pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8">
+      <section className="pt-[40px] pb-[45px] px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[10px] font-bold tracking-wider text-amber-700 uppercase">
               <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
               <span>BONUS TOKENS</span>
             </div>
-            <h2 className="font-montserrat mt-3 text-[1.875rem] font-bold tracking-tight text-slate-900">
+            <h2 className="font-montserrat mt-3 text-[1.875rem] font-semibold tracking-tight text-slate-900">
               Earn{" "}
-              <span className="italic font-normal text-[#15803D]">
+              <span className="font-lora font-normal text-[#15803D]">
                 free tokens
               </span>
             </h2>
@@ -640,42 +660,42 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                   post their first job.
                 </p>
 
-              <div className="mt-5 flex flex-col gap-3">
-                <div className="flex h-[50px] items-center gap-2.5 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-3.5">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white border border-emerald-200 text-[#15803D]">
-                    <Check className="h-3 w-3 stroke-[2.5]" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-[12.5px] font-semibold text-[#15803D] leading-tight">
-                      400 tokens credited instantly
-                    </p>
-                    <p className="text-[11px] text-slate-600 leading-tight truncate">
-                      When they sign up and post their first job
-                    </p>
+                <div className="mt-5 flex flex-col gap-3">
+                  <div className="flex h-[50px] items-center gap-2.5 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-3.5">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white border border-emerald-200 text-[#15803D]">
+                      <Check className="h-3 w-3 stroke-[2.5]" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[12.5px] font-semibold text-[#15803D] leading-tight">
+                        400 tokens credited instantly
+                      </p>
+                      <p className="text-[11px] text-slate-600 leading-tight truncate">
+                        When they sign up and post their first job
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-                <a
-                  href={siteConfig.links.employer}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-[50px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-xs font-semibold text-white transition-colors"
-                >
-                  <span>Refer now</span>
-                  <span aria-hidden="true">→</span>
-                </a>
+                  <a
+                    href={siteConfig.links.employer}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-[50px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-xs font-semibold text-white transition-colors"
+                  >
+                    <span>Refer now</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
       {/* FAQ Section with Left Category Sidebar */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <section className="pt-[45px] pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="text-center mb-10">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">
               Frequently asked questions
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-slate-500">
@@ -730,7 +750,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                     className={cn(
                       "rounded-xl border bg-white transition-colors",
                       isOpen
-                        ? "border-blue-400/80 shadow-2xs"
+                        ? "border-[#8A8A8A] shadow-2xs"
                         : "border-slate-200/80"
                     )}
                   >
@@ -740,7 +760,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                       className="flex w-full items-center justify-between px-4 py-3.5 text-left"
                       aria-expanded={isOpen}
                     >
-                      <span className="text-xs sm:text-sm font-semibold text-slate-900 pr-4">
+                      <span className="text-[16px] font-semibold text-slate-900 pr-4">
                         {faq.question}
                       </span>
                       <ChevronDown
@@ -752,7 +772,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                     </button>
                     {isOpen && (
                       <div className="px-4 pb-3.5 pr-8">
-                        <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                        <p className="whitespace-pre-line text-[14px] font-medium text-[#4c4c4c] leading-relaxed">
                           {faq.answer}
                         </p>
                       </div>
