@@ -29,7 +29,7 @@ import {
   type SubscriptionPlan,
   type EmployerPlanFeatures,
 } from "@/lib/api/subscription";
-import { EmployerCustomPlanRequest } from "@/components/employers/employer-custom-plan-request";
+import { EmployerCustomPlanModal } from "@/components/employers/employer-custom-plan-modal";
 import {
   DEFAULT_EMPLOYER_PRICING_FAQ_CATEGORY,
   EMPLOYER_PRICING_FAQ_CATEGORIES,
@@ -336,7 +336,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
               </div>
             </div>
 
-            <EmployerCustomPlanRequest />
+            <EmployerCustomPlanModal />
           </div>
         </div>
       </div>

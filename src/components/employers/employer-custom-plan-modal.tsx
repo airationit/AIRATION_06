@@ -19,7 +19,7 @@ const COMPANY_SIZES = [
   { label: "1000+", value: "1000+" },
 ];
 
-export function EmployerCustomPlanRequest() {
+export function EmployerCustomPlanModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [companySize, setCompanySize] = useState("1-50");
   const [submitted, setSubmitted] = useState(false);
@@ -109,7 +109,10 @@ export function EmployerCustomPlanRequest() {
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl"
+            className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.35)] sm:p-7"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="enterprise-request-title"
             onClick={(event) => event.stopPropagation()}
           >
             <button
@@ -121,23 +124,52 @@ export function EmployerCustomPlanRequest() {
               <X className="h-4 w-4" />
             </button>
 
-            <h3 className="text-lg font-bold text-slate-900">
-              Contact us for an Custom Plan
-            </h3>
-            <p className="mt-1 text-xs text-slate-500">
-              Tell us about your hiring needs and we&apos;ll get in touch shortly.
-            </p>
+            {submitted ? (
+              <div className="py-8 text-center" role="status" aria-live="polite">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 ring-1 ring-emerald-100">
+                  <CheckCircle2 className="h-7 w-7 text-[#15803D]" aria-hidden="true" />
+                </div>
+                <h3 id="enterprise-request-title" className="mt-5 text-xl font-bold tracking-tight text-slate-900">
+                  Custom plan request received
+                </h3>
+                <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-600">
+                  Thanks for reaching out. Our hiring solutions team will review your needs and contact you shortly.
+                </p>
+                <div className="mx-auto mt-5 flex max-w-sm items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-left">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]" aria-hidden="true" />
+                  <p className="text-xs leading-5 text-slate-600">
+                    Keep an eye on your phone and work email for a follow-up from Hirance.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  className="mt-6 inline-flex min-w-32 items-center justify-center rounded-xl bg-[#15803D] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] focus-visible:ring-offset-2"
+                >
+                  Done
+                </button>
+              </div>
+            ) : (
+            <>
+            <div className="mb-6 border-b border-slate-100 pb-4 pr-8">
+              <h3 id="enterprise-request-title" className="text-xl font-bold tracking-tight text-slate-900">
+                Request a custom hiring plan
+              </h3>
+              <p className="mt-1.5 text-sm leading-5 text-slate-500">
+              Share a few details and our team will be in touch.
+              </p>
+            </div>
 
-            <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="enterprise-name"
-                    className="block text-xs font-semibold text-slate-800 mb-1"
+                    className="mb-1.5 block text-xs font-semibold text-slate-700"
                   >
                     Name <span className="text-rose-500">*</span>
                   </label>
-                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 focus-within:border-blue-500">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition focus-within:border-[#15803D] focus-within:ring-2 focus-within:ring-[#15803D]/10">
                     <User className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                     <input
                       id="enterprise-name"
@@ -145,7 +177,7 @@ export function EmployerCustomPlanRequest() {
                       type="text"
                       required
                       placeholder="Enter your name"
-                      className="w-full text-xs text-slate-800 placeholder:text-slate-400 outline-none bg-transparent"
+                      className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
                     />
                   </div>
                 </div>
@@ -153,11 +185,11 @@ export function EmployerCustomPlanRequest() {
                 <div>
                   <label
                     htmlFor="enterprise-email"
-                    className="block text-xs font-semibold text-slate-800 mb-1"
+                    className="mb-1.5 block text-xs font-semibold text-slate-700"
                   >
                     Work Email <span className="text-rose-500">*</span>
                   </label>
-                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 focus-within:border-blue-500">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition focus-within:border-[#15803D] focus-within:ring-2 focus-within:ring-[#15803D]/10">
                     <Mail className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                     <input
                       id="enterprise-email"
@@ -165,7 +197,7 @@ export function EmployerCustomPlanRequest() {
                       type="email"
                       required
                       placeholder="Enter your work email"
-                      className="w-full text-xs text-slate-800 placeholder:text-slate-400 outline-none bg-transparent"
+                      className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
                     />
                   </div>
                 </div>
@@ -173,11 +205,11 @@ export function EmployerCustomPlanRequest() {
                 <div>
                   <label
                     htmlFor="enterprise-phone"
-                    className="block text-xs font-semibold text-slate-800 mb-1"
+                    className="mb-1.5 block text-xs font-semibold text-slate-700"
                   >
                     Phone (WhatsApp) <span className="text-rose-500">*</span>
                   </label>
-                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 focus-within:border-blue-500">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition focus-within:border-[#15803D] focus-within:ring-2 focus-within:ring-[#15803D]/10">
                     <Phone className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                     <input
                       id="enterprise-phone"
@@ -185,7 +217,7 @@ export function EmployerCustomPlanRequest() {
                       type="tel"
                       required
                       placeholder="Enter your phone number"
-                      className="w-full text-xs text-slate-800 placeholder:text-slate-400 outline-none bg-transparent"
+                      className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
                     />
                   </div>
                 </div>
@@ -193,11 +225,11 @@ export function EmployerCustomPlanRequest() {
                 <div>
                   <label
                     htmlFor="enterprise-company-name"
-                    className="block text-xs font-semibold text-slate-800 mb-1"
+                    className="mb-1.5 block text-xs font-semibold text-slate-700"
                   >
                     Company Name <span className="text-rose-500">*</span>
                   </label>
-                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 focus-within:border-blue-500">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition focus-within:border-[#15803D] focus-within:ring-2 focus-within:ring-[#15803D]/10">
                     <Building2 className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                     <input
                       id="enterprise-company-name"
@@ -205,14 +237,14 @@ export function EmployerCustomPlanRequest() {
                       type="text"
                       required
                       placeholder="Enter your company name"
-                      className="w-full text-xs text-slate-800 placeholder:text-slate-400 outline-none bg-transparent"
+                      className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
                     />
                   </div>
                 </div>
               </div>
 
               <fieldset>
-                <legend className="block text-xs font-semibold text-slate-800 mb-1.5">
+                <legend className="mb-2 block text-xs font-semibold text-slate-700">
                   Company Size <span className="text-rose-500">*</span>
                 </legend>
                 <input type="hidden" name="company_size" value={companySize} />
@@ -226,20 +258,20 @@ export function EmployerCustomPlanRequest() {
                         aria-pressed={active}
                         onClick={() => setCompanySize(value)}
                         className={cn(
-                          "flex items-center gap-2 rounded-lg border px-3 py-2 text-xs transition-colors",
+                          "flex min-h-11 items-center gap-2 rounded-xl border px-3 py-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D]/20",
                           active
-                            ? "border-blue-500 bg-blue-50/50 text-blue-700 font-semibold"
-                            : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                            ? "border-[#15803D] bg-emerald-50 text-[#166534] font-semibold"
+                            : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
                         )}
                       >
                         <span
                           className={cn(
                             "h-3.5 w-3.5 rounded-full border flex items-center justify-center shrink-0",
-                            active ? "border-blue-600" : "border-slate-300"
+                            active ? "border-[#15803D]" : "border-slate-300"
                           )}
                         >
                           {active && (
-                            <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#15803D]" />
                           )}
                         </span>
                         <span>{label}</span>
@@ -252,7 +284,7 @@ export function EmployerCustomPlanRequest() {
               <div>
                 <label
                   htmlFor="enterprise-hiring-count"
-                  className="block text-xs font-semibold text-slate-800 mb-1.5"
+                  className="mb-1.5 block text-xs font-semibold text-slate-700"
                 >
                   Hires Needed (next 3 months){" "}
                   <span className="text-rose-500">*</span>
@@ -265,14 +297,14 @@ export function EmployerCustomPlanRequest() {
                   step="1"
                   required
                   defaultValue="25"
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-800 outline-none focus:border-blue-500"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#15803D] focus:ring-2 focus:ring-[#15803D]/10"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="enterprise-message"
-                  className="block text-xs font-semibold text-slate-800 mb-1"
+                  className="mb-1.5 block text-xs font-semibold text-slate-700"
                 >
                   Message (optional)
                 </label>
@@ -281,14 +313,14 @@ export function EmployerCustomPlanRequest() {
                   name="message"
                   rows={3}
                   placeholder="Tell us more about your hiring needs..."
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 outline-none focus:border-blue-500 resize-none"
+                  className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#15803D] focus:ring-2 focus:ring-[#15803D]/10"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting || submitted}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1D63ED] hover:bg-[#1E4FD6] py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-70"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#15803D] py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
               >
                 <span>
                   {submitting
@@ -305,16 +337,9 @@ export function EmployerCustomPlanRequest() {
                   {submitError}
                 </p>
               )}
-              {submitted && (
-                <div
-                  role="status"
-                  className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2.5 text-xs text-slate-600"
-                >
-                  <CheckCircle2 className="h-4 w-4 text-[#15803D] shrink-0" />
-                  <span>Your request was submitted successfully.</span>
-                </div>
-              )}
             </form>
+            </>
+            )}
           </div>
         </div>
       )}
