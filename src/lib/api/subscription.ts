@@ -59,6 +59,25 @@ interface PlansResponse {
   data: SubscriptionPlan[];
 }
 
+export interface EnterprisePlanRequestPayload {
+  name: string;
+  email: string;
+  phone: string;
+  company_name: string;
+  company_size: string;
+  hiring_count: number;
+  message?: string;
+}
+
+interface EnterprisePlanRequestResponse {
+  success: boolean;
+  message: string;
+  data: {
+    id: string;
+    status: string;
+  };
+}
+
 /* ── API Functions ── */
 
 /**
@@ -80,4 +99,21 @@ export async function getEmployerPlans(): Promise<SubscriptionPlan[]> {
   return plans
     .filter((p) => p.plan_type === "employer" && p.is_active && p.is_public)
     .sort((a, b) => a.sort_order - b.sort_order);
+}
+
+/**
+ * Submit a public request for a custom employer plan.
+ * Endpoint: POST /api/v1/subscription/enterprise-requests/
+ */
+export async function submitEnterprisePlanRequest(
+  payload: EnterprisePlanRequestPayload
+): Promise<EnterprisePlanRequestResponse> {
+  return apiClient<EnterprisePlanRequestResponse>(
+    "/api/v1/subscription/enterprise-requests/",
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
+      revalidate: false,
+    }
+  );
 }

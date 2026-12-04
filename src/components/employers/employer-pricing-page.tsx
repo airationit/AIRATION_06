@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import {
   Check,
@@ -21,16 +21,29 @@ import {
   Sparkles,
   Building2,
   Database,
-  User,
-  Mail,
-  Phone,
-  X,
-  CheckCircle2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 import { Footer } from "@/components/shared";
-import type { SubscriptionPlan, EmployerPlanFeatures } from "@/lib/api/subscription";
+import {
+  type SubscriptionPlan,
+  type EmployerPlanFeatures,
+} from "@/lib/api/subscription";
+import { EmployerCustomPlanRequest } from "@/components/employers/employer-custom-plan-request";
+import {
+  DEFAULT_EMPLOYER_PRICING_FAQ_CATEGORY,
+  EMPLOYER_PRICING_FAQ_CATEGORIES,
+} from "@/components/employers/employer-pricing-faqs";
+
+const FAQ_CATEGORY_ICONS = {
+  briefcase: <Briefcase className="h-4 w-4" />,
+  coins: <Coins className="h-4 w-4" />,
+  "file-text": <FileText className="h-4 w-4" />,
+  sparkles: <Sparkles className="h-4 w-4" />,
+  receipt: <Receipt className="h-4 w-4" />,
+  building: <Building2 className="h-4 w-4" />,
+  database: <Database className="h-4 w-4" />,
+};
 
 /* ── Icon map by plan_code ── */
 const PLAN_ICONS: Record<string, React.ReactNode> = {
@@ -105,45 +118,6 @@ const FOOTERS = [
   { icon: <ShieldCheck className="h-4 w-4" />, text: "Free tokens are 1 time per company" },
   { icon: <Clock className="h-4 w-4" />, text: "Unused tokens carry forward" },
   { icon: <RefreshCw className="h-4 w-4" />, text: "Renew within 30 days to carry forward" },
-];
-
-/* ── FAQ data ── */
-const EMPLOYER_FAQS = [
-  {
-    question: "How do I apply for jobs on Hirance?",
-    answer:
-      "Simply swipe right on any job card to apply instantly. Your profile and resume are sent directly to the employer—no forms, no re-uploads.",
-  },
-  {
-    question: "Are the job listings on Hirance verified?",
-    answer:
-      "Yes. Every employer and job listing goes through our verification process to ensure legitimacy and quality.",
-  },
-  {
-    question: "Can I find work from home and part time jobs on Hirance?",
-    answer:
-      "Absolutely. Use filters to search specifically for remote, work-from-home, and part-time opportunities across all categories.",
-  },
-  {
-    question: "Is Hirance good for freshers looking for their first job?",
-    answer:
-      "Yes. Hirance has a large pool of entry-level and fresher-friendly roles. Our AI matching also helps freshers find the best-fit opportunities.",
-  },
-  {
-    question: "What is the AI fit score on job listings?",
-    answer:
-      "The AI fit score (0–100%) evaluates how well a candidate's profile matches the job requirements based on skills, experience, and preferences.",
-  },
-  {
-    question: "Is it free to search and apply for jobs on Hirance?",
-    answer:
-      "Yes. Job seekers can search, apply, and manage their applications completely free of charge.",
-  },
-  {
-    question: "How can employers post jobs on Hirance?",
-    answer:
-      "Employers can sign up, create a company profile, and post jobs in under 60 seconds using our AI-assisted job description builder.",
-  },
 ];
 
 /* ── Plan Card ── */
@@ -265,207 +239,19 @@ interface EmployerPricingPageProps {
   plans: SubscriptionPlan[];
 }
 
-const FAQ_CATEGORIES = [
-  {
-    id: "job-posting",
-    label: "Job Posting & Applications",
-    icon: <Briefcase className="h-4 w-4" />,
-    items: [
-      {
-        question: "Is job posting free on Hirance?",
-        answer:
-          "Yes! Hirance offers 100% free and unlimited job posting across all plans. You only pay when you shortlist candidates.",
-      },
-      {
-        question: "Are candidate applications unlimited?",
-        answer:
-          "Yes. You can receive unlimited applications for your job postings without any additional charges.",
-      },
-      {
-        question: "Do I need to pay for every job posting?",
-        answer:
-          "No. Job posting is completely free. You only use tokens when shortlisting candidates.",
-      },
-      {
-        question: "How many active jobs can I post at a time?",
-        answer:
-          "Each plan has a limit on the number of active jobs you can keep at one time:\n• Confidence: 10 active jobs\n• Lite: 10 active jobs\n• Pro: 25 active jobs\n• Max: 50 active jobs",
-      },
-      {
-        question: "Why is there a limit on active jobs?",
-        answer:
-          "The active job limit helps prevent spam and maintain genuine job listings on Hirance.",
-      },
-      {
-        question: "Can I post new jobs after reaching my active job limit?",
-        answer:
-          "Yes. Simply close or deactivate an existing active job to make space for a new job posting.",
-      },
-    ],
-  },
-  {
-    id: "tokens-shortlisting",
-    label: "Tokens & Shortlisting",
-    icon: <Coins className="h-4 w-4" />,
-    items: [
-      {
-        question: "What are tokens on Hirance?",
-        answer:
-          "Tokens are used to unlock and shortlist candidates. You can use tokens to access candidate shortlisting features.",
-      },
-      {
-        question: "How many tokens are required to shortlist one candidate?",
-        answer: "Each candidate shortlist costs 40 tokens.",
-      },
-      {
-        question: "How many candidates can I shortlist with each plan?",
-        answer:
-          "• Confidence: 1,000 tokens — Approx. 25 shortlists\n• Lite: 2,400 tokens — Approx. 60 shortlists\n• Pro: 6,400 tokens — Approx. 160 shortlists\n• Max: 13,000 tokens — Approx. 325 shortlists",
-      },
-      {
-        question: "What happens when my tokens run out?",
-        answer:
-          "You can purchase an additional token plan to continue shortlisting candidates.",
-      },
-      {
-        question: "Do unused tokens carry forward after plan expiry?",
-        answer:
-          "Yes. Unused tokens can be redeemed as an add-on with a new plan purchased within 3 months (90 days) of your previous plan's expiry.",
-      },
-      {
-        question: "Can I redeem unused tokens without purchasing a new plan?",
-        answer:
-          "No. You need to purchase a new plan to redeem your unused tokens as an add-on.",
-      },
-      {
-        question: "What happens if I don't purchase a new plan within 3 months of expiry?",
-        answer:
-          "Any remaining unused tokens will expire after the 3-month redemption window.",
-      },
-    ],
-  },
-  {
-    id: "plans-validity",
-    label: "Plan Validity & Benefits",
-    icon: <FileText className="h-4 w-4" />,
-    items: [
-      {
-        question: "How long are the plan benefits valid?",
-        answer:
-          "• Confidence: 15 Days\n• Lite: 1 month\n• Pro: 3 months\n• Max: 6 months",
-      },
-      {
-        question: "Can I upgrade my current plan?",
-        answer:
-          "You can choose a higher plan based on your hiring requirements. The applicable upgrade terms will be shown during the purchase process.",
-      },
-    ],
-  },
-  {
-    id: "ai-hiring",
-    label: "AI & Hiring Features",
-    icon: <Sparkles className="h-4 w-4" />,
-    items: [
-      {
-        question: "What is the AI Candidate Match % Score?",
-        answer:
-          "Hirance AI evaluates candidate profiles against your job requirements and displays a match percentage to help you identify relevant candidates.",
-      },
-      {
-        question: "What hiring tools are included in the plans?",
-        answer:
-          "All plans include:\n• Unlimited Free Job Posting\n• Unlimited Candidate Applications\n• AI Job Description Generator\n• One-Click Shortlist & Reject\n• Bulk Interview Scheduling\n• Bulk Selection & Rejection Messaging\n• AI Match Percentage on Every Candidate Profile",
-      },
-    ],
-  },
-  {
-    id: "pricing-gst",
-    label: "Pricing & GST",
-    icon: <Receipt className="h-4 w-4" />,
-    items: [
-      {
-        question: "Are the plan prices inclusive of GST?",
-        answer:
-          "No. All plan prices are exclusive of 18% GST. GST will be added separately at checkout.",
-      },
-    ],
-  },
-  {
-    id: "enterprise",
-    label: "Enterprise Solutions",
-    icon: <Building2 className="h-4 w-4" />,
-    items: [
-      {
-        question: "Do you offer customized plans for enterprises?",
-        answer:
-          "Yes. Enterprises with specific hiring requirements can request customized solutions.",
-      },
-      {
-        question: "How can I get an enterprise plan?",
-        answer:
-          "Leave your contact details using the Request a Call Back option. Our team will contact you to discuss your requirements.",
-      },
-    ],
-  },
-  {
-    id: "job-validity-data",
-    label: "Job Validity & Candidate Data",
-    icon: <Database className="h-4 w-4" />,
-    items: [
-      {
-        question: "How long will a job posting remain live on Hirance?",
-        answer:
-          "Every job posting will remain live for 15 days from the date of posting.",
-      },
-      {
-        question: "What happens to my job postings after 15 days?",
-        answer:
-          "After 15 days, the job posting will expire and will no longer be live on Hirance. You can post a new job as per your plan's active job limit.",
-      },
-      {
-        question: "How long can I access candidate data after my plan expires?",
-        answer:
-          "You can access candidate data and applications received during your plan validity for up to 1 month after your plan expires.",
-      },
-      {
-        question: "What happens to candidate data after 1 month of plan expiry?",
-        answer:
-          "After the 1-month post-expiry access period, your access to the candidate data will end.",
-      },
-      {
-        question: "What happens if I purchase the same plan again?",
-        answer:
-          "If you purchase the same plan again, your remaining unused tokens will be added to the new plan's tokens. Your new plan validity will start from the date of the new purchase.\n\nExample:\n• Existing unused tokens: 300\n• New plan tokens: 1,000\n• Total available tokens: 1,300\n• New validity: Starts from the new purchase date.",
-      },
-    ],
-  },
-];
-
 export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
-  const [activeFaqCat, setActiveFaqCat] = useState("tokens-shortlisting");
+  const [activeFaqCat, setActiveFaqCat] = useState(
+    DEFAULT_EMPLOYER_PRICING_FAQ_CATEGORY
+  );
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [enterpriseOpen, setEnterpriseOpen] = useState(false);
-  const [companySize, setCompanySize] = useState("1 – 50");
-  const [rolesToHire, setRolesToHire] = useState("10 – 25");
-  const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    if (enterpriseOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [enterpriseOpen]);
 
   const currentCategory =
-    FAQ_CATEGORIES.find((c) => c.id === activeFaqCat) ?? FAQ_CATEGORIES[1];
+    EMPLOYER_PRICING_FAQ_CATEGORIES.find((c) => c.id === activeFaqCat) ??
+    EMPLOYER_PRICING_FAQ_CATEGORIES[0];
 
   return (
     <main className="min-h-screen bg-white text-foreground">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-[40px] sm:pt-8 sm:pb-[40px]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pt-8 sm:pb-10">
         {/* Heading */}
         <div className="text-center mb-10">
           <h1 className="font-montserrat text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight">
@@ -507,7 +293,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
 
         {/* Dark Custom Plan Banner */}
         <div
-          className="mt-[80px] rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:px-10 lg:py-9 text-white shadow-lg"
+          className="mt-28 rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:px-10 lg:py-9 text-white shadow-lg"
           style={{
             background:
               "linear-gradient(115deg, #071316 0%, #0A1E1E 55%, #07291E 100%)",
@@ -550,28 +336,13 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
               </div>
             </div>
 
-            <div className="shrink-0 flex flex-col items-start lg:items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setSubmitted(false);
-                  setEnterpriseOpen(true);
-                }}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#15803D] hover:bg-[#166534] px-6 py-3 text-xs sm:text-sm font-semibold text-white transition-colors shadow-sm cursor-pointer"
-              >
-                <span>Request a call back</span>
-                <span aria-hidden="true">→</span>
-              </button>
-              <span className="text-[11px] text-slate-400">
-                Personal reply from our team
-              </span>
-            </div>
+            <EmployerCustomPlanRequest />
           </div>
         </div>
       </div>
 
       {/* Earn Free Tokens Section */}
-      <section className="pt-[40px] pb-[45px] px-4 sm:px-6 lg:px-8">
+      <section className="pt-10 pb-11.5 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[10px] font-bold tracking-wider text-amber-700 uppercase">
@@ -622,7 +393,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                     href={siteConfig.links.employer}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-[50px] items-center justify-between rounded-xl border border-slate-200 px-3.5 text-xs font-medium text-slate-800 hover:bg-slate-50 transition-colors"
+                    className="flex h-12.5 items-center justify-between rounded-xl border border-slate-200 px-3.5 text-xs font-medium text-slate-800 hover:bg-slate-50 transition-colors"
                   >
                     <span className="flex items-center gap-2.5">
                       <Image
@@ -630,7 +401,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                         alt={platform.name}
                         width={18}
                         height={18}
-                        className="h-[18px] w-[18px] shrink-0 object-contain"
+                        className="h-4.5 w-4.5 shrink-0 object-contain"
                       />
                       <span>{platform.name}</span>
                     </span>
@@ -661,7 +432,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                 </p>
 
                 <div className="mt-5 flex flex-col gap-3">
-                  <div className="flex h-[50px] items-center gap-2.5 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-3.5">
+                  <div className="flex h-12.5 items-center gap-2.5 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-3.5">
                     <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white border border-emerald-200 text-[#15803D]">
                       <Check className="h-3 w-3 stroke-[2.5]" />
                     </span>
@@ -679,7 +450,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                     href={siteConfig.links.employer}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-[50px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-xs font-semibold text-white transition-colors"
+                    className="flex h-11.5 w-full items-center justify-center gap-1.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-xs font-semibold text-white transition-colors"
                   >
                     <span>Refer now</span>
                     <span aria-hidden="true">→</span>
@@ -692,7 +463,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
       </section>
 
       {/* FAQ Section with Left Category Sidebar */}
-      <section className="pt-[45px] pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8">
+      <section className="pt-11.25 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="text-center mb-10">
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">
@@ -706,7 +477,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6 lg:gap-10 items-start">
             {/* Left Categories */}
             <div className="flex flex-col gap-1">
-              {FAQ_CATEGORIES.map((cat) => {
+              {EMPLOYER_PRICING_FAQ_CATEGORIES.map((cat) => {
                 const isActive = cat.id === activeFaqCat;
                 return (
                   <button
@@ -724,7 +495,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                     )}
                   >
                     <span className="flex items-center gap-2.5">
-                      {cat.icon}
+                      {FAQ_CATEGORY_ICONS[cat.icon]}
                       <span>{cat.label}</span>
                     </span>
                     <span
@@ -784,197 +555,6 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
           </div>
         </div>
       </section>
-
-      {/* Enterprise Plan Request Modal */}
-      {enterpriseOpen && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4"
-          onClick={() => setEnterpriseOpen(false)}
-        >
-          <div
-            className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setEnterpriseOpen(false)}
-              aria-label="Close modal"
-              className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
-            >
-              <X className="h-4 w-4" />
-            </button>
-
-            <h3 className="text-lg font-bold text-slate-900">
-              Contact us for an Enterprise Plan
-            </h3>
-            <p className="mt-1 text-xs text-slate-500">
-              Tell us about your hiring needs and we&apos;ll get in touch shortly.
-            </p>
-
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSubmitted(true);
-              }}
-              className="mt-5 space-y-4"
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-800 mb-1">
-                    Name <span className="text-rose-500">*</span>
-                  </label>
-                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 focus-within:border-blue-500">
-                    <User className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                    <input
-                      type="text"
-                      required
-                      placeholder="Enter your name"
-                      className="w-full text-xs text-slate-800 placeholder:text-slate-400 outline-none bg-transparent"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-800 mb-1">
-                    Work Email <span className="text-rose-500">*</span>
-                  </label>
-                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 focus-within:border-blue-500">
-                    <Mail className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                    <input
-                      type="email"
-                      required
-                      placeholder="Enter your work email"
-                      className="w-full text-xs text-slate-800 placeholder:text-slate-400 outline-none bg-transparent"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-800 mb-1">
-                    Phone (WhatsApp) <span className="text-rose-500">*</span>
-                  </label>
-                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 focus-within:border-blue-500">
-                    <Phone className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                    <input
-                      type="tel"
-                      required
-                      placeholder="Enter your phone number"
-                      className="w-full text-xs text-slate-800 placeholder:text-slate-400 outline-none bg-transparent"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-800 mb-1">
-                    Company Name <span className="text-rose-500">*</span>
-                  </label>
-                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 focus-within:border-blue-500">
-                    <Building2 className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                    <input
-                      type="text"
-                      required
-                      placeholder="Enter your company name"
-                      className="w-full text-xs text-slate-800 placeholder:text-slate-400 outline-none bg-transparent"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-800 mb-1.5">
-                  Company Size <span className="text-rose-500">*</span>
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {["1 – 50", "51 – 200", "201 – 1000", "1000+"].map((size) => {
-                    const active = companySize === size;
-                    return (
-                      <button
-                        key={size}
-                        type="button"
-                        onClick={() => setCompanySize(size)}
-                        className={cn(
-                          "flex items-center gap-2 rounded-lg border px-3 py-2 text-xs transition-colors",
-                          active
-                            ? "border-blue-500 bg-blue-50/50 text-blue-700 font-semibold"
-                            : "border-slate-200 text-slate-600 hover:bg-slate-50"
-                        )}
-                      >
-                        <span
-                          className={cn(
-                            "h-3.5 w-3.5 rounded-full border flex items-center justify-center shrink-0",
-                            active ? "border-blue-600" : "border-slate-300"
-                          )}
-                        >
-                          {active && <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />}
-                        </span>
-                        <span>{size}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-800 mb-1.5">
-                  Roles to Hire (next 3 months) <span className="text-rose-500">*</span>
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {["10 – 25", "25 – 50", "50 – 100", "100+"].map((roles) => {
-                    const active = rolesToHire === roles;
-                    return (
-                      <button
-                        key={roles}
-                        type="button"
-                        onClick={() => setRolesToHire(roles)}
-                        className={cn(
-                          "flex items-center gap-2 rounded-lg border px-3 py-2 text-xs transition-colors",
-                          active
-                            ? "border-blue-500 bg-blue-50/50 text-blue-700 font-semibold"
-                            : "border-slate-200 text-slate-600 hover:bg-slate-50"
-                        )}
-                      >
-                        <span
-                          className={cn(
-                            "h-3.5 w-3.5 rounded-full border flex items-center justify-center shrink-0",
-                            active ? "border-blue-600" : "border-slate-300"
-                          )}
-                        >
-                          {active && <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />}
-                        </span>
-                        <span>{roles}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-800 mb-1">
-                  Message (optional)
-                </label>
-                <textarea
-                  rows={3}
-                  placeholder="Tell us more about your hiring needs..."
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 outline-none focus:border-blue-500 resize-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1D63ED] hover:bg-[#1E4FD6] py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer"
-              >
-                <span>{submitted ? "Request Submitted" : "Submit Request"}</span>
-                <span aria-hidden="true">→</span>
-              </button>
-
-              <div className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2.5 text-xs text-slate-600">
-                <CheckCircle2 className="h-4 w-4 text-[#15803D] shrink-0" />
-                <span>Thanks! Our team will contact you within 24 hours.</span>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
 
       {/* Footer */}
       <Footer />

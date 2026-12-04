@@ -273,7 +273,7 @@ function BrandIcon({ name }: { name: string }) {
   if (lower.includes("webspirt") || lower.includes("websprit")) {
     return (
       <div className="flex items-center gap-2 select-none">
-        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gradient-to-tr from-cyan-600 to-blue-600 flex items-center justify-center text-white shadow-xs shrink-0">
+        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-linear-to-tr from-cyan-600 to-blue-600 flex items-center justify-center text-white shadow-xs shrink-0">
           <svg className="w-4.5 h-4.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="16 18 22 12 16 6" />
             <polyline points="8 6 2 12 8 18" />
@@ -355,7 +355,7 @@ const CompanyLogoItem = memo(function CompanyLogoItem({
           alt={name}
           loading="lazy"
           decoding="async"
-          className="h-9 sm:h-11 md:h-13 w-auto max-w-[140px] sm:max-w-[180px] md:max-w-[200px] object-contain pointer-events-none"
+          className="h-9 sm:h-11 md:h-13 w-auto max-w-35 sm:max-w-45 md:max-w-50 object-contain pointer-events-none"
           onError={() => setFailed(true)}
           onLoad={(e) => {
             const img = e.currentTarget;
@@ -396,7 +396,7 @@ function ContinuousMarqueeRow({
   return (
     <div
       suppressHydrationWarning
-      className="relative flex overflow-hidden py-1 sm:py-2 select-none [contain:layout_paint]"
+      className="relative flex overflow-hidden py-1 sm:py-2 select-none contain-[layout_paint]"
     >
       <div
         suppressHydrationWarning
@@ -487,7 +487,7 @@ export function TrustedBy({ initialCompanies }: TrustedByProps) {
   return (
     <section
       id="partners"
-      className="relative w-full overflow-hidden pt-6 pb-[45px] sm:pt-10 md:pt-12 flex flex-col items-center justify-center bg-transparent"
+      className="relative w-full overflow-hidden pt-6 pb-11.25 sm:pt-10 md:pt-12 flex flex-col items-center justify-center bg-transparent"
       aria-labelledby="trusted-by-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
