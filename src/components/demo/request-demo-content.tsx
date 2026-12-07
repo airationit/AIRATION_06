@@ -1,348 +1,863 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useMemo, useEffect, type FormEvent } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import Image from "next/image";
 import {
-  CheckCircle2,
-  Send,
-  Building2,
+  Calendar as CalendarIcon,
   Clock,
-  Sparkles,
-  ShieldCheck,
-  ArrowRight,
-  ArrowUpRight,
-  Phone,
-  Mail,
-  Zap,
+  Globe,
+  ChevronLeft,
+  ChevronRight,
+  UserPlus,
+  CheckCircle2,
+  Video,
+  X,
+  AlertCircle,
+  Loader2,
 } from "lucide-react";
 import { Footer, InteractiveDots } from "@/components/shared";
+import {
+  fetchDemoSlots,
+  createDemoRequest,
+  type DemoSlot,
+} from "@/lib/api";
+import { cn } from "@/lib/utils";
 
-type FormState = {
-  fullName: string;
-  workEmail: string;
-  phone: string;
+type Step = "calendar" | "details" | "confirmed";
+type TimeFormat = "12h" | "24h";
+
+interface FormState {
+  name: string;
   companyName: string;
-};
+  email: string;
+  source: string;
+  notes: string;
+  guests: string;
+}
 
 const INITIAL_FORM: FormState = {
-  fullName: "",
-  workEmail: "",
-  phone: "",
+  name: "",
   companyName: "",
+  email: "",
+  source: "",
+  notes: "",
+  guests: "",
 };
 
-const HIGHLIGHTS = [
-  {
-    icon: Zap,
-    title: "60-Second Job Posting",
-    description: "Post open roles instantly with zero forms.",
-  },
-  {
-    icon: Sparkles,
-    title: "Smart Score Matching",
-    description: "AI pre-ranks candidate skill fit.",
-  },
-  {
-    icon: Clock,
-    title: "10x Faster Hiring",
-    description: "Connect directly with active IT candidates.",
-  },
-];
+const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+
+function toLocalDateString(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function extractTimePart(iso: string): { h: number; m: number } {
+  const timeMatch = iso.match(/T(\d{2}):(\d{2})/);
+  if (!timeMatch) return { h: 9, m: 0 };
+  return { h: Number(timeMatch[1]), m: Number(timeMatch[2]) };
+}
+
+function formatIsoTime(iso: string, format: TimeFormat): string {
+  const { h, m } = extractTimePart(iso);
+  const mStr = String(m).padStart(2, "0");
+  if (format === "24h") {
+    return `${String(h).padStart(2, "0")}:${mStr}`;
+  }
+  const suffix = h >= 12 ? "pm" : "am";
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${mStr}${suffix}`;
+}
+
+function formatIsoRange(slot: DemoSlot, format: TimeFormat): string {
+  const start = extractTimePart(slot.start);
+  const end = extractTimePart(slot.end);
+  const startM = String(start.m).padStart(2, "0");
+  const endM = String(end.m).padStart(2, "0");
+
+  if (format === "24h") {
+    return `${String(start.h).padStart(2, "0")}:${startM} – ${String(end.h).padStart(2, "0")}:${endM}`;
+  }
+
+  const startSuffix = start.h >= 12 ? "pm" : "am";
+  const endSuffix = end.h >= 12 ? "pm" : "am";
+  const startH12 = start.h % 12 === 0 ? 12 : start.h % 12;
+  const endH12 = end.h % 12 === 0 ? 12 : end.h % 12;
+
+  if (startSuffix === endSuffix) {
+    return `${startH12}:${startM} – ${endH12}:${endM} ${endSuffix}`;
+  }
+  return `${startH12}:${startM} ${startSuffix} – ${endH12}:${endM} ${endSuffix}`;
+}
+
+function getOrdinalSuffix(day: number): string {
+  if (day > 3 && day < 21) return "th";
+  switch (day % 10) {
+    case 1:
+      return "st";
+    case 2:
+      return "nd";
+    case 3:
+      return "rd";
+    default:
+      return "th";
+  }
+}
 
 export function RequestDemoContent() {
+  const today = useMemo(() => {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }, []);
+
+  const [viewDate, setViewDate] = useState<Date>(() => {
+    const d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), 1);
+  });
+
+  const [selectedDate, setSelectedDate] = useState<Date>(() => {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    // Default to today if not Sunday, otherwise Monday
+    if (d.getDay() === 0) {
+      d.setDate(d.getDate() + 1);
+    }
+    return d;
+  });
+
+  const [selectedSlot, setSelectedSlot] = useState<DemoSlot | null>(null);
+  const [slots, setSlots] = useState<DemoSlot[]>([]);
+  const [slotsLoading, setSlotsLoading] = useState(false);
+  const [slotsError, setSlotsError] = useState<string | null>(null);
+  const [timezone, setTimezone] = useState("Asia/Kolkata");
+  const [slotDuration, setSlotDuration] = useState(30);
+  const [timeFormat, setTimeFormat] = useState<TimeFormat>("12h");
+  const [step, setStep] = useState<Step>("calendar");
+  const [showGuests, setShowGuests] = useState(false);
+  const [guestEmails, setGuestEmails] = useState<string[]>([]);
+  const [guestInput, setGuestInput] = useState("");
+  const [guestError, setGuestError] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+
+  const selectedDateStr = useMemo(
+    () => toLocalDateString(selectedDate),
+    [selectedDate]
+  );
+
+  useEffect(() => {
+    let active = true;
+    setSlotsLoading(true);
+    setSlotsError(null);
+
+    fetchDemoSlots(selectedDateStr)
+      .then((res) => {
+        if (!active) return;
+        setSlots(res.slots ?? []);
+        if (res.timezone) setTimezone(res.timezone);
+        if (res.slot_duration_minutes) setSlotDuration(res.slot_duration_minutes);
+      })
+      .catch((err) => {
+        if (!active) return;
+        setSlots([]);
+        setSlotsError(
+          err instanceof Error ? err.message : "Failed to load available slots."
+        );
+      })
+      .finally(() => {
+        if (active) setSlotsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [selectedDateStr]);
+
+  const year = viewDate.getFullYear();
+  const month = viewDate.getMonth();
+  const monthName = viewDate.toLocaleString("en-US", { month: "long" });
+
+  const calendarDays = useMemo(() => {
+    const firstDayOfMonth = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const cells: (Date | null)[] = [];
+
+    for (let i = 0; i < firstDayOfMonth; i++) {
+      cells.push(null);
+    }
+    for (let day = 1; day <= daysInMonth; day++) {
+      cells.push(new Date(year, month, day));
+    }
+    return cells;
+  }, [year, month]);
+
+  const isDateAvailable = (date: Date) => {
+    const d = new Date(date);
+    d.setHours(0, 0, 0, 0);
+    return d >= today && d.getDay() !== 0; // Mon-Sat, today or future
+  };
+
+  const isSameDay = (a: Date, b: Date) =>
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate();
+
+  const handlePrevMonth = () => {
+    setViewDate((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1));
+  };
+
+  const handleNextMonth = () => {
+    setViewDate((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1));
+  };
+
+  const handleSelectSlot = (slot: DemoSlot) => {
+    setSelectedSlot(slot);
+    setSubmitError(null);
+    setStep("details");
+  };
 
   const handleChange = (field: keyof FormState, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (submitting) return;
+  const isValidEmail = (email: string) =>
+    /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/.test(
+      email
+    ) &&
+    !email.includes("..") &&
+    !email.startsWith(".") &&
+    !email.includes(".@") &&
+    !email.includes("@.");
 
-    setSubmitting(true);
-    window.setTimeout(() => {
-      setSubmitting(false);
-      setSubmitted(true);
-      setForm(INITIAL_FORM);
-    }, 600);
+  const addGuestEmail = (raw: string) => {
+    const cleaned = raw.trim().replace(/,$/, "");
+    if (!cleaned) {
+      setGuestError(null);
+      return;
+    }
+    if (!isValidEmail(cleaned)) {
+      setGuestError("That doesn't look like an email address");
+      return;
+    }
+    if (guestEmails.length >= 20) {
+      setGuestError("You can add at most 20 guest emails.");
+      return;
+    }
+    if (!guestEmails.includes(cleaned)) {
+      setGuestEmails((prev) => [...prev, cleaned]);
+    }
+    setGuestInput("");
+    setGuestError(null);
   };
 
+  const removeGuestEmail = (emailToRemove: string) => {
+    setGuestEmails((prev) => prev.filter((e) => e !== emailToRemove));
+  };
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (
+      !selectedSlot ||
+      !form.name.trim() ||
+      !form.companyName.trim() ||
+      !form.email.trim()
+    ) {
+      return;
+    }
+    if (!isValidEmail(form.email.trim())) {
+      setEmailError("That doesn't look like an email address");
+      return;
+    }
+    setEmailError(null);
+    setSubmitError(null);
+    setSubmitting(true);
+
+    try {
+      await createDemoRequest({
+        scheduled_at: selectedSlot.start,
+        name: form.name.trim(),
+        company_name: form.companyName.trim(),
+        email: form.email.trim(),
+        heard_about_us: form.source.trim() || undefined,
+        additional_notes: form.notes.trim() || undefined,
+        guest_emails:
+          guestEmails.length > 0 ? guestEmails.join(", ") : undefined,
+      });
+      setStep("confirmed");
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error ? err.message : "Unable to confirm booking."
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const selectedDayShort = selectedDate.toLocaleString("en-US", { weekday: "short" });
+  const selectedDayNum = selectedDate.getDate();
+  const selectedDateFull = selectedDate.toLocaleString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-background text-foreground">
-      {/* Background dot canvas matching home screen styling */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
+    <div className="relative min-h-dvh overflow-x-clip bg-white text-slate-900">
+      <div className="pointer-events-none fixed inset-0 z-0 opacity-30">
         <InteractiveDots />
       </div>
 
-      {/* Hero Header Section */}
-      <section className="relative pt-32 pb-12 sm:pt-40 sm:pb-14">
-        <div
-          className="pointer-events-none absolute inset-0 -z-10"
-          aria-hidden="true"
-        >
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(37,99,235,0.15),transparent_70%)]" />
+      <main className="relative z-10 mx-auto max-w-6xl px-4 pt-16 pb-20 sm:px-6 lg:pt-16">
+        {/* Header */}
+        <div className="mx-auto max-w-2xl text-center mb-10">
+          <h1 className="font-montserrat text-3xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+            Ready to transform your hiring?
+          </h1>
+          <p className="mt-3 text-base font-medium text-slate-600 sm:text-lg">
+            Let our team show you how Hirance can streamline your hiring process.
+          </p>
         </div>
 
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-            className="text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-foreground"
-          >
-            Request a{" "}
-            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">
-              Demo
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
-            className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
-          >
-            See how Hirance helps companies post jobs in 60 seconds and match with top candidates fast.
-          </motion.p>
-        </div>
-      </section>
-
-      {/* Main Content Section */}
-      <section className="mx-auto w-full max-w-6xl px-6 pb-24">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          
-          {/* Left Column - Why Request a Demo (5 cols) */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="space-y-6 lg:col-span-5"
-          >
-            <div>
-              <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                Why Hirance?
+        {/* Scheduler Card */}
+        <div className="mx-auto rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          {step === "confirmed" ? (
+            <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                <CheckCircle2 className="h-8 w-8" />
+              </div>
+              <h2 className="mt-5 font-montserrat text-2xl font-bold text-slate-900">
+                Demo Confirmed!
               </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Built to solve hiring delays with smart matching.
+              <p className="mt-2 max-w-md text-sm text-slate-600">
+                We&apos;ve scheduled your Employer Portal Demo with{" "}
+                <span className="font-semibold text-slate-900">Neha Singh</span> on{" "}
+                <span className="font-semibold text-slate-900">{selectedDateFull}</span>{" "}
+                at{" "}
+                <span className="font-semibold text-slate-900">
+                  {selectedSlot ? formatIsoRange(selectedSlot, timeFormat) : ""}
+                </span>{" "}
+                ({timezone}).
               </p>
+              <p className="mt-2 max-w-md text-xs text-slate-500">
+                A Google Meet calendar invitation has been sent to{" "}
+                <span className="font-medium text-slate-700">{form.email}</span>
+                {guestEmails.length > 0 && (
+                  <>
+                    {" "}
+                    and guests (
+                    <span className="font-medium text-slate-700">
+                      {guestEmails.join(", ")}
+                    </span>
+                    )
+                  </>
+                )}
+                .
+              </p>
+              <div className="mt-8 flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setForm(INITIAL_FORM);
+                    setShowGuests(false);
+                    setGuestEmails([]);
+                    setGuestInput("");
+                    setSelectedSlot(null);
+                    setStep("calendar");
+                  }}
+                  className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                >
+                  Book Another
+                </button>
+                <Link
+                  href="/"
+                  className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+                >
+                  Back to Home
+                </Link>
+              </div>
             </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-[290px_1fr]">
+              {/* Left Sidebar (Host & Meeting Info) */}
+              <div className="border-b border-slate-200 p-6 lg:border-b-0 lg:border-r">
+                <Image
+                  src="/pics/logoHirance.png"
+                  alt="Hirance"
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 object-contain"
+                />
+                <p className="mt-3 text-sm font-semibold text-slate-700">
+                  Neha Singh
+                </p>
+                <p className="text-xs text-slate-500">Hirance Representative</p>
+                <h2 className="mt-2 font-montserrat text-xl font-semibold text-slate-900">
+                  Employer Portal Demo
+                </h2>
 
-            {/* Highlights List */}
-            <div className="space-y-3.5">
-              {HIGHLIGHTS.map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={idx}
-                    className="group relative flex items-start gap-4 overflow-hidden rounded-2xl border border-border/70 bg-card/60 p-4 transition-all duration-300 hover:border-blue-500/50 hover:bg-card hover:shadow-lg hover:shadow-blue-500/5 dark:bg-card/40 dark:hover:bg-card/80"
-                  >
-                    {/* Subtle hover gradient highlight */}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-blue-500/[0.04] to-indigo-500/[0.04] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-                    <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 transition-all duration-300 group-hover:scale-105 group-hover:bg-blue-600 group-hover:text-white dark:bg-blue-950/60 dark:text-blue-400 dark:group-hover:bg-blue-600 dark:group-hover:text-white shadow-sm">
-                      <Icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                <div className="mt-5 space-y-3 text-sm font-medium text-slate-700">
+                  {step === "details" && selectedSlot && (
+                    <div className="flex items-start gap-2.5">
+                      <CalendarIcon className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
+                      <div>
+                        <p className="whitespace-nowrap">{selectedDateFull}</p>
+                        <p>{formatIsoRange(selectedSlot, timeFormat)}</p>
+                      </div>
                     </div>
-                    <div className="relative min-w-0">
-                      <h3 className="text-sm font-semibold text-foreground transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400">
-                        {item.title}
+                  )}
+
+                  <div className="flex items-center gap-2.5">
+                    <Clock className="h-4 w-4 shrink-0 text-slate-500" />
+                    <span>{slotDuration}m</span>
+                  </div>
+
+                  <div className="flex items-center gap-2.5">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0"
+                    >
+                      <path
+                        d="M7.91895 7.00117L11.1182 9.73281V4.35156L7.91895 7.00117Z"
+                        fill="#00832D"
+                      />
+                      <path
+                        d="M0 9.48047V11.7992C0 12.3297 0.429297 12.759 0.959766 12.759H3.27852V9.48047H0Z"
+                        fill="#0066DA"
+                      />
+                      <path
+                        d="M0 4.5207L1.68711 5.00195L3.27852 4.5207V1.24219L0 4.5207Z"
+                        fill="#E94235"
+                      />
+                      <path
+                        d="M3.27852 4.51953H0V9.47969H3.27852V4.51953Z"
+                        fill="#2684FC"
+                      />
+                      <path
+                        d="M7.91856 9.47927H3.27832V12.7578H10.158C10.6885 12.7578 11.1178 12.3285 11.1178 11.798V9.73083L7.91856 6.99919V9.47927ZM13.215 2.62966L11.1178 4.34684V9.73083L13.2232 11.4562C13.5377 11.7023 13.9998 11.4781 13.9998 11.0761V2.9988C13.9998 2.59411 13.5295 2.37263 13.215 2.62966Z"
+                        fill="#00AC47"
+                      />
+                      <path
+                        d="M10.158 1.24219H3.27832V4.5207H7.91856V7.00078L11.1178 4.35117V2.20195C11.1178 1.67148 10.6885 1.24219 10.158 1.24219Z"
+                        fill="#FFBA00"
+                      />
+                    </svg>
+                    <span>Google Meet</span>
+                  </div>
+
+                  <div className="flex items-center gap-2.5">
+                    <Globe className="h-4 w-4 shrink-0 text-slate-500" />
+                    <span>
+                      {timezone === "Asia/Kolkata" ? "IST (GMT +5:30)" : timezone}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Content Area */}
+              {step === "calendar" ? (
+                <div className="grid grid-cols-1 md:grid-cols-[1fr_240px]">
+                  {/* Center Calendar */}
+                  <div className="border-b border-slate-200 p-6 md:border-b-0 md:border-r">
+                    <div className="flex items-center justify-between mb-6">
+                      <h3 className="text-base font-semibold text-slate-900">
+                        {monthName}{" "}
+                        <span className="font-normal text-slate-500">{year}</span>
                       </h3>
-                      <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                        {item.description}
-                      </p>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={handlePrevMonth}
+                          aria-label="Previous month"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+                        >
+                          <ChevronLeft className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleNextMonth}
+                          aria-label="Next month"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+                        >
+                          <ChevronRight className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-7 gap-2 text-center text-[11px] font-semibold tracking-wider text-slate-500 mb-2">
+                      {WEEKDAYS.map((day) => (
+                        <div key={day} className="py-1">
+                          {day}
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-7 gap-2">
+                      {calendarDays.map((date, idx) => {
+                        if (!date) {
+                          return <div key={`empty-${idx}`} className="h-10" />;
+                        }
+                        const available = isDateAvailable(date);
+                        const selected = isSameDay(date, selectedDate);
+                        const isToday = isSameDay(date, today);
+
+                        return (
+                          <button
+                            key={date.toISOString()}
+                            type="button"
+                            disabled={!available}
+                            onClick={() => setSelectedDate(date)}
+                            className={cn(
+                              "relative mx-auto flex h-10 w-10 flex-col items-center justify-center rounded-lg text-sm font-medium transition",
+                              selected
+                                ? "bg-blue-600 text-white shadow-xs"
+                                : available
+                                  ? "bg-slate-100/80 text-slate-800 hover:bg-slate-200/80"
+                                  : "cursor-not-allowed text-slate-400"
+                            )}
+                          >
+                            <span>{date.getDate()}</span>
+                            {(selected || isToday) && (
+                              <span
+                                className={cn(
+                                  "mt-0.5 h-1 w-1 rounded-full",
+                                  selected ? "bg-white" : "bg-blue-600"
+                                )}
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
-                );
-              })}
-            </div>
 
-            {/* Direct Phone/Email Callout */}
-            <div className="relative overflow-hidden rounded-2xl border border-blue-500/25 bg-gradient-to-br from-blue-600/[0.08] via-indigo-600/[0.04] to-transparent p-5 sm:p-6 shadow-sm backdrop-blur-sm">
-              <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-blue-500/15 blur-2xl" />
+                  {/* Right Time Slots */}
+                  <div className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="text-sm font-semibold text-slate-900">
+                        {selectedDayShort}{" "}
+                        <span className="font-normal text-slate-500">
+                          {selectedDayNum}
+                          {getOrdinalSuffix(selectedDayNum)}
+                        </span>
+                      </span>
 
-              <div className="relative flex items-center gap-2 text-blue-600 dark:text-blue-400 font-semibold text-xs uppercase tracking-wider">
-                <Building2 className="h-4 w-4" />
-                <span>Direct Support</span>
-              </div>
-              <p className="relative mt-1 text-xs text-muted-foreground leading-relaxed">
-                Have urgent recruitment requirements? Connect with our team directly.
-              </p>
+                      <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-medium">
+                        <button
+                          type="button"
+                          onClick={() => setTimeFormat("12h")}
+                          className={cn(
+                            "rounded-md px-2 py-1 transition",
+                            timeFormat === "12h"
+                              ? "bg-white text-slate-900 shadow-2xs"
+                              : "text-slate-500 hover:text-slate-800"
+                          )}
+                        >
+                          12h
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setTimeFormat("24h")}
+                          className={cn(
+                            "rounded-md px-2 py-1 transition",
+                            timeFormat === "24h"
+                              ? "bg-white text-slate-900 shadow-2xs"
+                              : "text-slate-500 hover:text-slate-800"
+                          )}
+                        >
+                          24h
+                        </button>
+                      </div>
+                    </div>
 
-              <div className="relative mt-3.5 flex flex-col gap-2 text-xs font-medium">
-                <a
-                  href="tel:+917309510718"
-                  className="group inline-flex items-center justify-between rounded-xl border border-border/60 bg-background/60 px-3.5 py-2.5 text-foreground transition-all duration-200 hover:border-blue-500/40 hover:bg-background hover:text-blue-600 dark:hover:text-blue-400 backdrop-blur-sm"
-                >
-                  <span className="flex items-center gap-2">
-                    <Phone className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
-                    <span>+91 7309510718, +91 9151410718</span>
-                  </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-                </a>
-                <a
-                  href="mailto:hello@hirance.com"
-                  className="group inline-flex items-center justify-between rounded-xl border border-border/60 bg-background/60 px-3.5 py-2.5 text-foreground transition-all duration-200 hover:border-blue-500/40 hover:bg-background hover:text-blue-600 dark:hover:text-blue-400 backdrop-blur-sm"
-                >
-                  <span className="flex items-center gap-2">
-                    <Mail className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
-                    <span>hello@hirance.com</span>
-                  </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-                </a>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right Column - Super Minimal Form (7 cols) */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="lg:col-span-7"
-          >
-            <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-card/85 p-6 sm:p-10 shadow-xl shadow-blue-500/5 backdrop-blur-xl">
-              {/* Subtle ambient light accents */}
-              <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-blue-500/10 blur-3xl" />
-              <div className="pointer-events-none absolute -left-20 -bottom-20 h-48 w-48 rounded-full bg-indigo-500/10 blur-3xl" />
-
-              {submitted ? (
-                <div className="relative py-10 text-center" role="status" aria-live="polite">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                    <CheckCircle2 className="h-8 w-8" />
+                    <div
+                      data-lenis-prevent
+                      className="max-h-[320px] space-y-2 overflow-y-auto overscroll-contain pr-1"
+                    >
+                      {slotsLoading ? (
+                        <div className="flex items-center justify-center py-12 text-slate-400">
+                          <Loader2 className="h-5 w-5 animate-spin" />
+                        </div>
+                      ) : slotsError ? (
+                        <p className="py-8 text-center text-xs text-red-700">
+                          {slotsError}
+                        </p>
+                      ) : slots.length === 0 ? (
+                        <p className="py-8 text-center text-xs text-slate-500">
+                          No bookable slots available for this day.
+                        </p>
+                      ) : (
+                        slots.map((slot) => {
+                          const isPastSlot =
+                            new Date(slot.start).getTime() <= Date.now();
+                          return (
+                            <button
+                              key={slot.start}
+                              type="button"
+                              disabled={isPastSlot}
+                              onClick={() => handleSelectSlot(slot)}
+                              className={cn(
+                                "w-full rounded-lg border py-2.5 text-center text-sm font-medium transition",
+                                isPastSlot
+                                  ? "cursor-not-allowed border-slate-100 bg-slate-50 text-slate-400"
+                                  : "border-slate-200 bg-white text-slate-800 hover:border-blue-500 hover:bg-blue-50/40 hover:text-blue-700"
+                              )}
+                            >
+                              {formatIsoTime(slot.start, timeFormat)}
+                            </button>
+                          );
+                        })
+                      )}
+                    </div>
                   </div>
-                  <h3 className="mt-4 text-2xl font-bold tracking-tight text-foreground">
-                    Demo Request Received!
-                  </h3>
-                  <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-                    Thank you! Our team will contact you within 2 business hours to schedule your live demo.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(false)}
-                    className="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition-all duration-200"
-                  >
-                    Submit Another Request
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="relative space-y-5" noValidate>
+                /* Step 2: Booking Details Form (Image 3 & Image 4) */
+                <form
+                  noValidate
+                  onSubmit={handleSubmit}
+                  className="p-5 sm:p-6 space-y-3"
+                >
                   <div>
-                    <h3 className="text-2xl font-bold tracking-tight text-foreground">
-                      Book a Quick Demo
-                    </h3>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      Enter your details below and we will get back to you shortly.
-                    </p>
+                    <label
+                      htmlFor="demo-name"
+                      className="block text-sm font-semibold text-slate-800 mb-1"
+                    >
+                      Your name <span className="text-slate-500">*</span>
+                    </label>
+                    <input
+                      id="demo-name"
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={(e) => handleChange("name", e.target.value)}
+                      className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+                    />
                   </div>
 
-                  {/* 4 Minimal Inputs */}
-                  <div className="space-y-4">
-                    {/* Full Name */}
-                    <div>
-                      <label htmlFor="demo-name" className="mb-1.5 block text-xs font-semibold text-foreground">
-                        Full Name *
-                      </label>
-                      <input
-                        id="demo-name"
-                        type="text"
-                        required
-                        value={form.fullName}
-                        onChange={(e) => handleChange("fullName", e.target.value)}
-                        placeholder="John Doe"
-                        className="w-full rounded-xl border border-border/80 bg-background/80 px-4 py-3 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/60 focus:border-blue-600 focus:bg-background focus:ring-4 focus:ring-blue-500/10"
-                      />
-                    </div>
-
-                    {/* Work Email */}
-                    <div>
-                      <label htmlFor="demo-email" className="mb-1.5 block text-xs font-semibold text-foreground">
-                        Work Email *
-                      </label>
-                      <input
-                        id="demo-email"
-                        type="email"
-                        required
-                        value={form.workEmail}
-                        onChange={(e) => handleChange("workEmail", e.target.value)}
-                        placeholder="john@company.com"
-                        className="w-full rounded-xl border border-border/80 bg-background/80 px-4 py-3 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/60 focus:border-blue-600 focus:bg-background focus:ring-4 focus:ring-blue-500/10"
-                      />
-                    </div>
-
-                    {/* Phone Number */}
-                    <div>
-                      <label htmlFor="demo-phone" className="mb-1.5 block text-xs font-semibold text-foreground">
-                        Phone Number *
-                      </label>
-                      <input
-                        id="demo-phone"
-                        type="tel"
-                        required
-                        value={form.phone}
-                        onChange={(e) => handleChange("phone", e.target.value)}
-                        placeholder="+91 98765 43210"
-                        className="w-full rounded-xl border border-border/80 bg-background/80 px-4 py-3 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/60 focus:border-blue-600 focus:bg-background focus:ring-4 focus:ring-blue-500/10"
-                      />
-                    </div>
-
-                    {/* Company Name */}
-                    <div>
-                      <label htmlFor="demo-company" className="mb-1.5 block text-xs font-semibold text-foreground">
-                        Company Name *
-                      </label>
-                      <input
-                        id="demo-company"
-                        type="text"
-                        required
-                        value={form.companyName}
-                        onChange={(e) => handleChange("companyName", e.target.value)}
-                        placeholder="Acme Inc."
-                        className="w-full rounded-xl border border-border/80 bg-background/80 px-4 py-3 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/60 focus:border-blue-600 focus:bg-background focus:ring-4 focus:ring-blue-500/10"
-                      />
-                    </div>
+                  <div>
+                    <label
+                      htmlFor="demo-company"
+                      className="block text-sm font-semibold text-slate-800 mb-1"
+                    >
+                      Company Name <span className="text-slate-500">*</span>
+                    </label>
+                    <input
+                      id="demo-company"
+                      type="text"
+                      required
+                      value={form.companyName}
+                      onChange={(e) => handleChange("companyName", e.target.value)}
+                      className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+                    />
                   </div>
 
-                  {/* Submit Button */}
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pt-3">
-                    <p className="text-xs text-muted-foreground">
-                      By submitting, you agree to our{" "}
-                      <Link
-                        href="/privacy"
-                        className="font-medium text-blue-600 hover:underline"
+                  <div>
+                    <label
+                      htmlFor="demo-email"
+                      className="block text-sm font-semibold text-slate-800 mb-1"
+                    >
+                      Email address <span className="text-slate-500">*</span>
+                    </label>
+                    <input
+                      id="demo-email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={(e) => {
+                        handleChange("email", e.target.value);
+                        if (emailError) setEmailError(null);
+                      }}
+                      onBlur={(e) => {
+                        const val = e.target.value.trim();
+                        if (val && !isValidEmail(val)) {
+                          setEmailError("That doesn't look like an email address");
+                        }
+                      }}
+                      className={cn(
+                        "w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:ring-2",
+                        emailError
+                          ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
+                          : "border-slate-200 focus:border-blue-500 focus:ring-blue-500/15"
+                      )}
+                    />
+                    {emailError && (
+                      <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-800">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        <span>{emailError}</span>
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="demo-source"
+                      className="block text-sm font-semibold text-slate-800 mb-1"
+                    >
+                      How did you hear about us?
+                    </label>
+                    <input
+                      id="demo-source"
+                      type="text"
+                      value={form.source}
+                      onChange={(e) => handleChange("source", e.target.value)}
+                      className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="demo-notes"
+                      className="block text-sm font-semibold text-slate-800 mb-1"
+                    >
+                      Additional notes
+                    </label>
+                    <textarea
+                      id="demo-notes"
+                      rows={2}
+                      placeholder="Please share anything that will help prepare for our meeting."
+                      value={form.notes}
+                      onChange={(e) => handleChange("notes", e.target.value)}
+                      className="w-full resize-none rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+                    />
+                  </div>
+
+                  {/* Add guests toggle + input (Image 4) */}
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => setShowGuests((prev) => !prev)}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 transition hover:text-blue-700"
+                    >
+                      <UserPlus className="h-4 w-4" />
+                      <span className="underline underline-offset-2">Add guests</span>
+                    </button>
+
+                    {showGuests && (
+                      <div
+                        className={cn(
+                          "mt-2.5 flex min-h-[44px] flex-wrap items-center gap-2 rounded-lg border bg-white px-3 py-2 focus-within:ring-2",
+                          guestError
+                            ? "border-red-500 focus-within:border-red-500 focus-within:ring-red-500/15"
+                            : "border-slate-200 focus-within:border-blue-500 focus-within:ring-blue-500/15"
+                        )}
                       >
-                        Privacy Policy
-                      </Link>
-                      .
-                    </p>
+                        {guestEmails.map((email) => (
+                          <span
+                            key={email}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1 text-sm text-slate-900"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => {
+                                removeGuestEmail(email);
+                                setGuestInput(email);
+                                setGuestError(null);
+                              }}
+                              title="Click to edit"
+                              className="cursor-pointer text-left hover:text-blue-600"
+                            >
+                              {email}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => removeGuestEmail(email)}
+                              aria-label={`Remove ${email}`}
+                              className="text-slate-500 transition hover:text-slate-900"
+                            >
+                              <X className="h-3.5 w-3.5" />
+                            </button>
+                          </span>
+                        ))}
+                        <input
+                          type="email"
+                          value={guestInput}
+                          onChange={(e) => {
+                            setGuestInput(e.target.value);
+                            if (guestError) setGuestError(null);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === "," || e.key === " ") {
+                              e.preventDefault();
+                              addGuestEmail(guestInput);
+                            } else if (
+                              e.key === "Backspace" &&
+                              !guestInput &&
+                              guestEmails.length > 0
+                            ) {
+                              removeGuestEmail(guestEmails[guestEmails.length - 1]);
+                            }
+                          }}
+                          onBlur={() => addGuestEmail(guestInput)}
+                          placeholder={
+                            guestEmails.length > 0
+                              ? "Add another email"
+                              : "Enter guest email(s)"
+                          }
+                          className="min-w-[160px] flex-1 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 outline-none"
+                        />
+                      </div>
+                    )}
+                    {showGuests && guestError && (
+                      <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-800">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        <span>{guestError}</span>
+                      </p>
+                    )}
+                  </div>
 
+                  <p className="text-xs text-slate-500">
+                    Hirance uses Google Meet for this demo call. By booking, you agree to
+                    our{" "}
+                    <Link
+                      href="/privacy-policy"
+                      className="text-blue-600 hover:underline"
+                    >
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
+
+                  {submitError && (
+                    <p className="flex items-center gap-1.5 text-xs text-red-800">
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                      <span>{submitError}</span>
+                    </p>
+                  )}
+
+                  <div className="flex items-center justify-end gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setStep("calendar")}
+                      className="rounded-lg px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+                    >
+                      Back
+                    </button>
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 px-8 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all duration-200 active:scale-[0.98] disabled:opacity-60 shrink-0"
+                      className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60"
                     >
-                      {submitting ? (
-                        <span>Submitting...</span>
-                      ) : (
-                        <>
-                          <span>Book Demo</span>
-                          <Send className="h-4 w-4" />
-                        </>
-                      )}
+                      {submitting ? "Confirming..." : "Confirm"}
                     </button>
                   </div>
                 </form>
               )}
             </div>
-          </motion.div>
+          )}
         </div>
-      </section>
+      </main>
 
-      {/* Footer */}
       <Footer />
-    </main>
+    </div>
   );
 }
