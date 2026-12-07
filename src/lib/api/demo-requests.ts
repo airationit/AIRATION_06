@@ -104,8 +104,13 @@ export async function createDemoRequest(
       const errJson = (await res.json()) as {
         message?: string;
         detail?: string;
+        errors?: Record<string, string[] | string>;
       };
-      errorMessage = errJson.message || errJson.detail || errorMessage;
+      const firstFieldError = errJson.errors
+        ? Object.values(errJson.errors).flat()[0]
+        : undefined;
+      errorMessage =
+        firstFieldError || errJson.message || errJson.detail || errorMessage;
     } catch {
       // ignore non-JSON error body
     }

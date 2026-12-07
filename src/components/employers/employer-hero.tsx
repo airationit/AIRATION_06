@@ -77,22 +77,31 @@ export function EmployerHero() {
           </motion.p>
         </div>
 
-        {/* Mac OS Window & Step Mockup matching Image 2 */}
+        {/* Tablet Frame with Video Inside */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
           className="mt-8 sm:mt-12"
         >
-          <video
-            src="/videos/jobpost_video.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            className="block w-full max-h-[360px] sm:max-h-[440px] lg:max-h-[560px] object-contain"
-          />
+          <div className="relative mx-auto w-full max-w-6xl">
+            <img
+              src="/pics/tabpng.png"
+              alt=""
+              className="pointer-events-none relative z-10 block w-full h-auto select-none"
+            />
+            <div className="absolute inset-[4.5%_3.2%_5.5%_3.2%] z-0 overflow-hidden rounded-xl bg-black">
+              <video
+                src="/videos/jobpost_video.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

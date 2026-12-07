@@ -15,6 +15,9 @@ import {
   X,
   AlertCircle,
   Loader2,
+  CalendarCheck,
+  User,
+  ExternalLink,
 } from "lucide-react";
 import { Footer, InteractiveDots } from "@/components/shared";
 import {
@@ -140,6 +143,8 @@ export function RequestDemoContent() {
   const [guestEmails, setGuestEmails] = useState<string[]>([]);
   const [guestInput, setGuestInput] = useState("");
   const [guestError, setGuestError] = useState<string | null>(null);
+  const [nameError, setNameError] = useState<string | null>(null);
+  const [companyError, setCompanyError] = useState<string | null>(null);
   const [emailError, setEmailError] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
@@ -261,18 +266,25 @@ export function RequestDemoContent() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (
-      !selectedSlot ||
-      !form.name.trim() ||
-      !form.companyName.trim() ||
-      !form.email.trim()
-    ) {
-      return;
+    if (!selectedSlot) return;
+
+    let hasError = false;
+    if (!form.name.trim()) {
+      setNameError("Please enter your name");
+      hasError = true;
     }
-    if (!isValidEmail(form.email.trim())) {
+    if (!form.companyName.trim()) {
+      setCompanyError("Please enter your company name");
+      hasError = true;
+    }
+    if (!form.email.trim()) {
+      setEmailError("Please enter your email address");
+      hasError = true;
+    } else if (!isValidEmail(form.email.trim())) {
       setEmailError("That doesn't look like an email address");
-      return;
+      hasError = true;
     }
+    if (hasError) return;
     setEmailError(null);
     setSubmitError(null);
     setSubmitting(true);
@@ -315,71 +327,146 @@ export function RequestDemoContent() {
 
       <main className="relative z-10 mx-auto max-w-6xl px-4 pt-16 pb-20 sm:px-6 lg:pt-16">
         {/* Header */}
-        <div className="mx-auto max-w-2xl text-center mb-10">
-          <h1 className="font-montserrat text-3xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-            Ready to transform your hiring?
-          </h1>
-          <p className="mt-3 text-base font-medium text-slate-600 sm:text-lg">
-            Let our team show you how Hirance can streamline your hiring process.
-          </p>
-        </div>
+        {step !== "confirmed" && (
+          <div className="mx-auto max-w-2xl text-center mb-10">
+            <h1 className="font-montserrat text-3xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+              Ready to transform your hiring?
+            </h1>
+            <p className="mt-3 text-base font-medium text-slate-600 sm:text-lg">
+              Let our team show you how Hirance can streamline your hiring process.
+            </p>
+          </div>
+        )}
 
         {/* Scheduler Card */}
-        <div className="mx-auto rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+        <div
+          className={cn(
+            "mx-auto rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden",
+            step === "confirmed" && "max-w-4xl"
+          )}
+        >
           {step === "confirmed" ? (
-            <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-                <CheckCircle2 className="h-8 w-8" />
+            <div className="flex flex-col items-center justify-center bg-[#FCFCFC] px-6 py-12 text-center sm:px-10 sm:py-14">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#15803D] text-white shadow-sm">
+                <CalendarCheck className="h-7 w-7" />
               </div>
-              <h2 className="mt-5 font-montserrat text-2xl font-bold text-slate-900">
-                Demo Confirmed!
+              <h2 className="mt-5 font-montserrat text-2xl font-semibold text-slate-900 sm:text-3xl">
+                Meeting Request Sent.
               </h2>
-              <p className="mt-2 max-w-md text-sm text-slate-600">
-                We&apos;ve scheduled your Employer Portal Demo with{" "}
-                <span className="font-semibold text-slate-900">Neha Singh</span> on{" "}
-                <span className="font-semibold text-slate-900">{selectedDateFull}</span>{" "}
-                at{" "}
-                <span className="font-semibold text-slate-900">
-                  {selectedSlot ? formatIsoRange(selectedSlot, timeFormat) : ""}
-                </span>{" "}
-                ({timezone}).
-              </p>
-              <p className="mt-2 max-w-md text-xs text-slate-500">
-                A Google Meet calendar invitation has been sent to{" "}
-                <span className="font-medium text-slate-700">{form.email}</span>
+              <p className="mt-2.5 max-w-3xl text-md text-slate-600 sm:whitespace-nowrap">
+                Request received; confirmation will be sent to
+                {" "}
+                <span className="font-semibold text-slate-900">{form.email}</span>
                 {guestEmails.length > 0 && (
                   <>
                     {" "}
-                    and guests (
-                    <span className="font-medium text-slate-700">
-                      {guestEmails.join(", ")}
-                    </span>
-                    )
+                    and guests
                   </>
-                )}
-                .
+                )}{" "}
+                shortly.
               </p>
-              <div className="mt-8 flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setForm(INITIAL_FORM);
-                    setShowGuests(false);
-                    setGuestEmails([]);
-                    setGuestInput("");
-                    setSelectedSlot(null);
-                    setStep("calendar");
-                  }}
-                  className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+
+              {/* Summary Strip */}
+              <div className="mt-7 grid w-full max-w-3xl grid-cols-1 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white text-left sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                <div className="flex items-center gap-3 px-5 py-4">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+                    <CalendarIcon className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-medium text-slate-500">Date</p>
+                    <p className="text-sm font-semibold text-slate-900">
+                      {selectedDate.toLocaleString("en-US", {
+                        weekday: "short",
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 px-5 py-4">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+                    <Clock className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-medium text-slate-500">Time</p>
+                    <p className="text-sm font-semibold text-slate-900">
+                      {selectedSlot
+                        ? `${formatIsoRange(selectedSlot, timeFormat)} IST`
+                        : ""}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 px-5 py-4">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+                    <User className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-medium text-slate-500">Host</p>
+                    <p className="text-sm font-semibold text-slate-900">
+                      Neha Singh
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-5 flex items-center justify-center gap-2 text-md font-medium text-slate-800">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0"
                 >
-                  Book Another
-                </button>
+                  <path
+                    d="M7.91895 7.00117L11.1182 9.73281V4.35156L7.91895 7.00117Z"
+                    fill="#00832D"
+                  />
+                  <path
+                    d="M0 9.48047V11.7992C0 12.3297 0.429297 12.759 0.959766 12.759H3.27852V9.48047H0Z"
+                    fill="#0066DA"
+                  />
+                  <path
+                    d="M0 4.5207L1.68711 5.00195L3.27852 4.5207V1.24219L0 4.5207Z"
+                    fill="#E94235"
+                  />
+                  <path
+                    d="M3.27852 4.51953H0V9.47969H3.27852V4.51953Z"
+                    fill="#2684FC"
+                  />
+                  <path
+                    d="M7.91856 9.47927H3.27832V12.7578H10.158C10.6885 12.7578 11.1178 12.3285 11.1178 11.798V9.73083L7.91856 6.99919V9.47927ZM13.215 2.62966L11.1178 4.34684V9.73083L13.2232 11.4562C13.5377 11.7023 13.9998 11.4781 13.9998 11.0761V2.9988C13.9998 2.59411 13.5295 2.37263 13.215 2.62966Z"
+                    fill="#00AC47"
+                  />
+                  <path
+                    d="M10.158 1.24219H3.27832V4.5207H7.91856V7.00078L11.1178 4.35117V2.20195C11.1178 1.67148 10.6885 1.24219 10.158 1.24219Z"
+                    fill="#FFBA00"
+                  />
+                </svg>
+                <span>Google Meet · {slotDuration} min</span>
+              </div>
+
+              <div className="my-6 h-px w-full max-w-xl bg-slate-100" />
+
+              <div className="flex flex-wrap items-center justify-center gap-6">
                 <Link
-                  href="/"
-                  className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+                  href="/employers"
+                  className="rounded-xl bg-[#2563EB] px-6 py-2.5 text-md font-semibold text-white shadow-xs transition hover:bg-blue-700"
                 >
-                  Back to Home
+                  Go to Homepage
                 </Link>
+                <a
+                  href="https://employer.hirance.com/login"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-md font-medium text-blue-600 underline underline-offset-4 transition hover:text-blue-800"
+                >
+                  <span>Explore Hirance</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-blue-600" />
+                </a>
               </div>
             </div>
           ) : (
@@ -393,15 +480,15 @@ export function RequestDemoContent() {
                   height={32}
                   className="h-8 w-8 object-contain"
                 />
-                <p className="mt-3 text-sm font-semibold text-slate-700">
+                <p className="mt-3 text-base font-semibold text-slate-700">
                   Neha Singh
                 </p>
-                <p className="text-xs text-slate-500">Hirance Representative</p>
-                <h2 className="mt-2 font-montserrat text-xl font-semibold text-slate-900">
+                <p className="text-xs font-medium text-slate-500">Hirance Representative</p>
+                <h2 className="mt-2 font-montserrat text-md font-semibold text-slate-900">
                   Employer Portal Demo
                 </h2>
 
-                <div className="mt-5 space-y-3 text-sm font-medium text-slate-700">
+                <div className="mt-5 space-y-3 text-sm font-medium text-[#475569]">
                   {step === "details" && selectedSlot && (
                     <div className="flex items-start gap-2.5">
                       <CalendarIcon className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
@@ -517,9 +604,9 @@ export function RequestDemoContent() {
                             disabled={!available}
                             onClick={() => setSelectedDate(date)}
                             className={cn(
-                              "relative mx-auto flex h-10 w-10 flex-col items-center justify-center rounded-lg text-sm font-medium transition",
+                              "relative mx-auto flex h-10 w-10 flex-col items-center justify-center rounded-lg text-sm font-semibold transition",
                               selected
-                                ? "bg-blue-600 text-white shadow-xs"
+                                ? "bg-[#2563EB] text-white shadow-xs"
                                 : available
                                   ? "bg-slate-100/80 text-slate-800 hover:bg-slate-200/80"
                                   : "cursor-not-allowed text-slate-400"
@@ -606,7 +693,7 @@ export function RequestDemoContent() {
                               disabled={isPastSlot}
                               onClick={() => handleSelectSlot(slot)}
                               className={cn(
-                                "w-full rounded-lg border py-2.5 text-center text-sm font-medium transition",
+                                "w-full rounded-lg border py-2.5 text-center text-xs font-semibold transition",
                                 isPastSlot
                                   ? "cursor-not-allowed border-slate-100 bg-slate-50 text-slate-400"
                                   : "border-slate-200 bg-white text-slate-800 hover:border-blue-500 hover:bg-blue-50/40 hover:text-blue-700"
@@ -639,9 +726,28 @@ export function RequestDemoContent() {
                       type="text"
                       required
                       value={form.name}
-                      onChange={(e) => handleChange("name", e.target.value)}
-                      className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+                      onChange={(e) => {
+                        handleChange("name", e.target.value);
+                        if (nameError) setNameError(null);
+                      }}
+                      onBlur={(e) => {
+                        if (!e.target.value.trim()) {
+                          setNameError("Please enter your name");
+                        }
+                      }}
+                      className={cn(
+                        "w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:ring-2",
+                        nameError
+                          ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
+                          : "border-slate-200 focus:border-blue-500 focus:ring-blue-500/15"
+                      )}
                     />
+                    {nameError && (
+                      <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-800">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        <span>{nameError}</span>
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -649,16 +755,35 @@ export function RequestDemoContent() {
                       htmlFor="demo-company"
                       className="block text-sm font-semibold text-slate-800 mb-1"
                     >
-                      Company Name <span className="text-slate-500">*</span>
+                      Company name <span className="text-slate-500">*</span>
                     </label>
                     <input
                       id="demo-company"
                       type="text"
                       required
                       value={form.companyName}
-                      onChange={(e) => handleChange("companyName", e.target.value)}
-                      className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+                      onChange={(e) => {
+                        handleChange("companyName", e.target.value);
+                        if (companyError) setCompanyError(null);
+                      }}
+                      onBlur={(e) => {
+                        if (!e.target.value.trim()) {
+                          setCompanyError("Please enter your company name");
+                        }
+                      }}
+                      className={cn(
+                        "w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:ring-2",
+                        companyError
+                          ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
+                          : "border-slate-200 focus:border-blue-500 focus:ring-blue-500/15"
+                      )}
                     />
+                    {companyError && (
+                      <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-800">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        <span>{companyError}</span>
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -679,7 +804,9 @@ export function RequestDemoContent() {
                       }}
                       onBlur={(e) => {
                         const val = e.target.value.trim();
-                        if (val && !isValidEmail(val)) {
+                        if (!val) {
+                          setEmailError("Please enter your email address");
+                        } else if (!isValidEmail(val)) {
                           setEmailError("That doesn't look like an email address");
                         }
                       }}
@@ -727,7 +854,7 @@ export function RequestDemoContent() {
                       placeholder="Please share anything that will help prepare for our meeting."
                       value={form.notes}
                       onChange={(e) => handleChange("notes", e.target.value)}
-                      className="w-full resize-none rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+                      className="w-full resize-none rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[0.8125rem] text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
                     />
                   </div>
 
@@ -736,7 +863,7 @@ export function RequestDemoContent() {
                     <button
                       type="button"
                       onClick={() => setShowGuests((prev) => !prev)}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 transition hover:text-blue-700"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#2563eb] transition hover:text-blue-700"
                     >
                       <UserPlus className="h-4 w-4" />
                       <span className="underline underline-offset-2">Add guests</span>
@@ -803,7 +930,7 @@ export function RequestDemoContent() {
                               ? "Add another email"
                               : "Enter guest email(s)"
                           }
-                          className="min-w-[160px] flex-1 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 outline-none"
+                          className="min-w-[160px] flex-1 bg-transparent text-xs text-slate-900 placeholder:text-slate-400 outline-none"
                         />
                       </div>
                     )}
@@ -815,7 +942,7 @@ export function RequestDemoContent() {
                     )}
                   </div>
 
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs font-medium text-slate-500">
                     Hirance uses Google Meet for this demo call. By booking, you agree to
                     our{" "}
                     <Link
@@ -838,14 +965,14 @@ export function RequestDemoContent() {
                     <button
                       type="button"
                       onClick={() => setStep("calendar")}
-                      className="rounded-lg px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+                      className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
                     >
                       Back
                     </button>
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60"
+                      className="rounded-lg bg-[#2563eb] px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60"
                     >
                       {submitting ? "Confirming..." : "Confirm"}
                     </button>
