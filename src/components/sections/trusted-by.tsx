@@ -351,7 +351,7 @@ const CompanyLogoItem = memo(function CompanyLogoItem({
     >
       <div className="flex items-center justify-center h-12 sm:h-14 md:h-16 min-w-0 grayscale contrast-125 opacity-80 hover:opacity-100 hover:grayscale-0 transition-all duration-300">
         <img
-          src={logoUrl}
+          src="/pics/com_logo1.svg"
           alt={name}
           loading="lazy"
           decoding="async"

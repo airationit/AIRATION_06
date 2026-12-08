@@ -155,7 +155,7 @@ export function Hero({ initialJobs }: HeroProps = {}) {
               {/* Search Button */}
               <button
                 type="submit"
-                className="mt-2 sm:mt-0 shrink-0 rounded-lg sm:rounded-xl bg-[#15803D] hover:bg-[#166534] active:bg-green-500 px-12 sm:min-w-[160px] py-3 sm:py-2.5 text-sm font-bold text-white transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-yellow-400/50 w-full sm:w-auto cursor-pointer"
+                className="mt-2 sm:mt-0 shrink-0 rounded-lg sm:rounded-2xl bg-[#15803D] hover:bg-[#166534] active:bg-green-500 px-12 sm:min-w-[160px] py-3 sm:py-2.5 text-sm font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-yellow-400/50 w-full sm:w-auto cursor-pointer"
               >
                 Search
               </button>

@@ -375,7 +375,10 @@ export function Navbar({ className }: NavbarProps) {
               href={siteConfig.links.employer}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center rounded-xl bg-black px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40 shadow-xs"
+              className={cn(
+                "inline-flex h-[44px] w-[137px] items-center justify-center bg-black text-[15px] font-semibold text-white transition-all hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40 shadow-xs",
+                scrolled ? "rounded-[26px]" : "rounded-xl"
+              )}
               aria-label="Post Jobs on Hirance"
               tabIndex={0}
             >
@@ -408,7 +411,10 @@ export function Navbar({ className }: NavbarProps) {
                 href={candidate.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center justify-center rounded-xl bg-black px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40"
+                className={cn(
+                  "inline-flex h-10 items-center justify-center bg-black px-5 text-sm font-semibold text-white transition-all hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40",
+                  scrolled ? "rounded-[26px]" : "rounded-xl"
+                )}
                 aria-label="Download the Hirance App on Google Play"
                 tabIndex={0}
               >
