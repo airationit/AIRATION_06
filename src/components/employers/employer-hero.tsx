@@ -84,13 +84,13 @@ export function EmployerHero() {
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
           className="mt-8 sm:mt-12"
         >
-          <div className="relative mx-auto w-full max-w-6xl">
+          <div className="relative mx-auto w-full max-w-6xl overflow-hidden">
             <img
               src="/pics/tabpng.png"
               alt=""
               className="pointer-events-none relative z-10 block w-full h-auto select-none"
             />
-            <div className="absolute inset-[4.5%_3.2%_5.5%_3.2%] z-0 overflow-hidden rounded-xl bg-black">
+            <div className="absolute inset-[4%_4.1%_4%] z-0 overflow-hidden rounded-xl bg-black">
               <video
                 src="/videos/jobpost_video.mp4"
                 autoPlay
