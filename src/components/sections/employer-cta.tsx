@@ -109,7 +109,7 @@ export function EmployerCTA({
             </button>
           ) : (
             <Link
-              href="/request-demo"
+              href="/employers/pricing"
               data-testid="employer-cta-explore-plans-button"
               className="flex items-center justify-center font-semibold text-white border border-white/25 hover:border-white/50 hover:bg-white/10 px-8 py-3.5 sm:py-4 rounded-full transition-all duration-200"
             >

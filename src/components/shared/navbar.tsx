@@ -18,9 +18,9 @@ const isExternalHref = (href: string) =>
   href.startsWith("http") || href.startsWith("mailto:")
 
 const EMPLOYER_NAV = [
-  { label: "Features", href: "#features" },
-  { label: "Pricing", href: "/employers/pricing", external: true },
-  { label: "Get Demo", href: "/request-demo" },
+  { label: "Features", href: "/employers/#features" },
+  { label: "Pricing", href: "/employers/pricing" },
+  { label: "Get Demo", href: "/employers/demo" },
 ]
 
 export function Navbar({ className }: NavbarProps) {
@@ -634,7 +634,7 @@ export function Navbar({ className }: NavbarProps) {
                       Post Jobs
                     </a>
                     <Link
-                      href="/request-demo"
+                      href="/employers/demo"
                       onClick={handleMenuClose}
                       className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-50 transition-colors"
                     >
