@@ -462,23 +462,23 @@ export function RequestDemoContent() {
 
               <div className="my-6 h-px w-full max-w-xl bg-slate-100" />
 
-              <div className="flex flex-col items-center gap-5">
+              <div className="flex flex-col items-center gap-7">
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   <a
                     href="https://employer.hirance.com/login"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-8 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700"
+                    className="inline-flex h-[55px] w-[212px] items-center justify-center gap-2 rounded-[14px] bg-[#2563EB] text-base font-semibold text-white shadow-xs transition hover:bg-blue-700"
                   >
-                    <Briefcase className="h-4 w-4" />
+                    <Briefcase className="h-5 w-5" />
                     <span>Post Jobs</span>
                   </a>
                   <Link
                     href="/employers"
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50"
+                    className="inline-flex h-[55px] w-[212px] items-center justify-center gap-2 rounded-[14px] border border-slate-200 bg-white text-base font-semibold text-slate-900 transition hover:bg-slate-50"
                   >
                     <span>Explore Hirance</span>
-                    <ExternalLink className="h-4 w-4 text-slate-700" />
+                    <ExternalLink className="h-5 w-5 text-slate-700" />
                   </Link>
                 </div>
 
@@ -896,7 +896,7 @@ export function RequestDemoContent() {
                         placeholder="Please specify (e.g., Event, Referral, Email, etc.)"
                         value={form.source}
                         onChange={(e) => handleChange("source", e.target.value)}
-                        className="mt-3 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[0.8125rem] text-slate-900 placeholder:text-slate-400 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+                        className="mt-3 mb-0.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[0.8125rem] text-slate-900 placeholder:text-slate-400 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
                       />
                     )}
                   </div>
