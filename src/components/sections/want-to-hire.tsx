@@ -272,7 +272,7 @@ function RecruiterDashboardMockup({ active, onStepClick }: {
   const reducedMotion = useReducedMotion();
 
   return (
-    <div className="flex w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 lg:h-full lg:max-w-none">
+    <div className="flex w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-sm dark:border-slate-800 dark:bg-slate-900 lg:h-full lg:max-w-none">
       <div className="flex items-center gap-1.5 border-b border-border/70 bg-slate-50 px-4 py-4 sm:px-5 dark:bg-slate-900">
         <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full border border-black/10 bg-[#FF5F57] sm:h-3 sm:w-3" />
@@ -363,7 +363,7 @@ export function WantToHire() {
   return (
     <section
       id="want-to-hire"
-      className="section-blue-glow relative w-full overflow-hidden pt-14 pb-12 sm:pt-18 sm:pb-16 lg:pt-24 lg:pb-20 flex items-center justify-center min-h-0 bg-white dark:bg-slate-950"
+      className="section-blue-glow relative w-full overflow-hidden pt-14 pb-12 sm:pt-18 sm:pb-16 lg:pt-24 lg:pb-20 flex items-center justify-center min-h-0 bg-card dark:bg-slate-950"
       aria-labelledby="want-to-hire-heading"
     >
       {/* Background Subtle Divider */}
@@ -556,7 +556,7 @@ export function WantToHire() {
                     exit={{ opacity: 0, scale: 0.95, y: 12 }}
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                     onClick={(e) => e.stopPropagation()}
-                    className="relative z-10 flex flex-col w-full max-w-5xl xl:max-w-6xl h-[85vh] max-h-[720px] rounded-2xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800"
+                    className="relative z-10 flex flex-col w-full max-w-5xl xl:max-w-6xl h-[85vh] max-h-[720px] rounded-2xl sm:rounded-3xl bg-card shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800"
                   >
                     <span id="job-post-demo-modal-title" className="sr-only">
                       Hirance Job Post Interactive Demo

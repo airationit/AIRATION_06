@@ -522,7 +522,7 @@ export function JobsContent({
   ]);
 
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-white dark:bg-background pt-6 sm:pt-8 transition-colors">
+    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-background dark:bg-background pt-6 sm:pt-8 transition-colors">
       {/* Unified interactive dot canvas matching homescreen page */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <InteractiveDots />

@@ -9,7 +9,7 @@ export function SwipeHiringCta({ className = "" }: SwipeHiringCtaProps) {
     <section className={`relative overflow-hidden ${className}`} aria-labelledby="cta-experience-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Main Card with minimum corner radius (rounded-2xl) */}
-        <div className="relative rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
+        <div className="relative rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-card dark:bg-slate-900 overflow-hidden shadow-xs">
           {/* 2-Column Grid Layout: col-8 (left) & col-4 (right) with balanced vertical padding */}
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10 px-6 py-7 sm:px-10 sm:py-8 lg:px-12 lg:py-8">
             {/* Left Column: col-8 */}
@@ -33,7 +33,7 @@ export function SwipeHiringCta({ className = "" }: SwipeHiringCtaProps) {
                   href="https://employer.hirance.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 sm:h-12 items-center justify-center rounded-full border border-slate-200/90 dark:border-border bg-white dark:bg-card px-6 sm:px-7 text-xs sm:text-sm font-bold text-slate-800 dark:text-white shadow-xs transition-all hover:bg-slate-50 dark:hover:bg-muted/80 active:scale-95"
+                  className="inline-flex h-11 sm:h-12 items-center justify-center rounded-full border border-slate-200/90 dark:border-border bg-card dark:bg-card px-6 sm:px-7 text-xs sm:text-sm font-bold text-slate-800 dark:text-white shadow-xs transition-all hover:bg-slate-50 dark:hover:bg-muted/80 active:scale-95"
                 >
                   Post a Job in 60s
                 </a>

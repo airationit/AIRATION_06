@@ -33,7 +33,7 @@ export function EmployersContent() {
   const [pricingOpen, setPricingOpen] = useState(false);
 
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-white dark:bg-background">
+    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-background dark:bg-background">
       {/* 1. Hero Section */}
       <EmployerHero />
 

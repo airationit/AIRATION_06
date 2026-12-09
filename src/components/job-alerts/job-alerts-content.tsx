@@ -55,7 +55,7 @@ function JobTagCloud({
       {!expanded && remaining > 0 && (
         <button
           onClick={() => setExpanded(true)}
-          className="inline-flex items-center rounded-full border border-border/70 bg-white dark:bg-card px-4 py-2 text-sm font-semibold text-foreground hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
+          className="inline-flex items-center rounded-full border border-border/70 bg-card dark:bg-card px-4 py-2 text-sm font-semibold text-foreground hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
         >
           + {remaining} more
         </button>
@@ -63,7 +63,7 @@ function JobTagCloud({
       {expanded && (
         <button
           onClick={() => setExpanded(false)}
-          className="inline-flex items-center rounded-full border border-border/70 bg-white dark:bg-card px-4 py-2 text-sm font-semibold text-foreground hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
+          className="inline-flex items-center rounded-full border border-border/70 bg-card dark:bg-card px-4 py-2 text-sm font-semibold text-foreground hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
         >
           Show less
         </button>
@@ -208,7 +208,7 @@ export function JobAlertsContent() {
   };
 
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-white dark:bg-background text-foreground pt-24 sm:pt-24">
+    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-background dark:bg-background text-foreground pt-24 sm:pt-24">
 
       {/* HERO — Centered heading + 2-col below matching Image 1 */}
       <section className="relative overflow-hidden pb-10 sm:pb-16">
@@ -290,7 +290,7 @@ export function JobAlertsContent() {
               </div>
 
               {/* Stats Container */}
-              <div className="relative z-20 rounded-2xl border border-border/60 bg-white dark:bg-card p-4 sm:p-5 shadow-xs grid grid-cols-3 divide-x divide-border/50 gap-2 sm:gap-4 mt-0">
+              <div className="relative z-20 rounded-2xl border border-border/60 bg-card dark:bg-card p-4 sm:p-5 shadow-xs grid grid-cols-3 divide-x divide-border/50 gap-2 sm:gap-4 mt-0">
                 {/* Stat 1 */}
                 <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-3 px-1 sm:px-2">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400">

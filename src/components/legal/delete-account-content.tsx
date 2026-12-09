@@ -86,7 +86,7 @@ export function DeleteAccountContent() {
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-14 w-full">
 
         {/* SECTION 1: HOW TO REQUEST DELETION (IN-APP STEPS) */}
-        <section className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-100 dark:shadow-none space-y-8">
+        <section className="bg-card dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-100 dark:shadow-none space-y-8">
           <div className="border-b border-slate-100 dark:border-slate-800 pb-6 text-center space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-bold">
               <Smartphone className="w-4 h-4" /> Simple In-App Deletion Guide
@@ -211,7 +211,7 @@ export function DeleteAccountContent() {
           <div className="grid md:grid-cols-2 gap-8">
             
             {/* WHAT WILL BE DELETED */}
-            <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-red-200/80 dark:border-red-900/50 shadow-sm space-y-6">
+            <div className="bg-card dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-red-200/80 dark:border-red-900/50 shadow-sm space-y-6">
               <div className="flex items-center gap-3 border-b border-red-100 dark:border-red-900/40 pb-4">
                 <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center font-bold shrink-0">
                   <Trash2 className="w-5 h-5" />
@@ -274,7 +274,7 @@ export function DeleteAccountContent() {
             </div>
 
             {/* WHAT MAY BE RETAINED */}
-            <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-amber-200/80 dark:border-amber-900/50 shadow-sm space-y-6">
+            <div className="bg-card dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-amber-200/80 dark:border-amber-900/50 shadow-sm space-y-6">
               <div className="flex items-center gap-3 border-b border-amber-100 dark:border-amber-900/40 pb-4">
                 <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold shrink-0">
                   <Lock className="w-5 h-5" />
@@ -367,7 +367,7 @@ export function DeleteAccountContent() {
             {faqs.map((faq, index) => (
               <div
                 key={index}
-                className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transition-all shadow-sm"
+                className="bg-card dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transition-all shadow-sm"
               >
                 <button
                   onClick={() => setActiveFaq(activeFaq === index ? null : index)}

@@ -125,7 +125,7 @@ export function Footer() {
             <div className="mt-6 md:mt-0 lg:mt-6 flex items-start gap-4 shrink-0">
               {/* Left: QR Code Card */}
               <div className="shrink-0">
-                <div className="rounded-2xl bg-white p-2 w-[92px] shadow-sm">
+                <div className="rounded-2xl bg-card p-2 w-[92px] shadow-sm">
                   <Image
                     src="/images/qr.png"
                     alt="Scan to download the Hirance app"
@@ -148,7 +148,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Get Hirance on Google Play"
-                  className="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-left transition-all duration-200 hover:border-cyan-400/50 hover:bg-white/[0.08]"
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-card/[0.04] px-4 py-2.5 text-left transition-all duration-200 hover:border-cyan-400/50 hover:bg-card/[0.08]"
                 >
                   <svg
                     className="h-5 w-5 fill-white shrink-0"
@@ -177,7 +177,7 @@ export function Footer() {
                       rel="noopener noreferrer"
                       aria-label={s.label}
                       data-testid={`footer-social-${s.label.toLowerCase()}`}
-                      className="w-8 h-8 rounded-lg bg-white/5 grid place-items-center text-slate-400 hover:bg-gradient-to-br hover:from-cyan-400 hover:to-sky-500 hover:text-white transition-all"
+                      className="w-8 h-8 rounded-lg bg-card/5 grid place-items-center text-slate-400 hover:bg-gradient-to-br hover:from-cyan-400 hover:to-sky-500 hover:text-white transition-all"
                     >
                       <s.icon size={15} />
                     </a>

@@ -103,7 +103,7 @@ export function EmployerCTA({
               type="button"
               onClick={onExplorePlans}
               data-testid="employer-cta-explore-plans-button"
-              className="flex items-center justify-center font-semibold text-white border border-white/25 hover:border-white/50 hover:bg-white/10 px-8 py-3.5 sm:py-4 rounded-full transition-all duration-200"
+              className="flex items-center justify-center font-semibold text-white border border-white/25 hover:border-white/50 hover:bg-card/10 px-8 py-3.5 sm:py-4 rounded-full transition-all duration-200"
             >
               Explore Employer Plans
             </button>
@@ -111,7 +111,7 @@ export function EmployerCTA({
             <Link
               href="/employers/pricing"
               data-testid="employer-cta-explore-plans-button"
-              className="flex items-center justify-center font-semibold text-white border border-white/25 hover:border-white/50 hover:bg-white/10 px-8 py-3.5 sm:py-4 rounded-full transition-all duration-200"
+              className="flex items-center justify-center font-semibold text-white border border-white/25 hover:border-white/50 hover:bg-card/10 px-8 py-3.5 sm:py-4 rounded-full transition-all duration-200"
             >
               Explore Employer Plans
             </Link>

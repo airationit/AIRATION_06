@@ -181,7 +181,7 @@ export function FloatingAppBanner({
           className={cn(
             "fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-40 select-none",
             "rounded-2xl border border-slate-200/90 dark:border-slate-800/90",
-            "bg-white/95 dark:bg-[#0c1322]/95 backdrop-blur-md",
+            "bg-card/95 dark:bg-[#0c1322]/95 backdrop-blur-md",
             "shadow-[0_12px_36px_-6px_rgba(0,0,0,0.14),0_4px_12px_-2px_rgba(0,0,0,0.06)]",
             "dark:shadow-[0_16px_40px_-6px_rgba(0,0,0,0.65)]",
             "p-3 sm:p-3.5 max-w-[calc(100vw-2rem)]",
@@ -201,7 +201,7 @@ export function FloatingAppBanner({
           <div className="flex items-center gap-3 sm:gap-3.5 pr-4 sm:pr-5">
             {/* 1. Left Column: QR Code & Text */}
             <div className="flex flex-col items-center shrink-0">
-              <div className="w-[66px] h-[66px] sm:w-[72px] sm:h-[72px] bg-white rounded-xl p-1 flex items-center justify-center border border-slate-100 dark:border-slate-800 shadow-xs">
+              <div className="w-[66px] h-[66px] sm:w-[72px] sm:h-[72px] bg-card rounded-xl p-1 flex items-center justify-center border border-slate-100 dark:border-slate-800 shadow-xs">
                 <Image
                   src="/images/qr.png"
                   alt="QR code to download Hirance app"
@@ -220,7 +220,7 @@ export function FloatingAppBanner({
             <div className="flex items-center self-stretch select-none px-0.5">
               <div className="relative flex flex-col items-center justify-center h-full">
                 <div className="w-px h-full bg-slate-200 dark:bg-slate-800/80" />
-                <span className="absolute bg-white dark:bg-[#0c1322] px-1 text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                <span className="absolute bg-card dark:bg-[#0c1322] px-1 text-[11px] font-medium text-slate-400 dark:text-slate-500">
                   Or
                 </span>
               </div>
@@ -252,7 +252,7 @@ export function FloatingAppBanner({
               {/* Hirance App Branding & Value Proposition Row */}
               <div className="flex items-center gap-2.5 pl-0.5">
                 {/* Hirance App Icon */}
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white p-0.5 border border-slate-100 dark:border-slate-800 shadow-xs flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-card p-0.5 border border-slate-100 dark:border-slate-800 shadow-xs flex items-center justify-center shrink-0">
                   <Image
                     src="/images/icon.png"
                     alt="Hirance App Icon"

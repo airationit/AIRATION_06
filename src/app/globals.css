@@ -43,6 +43,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-whitecard: var(--whitecard);
   --font-sans: var(--font-montserrat);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-google-sans-flex);
@@ -131,7 +132,7 @@
 
 :root {
   /* ─── Core palette ─── */
-  --background: #F9F9F9;
+  --background: #F8F9FA;
   --foreground: #0F172A;
   --card: #FFFFFF;
   --card-foreground: #0F172A;
@@ -239,9 +240,11 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply scroll-smooth font-sans antialiased;
   }
@@ -250,6 +253,7 @@
   ::selection {
     @apply bg-brand-100 text-brand-900;
   }
+
   .dark ::selection {
     background: rgba(59, 130, 246, 0.3);
     color: #f1f5f9;
@@ -310,12 +314,14 @@
    ─────────────────────────────────────────────────────────── */
 
 @layer utilities {
+
   /* Hide scrollbar while preserving scrollability */
   .no-scrollbar::-webkit-scrollbar {
     display: none !important;
     width: 0 !important;
     height: 0 !important;
   }
+
   .no-scrollbar {
     -ms-overflow-style: none !important;
     scrollbar-width: none !important;
@@ -323,13 +329,11 @@
 
   /* Animated gradient brand text */
   .text-gradient {
-    background: linear-gradient(
-      100deg,
-      var(--color-brand-700) 0%,
-      var(--color-brand-500) 40%,
-      var(--color-brand-600) 70%,
-      var(--color-brand-400) 100%
-    );
+    background: linear-gradient(100deg,
+        var(--color-brand-700) 0%,
+        var(--color-brand-500) 40%,
+        var(--color-brand-600) 70%,
+        var(--color-brand-400) 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -355,6 +359,7 @@
   .glow-hover {
     transition: box-shadow 0.4s ease, transform 0.4s ease;
   }
+
   .glow-hover:hover {
     box-shadow:
       0 0 0 1px color-mix(in oklch, var(--primary) 40%, transparent),
@@ -364,6 +369,7 @@
   .animate-float {
     animation: float 7s ease-in-out infinite;
   }
+
   .animate-aurora {
     animation: aurora 18s ease-in-out infinite alternate;
   }
@@ -377,26 +383,24 @@
     will-change: transform;
     backface-visibility: hidden;
   }
+
   /* Pause on hover for readability */
   .marquee-group:hover .animate-marquee {
     animation-play-state: paused;
   }
+
   /* Fade the edges so cards slide in/out smoothly */
   .marquee-mask {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 8%,
-      #000 92%,
-      transparent
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 8%,
-      #000 92%,
-      transparent
-    );
+    -webkit-mask-image: linear-gradient(to right,
+        transparent,
+        #000 8%,
+        #000 92%,
+        transparent);
+    mask-image: linear-gradient(to right,
+        transparent,
+        #000 8%,
+        #000 92%,
+        transparent);
   }
 
   /* Custom slim scrollbar for search directory grid */
@@ -404,13 +408,16 @@
     width: 6px;
     height: 6px;
   }
+
   .custom-scrollbar::-webkit-scrollbar-track {
     background: transparent;
   }
+
   .custom-scrollbar::-webkit-scrollbar-thumb {
     background: rgba(148, 163, 184, 0.3);
     border-radius: 9999px;
   }
+
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
     background: rgba(59, 130, 246, 0.6);
   }
@@ -455,10 +462,12 @@
 }
 
 @keyframes float {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-18px);
   }
@@ -468,9 +477,11 @@
   0% {
     transform: translate3d(0, 0, 0) scale(1);
   }
+
   50% {
     transform: translate3d(4%, -3%, 0) scale(1.15);
   }
+
   100% {
     transform: translate3d(-3%, 3%, 0) scale(1.05);
   }
@@ -480,6 +491,7 @@
   from {
     transform: translate3d(0, 0, 0);
   }
+
   to {
     transform: translate3d(-50%, 0, 0);
   }
@@ -489,6 +501,7 @@
   0% {
     transform: translateX(-150%) skewX(-15deg);
   }
+
   100% {
     transform: translateX(150%) skewX(-15deg);
   }
@@ -497,6 +510,7 @@
 
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
+
   .text-gradient,
   .animate-float,
   .animate-aurora,
@@ -514,71 +528,81 @@
   /* Root */
   .footer-root {
     @apply relative w-full overflow-hidden border-t border-border;
-    background: linear-gradient(
-      180deg,
-      var(--background) 0%,
-      color-mix(in oklch, var(--background) 96%, #000) 100%
-    );
+    background: linear-gradient(180deg,
+        var(--background) 0%,
+        color-mix(in oklch, var(--background) 96%, #000) 100%);
   }
 
   /* Ambient glow blobs */
   .footer-glow {
     @apply pointer-events-none absolute -z-10 rounded-full blur-[140px];
   }
+
   .footer-glow-left {
     @apply -left-40 top-10 h-96 w-96;
-    background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
   }
+
   .footer-glow-right {
     @apply -right-40 bottom-10 h-96 w-96;
-    background: radial-gradient(circle, rgba(139,92,246,0.07) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.07) 0%, transparent 70%);
   }
 
   /* ── Top CTA Strip ─────────────────────────────────────── */
   .footer-cta-strip {
     @apply border-b border-border px-6 py-10;
   }
+
   .footer-cta-inner {
     @apply mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center;
   }
+
   .footer-cta-text {
     @apply flex flex-col;
   }
+
   .footer-cta-label {
     @apply text-xl font-bold tracking-tight text-foreground sm:text-2xl;
   }
+
   .footer-cta-sub {
     @apply mt-1 text-sm text-muted-foreground;
   }
+
   .footer-cta-actions {
     @apply flex shrink-0 flex-wrap items-center gap-3;
   }
+
   .footer-cta-btn-primary {
     @apply inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-md transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5 active:scale-95;
   }
+
   .footer-cta-btn-secondary {
     @apply inline-flex items-center gap-2 rounded-xl border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-all duration-200 hover:border-primary/40 hover:bg-accent hover:-translate-y-0.5 active:scale-95;
   }
 
   /* ── Main content wrapper ──────────────────────────────── */
   .footer-content-wrapper {
-    @apply mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 py-16
-           md:grid-cols-[1fr_2fr_1fr];
+    @apply mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 py-16 md:grid-cols-[1fr_2fr_1fr];
   }
 
   /* ── Brand column ──────────────────────────────────────── */
   .footer-brand-col {
     @apply flex flex-col gap-5;
   }
+
   .footer-logo {
     @apply flex items-center gap-2.5 w-fit;
   }
+
   .footer-logo-icon {
     @apply flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-sm font-extrabold text-primary-foreground shadow-md;
   }
+
   .footer-logo-wordmark {
     @apply text-xl font-extrabold tracking-tight text-foreground;
   }
+
   .footer-tagline {
     @apply max-w-xs text-sm leading-relaxed text-muted-foreground;
   }
@@ -587,6 +611,7 @@
   .footer-social-row {
     @apply flex flex-wrap gap-2;
   }
+
   .footer-social-btn {
     @apply flex h-9 w-9 items-center justify-center rounded-xl border border-border/60 bg-card/60 text-muted-foreground transition-all duration-200 hover:-translate-y-0.5;
   }
@@ -595,18 +620,23 @@
   .footer-app-badges {
     @apply flex flex-row flex-wrap gap-2.5;
   }
+
   .footer-store-badge {
     @apply flex w-fit items-center gap-3 rounded-xl border border-border/60 bg-card/60 px-4 py-2.5 transition-all duration-200 hover:border-primary/40 hover:bg-accent hover:-translate-y-0.5;
   }
+
   .footer-store-badge-icon {
     @apply text-foreground;
   }
+
   .footer-store-badge-text {
     @apply flex flex-col;
   }
+
   .footer-store-sublabel {
     @apply block text-[10px] tracking-wider text-muted-foreground uppercase;
   }
+
   .footer-store-label {
     @apply block text-[13px] font-bold text-foreground;
   }
@@ -625,9 +655,11 @@
   .footer-link {
     @apply inline-flex items-center gap-1 text-sm text-muted-foreground transition-all duration-200 hover:text-brand-400 hover:gap-2;
   }
+
   .footer-link-chevron {
     @apply h-3 w-0 opacity-0 transition-all duration-200 group-hover:w-3 group-hover:opacity-100;
   }
+
   .footer-badge {
     @apply ml-1.5 rounded-full bg-success-500/15 px-2 py-0.5 text-[10px] font-semibold text-success-500;
   }
@@ -636,9 +668,11 @@
   .footer-contact-col {
     @apply flex flex-col;
   }
+
   .footer-contact-item {
     @apply flex items-center gap-3 text-sm text-muted-foreground transition-colors duration-200 hover:text-brand-400;
   }
+
   .footer-contact-icon-wrap {
     @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-card/60 text-brand-400;
   }
@@ -647,18 +681,23 @@
   .footer-newsletter {
     @apply mt-8 flex flex-col gap-2;
   }
+
   .footer-newsletter-label {
     @apply text-[12px] font-semibold uppercase tracking-wider text-muted-foreground/70;
   }
+
   .footer-newsletter-form {
     @apply flex overflow-hidden rounded-xl border border-border/60 bg-card/60 ring-0 focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/20 transition-all;
   }
+
   .footer-newsletter-input {
     @apply min-w-0 flex-1 bg-transparent px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 outline-none;
   }
+
   .footer-newsletter-btn {
     @apply flex items-center justify-center bg-primary px-3 py-2 text-primary-foreground transition-colors hover:bg-primary/90;
   }
+
   .footer-newsletter-hint {
     @apply text-[11px] text-muted-foreground/50;
   }
@@ -670,18 +709,21 @@
 
   /* ── Bottom bar ────────────────────────────────────────── */
   .footer-bottom-bar {
-    @apply mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-border px-6 py-6
-           sm:flex-row sm:gap-0;
+    @apply mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-border px-6 py-6 sm:flex-row sm:gap-0;
   }
+
   .footer-copy {
     @apply text-[12px] text-muted-foreground;
   }
+
   .footer-legal-links {
     @apply flex flex-wrap items-center gap-x-1 gap-y-2;
   }
+
   .footer-legal-link {
     @apply text-[12px] text-muted-foreground transition-colors duration-200 hover:text-brand-400;
   }
+
   .footer-made-with {
     @apply text-[12px] text-muted-foreground;
   }
@@ -690,36 +732,52 @@
   .prose-job {
     @apply leading-relaxed text-foreground/90;
   }
+
   .prose-job p {
     @apply my-3 text-[15px] sm:text-base leading-relaxed text-foreground/90;
   }
+
   .prose-job p:first-child {
     @apply mt-0;
   }
+
   .prose-job p:last-child {
     @apply mb-0;
   }
-  .prose-job h3, .prose-job h4, .prose-job h5, .prose-job h6 {
+
+  .prose-job h3,
+  .prose-job h4,
+  .prose-job h5,
+  .prose-job h6 {
     @apply mt-6 mb-2.5 font-bold tracking-tight text-foreground text-base sm:text-lg;
   }
+
   .prose-job ul {
     @apply my-3 list-disc space-y-1.5 pl-5 marker:text-brand-600 dark:marker:text-brand-400;
   }
+
   .prose-job ol {
     @apply my-3 list-decimal space-y-1.5 pl-5 marker:text-brand-600 dark:marker:text-brand-400;
   }
+
   .prose-job li {
     @apply pl-1 text-[15px] sm:text-base leading-relaxed text-foreground/90;
   }
-  .prose-job strong, .prose-job b {
+
+  .prose-job strong,
+  .prose-job b {
     @apply font-semibold text-foreground;
   }
-  .prose-job em, .prose-job i {
+
+  .prose-job em,
+  .prose-job i {
     @apply italic text-foreground/80;
   }
+
   .prose-job a {
     @apply font-medium text-brand-600 underline underline-offset-4 hover:text-brand-500 dark:text-brand-400;
   }
+
   .prose-job blockquote {
     @apply my-4 border-l-2 border-brand-500 pl-4 italic text-muted-foreground;
   }
@@ -728,21 +786,27 @@
   .text-fluid-sm {
     @apply text-sm;
   }
+
   .text-fluid-xs {
     @apply text-xs;
   }
+
   .nav-dropdown-wrapper {
     @apply relative;
   }
+
   .nav-dropdown-menu {
     @apply absolute top-full left-0 mt-2 w-64 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-2 shadow-xl shadow-slate-200/50 dark:shadow-none z-50;
   }
+
   .sidebar-overlay {
     @apply fixed inset-0 bg-slate-900/60 z-50 backdrop-blur-xs transition-opacity;
   }
+
   .sidebar-panel {
     @apply fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-white dark:bg-slate-900 z-50 shadow-2xl overflow-y-auto flex flex-col;
   }
+
   .sidebar-submenu-enter {
     @apply transition-all duration-150;
   }

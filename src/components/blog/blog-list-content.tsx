@@ -620,7 +620,7 @@ export function BlogListContent({
                 role="search"
                 aria-label="Search hiring articles"
               >
-                <div className="relative flex items-center w-full rounded-full border border-slate-200/90 dark:border-border/80 bg-white dark:bg-card p-1.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100 dark:focus-within:ring-blue-900/40 transition-all">
+                <div className="relative flex items-center w-full rounded-full border border-slate-200/90 dark:border-border/80 bg-card dark:bg-card p-1.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100 dark:focus-within:ring-blue-900/40 transition-all">
                   <Search className="ml-3.5 h-4 w-4 text-slate-400 shrink-0" aria-hidden="true" />
                   <input
                     type="text"
@@ -692,7 +692,7 @@ export function BlogListContent({
                 
                 {/* Back Fanned Card (Tilted -7deg) */}
                 <div 
-                  className="absolute w-[240px] sm:w-[270px] h-[190px] rounded-2xl bg-white dark:bg-card border border-slate-200/80 dark:border-border/60 shadow-lg p-4 transform -rotate-6 -translate-x-6 -translate-y-2 opacity-80"
+                  className="absolute w-[240px] sm:w-[270px] h-[190px] rounded-2xl bg-card dark:bg-card border border-slate-200/80 dark:border-border/60 shadow-lg p-4 transform -rotate-6 -translate-x-6 -translate-y-2 opacity-80"
                   aria-hidden="true"
                 >
                   <div className="h-2 w-16 bg-blue-100 rounded-full mb-3" />
@@ -702,7 +702,7 @@ export function BlogListContent({
 
                 {/* Middle Card (Tilted 3deg) */}
                 <div 
-                  className="absolute w-[240px] sm:w-[270px] h-[190px] rounded-2xl bg-white dark:bg-card border border-slate-200/80 dark:border-border/60 shadow-md p-4 transform rotate-3 translate-x-4 translate-y-3 opacity-90"
+                  className="absolute w-[240px] sm:w-[270px] h-[190px] rounded-2xl bg-card dark:bg-card border border-slate-200/80 dark:border-border/60 shadow-md p-4 transform rotate-3 translate-x-4 translate-y-3 opacity-90"
                   aria-hidden="true"
                 >
                   <div className="flex items-center gap-2 mb-3">
@@ -721,7 +721,7 @@ export function BlogListContent({
                   initial={{ opacity: 0, y: 12, rotate: -1.5 }}
                   animate={{ opacity: 1, y: 0, rotate: -1.5 }}
                   transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative z-10 w-[245px] sm:w-[275px] rounded-2xl bg-white dark:bg-card border border-slate-200/90 dark:border-border/80 shadow-2xl p-3.5 sm:p-4 hover:rotate-0 transition-transform duration-300"
+                  className="relative z-10 w-[245px] sm:w-[275px] rounded-2xl bg-card dark:bg-card border border-slate-200/90 dark:border-border/80 shadow-2xl p-3.5 sm:p-4 hover:rotate-0 transition-transform duration-300"
                 >
                   {/* Card Cover Image */}
                   <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 dark:bg-muted/40 mb-3 border border-slate-100 dark:border-border/40">
@@ -801,7 +801,7 @@ export function BlogListContent({
                         className={`inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
                           isActive
                             ? "bg-blue-600 text-white shadow-sm shadow-blue-600/25"
-                            : "bg-white dark:bg-muted/40 text-slate-600 dark:text-slate-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950/30 border border-slate-200/60 dark:border-border/40"
+                            : "bg-card dark:bg-muted/40 text-slate-600 dark:text-slate-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950/30 border border-slate-200/60 dark:border-border/40"
                         }`}
                       >
                         {cat.name}
@@ -815,7 +815,7 @@ export function BlogListContent({
                       <button
                         type="button"
                         onClick={() => setShowCategoryDropdown(!showCategoryDropdown)}
-                        className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-xs font-semibold bg-white dark:bg-muted/40 text-slate-600 dark:text-slate-300 hover:bg-blue-50 hover:text-blue-600 border border-slate-200/60 dark:border-border/40 transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-xs font-semibold bg-card dark:bg-muted/40 text-slate-600 dark:text-slate-300 hover:bg-blue-50 hover:text-blue-600 border border-slate-200/60 dark:border-border/40 transition-all cursor-pointer"
                       >
                         More
                         <ChevronDown className={`h-3 w-3 transition-transform ${showCategoryDropdown ? "rotate-180" : ""}`} />
@@ -828,7 +828,7 @@ export function BlogListContent({
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 6, scale: 0.97 }}
                             transition={{ duration: 0.15 }}
-                            className="absolute left-0 top-full mt-2 z-40 w-56 rounded-2xl border border-slate-200/90 dark:border-border bg-white dark:bg-card shadow-xl p-2 max-h-64 overflow-y-auto"
+                            className="absolute left-0 top-full mt-2 z-40 w-56 rounded-2xl border border-slate-200/90 dark:border-border bg-card dark:bg-card shadow-xl p-2 max-h-64 overflow-y-auto"
                           >
                             {allBackendCategories.slice(5).map((cat) => {
                               const isActive = filters.category === cat.slug;
@@ -871,7 +871,7 @@ export function BlogListContent({
                       category: "HIRANCE BLOG",
                     })
                   }
-                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold bg-white dark:bg-card text-slate-700 dark:text-slate-300 hover:text-blue-600 hover:border-blue-200 border border-slate-200/80 dark:border-border/60 transition-all cursor-pointer shadow-2xs ml-auto"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold bg-card dark:bg-card text-slate-700 dark:text-slate-300 hover:text-blue-600 hover:border-blue-200 border border-slate-200/80 dark:border-border/60 transition-all cursor-pointer shadow-2xs ml-auto"
                   title="Share Hirance Blog"
                 >
                   <Share2 className="h-3.5 w-3.5 text-blue-600" />
@@ -928,7 +928,7 @@ export function BlogListContent({
                           if (target.closest("button") || target.closest("a")) return;
                           window.open(`/blog/${post.slug}`, "_blank", "noopener,noreferrer");
                         }}
-                        className="group flex flex-col justify-between overflow-hidden rounded-[24px] border border-slate-200/80 dark:border-border/60 bg-white dark:bg-card shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_28px_rgba(0,0,0,0.07)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+                        className="group flex flex-col justify-between overflow-hidden rounded-[24px] border border-slate-200/80 dark:border-border/60 bg-card dark:bg-card shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_28px_rgba(0,0,0,0.07)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
                       >
                         <div>
                           {/* Card Cover Image */}
@@ -1021,7 +1021,7 @@ export function BlogListContent({
                                 image: post.cover_image?.url,
                               })
                             }
-                            className="group/share relative flex items-center justify-center h-8 w-8 rounded-full border border-slate-200/80 dark:border-border/60 bg-white dark:bg-card text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-all cursor-pointer shrink-0 shadow-2xs"
+                            className="group/share relative flex items-center justify-center h-8 w-8 rounded-full border border-slate-200/80 dark:border-border/60 bg-card dark:bg-card text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-all cursor-pointer shrink-0 shadow-2xs"
                             title="Share article"
                             aria-label={`Share ${post.title}`}
                           >
@@ -1052,7 +1052,7 @@ export function BlogListContent({
                       type="button"
                       disabled={currentPage <= 1 || isLoading}
                       onClick={() => handlePageChange(currentPage - 1)}
-                      className="inline-flex h-9 items-center gap-1 rounded-full border border-slate-200/90 dark:border-border bg-white dark:bg-card px-3.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-blue-500 hover:text-blue-600 transition-all disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                      className="inline-flex h-9 items-center gap-1 rounded-full border border-slate-200/90 dark:border-border bg-card dark:bg-card px-3.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-blue-500 hover:text-blue-600 transition-all disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
                       aria-label="Previous page"
                     >
                       <ChevronLeft className="h-3.5 w-3.5" />
@@ -1082,7 +1082,7 @@ export function BlogListContent({
                           className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-all cursor-pointer ${
                             isCurrent
                               ? "bg-blue-600 text-white shadow-sm shadow-blue-600/30"
-                              : "border border-slate-200/90 dark:border-border bg-white dark:bg-card text-slate-600 dark:text-slate-400 hover:border-blue-500 hover:text-blue-600"
+                              : "border border-slate-200/90 dark:border-border bg-card dark:bg-card text-slate-600 dark:text-slate-400 hover:border-blue-500 hover:text-blue-600"
                           }`}
                           aria-label={`Page ${p}`}
                           aria-current={isCurrent ? "page" : undefined}
@@ -1097,7 +1097,7 @@ export function BlogListContent({
                       type="button"
                       disabled={currentPage >= effectiveTotalPages || isLoading}
                       onClick={() => handlePageChange(currentPage + 1)}
-                      className="inline-flex h-9 items-center gap-1 rounded-full border border-slate-200/90 dark:border-border bg-white dark:bg-card px-3.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-blue-500 hover:text-blue-600 transition-all disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                      className="inline-flex h-9 items-center gap-1 rounded-full border border-slate-200/90 dark:border-border bg-card dark:bg-card px-3.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-blue-500 hover:text-blue-600 transition-all disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
                       aria-label="Next page"
                     >
                       <span>Next</span>
@@ -1115,7 +1115,7 @@ export function BlogListContent({
             <aside className="w-full lg:w-[350px] xl:w-[370px] shrink-0 space-y-6 lg:sticky lg:top-24">
 
               {/* Card 1: "Latest Articles" */}
-              <div className="rounded-[24px] border border-slate-200/80 dark:border-border/60 bg-white dark:bg-card p-6 shadow-sm">
+              <div className="rounded-[24px] border border-slate-200/80 dark:border-border/60 bg-card dark:bg-card p-6 shadow-sm">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-[16px] font-semibold text-slate-900 dark:text-white">
                     Latest Articles
@@ -1171,7 +1171,7 @@ export function BlogListContent({
 
               
               {/* Card 2: "Explore Jobs" */}
-              <div className="rounded-[24px] border border-slate-200/80 dark:border-border/60 bg-white dark:bg-card p-6 shadow-sm">
+              <div className="rounded-[24px] border border-slate-200/80 dark:border-border/60 bg-card dark:bg-card p-6 shadow-sm">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
@@ -1198,9 +1198,9 @@ export function BlogListContent({
                       <Link
                         key={job.id}
                         href={`/jobs/${job.id}`}
-                        className="group flex items-start gap-3 p-3 rounded-2xl border border-slate-100 dark:border-border/40 bg-slate-50/60 dark:bg-muted/20 hover:border-blue-500/40 hover:bg-white dark:hover:bg-card hover:shadow-xs transition-all duration-200"
+                        className="group flex items-start gap-3 p-3 rounded-2xl border border-slate-100 dark:border-border/40 bg-slate-50/60 dark:bg-muted/20 hover:border-blue-500/40 hover:bg-card dark:hover:bg-card hover:shadow-xs transition-all duration-200"
                       >
-                        <div className="h-10 w-10 rounded-xl overflow-hidden bg-white dark:bg-card border border-slate-200/70 dark:border-border/60 p-1 flex items-center justify-center shrink-0">
+                        <div className="h-10 w-10 rounded-xl overflow-hidden bg-card dark:bg-card border border-slate-200/70 dark:border-border/60 p-1 flex items-center justify-center shrink-0">
                           {job.company_logo ? (
                             <img
                               src={job.company_logo}
@@ -1245,7 +1245,7 @@ export function BlogListContent({
               </div>
 
               {/* Card 3: "Popular Categories" */}
-              <div className="rounded-[24px] border border-slate-200/80 dark:border-border/60 bg-white dark:bg-card p-6 shadow-sm">
+              <div className="rounded-[24px] border border-slate-200/80 dark:border-border/60 bg-card dark:bg-card p-6 shadow-sm">
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="text-[16px] font-bold text-slate-900 dark:text-white">
                     Popular Categories
@@ -1328,7 +1328,7 @@ export function BlogListContent({
               exit={{ opacity: 0, scale: 0.94, y: 10 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-[420px] overflow-hidden rounded-[28px] border border-slate-200/90 dark:border-border/80 bg-white dark:bg-card p-6 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.18)] dark:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.6)]"
+              className="relative w-full max-w-[420px] overflow-hidden rounded-[28px] border border-slate-200/90 dark:border-border/80 bg-card dark:bg-card p-6 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.18)] dark:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.6)]"
             >
               {/* Header */}
               <div className="flex items-start justify-between gap-3">
@@ -1419,7 +1419,7 @@ export function BlogListContent({
                     rel="noopener noreferrer"
                     className="group flex flex-col items-center gap-1.5 rounded-2xl border border-slate-100 dark:border-border/40 p-2.5 hover:border-slate-300 hover:bg-slate-50 dark:hover:bg-muted/40 transition-all cursor-pointer"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-black dark:bg-white text-white dark:text-black shadow-xs group-hover:scale-105 transition-transform">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-black dark:bg-card text-white dark:text-black shadow-xs group-hover:scale-105 transition-transform">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                     </div>
                     <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">X</span>

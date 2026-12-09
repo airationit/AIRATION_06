@@ -202,7 +202,7 @@ function CompanyLogo({ type }: { type: "cube" | "nimbus" | "zenti" | "Zenti" | s
     return (
       <div className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white shadow-xs">
         <div className="flex items-center justify-center w-5.5 h-3 rounded-full border-2 border-white">
-          <div className="w-1.5 h-1.5 rounded-full bg-white ml-auto mr-0.5" />
+          <div className="w-1.5 h-1.5 rounded-full bg-card ml-auto mr-0.5" />
         </div>
       </div>
     );
@@ -297,11 +297,11 @@ function SingleCard({
           )}
         >
           {card.badge.variant === "skip" ? (
-            <div className="rounded-xl sm:rounded-2xl border-2 sm:border-[2.5px] border-[#ea384c] bg-white dark:bg-slate-900 px-4 sm:px-5 py-1 sm:py-1.5 text-xs sm:text-sm font-black tracking-widest text-[#ea384c] uppercase shadow-md">
+            <div className="rounded-xl sm:rounded-2xl border-2 sm:border-[2.5px] border-[#ea384c] bg-card dark:bg-slate-900 px-4 sm:px-5 py-1 sm:py-1.5 text-xs sm:text-sm font-black tracking-widest text-[#ea384c] uppercase shadow-md">
               {card.badge.text}
             </div>
           ) : (
-            <div className="rounded-xl sm:rounded-2xl border-2 sm:border-[2.5px] border-[#16a34a] bg-white dark:bg-slate-900 px-4 sm:px-5 py-1 sm:py-1.5 text-xs sm:text-sm font-black tracking-widest text-[#16a34a] uppercase shadow-md">
+            <div className="rounded-xl sm:rounded-2xl border-2 sm:border-[2.5px] border-[#16a34a] bg-card dark:bg-slate-900 px-4 sm:px-5 py-1 sm:py-1.5 text-xs sm:text-sm font-black tracking-widest text-[#16a34a] uppercase shadow-md">
               {card.badge.text}
             </div>
           )}
@@ -311,7 +311,7 @@ function SingleCard({
       {/* Card Surface */}
       <div
         className={cn(
-          "flex flex-col rounded-3xl bg-white dark:bg-slate-900 p-4.5 sm:p-5.5 border transition-all duration-200 select-none",
+          "flex flex-col rounded-3xl bg-card dark:bg-slate-900 p-4.5 sm:p-5.5 border transition-all duration-200 select-none",
           isCenter
             ? "border-slate-200/90 dark:border-slate-700/80 shadow-[0_22px_60px_-15px_rgba(15,23,42,0.14)]"
             : "border-slate-100/90 dark:border-slate-800 shadow-[0_12px_36px_-10px_rgba(15,23,42,0.08)]"
@@ -481,7 +481,7 @@ function SingleCard({
               "flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl border transition-all cursor-pointer",
               savedCards[card.id]
                 ? "border-blue-500 bg-blue-50 text-blue-600 dark:bg-blue-950/40"
-                : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                : "border-slate-200 dark:border-slate-700 bg-card dark:bg-slate-800 text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
             )}
           >
             <Bookmark
@@ -572,7 +572,7 @@ export function JobSwipeShowcase() {
                       "flex h-12 w-12 items-center justify-center rounded-full border transition-all duration-300",
                       isActive
                         ? "border-blue-500 bg-blue-50 text-blue-600 shadow-xs dark:border-blue-400 dark:bg-blue-950/60 dark:text-blue-400"
-                        : "border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                        : "border-slate-200 bg-card text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
                     )}
                   >
                     <Icon className="h-5 w-5" />
@@ -616,7 +616,7 @@ export function JobSwipeShowcase() {
             onClick={handleSwipePrev}
             aria-label="Swipe Left to Skip"
             title="Swipe Left: Skip"
-            className="h-10 w-10 xl:h-11 xl:w-11 shrink-0 flex items-center justify-center rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_4px_16px_rgba(0,0,0,0.06)] text-rose-500 hover:text-rose-600 hover:scale-110 active:scale-95 transition-all z-20 cursor-pointer"
+            className="h-10 w-10 xl:h-11 xl:w-11 shrink-0 flex items-center justify-center rounded-full bg-card dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_4px_16px_rgba(0,0,0,0.06)] text-rose-500 hover:text-rose-600 hover:scale-110 active:scale-95 transition-all z-20 cursor-pointer"
           >
             <ArrowLeft className="h-5 w-5 stroke-[2.5]" />
           </button>
@@ -643,7 +643,7 @@ export function JobSwipeShowcase() {
             onClick={handleSwipeNext}
             aria-label="Swipe Right to Apply"
             title="Swipe Right: Apply"
-            className="h-10 w-10 xl:h-11 xl:w-11 shrink-0 flex items-center justify-center rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_4px_16px_rgba(0,0,0,0.06)] text-emerald-600 hover:text-emerald-700 hover:scale-110 active:scale-95 transition-all z-20 cursor-pointer"
+            className="h-10 w-10 xl:h-11 xl:w-11 shrink-0 flex items-center justify-center rounded-full bg-card dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-[0_4px_16px_rgba(0,0,0,0.06)] text-emerald-600 hover:text-emerald-700 hover:scale-110 active:scale-95 transition-all z-20 cursor-pointer"
           >
             <ArrowRight className="h-5 w-5 stroke-[2.5]" />
           </button>
@@ -699,7 +699,7 @@ export function JobSwipeShowcase() {
               type="button"
               onClick={handleSwipePrev}
               aria-label="Previous Card"
-              className="absolute left-0 sm:left-1 z-30 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-md text-slate-700 dark:text-slate-300 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+              className="absolute left-0 sm:left-1 z-30 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-card dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-md text-slate-700 dark:text-slate-300 hover:scale-105 active:scale-95 transition-all cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4 stroke-[2.5]" />
             </button>
@@ -729,7 +729,7 @@ export function JobSwipeShowcase() {
               type="button"
               onClick={handleSwipeNext}
               aria-label="Next Card"
-              className="absolute right-0 sm:right-1 z-30 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-md text-slate-700 dark:text-slate-300 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+              className="absolute right-0 sm:right-1 z-30 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-card dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-md text-slate-700 dark:text-slate-300 hover:scale-105 active:scale-95 transition-all cursor-pointer"
             >
               <ArrowRight className="h-4 w-4 stroke-[2.5]" />
             </button>
@@ -746,7 +746,7 @@ export function JobSwipeShowcase() {
                 className={cn(
                   "rounded-full transition-all cursor-pointer",
                   activeCardIndex === i
-                    ? "h-2 w-6 bg-slate-900 dark:bg-white"
+                    ? "h-2 w-6 bg-slate-900 dark:bg-card"
                     : "h-2 w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400"
                 )}
               />

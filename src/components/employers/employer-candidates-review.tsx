@@ -254,7 +254,7 @@ function getActionForMatch(matchPercent: number): {
 function CandidateCard({ c }: { c: CandidateCardData }) {
   const { actionKind, actionLabel } = getActionForMatch(c.matchPercent);
   return (
-    <div className="flex w-[285px] sm:w-[300px] shrink-0 flex-col justify-between rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 shadow-2xs select-none">
+    <div className="flex w-[285px] sm:w-[300px] shrink-0 flex-col justify-between rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-card dark:bg-slate-900/70 p-4 shadow-2xs select-none">
       <div>
         {/* Top row: Avatar, Name/Location, Match Ring */}
         <div className="flex items-start justify-between gap-2">
@@ -354,7 +354,7 @@ function CandidateCard({ c }: { c: CandidateCardData }) {
           <span>Skip</span>
         </span>
 
-        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500">
+        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-card dark:bg-slate-900 text-slate-500">
           <Bookmark className="h-3.5 w-3.5" />
         </span>
 
@@ -366,7 +366,7 @@ function CandidateCard({ c }: { c: CandidateCardData }) {
             actionKind === "shortlist" &&
             "bg-[#1D63ED] text-white",
             actionKind === "interview" &&
-            "border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200",
+            "border border-slate-300 dark:border-slate-600 bg-card dark:bg-slate-900 text-slate-800 dark:text-slate-200",
             actionKind === "review" &&
             "border border-purple-200 dark:border-purple-800 bg-purple-50/70 dark:bg-purple-950/30 text-purple-700 dark:text-purple-300"
           )}

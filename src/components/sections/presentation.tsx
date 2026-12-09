@@ -104,7 +104,7 @@ function CompanyLogoItem({ name, logoUrl }: { name: string; logoUrl: string }) {
 
   return (
     <div className="flex items-center gap-2 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-      <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-white dark:bg-zinc-800 shadow-sm border border-border/50 overflow-hidden">
+      <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-card dark:bg-zinc-800 shadow-sm border border-border/50 overflow-hidden">
         {failed ? (
           <span
             aria-hidden

@@ -53,7 +53,7 @@ export function EmployerFeatures() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="my-10 rounded-2xl border border-blue-100/80 bg-[#FAFCFF] px-3 py-3 dark:border-slate-800 dark:bg-slate-900/60 sm:rounded-3xl sm:px-5 sm:py-4 lg:px-6"
+          className="my-10 rounded-2xl border border-blue-100/80 bg-card px-3 py-3 dark:border-slate-800 dark:bg-slate-900/60 sm:rounded-3xl sm:px-5 sm:py-4 lg:px-6"
         >
           <div className="flex flex-row flex-wrap items-center justify-between gap-3 sm:flex-nowrap sm:gap-5">
             {/* Left: Banner Illustration */}
@@ -113,8 +113,8 @@ export function EmployerFeatures() {
                   className={cn(
                     "rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
                     isActive
-                      ? "bg-slate-900 text-white shadow-xs dark:bg-white dark:text-slate-900 font-semibold"
-                      : "border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-50"
+                      ? "bg-slate-900 text-white shadow-xs dark:bg-card dark:text-slate-900 font-semibold"
+                      : "border border-slate-200/90 dark:border-slate-800 bg-card dark:bg-slate-900 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-50"
                   )}
                 >
                   {tab.label}
@@ -190,7 +190,7 @@ export function EmployerFeatures() {
 
             {/* Right Column: Dashboard Mockup Card matching Image 3 */}
             <div className="min-w-0 lg:col-span-7">
-              <div className="overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-xl shadow-slate-100/70 dark:shadow-none">
+              <div className="overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-card dark:bg-slate-950 shadow-xl shadow-slate-100/70 dark:shadow-none">
                 <div className="flex min-w-0">
                   {/* Left Mini Sidebar matching Image 3 */}
                   <div className="w-11 shrink-0 border-r border-slate-100 bg-slate-50/70 p-2 flex flex-col items-center gap-4 dark:border-slate-800 dark:bg-slate-900/60 sm:w-14 sm:gap-5 sm:p-3">
@@ -435,7 +435,7 @@ export function EmployerFeatures() {
                           <div className="relative pt-6 pb-1">
                             {/* Tooltip Badge matching Image 3: "32 Applications" */}
                             <div className="absolute top-0 left-[68%] -translate-x-1/2 flex flex-col items-center">
-                              <span className="rounded-md bg-slate-900 dark:bg-white px-2 py-0.5 text-[10px] font-bold text-white dark:text-slate-900 shadow-sm whitespace-nowrap">
+                              <span className="rounded-md bg-slate-900 dark:bg-card px-2 py-0.5 text-[10px] font-bold text-white dark:text-slate-900 shadow-sm whitespace-nowrap">
                                 32 Applications
                               </span>
                               <span className="h-1.5 w-1.5 rounded-full bg-blue-600 mt-1 ring-2 ring-white dark:ring-slate-900" />
@@ -498,7 +498,7 @@ export function EmployerFeatures() {
               <Briefcase className="h-[19px] w-[19px] shrink-0" />
               <span>Post Jobs</span>
             </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#15803D] sm:h-9 sm:w-9">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-card text-[#15803D] sm:h-9 sm:w-9">
               <ArrowRight className="h-4 w-4" />
             </span>
           </a>
@@ -507,7 +507,7 @@ export function EmployerFeatures() {
             href="/employers/pricing"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 w-full items-center justify-center gap-3 rounded-full border border-slate-900 bg-white px-6 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 dark:border-slate-300 dark:bg-transparent dark:text-white dark:hover:bg-slate-800/60 sm:h-14 sm:w-auto sm:min-w-[190px] sm:px-9 sm:text-base"
+            className="inline-flex h-12 w-full items-center justify-center gap-3 rounded-full border border-slate-900 bg-card px-6 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 dark:border-slate-300 dark:bg-transparent dark:text-white dark:hover:bg-slate-800/60 sm:h-14 sm:w-auto sm:min-w-[190px] sm:px-9 sm:text-base"
           >
             <span>View Plans</span>
             <ArrowRight className="h-4 w-4" />

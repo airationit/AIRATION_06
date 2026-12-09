@@ -109,7 +109,7 @@ export function EmployerCustomPlanModal() {
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.35)] sm:p-7"
+            className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 bg-card p-6 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.35)] sm:p-7"
             role="dialog"
             aria-modal="true"
             aria-labelledby="enterprise-request-title"
@@ -169,7 +169,7 @@ export function EmployerCustomPlanModal() {
                   >
                     Name <span className="text-rose-500">*</span>
                   </label>
-                  <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition focus-within:border-[#15803D] focus-within:ring-2 focus-within:ring-[#15803D]/10">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-card px-3.5 py-3 transition focus-within:border-[#15803D] focus-within:ring-2 focus-within:ring-[#15803D]/10">
                     <User className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                     <input
                       id="enterprise-name"
@@ -189,7 +189,7 @@ export function EmployerCustomPlanModal() {
                   >
                     Work Email <span className="text-rose-500">*</span>
                   </label>
-                  <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition focus-within:border-[#15803D] focus-within:ring-2 focus-within:ring-[#15803D]/10">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-card px-3.5 py-3 transition focus-within:border-[#15803D] focus-within:ring-2 focus-within:ring-[#15803D]/10">
                     <Mail className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                     <input
                       id="enterprise-email"
@@ -209,7 +209,7 @@ export function EmployerCustomPlanModal() {
                   >
                     Phone (WhatsApp) <span className="text-rose-500">*</span>
                   </label>
-                  <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition focus-within:border-[#15803D] focus-within:ring-2 focus-within:ring-[#15803D]/10">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-card px-3.5 py-3 transition focus-within:border-[#15803D] focus-within:ring-2 focus-within:ring-[#15803D]/10">
                     <Phone className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                     <input
                       id="enterprise-phone"
@@ -229,7 +229,7 @@ export function EmployerCustomPlanModal() {
                   >
                     Company Name <span className="text-rose-500">*</span>
                   </label>
-                  <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition focus-within:border-[#15803D] focus-within:ring-2 focus-within:ring-[#15803D]/10">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-card px-3.5 py-3 transition focus-within:border-[#15803D] focus-within:ring-2 focus-within:ring-[#15803D]/10">
                     <Building2 className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                     <input
                       id="enterprise-company-name"
@@ -261,7 +261,7 @@ export function EmployerCustomPlanModal() {
                           "flex min-h-11 items-center gap-2 rounded-xl border px-3 py-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D]/20",
                           active
                             ? "border-[#15803D] bg-emerald-50 text-[#166534] font-semibold"
-                            : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
+                            : "border-slate-200 bg-card text-slate-600 hover:border-slate-300 hover:bg-slate-50"
                         )}
                       >
                         <span
@@ -297,7 +297,7 @@ export function EmployerCustomPlanModal() {
                   step="1"
                   required
                   defaultValue="25"
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#15803D] focus:ring-2 focus:ring-[#15803D]/10"
+                  className="w-full rounded-xl border border-slate-200 bg-card px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#15803D] focus:ring-2 focus:ring-[#15803D]/10"
                 />
               </div>
 
@@ -313,7 +313,7 @@ export function EmployerCustomPlanModal() {
                   name="message"
                   rows={3}
                   placeholder="Tell us more about your hiring needs..."
-                  className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#15803D] focus:ring-2 focus:ring-[#15803D]/10"
+                  className="w-full resize-none rounded-xl border border-slate-200 bg-card px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#15803D] focus:ring-2 focus:ring-[#15803D]/10"
                 />
               </div>
 

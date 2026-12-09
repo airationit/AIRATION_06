@@ -185,7 +185,7 @@ export function MobilePrivacyPolicyContent() {
             </div>
 
             {/* ACTION BAR: SEARCH & PRINT */}
-            <div className="max-w-xl mx-auto flex flex-col sm:flex-row items-center gap-3 bg-white/10 backdrop-blur-md p-2 rounded-2xl border border-white/15">
+            <div className="max-w-xl mx-auto flex flex-col sm:flex-row items-center gap-3 bg-card/10 backdrop-blur-md p-2 rounded-2xl border border-white/15">
               <div className="relative flex-1 w-full">
                 <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
@@ -208,7 +208,7 @@ export function MobilePrivacyPolicyContent() {
         </section>
 
         {/* STATUTORY HIGHLIGHT BAR */}
-        <section className="bg-white border-b border-slate-200 py-6">
+        <section className="bg-card border-b border-slate-200 py-6">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
@@ -258,7 +258,7 @@ export function MobilePrivacyPolicyContent() {
 
             {/* STICKY TABLE OF CONTENTS SIDEBAR */}
             <aside className="w-full lg:w-72 shrink-0">
-              <div className="sticky top-24 sm:top-28 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+              <div className="sticky top-24 sm:top-28 bg-card p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
                 <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                   <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
                     <ScrollText className="w-4 h-4 text-[#2563EB]" /> Table of Contents
@@ -292,7 +292,7 @@ export function MobilePrivacyPolicyContent() {
             <div className="flex-1 space-y-10 min-w-0">
 
               {/* INTRODUCTORY PREAMBLE */}
-              <div id="intro" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
+              <div id="intro" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
 
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
@@ -348,7 +348,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 1: DEFINITIONS AND INTERPRETATION */}
-              <div id="section-1" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
+              <div id="section-1" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center shrink-0">
                     <FileText className="w-5 h-5 text-indigo-600" />
@@ -371,7 +371,7 @@ export function MobilePrivacyPolicyContent() {
                         <th className="p-3.5">Definition</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200 bg-white">
+                    <tbody className="divide-y divide-slate-200 bg-card">
                       {definitionsTable.map((item, idx) => (
                         <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
                           <td className="p-3.5 font-bold text-[#2563EB] border-r border-slate-200 align-top">
@@ -388,7 +388,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 2: OBJECTIVE AND SCOPE */}
-              <div id="section-2" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
+              <div id="section-2" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <Eye className="w-5 h-5 text-[#2563EB]" />
@@ -416,7 +416,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 3: CATEGORIES OF PERSONAL DATA WE COLLECT */}
-              <div id="section-3" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6 scroll-mt-24">
+              <div id="section-3" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <Database className="w-5 h-5 text-[#2563EB]" />
@@ -441,7 +441,7 @@ export function MobilePrivacyPolicyContent() {
                           <th className="p-3">Details</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-200 bg-white text-slate-700">
+                      <tbody className="divide-y divide-slate-200 bg-card text-slate-700">
                         {catA.map((row, idx) => (
                           <tr key={idx}>
                             <td className="p-3 font-semibold border-r border-slate-200 bg-slate-50/50">{row.cat}</td>
@@ -464,7 +464,7 @@ export function MobilePrivacyPolicyContent() {
                           <th className="p-3">Details</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-200 bg-white text-slate-700">
+                      <tbody className="divide-y divide-slate-200 bg-card text-slate-700">
                         {catB.map((row, idx) => (
                           <tr key={idx}>
                             <td className="p-3 font-semibold border-r border-slate-200 bg-slate-50/50">{row.cat}</td>
@@ -487,7 +487,7 @@ export function MobilePrivacyPolicyContent() {
                           <th className="p-3">Details</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-200 bg-white text-slate-700">
+                      <tbody className="divide-y divide-slate-200 bg-card text-slate-700">
                         {catC.map((row, idx) => (
                           <tr key={idx}>
                             <td className="p-3 font-semibold border-r border-slate-200 bg-slate-50/50">{row.cat}</td>
@@ -520,7 +520,7 @@ export function MobilePrivacyPolicyContent() {
                           <th className="p-3">Details</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-200 bg-white text-slate-700">
+                      <tbody className="divide-y divide-slate-200 bg-card text-slate-700">
                         {catD.map((row, idx) => (
                           <tr key={idx}>
                             <td className="p-3 font-semibold border-r border-slate-200 bg-slate-50/50">{row.cat}</td>
@@ -543,7 +543,7 @@ export function MobilePrivacyPolicyContent() {
                           <th className="p-3">Details</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-200 bg-white text-slate-700">
+                      <tbody className="divide-y divide-slate-200 bg-card text-slate-700">
                         {catE.map((row, idx) => (
                           <tr key={idx}>
                             <td className="p-3 font-semibold border-r border-slate-200 bg-slate-50/50">{row.cat}</td>
@@ -566,7 +566,7 @@ export function MobilePrivacyPolicyContent() {
                           <th className="p-3">Details</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-200 bg-white text-slate-700">
+                      <tbody className="divide-y divide-slate-200 bg-card text-slate-700">
                         {catF.map((row, idx) => (
                           <tr key={idx}>
                             <td className="p-3 font-semibold border-r border-slate-200 bg-slate-50/50">{row.cat}</td>
@@ -581,7 +581,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 4: LEGAL BASES */}
-              <div id="section-4" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
+              <div id="section-4" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <Scale className="w-5 h-5 text-[#2563EB]" />
@@ -615,7 +615,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 5: HOW WE USE YOUR PERSONAL DATA */}
-              <div id="section-5" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
+              <div id="section-5" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <Cpu className="w-5 h-5 text-[#2563EB]" />
@@ -655,7 +655,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 6: AUTOMATED DECISION-MAKING AND PROFILING */}
-              <div id="section-6" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
+              <div id="section-6" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <RefreshCw className="w-5 h-5 text-[#2563EB]" />
@@ -682,7 +682,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 7: PROFILE VISIBILITY AND DATA CONTROL */}
-              <div id="section-7" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6 scroll-mt-24">
+              <div id="section-7" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <UserCheck className="w-5 h-5 text-[#2563EB]" />
@@ -727,7 +727,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 8: PAYMENTS, FINANCIAL DATA, AND REFUNDS */}
-              <div id="section-8" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
+              <div id="section-8" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <CreditCard className="w-5 h-5 text-[#2563EB]" />
@@ -770,7 +770,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 9: IDENTITY VERIFICATION AND DOCUMENT SECURITY */}
-              <div id="section-9" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6 scroll-mt-24">
+              <div id="section-9" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <LockKeyhole className="w-5 h-5 text-[#2563EB]" />
@@ -811,7 +811,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 10: SHARING, DISCLOSURE, AND TRANSFER OF PERSONAL DATA */}
-              <div id="section-10" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6 scroll-mt-24">
+              <div id="section-10" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <Globe className="w-5 h-5 text-[#2563EB]" />
@@ -883,7 +883,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 11: COOKIES AND TRACKING TECHNOLOGIES */}
-              <div id="section-11" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
+              <div id="section-11" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <FileSpreadsheet className="w-5 h-5 text-[#2563EB]" />
@@ -934,7 +934,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 12: SAFETY, FRAUD PREVENTION, AND PLATFORM INTEGRITY */}
-              <div id="section-12" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
+              <div id="section-12" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <ShieldAlert className="w-5 h-5 text-[#2563EB]" />
@@ -958,7 +958,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 13: DATA RETENTION AND ERASURE */}
-              <div id="section-13" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6 scroll-mt-24">
+              <div id="section-13" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <Server className="w-5 h-5 text-[#2563EB]" />
@@ -1015,7 +1015,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 14: YOUR RIGHTS AS A DATA PRINCIPAL UNDER THE DPDP ACT, 2023 */}
-              <div id="section-14" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
+              <div id="section-14" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-5 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <UserCheck className="w-5 h-5 text-[#2563EB]" />
@@ -1065,7 +1065,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 15: TECHNICAL AND ORGANISATIONAL SECURITY MEASURES */}
-              <div id="section-15" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6 scroll-mt-24">
+              <div id="section-15" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <Lock className="w-5 h-5 text-[#2563EB]" />
@@ -1126,7 +1126,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 16: CHILDREN'S DATA */}
-              <div id="section-16" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-4 scroll-mt-24">
+              <div id="section-16" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-4 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <UserX className="w-5 h-5 text-[#2563EB]" />
@@ -1146,7 +1146,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 17: UPDATES TO THIS PRIVACY POLICY */}
-              <div id="section-17" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-4 scroll-mt-24">
+              <div id="section-17" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-4 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <RefreshCw className="w-5 h-5 text-[#2563EB]" />
@@ -1170,7 +1170,7 @@ export function MobilePrivacyPolicyContent() {
               </div>
 
               {/* SECTION 18: GRIEVANCE OFFICER AND CONTACT INFORMATION */}
-              <div id="section-18" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6 scroll-mt-24">
+              <div id="section-18" className="bg-card p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6 scroll-mt-24">
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5 text-[#2563EB]" />
@@ -1194,7 +1194,7 @@ export function MobilePrivacyPolicyContent() {
 
                     <button
                       onClick={copyEmailToClipboard}
-                      className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-blue-200 text-xs font-bold text-blue-600 hover:bg-blue-600 hover:text-white transition-all shadow-xs"
+                      className="flex items-center gap-2 px-4 py-2 rounded-xl bg-card border border-blue-200 text-xs font-bold text-blue-600 hover:bg-blue-600 hover:text-white transition-all shadow-xs"
                     >
                       {copiedEmail ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
                       {copiedEmail ? "Email Copied!" : "Copy Email"}
@@ -1217,7 +1217,7 @@ export function MobilePrivacyPolicyContent() {
                   </div>
 
                   {/* RESPONSE BOX */}
-                  <div className="p-4 rounded-2xl bg-white border border-blue-200 flex flex-col sm:flex-row gap-3 items-start">
+                  <div className="p-4 rounded-2xl bg-card border border-blue-200 flex flex-col sm:flex-row gap-3 items-start">
                     <span className="px-3 py-1 bg-emerald-600 text-white text-xs font-bold rounded-lg shrink-0 mt-0.5">
                       Response
                     </span>
@@ -1227,7 +1227,7 @@ export function MobilePrivacyPolicyContent() {
                   </div>
 
                   {/* COMMITMENT BOX */}
-                  <div className="p-4 rounded-2xl bg-white border border-blue-200 flex flex-col sm:flex-row gap-3 items-start">
+                  <div className="p-4 rounded-2xl bg-card border border-blue-200 flex flex-col sm:flex-row gap-3 items-start">
                     <span className="px-3 py-1 bg-indigo-600 text-white text-xs font-bold rounded-lg shrink-0 mt-0.5">
                       Commitment
                     </span>

@@ -96,7 +96,7 @@ export function Hero2() {
         <div className="flex items-center gap-3">
           <button
             onClick={toggleMute}
-            className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900/60 text-white backdrop-blur-md transition-all hover:bg-white/20 hover:scale-105 active:scale-95 shadow-lg"
+            className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900/60 text-white backdrop-blur-md transition-all hover:bg-card/20 hover:scale-105 active:scale-95 shadow-lg"
             aria-label={isMuted ? "Unmute video audio" : "Mute video audio"}
             title={isMuted ? "Unmute Audio" : "Mute Audio"}
           >
@@ -109,7 +109,7 @@ export function Hero2() {
 
           <button
             onClick={togglePlay}
-            className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900/60 text-white backdrop-blur-md transition-all hover:bg-white/20 hover:scale-105 active:scale-95 shadow-lg"
+            className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900/60 text-white backdrop-blur-md transition-all hover:bg-card/20 hover:scale-105 active:scale-95 shadow-lg"
             aria-label={isPlaying ? "Pause video" : "Play video"}
             title={isPlaying ? "Pause Video" : "Play Video"}
           >
@@ -158,7 +158,7 @@ export function Hero2() {
         </div>
 
         {/* Minimal Timeline Progress Bar */}
-        <div className="w-full h-1 rounded-full bg-white/20 overflow-hidden backdrop-blur-md">
+        <div className="w-full h-1 rounded-full bg-card/20 overflow-hidden backdrop-blur-md">
           <div
             className="h-full bg-gradient-to-r from-brand-400 to-sky-400 transition-all duration-200 ease-out rounded-full"
             style={{ width: `${progress}%` }}

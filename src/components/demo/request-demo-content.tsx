@@ -331,12 +331,12 @@ export function RequestDemoContent() {
   });
 
   return (
-    <div className="relative min-h-dvh overflow-x-clip bg-white text-slate-900">
+    <div className="relative min-h-dvh overflow-x-clip bg-background text-slate-900">
       <div className="pointer-events-none fixed inset-0 z-0 opacity-30">
         <InteractiveDots />
       </div>
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 pt-16 pb-20 sm:px-6 lg:pt-16">
+      <main className="relative z-10 mx-auto bg-background max-w-6xl px-4 pt-16 pb-20 sm:px-6 lg:pt-16">
         {/* Header */}
         {step !== "confirmed" && (
           <div className="mx-auto max-w-2xl text-center mb-10">
@@ -352,12 +352,12 @@ export function RequestDemoContent() {
         {/* Scheduler Card */}
         <div
           className={cn(
-            "mx-auto rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden",
+            "mx-auto rounded-2xl border border-slate-200 bg-card shadow-sm overflow-hidden",
             step === "confirmed" && "max-w-4xl"
           )}
         >
           {step === "confirmed" ? (
-            <div className="flex flex-col items-center justify-center bg-white px-5 py-8 text-center sm:px-7 sm:py-10">
+            <div className="flex flex-col items-center justify-center bg-card px-5 py-8 text-center sm:px-7 sm:py-10">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#15803D] text-white shadow-sm">
                 <CalendarCheck className="h-7 w-7" />
               </div>
@@ -378,7 +378,7 @@ export function RequestDemoContent() {
               </p>
 
               {/* Summary Strip */}
-              <div className="mt-7 grid w-full max-w-3xl grid-cols-1 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white text-left sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <div className="mt-7 grid w-full max-w-3xl grid-cols-1 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-card text-left sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 <div className="flex items-center gap-3 px-5 py-4">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
                     <CalendarIcon className="h-4 w-4" />
@@ -475,7 +475,7 @@ export function RequestDemoContent() {
                   </a>
                   <Link
                     href="/employers"
-                    className="inline-flex h-[55px] w-[212px] items-center justify-center gap-2 rounded-[14px] border border-slate-200 bg-white text-base font-semibold text-slate-900 transition hover:bg-slate-50"
+                    className="inline-flex h-[55px] w-[212px] items-center justify-center gap-2 rounded-[14px] border border-slate-200 bg-card text-base font-semibold text-slate-900 transition hover:bg-slate-50"
                   >
                     <span>Explore Hirance</span>
                     <ExternalLink className="h-5 w-5 text-slate-700" />
@@ -639,7 +639,7 @@ export function RequestDemoContent() {
                               <span
                                 className={cn(
                                   "mt-0.5 h-1 w-1 rounded-full",
-                                  selected ? "bg-white" : "bg-blue-600"
+                                  selected ? "bg-card" : "bg-blue-600"
                                 )}
                               />
                             )}
@@ -667,7 +667,7 @@ export function RequestDemoContent() {
                           className={cn(
                             "rounded-md px-2 py-1 transition",
                             timeFormat === "12h"
-                              ? "bg-white text-slate-900 shadow-2xs"
+                              ? "bg-card text-slate-900 shadow-2xs"
                               : "text-slate-500 hover:text-slate-800"
                           )}
                         >
@@ -679,7 +679,7 @@ export function RequestDemoContent() {
                           className={cn(
                             "rounded-md px-2 py-1 transition",
                             timeFormat === "24h"
-                              ? "bg-white text-slate-900 shadow-2xs"
+                              ? "bg-card text-slate-900 shadow-2xs"
                               : "text-slate-500 hover:text-slate-800"
                           )}
                         >
@@ -718,7 +718,7 @@ export function RequestDemoContent() {
                                 "w-full rounded-lg border py-2.5 text-center text-xs font-semibold transition",
                                 isPastSlot
                                   ? "cursor-not-allowed border-slate-100 bg-slate-50 text-slate-400"
-                                  : "border-slate-200 bg-white text-slate-800 hover:border-blue-500 hover:bg-blue-50/40 hover:text-blue-700"
+                                  : "border-slate-200 bg-card text-slate-800 hover:border-blue-500 hover:bg-blue-50/40 hover:text-blue-700"
                               )}
                             >
                               {formatIsoTime(slot.start, timeFormat)} -{" "}
@@ -759,7 +759,7 @@ export function RequestDemoContent() {
                         }
                       }}
                       className={cn(
-                        "w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:ring-2",
+                        "w-full rounded-lg border bg-card px-3.5 py-2 text-sm text-slate-900 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:ring-2",
                         nameError
                           ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
                           : "border-slate-200 focus:border-blue-500 focus:ring-blue-500/15"
@@ -795,7 +795,7 @@ export function RequestDemoContent() {
                         }
                       }}
                       className={cn(
-                        "w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:ring-2",
+                        "w-full rounded-lg border bg-card px-3.5 py-2 text-sm text-slate-900 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:ring-2",
                         companyError
                           ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
                           : "border-slate-200 focus:border-blue-500 focus:ring-blue-500/15"
@@ -834,7 +834,7 @@ export function RequestDemoContent() {
                         }
                       }}
                       className={cn(
-                        "w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:ring-2",
+                        "w-full rounded-lg border bg-card px-3.5 py-2 text-sm text-slate-900 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:ring-2",
                         emailError
                           ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
                           : "border-slate-200 focus:border-blue-500 focus:ring-blue-500/15"
@@ -871,7 +871,7 @@ export function RequestDemoContent() {
                               "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[0.8125rem] font-medium transition",
                               isSelected
                                 ? "border-[#2563EB] bg-blue-50/70 text-slate-900"
-                                : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                                : "border-slate-200 bg-card text-slate-700 hover:border-slate-300 hover:bg-slate-50"
                             )}
                           >
                             {option.icon === "globe" ? (
@@ -896,7 +896,7 @@ export function RequestDemoContent() {
                         placeholder="Please specify (e.g., Event, Referral, Email, etc.)"
                         value={form.source}
                         onChange={(e) => handleChange("source", e.target.value)}
-                        className="mt-3 mb-0.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[0.8125rem] text-slate-900 placeholder:text-slate-400 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+                        className="mt-3 mb-0.5 w-full rounded-lg border border-slate-200 bg-card px-3.5 py-2 text-[0.8125rem] text-slate-900 placeholder:text-slate-400 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
                       />
                     )}
                   </div>
@@ -914,7 +914,7 @@ export function RequestDemoContent() {
                       placeholder="Please share anything that will help prepare for our meeting."
                       value={form.notes}
                       onChange={(e) => handleChange("notes", e.target.value)}
-                      className="w-full resize-none rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[0.8125rem] text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+                      className="w-full resize-none rounded-lg border border-slate-200 bg-card px-3.5 py-2 text-[0.8125rem] text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
                     />
                   </div>
 
@@ -932,7 +932,7 @@ export function RequestDemoContent() {
                     {showGuests && (
                       <div
                         className={cn(
-                          "mt-2.5 flex min-h-[44px] flex-wrap items-center gap-2 rounded-lg border bg-white px-3 py-2 focus-within:ring-2",
+                          "mt-2.5 flex min-h-[44px] flex-wrap items-center gap-2 rounded-lg border bg-card px-3 py-2 focus-within:ring-2",
                           guestError
                             ? "border-red-500 focus-within:border-red-500 focus-within:ring-red-500/15"
                             : "border-slate-200 focus-within:border-blue-500 focus-within:ring-blue-500/15"
@@ -941,7 +941,7 @@ export function RequestDemoContent() {
                         {guestEmails.map((email) => (
                           <span
                             key={email}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1 text-sm text-slate-900"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-card px-3 py-1 text-sm text-slate-900"
                           >
                             <button
                               type="button"
@@ -1025,7 +1025,7 @@ export function RequestDemoContent() {
                     <button
                       type="button"
                       onClick={() => setStep("calendar")}
-                      className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                      className="rounded-lg border border-slate-300 bg-card px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
                     >
                       Back
                     </button>

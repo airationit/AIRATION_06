@@ -175,7 +175,7 @@ const DataTable = ({
   headers: string[]
   rows: string[][]
 }) => (
-  <div className="overflow-x-auto mt-6 mb-8 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 shadow-sm">
+  <div className="overflow-x-auto mt-6 mb-8 rounded-lg border border-slate-200 dark:border-slate-800 bg-card dark:bg-slate-900/60 shadow-sm">
     <table className="w-full text-[14px]">
       <thead>
         <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
@@ -195,7 +195,7 @@ const DataTable = ({
           <tr
             key={i}
             className={`border-b border-slate-100 dark:border-slate-800/80 last:border-b-0
-                        ${i % 2 === 0 ? "bg-white dark:bg-transparent" : "bg-slate-50/50 dark:bg-slate-800/20"}
+                        ${i % 2 === 0 ? "bg-card dark:bg-transparent" : "bg-slate-50/50 dark:bg-slate-800/20"}
                         hover:bg-slate-100/60 dark:hover:bg-slate-800/50 transition-colors duration-150`}
           >
             {row.map((cell, j) => (
@@ -282,7 +282,7 @@ const TableOfContents = () => {
       <button
         onClick={() => setMobileOpen(true)}
         className="xl:hidden fixed bottom-8 left-6 z-50 flex items-center gap-2
-                   bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg rounded-full px-4 py-2.5
+                   bg-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg rounded-full px-4 py-2.5
                    text-[13px] font-semibold text-slate-800 dark:text-slate-100
                    hover:shadow-xl active:scale-95 transition-all duration-200 cursor-pointer"
       >
@@ -296,7 +296,7 @@ const TableOfContents = () => {
             className="absolute inset-0 bg-black/40 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="absolute bottom-0 left-0 right-0 bg-white dark:bg-slate-900 rounded-t-2xl max-h-[70vh] overflow-y-auto p-5 pt-4 shadow-2xl animate-slide-up border-t border-slate-200 dark:border-slate-800">
+          <div className="absolute bottom-0 left-0 right-0 bg-card dark:bg-slate-900 rounded-t-2xl max-h-[70vh] overflow-y-auto p-5 pt-4 shadow-2xl animate-slide-up border-t border-slate-200 dark:border-slate-800">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-bold text-[15px] text-slate-900 dark:text-white">
                 Table of Contents
@@ -329,12 +329,12 @@ const TableOfContents = () => {
 /* ───────────────────────── MAIN CONTENT COMPONENT ───────────────────────── */
 export function TermsContent() {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 pt-20 md:pt-24">
+    <div className="min-h-screen bg-card dark:bg-slate-950 text-slate-900 dark:text-slate-100 pt-20 md:pt-24">
       <ReadingProgress />
       <ScrollToTop />
 
       {/* ─── Page Hero ─── */}
-      <div className="bg-white dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
+      <div className="bg-card dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12 py-10 sm:py-12">
           <div className="max-w-[820px]">
             {/* Breadcrumb */}
@@ -710,7 +710,7 @@ export function TermsContent() {
               reproduced on the Platform without authorisation, they may submit a
               formal Takedown Request to:
             </Para>
-            <div className="mt-6 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+            <div className="mt-6 bg-card dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
               <p className="font-semibold text-slate-900 dark:text-white text-[14.5px] mb-2">
                 Takedown Contact
               </p>
@@ -946,7 +946,7 @@ export function TermsContent() {
               Requests, licensing enquiries, or questions regarding these Terms, please
               contact:
             </Para>
-            <div className="mt-6 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-xl p-5 border-l-[3px] border-l-slate-900 dark:border-l-slate-100 shadow-sm">
+            <div className="mt-6 bg-card dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-xl p-5 border-l-[3px] border-l-slate-900 dark:border-l-slate-100 shadow-sm">
               <p className="font-bold text-slate-900 dark:text-white text-[16px] mb-2">
                 Contact
               </p>

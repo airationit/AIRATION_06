@@ -121,7 +121,7 @@ const Field = ({
       initial={reducedMotion ? false : { opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-xs sm:px-4 sm:py-3"
+      className="flex items-center gap-3 rounded-xl border border-slate-200 bg-card px-3.5 py-2.5 shadow-xs sm:px-4 sm:py-3"
     >
       {Icon && <Icon size={17} className="shrink-0 text-slate-400" />}
       <span className="truncate text-sm font-semibold text-slate-900 sm:text-base">
@@ -147,7 +147,7 @@ const Chip = ({ children, on }: ChipProps) => (
     className={`rounded-xl border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
       on
         ? "border-brand-500 bg-brand-50 text-brand-700 shadow-xs"
-        : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+        : "border-slate-200 bg-card text-slate-600 hover:border-slate-300"
     }`}
   >
     {children}
@@ -165,7 +165,7 @@ const SignInScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
       t: "Create Your Company Profile",
       d: "Tell us about your company and hiring needs - takes less than 2 mins",
       card: (
-        <div className="flex min-w-[170px] 2xl:min-w-[190px] items-center gap-2.5 rounded-2xl border border-slate-200/90 bg-white p-3 shadow-sm sm:min-w-[190px]">
+        <div className="flex min-w-[170px] 2xl:min-w-[190px] items-center gap-2.5 rounded-2xl border border-slate-200/90 bg-card p-3 shadow-sm sm:min-w-[190px]">
           <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
             <Building2 size={18} />
             <div className="absolute -right-0.5 -bottom-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-brand-600 text-white shadow-xs">
@@ -188,7 +188,7 @@ const SignInScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
       t: "Post A Job",
       d: "Post any job under 1 min. Candidates start swiping in seconds",
       card: (
-        <div className="flex min-w-[170px] 2xl:min-w-[190px] flex-col gap-2 rounded-2xl border border-slate-200/90 bg-white p-3 shadow-sm sm:min-w-[190px]">
+        <div className="flex min-w-[170px] 2xl:min-w-[190px] flex-col gap-2 rounded-2xl border border-slate-200/90 bg-card p-3 shadow-sm sm:min-w-[190px]">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-slate-50 text-slate-500">
               <Briefcase size={14} />
@@ -213,7 +213,7 @@ const SignInScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
       t: "Review AI-Matched Candidates",
       d: "Review candidates ranked by match % so no manual filtering, no resume pile",
       card: (
-        <div className="flex min-w-[180px] 2xl:min-w-[200px] flex-col gap-1.5 rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-sm sm:min-w-[200px] sm:p-3">
+        <div className="flex min-w-[180px] 2xl:min-w-[200px] flex-col gap-1.5 rounded-2xl border border-slate-200/90 bg-card p-2.5 shadow-sm sm:min-w-[200px] sm:p-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-[10px] font-bold text-sky-700">
@@ -259,7 +259,7 @@ const SignInScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
       t: "Hire The Right Talent",
       d: "Connect, interview and hire the right talent - all from 1 dashboard",
       card: (
-        <div className="flex min-w-[170px] 2xl:min-w-[190px] items-center gap-2.5 rounded-2xl border border-slate-200/90 bg-white p-3 shadow-sm sm:min-w-[190px]">
+        <div className="flex min-w-[170px] 2xl:min-w-[190px] items-center gap-2.5 rounded-2xl border border-slate-200/90 bg-card p-3 shadow-sm sm:min-w-[190px]">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white shadow-xs">
             <Check size={15} strokeWidth={3} />
           </div>
@@ -277,7 +277,7 @@ const SignInScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
   const digits = "9026728748".split("")
 
   return (
-    <div className="flex h-full w-full items-center justify-center overflow-y-auto bg-white p-3 sm:p-5 lg:p-6 2xl:p-8">
+    <div className="flex h-full w-full items-center justify-center overflow-y-auto bg-card p-3 sm:p-5 lg:p-6 2xl:p-8">
       <div className="mx-auto grid w-full max-w-5xl 2xl:max-w-6xl grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8 2xl:gap-10">
         <div className="flex flex-col gap-3.5 sm:gap-4 2xl:gap-4.5 lg:col-span-7">
           {journey.map((s, idx) => (
@@ -337,7 +337,7 @@ const SignInScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
           <p className="mt-5 2xl:mt-6 mb-2 text-xs font-bold text-slate-900 sm:text-sm 2xl:text-base">
             Mobile number
           </p>
-          <div className="flex items-center gap-3 rounded-2xl border border-slate-300/90 bg-white px-4 py-3 2xl:py-3.5">
+          <div className="flex items-center gap-3 rounded-2xl border border-slate-300/90 bg-card px-4 py-3 2xl:py-3.5">
             <span className="flex shrink-0 items-center gap-1.5 text-sm 2xl:text-base font-bold text-slate-900">
               <span className="text-base 2xl:text-lg" aria-hidden>
                 🇮🇳
@@ -393,7 +393,7 @@ const SignInScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
 
 const DetailsScreen = ({ reducedMotion }: { reducedMotion: boolean }) => (
   <div className="flex h-full w-full flex-1 items-center justify-center overflow-y-auto bg-slate-50 p-3 sm:p-5 md:p-6 2xl:p-8 text-slate-900">
-    <div className="w-full max-w-4xl lg:max-w-5xl 2xl:max-w-6xl rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-7 2xl:p-8 shadow-sm">
+    <div className="w-full max-w-4xl lg:max-w-5xl 2xl:max-w-6xl rounded-2xl border border-slate-200 bg-card p-4 sm:p-6 md:p-7 2xl:p-8 shadow-sm">
       <div className="mb-4 sm:mb-5 2xl:mb-6 flex items-center justify-between gap-3.5">
         <div className="flex items-center gap-3 sm:gap-3.5">
           <div className="grid h-10 w-10 2xl:h-12 2xl:w-12 shrink-0 place-items-center rounded-xl bg-brand-600 text-white shadow-xs sm:h-11 sm:w-11">
@@ -527,7 +527,7 @@ const RequirementsScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
 
   return (
     <div className="flex h-full w-full flex-1 items-center justify-center overflow-y-auto bg-slate-50 p-3 sm:p-5 md:p-6 2xl:p-8 text-slate-900">
-      <div className="mx-auto flex w-full max-w-4xl lg:max-w-5xl 2xl:max-w-6xl flex-1 flex-col rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-7 2xl:p-8 shadow-sm">
+      <div className="mx-auto flex w-full max-w-4xl lg:max-w-5xl 2xl:max-w-6xl flex-1 flex-col rounded-2xl border border-slate-200 bg-card p-4 sm:p-6 md:p-7 2xl:p-8 shadow-sm">
         <div className="mb-4 sm:mb-5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="grid h-10 w-10 2xl:h-12 2xl:w-12 shrink-0 place-items-center rounded-xl bg-brand-600 text-white shadow-xs sm:h-11 sm:w-11">
@@ -627,7 +627,7 @@ const MatchScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
 
   return (
     <div className="flex h-full w-full flex-1 items-center justify-center overflow-y-auto bg-slate-50 p-3 sm:p-5 md:p-6 2xl:p-8 text-slate-900">
-      <div className="w-full max-w-4xl lg:max-w-5xl 2xl:max-w-6xl rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-7 2xl:p-8 shadow-sm">
+      <div className="w-full max-w-4xl lg:max-w-5xl 2xl:max-w-6xl rounded-2xl border border-slate-200 bg-card p-4 sm:p-6 md:p-7 2xl:p-8 shadow-sm">
         {/* Header */}
         <div className="mb-4 sm:mb-5 2xl:mb-6 flex items-center justify-between gap-3.5">
           <div className="flex items-center gap-3 sm:gap-3.5">
@@ -674,8 +674,8 @@ const MatchScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
                 }}
                 className={`relative flex flex-col justify-between rounded-2xl p-4 sm:p-5 2xl:p-6 transition-all ${
                   on
-                    ? "border-2 border-brand-500 bg-white shadow-xs"
-                    : "border border-slate-200 bg-white hover:border-slate-300"
+                    ? "border-2 border-brand-500 bg-card shadow-xs"
+                    : "border border-slate-200 bg-card hover:border-slate-300"
                 }`}
                 role="radio"
                 aria-checked={on}
@@ -698,7 +698,7 @@ const MatchScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
                     }`}
                   >
                     {on && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-card" />
                     )}
                   </span>
                 </div>
@@ -745,7 +745,7 @@ const PublishScreen = ({ reducedMotion }: { reducedMotion: boolean }) => (
           {/* Top 2 Cards: Job Details & Candidate Requirements */}
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {/* Job Details Card */}
-            <div className="rounded-2xl border border-slate-200 border-t-2 border-t-blue-500 bg-white p-3.5 shadow-xs">
+            <div className="rounded-2xl border border-slate-200 border-t-2 border-t-blue-500 bg-card p-3.5 shadow-xs">
               <div className="mb-2 flex items-center justify-between border-b border-slate-100 pb-1.5">
                 <div className="flex items-center gap-1.5">
                   <Briefcase size={13} className="text-blue-500" />
@@ -802,7 +802,7 @@ const PublishScreen = ({ reducedMotion }: { reducedMotion: boolean }) => (
             </div>
 
             {/* Candidate Requirements Card */}
-            <div className="rounded-2xl border border-slate-200 border-t-2 border-t-purple-500 bg-white p-3.5 shadow-xs">
+            <div className="rounded-2xl border border-slate-200 border-t-2 border-t-purple-500 bg-card p-3.5 shadow-xs">
               <div className="mb-2 flex items-center justify-between border-b border-slate-100 pb-1.5">
                 <div className="flex items-center gap-1.5">
                   <Users size={13} className="text-purple-500" />
@@ -857,7 +857,7 @@ const PublishScreen = ({ reducedMotion }: { reducedMotion: boolean }) => (
           </div>
 
           {/* Bottom Card: Applicant Quality Filter & Confirmation */}
-          <div className="rounded-2xl border border-slate-200 border-t-2 border-t-emerald-500 bg-white p-3.5 shadow-xs space-y-2">
+          <div className="rounded-2xl border border-slate-200 border-t-2 border-t-emerald-500 bg-card p-3.5 shadow-xs space-y-2">
             <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
               <div className="flex items-center gap-1.5">
                 <Sparkles size={13} className="text-emerald-500" />
@@ -881,7 +881,7 @@ const PublishScreen = ({ reducedMotion }: { reducedMotion: boolean }) => (
             <div className="space-y-1 border-t border-slate-100 pt-1.5">
               <div className="flex items-start gap-1.5 rounded-lg bg-blue-50/60 p-1.5 text-[9px] leading-snug text-slate-700">
                 <span className="mt-0.5 grid h-3 w-3 shrink-0 place-items-center rounded-full border-2 border-brand-600 bg-brand-600">
-                  <span className="h-0.5 w-0.5 rounded-full bg-white" />
+                  <span className="h-0.5 w-0.5 rounded-full bg-card" />
                 </span>
                 <span>
                   I confirm that this job is completely <strong className="text-brand-700">FREE</strong> for candidates, and no application fee, registration fee, or deposit will be charged.
@@ -909,7 +909,7 @@ const PublishScreen = ({ reducedMotion }: { reducedMotion: boolean }) => (
             ? { duration: 0 }
             : { type: "spring", stiffness: 260, damping: 24 }
         }
-        className="relative z-10 w-full max-w-md 2xl:max-w-lg rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-6 2xl:p-7"
+        className="relative z-10 w-full max-w-md 2xl:max-w-lg rounded-2xl border border-slate-200 bg-card p-5 shadow-2xl sm:p-6 2xl:p-7"
       >
         <div className="flex items-center justify-between gap-3">
           <div>
@@ -970,7 +970,7 @@ const AppSidebar = ({
 }: {
   active: "dashboard" | "jobs" | "matches"
 }) => (
-  <aside className="hidden w-[140px] shrink-0 flex-col border-r border-slate-200 bg-white p-2.5 sm:flex lg:w-[155px] 2xl:w-[180px] 2xl:p-3.5">
+  <aside className="hidden w-[140px] shrink-0 flex-col border-r border-slate-200 bg-card p-2.5 sm:flex lg:w-[155px] 2xl:w-[180px] 2xl:p-3.5">
     <div className="mb-3 flex items-center gap-2 px-1">
       <Image
         src="/images/icon.png"
@@ -1030,7 +1030,7 @@ const AppHeader = ({
   title: string
   showCreateMenu?: boolean
 }) => (
-  <header className="relative flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-3 py-1.5 sm:px-4 sm:py-2 2xl:px-5 2xl:py-2.5">
+  <header className="relative flex shrink-0 items-center justify-between border-b border-slate-200 bg-card px-3 py-1.5 sm:px-4 sm:py-2 2xl:px-5 2xl:py-2.5">
     <p className="truncate text-xs sm:text-sm 2xl:text-base font-bold text-slate-900">{title}</p>
     <div className="flex items-center gap-1.5 sm:gap-2 2xl:gap-3">
       <div className="relative">
@@ -1046,7 +1046,7 @@ const AppHeader = ({
           <motion.div
             initial={{ opacity: 0, y: -6, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            className="absolute top-full right-0 z-20 mt-2 w-64 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl"
+            className="absolute top-full right-0 z-20 mt-2 w-64 overflow-hidden rounded-xl border border-slate-200 bg-card shadow-xl"
           >
             <div className="flex items-center gap-2.5 border-b border-slate-100 px-3 py-2.5">
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-50 text-brand-700">
@@ -1187,7 +1187,7 @@ const DashboardScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
                   className={`rounded px-1.5 py-0.5 text-[9px] sm:text-[10px] 2xl:text-xs font-semibold ${
                     d === "30D"
                       ? "bg-brand-600 text-white"
-                      : "bg-white text-slate-500 border border-slate-200"
+                      : "bg-card text-slate-500 border border-slate-200"
                   }`}
                 >
                   {d}
@@ -1206,7 +1206,7 @@ const DashboardScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
                   initial={reducedMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: reducedMotion ? 0 : 0.05 + i * 0.05 }}
-                  className="rounded-lg sm:rounded-xl border border-slate-200 bg-white p-1.5 sm:p-2 2xl:p-2.5 shadow-2xs"
+                  className="rounded-lg sm:rounded-xl border border-slate-200 bg-card p-1.5 sm:p-2 2xl:p-2.5 shadow-2xs"
                 >
                   <div className="mb-0.5 flex items-center justify-between">
                     <p className="text-[9px] sm:text-[10px] 2xl:text-xs font-medium text-slate-500 truncate">
@@ -1234,7 +1234,7 @@ const DashboardScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
               initial={reducedMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="flex flex-col justify-between rounded-lg sm:rounded-xl border border-slate-200 bg-white p-2 sm:p-2.5 2xl:p-3 shadow-2xs"
+              className="flex flex-col justify-between rounded-lg sm:rounded-xl border border-slate-200 bg-card p-2 sm:p-2.5 2xl:p-3 shadow-2xs"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -1319,7 +1319,7 @@ const DashboardScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
               initial={reducedMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35 }}
-              className="flex flex-col justify-between rounded-lg sm:rounded-xl border border-slate-200 bg-white p-2 sm:p-2.5 2xl:p-3 shadow-2xs"
+              className="flex flex-col justify-between rounded-lg sm:rounded-xl border border-slate-200 bg-card p-2 sm:p-2.5 2xl:p-3 shadow-2xs"
             >
               <p className="text-[11px] sm:text-xs 2xl:text-sm font-bold text-slate-900">
                 Hiring Funnel
@@ -1357,7 +1357,7 @@ const DashboardScreen = ({ reducedMotion }: { reducedMotion: boolean }) => {
             </motion.div>
           </div>
 
-          <div className="rounded-lg sm:rounded-xl border border-slate-200 bg-white p-1.5 sm:p-2 2xl:p-2.5 shadow-2xs shrink-0">
+          <div className="rounded-lg sm:rounded-xl border border-slate-200 bg-card p-1.5 sm:p-2 2xl:p-2.5 shadow-2xs shrink-0">
             <div className="mb-0.5 flex items-center justify-between">
               <div>
                 <p className="text-[11px] sm:text-xs 2xl:text-sm font-bold text-slate-900 leading-tight">
@@ -1562,11 +1562,11 @@ const MatchesScreen = ({ reducedMotion }: { reducedMotion: boolean }) => (
               </p>
             </div>
             <div className="flex items-center gap-1.5">
-              <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[9.5px] sm:text-[10px] 2xl:text-xs font-medium text-slate-600 shadow-2xs">
+              <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-card px-2.5 py-1 text-[9.5px] sm:text-[10px] 2xl:text-xs font-medium text-slate-600 shadow-2xs">
                 <Search size={11} className="text-slate-400" />
                 <span className="text-slate-400">Search candidates...</span>
               </div>
-              <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[9.5px] sm:text-[10px] 2xl:text-xs font-semibold text-slate-700 shadow-2xs">
+              <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-card px-2.5 py-1 text-[9.5px] sm:text-[10px] 2xl:text-xs font-semibold text-slate-700 shadow-2xs">
                 <span>Match Score</span>
                 <ChevronDown size={11} className="text-slate-400" />
               </div>
@@ -1577,16 +1577,16 @@ const MatchesScreen = ({ reducedMotion }: { reducedMotion: boolean }) => (
             <span className="rounded-lg bg-brand-600 px-2.5 py-0.5 font-semibold text-white shadow-2xs">
               All (37)
             </span>
-            <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-0.5 font-medium text-slate-600 hover:border-slate-300 transition-colors cursor-pointer">
+            <span className="rounded-lg border border-slate-200 bg-card px-2.5 py-0.5 font-medium text-slate-600 hover:border-slate-300 transition-colors cursor-pointer">
               ● Applied (12)
             </span>
-            <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-0.5 font-medium text-slate-600 hover:border-slate-300 transition-colors cursor-pointer">
+            <span className="rounded-lg border border-slate-200 bg-card px-2.5 py-0.5 font-medium text-slate-600 hover:border-slate-300 transition-colors cursor-pointer">
               ● Shortlisted (13)
             </span>
-            <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-0.5 font-medium text-slate-600 hover:border-slate-300 transition-colors cursor-pointer">
+            <span className="rounded-lg border border-slate-200 bg-card px-2.5 py-0.5 font-medium text-slate-600 hover:border-slate-300 transition-colors cursor-pointer">
               ● Interview (9)
             </span>
-            <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-0.5 font-medium text-slate-600 hover:border-slate-300 transition-colors cursor-pointer">
+            <span className="rounded-lg border border-slate-200 bg-card px-2.5 py-0.5 font-medium text-slate-600 hover:border-slate-300 transition-colors cursor-pointer">
               ● Hired (4)
             </span>
           </div>
@@ -1603,7 +1603,7 @@ const MatchesScreen = ({ reducedMotion }: { reducedMotion: boolean }) => (
                 delay: reducedMotion ? 0 : 0.05 + i * 0.04,
                 duration: 0.35,
               }}
-              className="group flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white p-2.5 sm:p-3 2xl:p-3.5 shadow-2xs hover:border-brand-300 hover:shadow-xs transition-all"
+              className="group flex flex-col justify-between rounded-xl border border-slate-200/90 bg-card p-2.5 sm:p-3 2xl:p-3.5 shadow-2xs hover:border-brand-300 hover:shadow-xs transition-all"
             >
               <div>
                 {/* Header: Avatar, Name, Role, Match Score */}
@@ -1670,7 +1670,7 @@ const MatchesScreen = ({ reducedMotion }: { reducedMotion: boolean }) => (
                     </span>
                   ))}
                   {c.skills.length > 3 && (
-                    <span className="rounded border border-dashed border-slate-200 bg-white px-1 py-0.2 text-[8.5px] sm:text-[9px] 2xl:text-[10px] font-medium text-slate-400">
+                    <span className="rounded border border-dashed border-slate-200 bg-card px-1 py-0.2 text-[8.5px] sm:text-[9px] 2xl:text-[10px] font-medium text-slate-400">
                       {c.skills[3]}
                     </span>
                   )}
@@ -1695,28 +1695,28 @@ const MatchesScreen = ({ reducedMotion }: { reducedMotion: boolean }) => (
                   <button
                     type="button"
                     title="Schedule Interview"
-                    className="grid h-5.5 w-5.5 sm:h-6 sm:w-6 2xl:h-7 2xl:w-7 place-items-center rounded-md border border-slate-200 bg-white text-slate-600 hover:border-brand-500 hover:bg-brand-50 hover:text-brand-600 transition-colors cursor-pointer"
+                    className="grid h-5.5 w-5.5 sm:h-6 sm:w-6 2xl:h-7 2xl:w-7 place-items-center rounded-md border border-slate-200 bg-card text-slate-600 hover:border-brand-500 hover:bg-brand-50 hover:text-brand-600 transition-colors cursor-pointer"
                   >
                     <Calendar size={11} className="2xl:h-3.5 2xl:w-3.5" />
                   </button>
                   <button
                     type="button"
                     title="Send Message"
-                    className="grid h-5.5 w-5.5 sm:h-6 sm:w-6 2xl:h-7 2xl:w-7 place-items-center rounded-md border border-slate-200 bg-white text-slate-600 hover:border-sky-500 hover:bg-sky-50 hover:text-sky-600 transition-colors cursor-pointer"
+                    className="grid h-5.5 w-5.5 sm:h-6 sm:w-6 2xl:h-7 2xl:w-7 place-items-center rounded-md border border-slate-200 bg-card text-slate-600 hover:border-sky-500 hover:bg-sky-50 hover:text-sky-600 transition-colors cursor-pointer"
                   >
                     <MessageSquare size={11} className="2xl:h-3.5 2xl:w-3.5" />
                   </button>
                   <button
                     type="button"
                     title="Shortlist"
-                    className="grid h-5.5 w-5.5 sm:h-6 sm:w-6 2xl:h-7 2xl:w-7 place-items-center rounded-md border border-slate-200 bg-white text-emerald-600 hover:border-emerald-500 hover:bg-emerald-50 transition-colors cursor-pointer"
+                    className="grid h-5.5 w-5.5 sm:h-6 sm:w-6 2xl:h-7 2xl:w-7 place-items-center rounded-md border border-slate-200 bg-card text-emerald-600 hover:border-emerald-500 hover:bg-emerald-50 transition-colors cursor-pointer"
                   >
                     <Check size={11} strokeWidth={2.5} className="2xl:h-3.5 2xl:w-3.5" />
                   </button>
                   <button
                     type="button"
                     title="Reject"
-                    className="grid h-5.5 w-5.5 sm:h-6 sm:w-6 2xl:h-7 2xl:w-7 place-items-center rounded-md border border-slate-200 bg-white text-slate-400 hover:border-rose-400 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer"
+                    className="grid h-5.5 w-5.5 sm:h-6 sm:w-6 2xl:h-7 2xl:w-7 place-items-center rounded-md border border-slate-200 bg-card text-slate-400 hover:border-rose-400 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer"
                   >
                     <X size={11} className="2xl:h-3.5 2xl:w-3.5" />
                   </button>
@@ -1771,7 +1771,7 @@ export function JobPostDemo({ className, onClose }: JobPostDemoProps) {
 
   return (
     <div
-      className={`flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white text-slate-900 shadow-[0_20px_60px_-15px_rgba(15,23,42,0.12),0_0_1px_1px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/5 sm:rounded-2xl ${
+      className={`flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-card text-slate-900 shadow-[0_20px_60px_-15px_rgba(15,23,42,0.12),0_0_1px_1px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/5 sm:rounded-2xl ${
         className || ""
       }`}
       data-testid="job-post-demo"
@@ -1779,7 +1779,7 @@ export function JobPostDemo({ className, onClose }: JobPostDemoProps) {
       <div className="flex shrink-0 items-center justify-between border-b border-slate-200/80 bg-slate-50/90 px-3 py-1.5 sm:px-4 sm:py-2 2xl:px-5 2xl:py-2.5">
         {/* Left: Employer Workspace Identity */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] sm:text-xs 2xl:text-sm font-semibold text-slate-800 shadow-2xs">
+          <div className="flex items-center gap-1.5 rounded-md border border-slate-200 bg-card px-2 py-0.5 text-[11px] sm:text-xs 2xl:text-sm font-semibold text-slate-800 shadow-2xs">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>Hirance Recruiter</span>
           </div>
@@ -1823,7 +1823,7 @@ export function JobPostDemo({ className, onClose }: JobPostDemoProps) {
       </div>
 
       <div
-        className="relative w-full flex-1 min-h-0 overflow-hidden bg-white"
+        className="relative w-full flex-1 min-h-0 overflow-hidden bg-card"
         data-testid="job-post-demo-stage"
       >
         <AnimatePresence mode="wait">

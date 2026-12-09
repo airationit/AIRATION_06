@@ -130,7 +130,7 @@ export function PlanCard({ plan, onStartHiring, index }: PlanCardProps) {
     "group w-full flex items-center justify-center gap-1.5 font-semibold py-2 sm:py-2.5 rounded-xl text-xs sm:text-[13px] transition-all duration-200 cursor-pointer shadow-xs active:scale-[0.98]",
     isPrimaryButton
       ? "bg-[#155dfc] hover:bg-blue-600 text-white shadow-sm shadow-blue-500/25"
-      : "border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 shadow-2xs"
+      : "border border-slate-200 dark:border-slate-800 bg-card dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 shadow-2xs"
   );
 
   return (
@@ -140,7 +140,7 @@ export function PlanCard({ plan, onStartHiring, index }: PlanCardProps) {
       transition={{ delay: index * 0.04, duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
       data-testid={`pricing-card-${plan.id}`}
       className={cn(
-        "relative rounded-2xl flex flex-col justify-between p-3.5 sm:p-4 lg:p-4.5 transition-all duration-200 bg-white dark:bg-card",
+        "relative rounded-2xl flex flex-col justify-between p-3.5 sm:p-4 lg:p-4.5 transition-all duration-200 bg-card dark:bg-card",
         popular
           ? "border-2 border-blue-600 dark:border-blue-500 shadow-lg shadow-blue-500/10"
           : "border border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs"

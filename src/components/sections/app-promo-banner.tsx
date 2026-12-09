@@ -42,7 +42,7 @@ export function AppPromoBanner() {
                 e.preventDefault();
                 e.stopPropagation();
               }}
-              className="hidden sm:block bg-white p-1.5 border border-slate-200/10 shrink-0 cursor-default"
+              className="hidden sm:block bg-card p-1.5 border border-slate-200/10 shrink-0 cursor-default"
             >
               <Image
                 src="/images/qr.png"

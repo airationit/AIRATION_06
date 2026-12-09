@@ -259,7 +259,7 @@ function SectionBlockRenderer({ section, index, headingIndex }: { section: BlogS
 
 function FAQItem({ item, isOpen, onToggle }: { item: { question: string; answer: string }, isOpen: boolean, onToggle: () => void }) {
   return (
-    <div className="border border-border/60 rounded-2xl mb-4 overflow-hidden bg-white/40 dark:bg-card/40 transition-all hover:border-blue-500/30 shadow-sm">
+    <div className="border border-border/60 rounded-2xl mb-4 overflow-hidden bg-card/40 dark:bg-card/40 transition-all hover:border-blue-500/30 shadow-sm">
       <button onClick={onToggle} className="w-full flex items-center justify-between p-5 sm:px-6 text-left">
         <span className="font-semibold text-[15px] sm:text-[16px] text-slate-900 dark:text-white pr-4">{item.question}</span>
         <ChevronDown className={`h-5 w-5 shrink-0 text-slate-500 transition-transform ${isOpen ? "rotate-180" : ""}`} />
@@ -536,7 +536,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
             </div>
 
             {/* Share this article pill */}
-            <div className="flex items-center gap-3 rounded-full border border-slate-200/80 dark:border-border/60 bg-white dark:bg-card p-1.5 shadow-sm">
+            <div className="flex items-center gap-3 rounded-full border border-slate-200/80 dark:border-border/60 bg-card dark:bg-card p-1.5 shadow-sm">
               <button
                 type="button"
                 onClick={handleShare}
@@ -605,16 +605,16 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                   <Link
                     key={tag}
                     href={`/blog?tag=${tag}`}
-                    className="rounded-full bg-white dark:bg-card border border-border px-4 py-1.5 text-xs font-medium text-foreground shadow-sm hover:text-blue-600 hover:border-blue-500/30 transition-colors"
+                    className="rounded-full bg-card dark:bg-card border border-border px-4 py-1.5 text-xs font-medium text-foreground shadow-sm hover:text-blue-600 hover:border-blue-500/30 transition-colors"
                   >
                     #{tag}
                   </Link>
                 ))
               ) : (
                 <>
-                  <Link href="/blog?category=hiring" className="rounded-full bg-white dark:bg-card border border-border px-4 py-1.5 text-xs font-medium text-foreground shadow-sm hover:text-blue-600 hover:border-blue-500/30 transition-colors">#Hiring</Link>
-                  <Link href="/blog?category=interviews" className="rounded-full bg-white dark:bg-card border border-border px-4 py-1.5 text-xs font-medium text-foreground shadow-sm hover:text-blue-600 hover:border-blue-500/30 transition-colors">#Interviews</Link>
-                  <Link href="/blog?category=career" className="rounded-full bg-white dark:bg-card border border-border px-4 py-1.5 text-xs font-medium text-foreground shadow-sm hover:text-blue-600 hover:border-blue-500/30 transition-colors">#CareerGrowth</Link>
+                  <Link href="/blog?category=hiring" className="rounded-full bg-card dark:bg-card border border-border px-4 py-1.5 text-xs font-medium text-foreground shadow-sm hover:text-blue-600 hover:border-blue-500/30 transition-colors">#Hiring</Link>
+                  <Link href="/blog?category=interviews" className="rounded-full bg-card dark:bg-card border border-border px-4 py-1.5 text-xs font-medium text-foreground shadow-sm hover:text-blue-600 hover:border-blue-500/30 transition-colors">#Interviews</Link>
+                  <Link href="/blog?category=career" className="rounded-full bg-card dark:bg-card border border-border px-4 py-1.5 text-xs font-medium text-foreground shadow-sm hover:text-blue-600 hover:border-blue-500/30 transition-colors">#CareerGrowth</Link>
                 </>
               )}
             </div>
@@ -680,7 +680,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
             return (
               <div className="mt-16 mb-10 rounded-[24px] bg-gradient-to-r from-[#f5f8ff] to-[#f9fbff] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 border border-blue-100/50 shadow-sm">
                 <div className="flex items-center gap-5">
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[20px] bg-white shadow-sm border border-blue-50 text-blue-600">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[20px] bg-card shadow-sm border border-blue-50 text-blue-600">
                     {cta?.type === "employer" ? (
                       <Building2 className="h-7 w-7" />
                     ) : (
@@ -742,7 +742,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                     </div>
                   </div>
                 ) : (
-                  <Link href={`/blog/${prev.slug}`} className="flex items-center gap-4 rounded-[20px] border border-slate-200/60 bg-white p-4 w-full sm:w-1/2 group hover:shadow-md transition-shadow">
+                  <Link href={`/blog/${prev.slug}`} className="flex items-center gap-4 rounded-[20px] border border-slate-200/60 bg-card p-4 w-full sm:w-1/2 group hover:shadow-md transition-shadow">
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 text-blue-600 group-hover:bg-blue-50 transition-colors ml-1">
                       <ArrowLeft className="h-4 w-4" />
                     </div>
@@ -764,7 +764,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
 
                 {/* Next Article Block */}
                 {next ? (
-                  <Link href={`/blog/${next.slug}`} className="flex items-center gap-4 rounded-[20px] border border-slate-200/60 bg-white p-4 w-full sm:w-1/2 group hover:shadow-md transition-shadow">
+                  <Link href={`/blog/${next.slug}`} className="flex items-center gap-4 rounded-[20px] border border-slate-200/60 bg-card p-4 w-full sm:w-1/2 group hover:shadow-md transition-shadow">
                     {next.cover_image?.url ? (
                       <div className="h-[68px] w-[88px] shrink-0 overflow-hidden rounded-[14px]">
                         <img src={next.cover_image.url} alt={next.title} className="h-full w-full object-cover" />
@@ -805,7 +805,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
 
           {/* On This Page (TOC) */}
           {post.sections && post.sections.some(s => s.type === "heading") && (
-            <div className="rounded-2xl bg-white/60 dark:bg-card/50 p-5 sm:p-6 shadow-sm backdrop-blur-md flex flex-col max-h-[calc(100vh-8rem)]">
+            <div className="rounded-2xl bg-card/60 dark:bg-card/50 p-5 sm:p-6 shadow-sm backdrop-blur-md flex flex-col max-h-[calc(100vh-8rem)]">
               <div className="flex items-center justify-between mb-4 shrink-0">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">
                   On This Page
@@ -868,7 +868,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
 
           {/* Related Articles Mini */}
           {relatedPosts.length > 0 && (
-            <div className="rounded-2xl border border-border/70 bg-white/50 dark:bg-card/40 p-6 shadow-sm backdrop-blur-md">
+            <div className="rounded-2xl border border-border/70 bg-card/50 dark:bg-card/40 p-6 shadow-sm backdrop-blur-md">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground mb-5">
                 Related Articles
               </h3>
@@ -896,7 +896,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
 
           {/* Card: "Explore Jobs" */}
           {featuredJobs && featuredJobs.length > 0 && (
-            <div className="mt-8 rounded-[24px] border border-slate-200/80 dark:border-border/60 bg-white dark:bg-card p-6 shadow-sm">
+            <div className="mt-8 rounded-[24px] border border-slate-200/80 dark:border-border/60 bg-card dark:bg-card p-6 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
@@ -923,9 +923,9 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                     <Link
                       key={job.id}
                       href={`/jobs/${job.id}`}
-                      className="group flex items-start gap-3 p-3 rounded-2xl border border-slate-100 dark:border-border/40 bg-slate-50/60 dark:bg-muted/20 hover:border-blue-500/40 hover:bg-white dark:hover:bg-card hover:shadow-xs transition-all duration-200"
+                      className="group flex items-start gap-3 p-3 rounded-2xl border border-slate-100 dark:border-border/40 bg-slate-50/60 dark:bg-muted/20 hover:border-blue-500/40 hover:bg-card dark:hover:bg-card hover:shadow-xs transition-all duration-200"
                     >
-                      <div className="h-10 w-10 rounded-xl overflow-hidden bg-white dark:bg-card border border-slate-200/70 dark:border-border/60 p-1 flex items-center justify-center shrink-0">
+                      <div className="h-10 w-10 rounded-xl overflow-hidden bg-card dark:bg-card border border-slate-200/70 dark:border-border/60 p-1 flex items-center justify-center shrink-0">
                         {job.company_logo ? (
                           <img
                             src={job.company_logo}
@@ -971,7 +971,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
           )}
 
           {/* Card: "Popular Categories" */}
-          <div className="mt-8 rounded-[24px] border border-slate-200/80 dark:border-border/60 bg-white dark:bg-card p-6 shadow-sm">
+          <div className="mt-8 rounded-[24px] border border-slate-200/80 dark:border-border/60 bg-card dark:bg-card p-6 shadow-sm">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-[16px] font-semibold text-slate-900 dark:text-white">
                 Popular Categories
@@ -1081,7 +1081,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                 return (
                   <div
                     key={relPost.id}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/70 bg-white/80 dark:bg-card/40 shadow-[0_8px_30px_rgb(0,0,0,0.03)] backdrop-blur-xl transition-all duration-300 hover:border-blue-500/40 hover:-translate-y-1"
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/70 bg-card/80 dark:bg-card/40 shadow-[0_8px_30px_rgb(0,0,0,0.03)] backdrop-blur-xl transition-all duration-300 hover:border-blue-500/40 hover:-translate-y-1"
                   >
                     {/* Banner Header with Image or Gradient */}
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted/30 border-b border-border/50">

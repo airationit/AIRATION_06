@@ -122,7 +122,7 @@ export function Hero({ initialJobs }: HeroProps = {}) {
           >
             <form
               onSubmit={handleSearch}
-              className="flex flex-col sm:flex-row items-stretch gap-0 sm:h-[74px] rounded-xl sm:rounded-2xl border border-[#C7C7C7] bg-white dark:bg-slate-900 p-2"
+              className="flex flex-col sm:flex-row items-stretch gap-0 sm:h-[74px] rounded-xl sm:rounded-2xl border border-[#C7C7C7] bg-card dark:bg-slate-900 p-2"
             >
               {/* Job title input */}
               <div className="flex flex-1 items-center gap-2.5 px-4 py-3 sm:py-2">
@@ -176,7 +176,7 @@ export function Hero({ initialJobs }: HeroProps = {}) {
                   key={term}
                   type="button"
                   onClick={() => handlePopularSearch(term)}
-                  className="rounded-[16px] border border-border/70 bg-white dark:bg-slate-900 px-2.5 xs:px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] xs:text-[11.5px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 transition-colors hover:border-slate-400 hover:text-slate-900 dark:hover:text-white active:scale-95 shrink-0 shadow-xs"
+                  className="rounded-[16px] border border-border/70 bg-card dark:bg-slate-900 px-2.5 xs:px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] xs:text-[11.5px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 transition-colors hover:border-slate-400 hover:text-slate-900 dark:hover:text-white active:scale-95 shrink-0 shadow-xs"
                 >
                   {term}
                 </button>
@@ -187,8 +187,8 @@ export function Hero({ initialJobs }: HeroProps = {}) {
       </div>
 
       {/* HERO SHOWCASE BANNER */}
-      <div className="relative mx-auto w-full max-w-9xl px-4 sm:px-10 lg:px-16 xl:px-20 pb-10 sm:pb-16">
-        <HeroVideoCard initialJobs={initialJobs} className="w-full min-h-[var(--video-height)] lg:h-[var(--video-height)]" />
+      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pb-10 sm:pb-16">
+        <HeroVideoCard initialJobs={initialJobs} className="w-full" />
       </div>
     </section>
   );

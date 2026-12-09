@@ -135,7 +135,7 @@ function CompanyLogo({
     return (
       <div className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white shadow-xs">
         <div className="flex items-center justify-center w-5.5 h-3 rounded-full border-2 border-white">
-          <div className="w-1.5 h-1.5 rounded-full bg-white ml-auto mr-0.5" />
+          <div className="w-1.5 h-1.5 rounded-full bg-card ml-auto mr-0.5" />
         </div>
       </div>
     );
@@ -713,14 +713,14 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
       className="touch-none select-none h-full w-full"
     >
       {/* Compact Image 1 Card Surface Layout */}
-      <div className="relative h-full w-full rounded-[22px] sm:rounded-[24px] border border-slate-200/90 bg-white p-3.5 xs:p-4 sm:p-4.5 shadow-[0_10px_30px_-6px_rgba(15,23,42,0.08),0_4px_10px_-2px_rgba(15,23,42,0.04)] dark:border-slate-800 dark:bg-slate-900 flex flex-col justify-between overflow-hidden">
+      <div className="relative h-full w-full rounded-[22px] sm:rounded-[24px] border border-slate-200/90 bg-card p-3.5 xs:p-4 sm:p-4.5 shadow-[0_10px_30px_-6px_rgba(15,23,42,0.08),0_4px_10px_-2px_rgba(15,23,42,0.04)] dark:border-slate-800 dark:bg-slate-900 flex flex-col justify-between overflow-hidden">
         {/* Dynamic Stamp Overlays during drag */}
         {isTop && (
           <>
             {/* APPLY Stamp (Matching Image 3: Bold Green Rounded Stamp on top-left) */}
             <motion.div
               style={{ opacity: applyStampOpacity }}
-              className="pointer-events-none absolute left-3.5 top-3.5 z-40 rounded-2xl border-[2.5px] sm:border-[3px] border-[#16A34A] dark:border-emerald-500 bg-white/95 dark:bg-slate-900/95 px-4 sm:px-5 py-1 sm:py-1.5 text-lg sm:text-xl font-black uppercase tracking-wider text-[#15803D] dark:text-emerald-400 shadow-md shadow-emerald-950/10 -rotate-12 select-none"
+              className="pointer-events-none absolute left-3.5 top-3.5 z-40 rounded-2xl border-[2.5px] sm:border-[3px] border-[#16A34A] dark:border-emerald-500 bg-card/95 dark:bg-slate-900/95 px-4 sm:px-5 py-1 sm:py-1.5 text-lg sm:text-xl font-black uppercase tracking-wider text-[#15803D] dark:text-emerald-400 shadow-md shadow-emerald-950/10 -rotate-12 select-none"
             >
               APPLY
             </motion.div>
@@ -728,7 +728,7 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
             {/* SKIP Stamp (Matching Image 2: Bold Red Rounded Stamp on top-right) */}
             <motion.div
               style={{ opacity: skipStampOpacity }}
-              className="pointer-events-none absolute right-3.5 top-3.5 z-40 rounded-2xl border-[2.5px] sm:border-[3px] border-[#DC2626] dark:border-rose-500 bg-white/95 dark:bg-slate-900/95 px-4 sm:px-5 py-1 sm:py-1.5 text-lg sm:text-xl font-black uppercase tracking-wider text-[#DC2626] dark:text-rose-400 shadow-md shadow-rose-950/10 rotate-12 select-none"
+              className="pointer-events-none absolute right-3.5 top-3.5 z-40 rounded-2xl border-[2.5px] sm:border-[3px] border-[#DC2626] dark:border-rose-500 bg-card/95 dark:bg-slate-900/95 px-4 sm:px-5 py-1 sm:py-1.5 text-lg sm:text-xl font-black uppercase tracking-wider text-[#DC2626] dark:text-rose-400 shadow-md shadow-rose-950/10 rotate-12 select-none"
             >
               SKIP
             </motion.div>
@@ -807,7 +807,7 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
           {/* 2x2 Meta Chips Grid (Matching Image 1) */}
           <div className="mt-3 xs:mt-3.5 grid grid-cols-2 gap-1.5 xs:gap-2 text-xs">
             {/* Work Mode */}
-            <div className="flex items-center gap-1.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 xs:px-3 py-2 text-slate-800 dark:text-slate-200 font-medium truncate shadow-2xs">
+            <div className="flex items-center gap-1.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-card dark:bg-slate-900 px-2.5 xs:px-3 py-2 text-slate-800 dark:text-slate-200 font-medium truncate shadow-2xs">
               {chips.workMode === "Remote" ? (
                 <Monitor className="h-3.5 w-3.5 shrink-0 text-slate-700 dark:text-slate-300 stroke-[2]" />
               ) : (
@@ -817,18 +817,18 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
             </div>
 
             {/* Salary */}
-            <div className="flex items-center gap-1.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 xs:px-3 py-2 text-slate-800 dark:text-slate-200 font-medium truncate shadow-2xs">
+            <div className="flex items-center gap-1.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-card dark:bg-slate-900 px-2.5 xs:px-3 py-2 text-slate-800 dark:text-slate-200 font-medium truncate shadow-2xs">
               <span className="truncate text-[11px] xs:text-[11.5px] font-semibold">{chips.salary}</span>
             </div>
 
             {/* Experience */}
-            <div className="flex items-center gap-1.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 xs:px-3 py-2 text-slate-800 dark:text-slate-200 font-medium truncate shadow-2xs">
+            <div className="flex items-center gap-1.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-card dark:bg-slate-900 px-2.5 xs:px-3 py-2 text-slate-800 dark:text-slate-200 font-medium truncate shadow-2xs">
               <Briefcase className="h-3.5 w-3.5 shrink-0 text-slate-700 dark:text-slate-300 stroke-[2]" />
               <span className="truncate text-[11px] xs:text-[11.5px] font-semibold">{chips.experience}</span>
             </div>
 
             {/* Job Type */}
-            <div className="flex items-center gap-1.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 xs:px-3 py-2 text-slate-800 dark:text-slate-200 font-medium truncate shadow-2xs">
+            <div className="flex items-center gap-1.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-card dark:bg-slate-900 px-2.5 xs:px-3 py-2 text-slate-800 dark:text-slate-200 font-medium truncate shadow-2xs">
               <Clock className="h-3.5 w-3.5 shrink-0 text-slate-700 dark:text-slate-300 stroke-[2]" />
               <span className="truncate text-[11px] xs:text-[11.5px] font-semibold">{chips.jobType}</span>
             </div>
@@ -924,7 +924,7 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
               "flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl border transition-all cursor-pointer shadow-2xs",
               isSaved
                 ? "border-blue-500 bg-blue-50 text-blue-600 dark:bg-blue-950/40"
-                : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                : "border-slate-200 dark:border-slate-700 bg-card dark:bg-slate-800 text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
             )}
           >
             <Bookmark
@@ -1142,7 +1142,7 @@ export function SwipePlayground({ initialJobs }: SwipePlaygroundProps = {}) {
       <div className="mx-auto max-w-7xl px-3 xs:px-4 sm:px-6 lg:px-8 w-full">
         {/* Top Floating Badge Pill (Matching Image 1) */}
         <div className="mb-3.5 sm:mb-8 flex justify-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-[1.2rem] font-medium text-slate-800 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-card px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-[1.2rem] font-medium text-slate-800 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
             <span>Don&apos;t just look.</span>
             <span className="font-bold text-blue-600 dark:text-blue-400">Try it yourself.</span>
             <span className="flex h-5 w-5 sm:h-5.5 sm:w-5.5 items-center justify-center rounded-full bg-blue-600 text-white shadow-xs">
@@ -1152,7 +1152,10 @@ export function SwipePlayground({ initialJobs }: SwipePlaygroundProps = {}) {
         </div>
 
         {/* Main White Rounded Container Card (Matching Image 1) */}
-        <div className="relative rounded-[22px] sm:rounded-[36px] lg:rounded-[40px] border border-slate-500/20 bg-[#fbfbfb] px-5 pt-5 pb-7 xs:px-6 xs:pt-5 xs:pb-8 sm:px-10 sm:py-8 lg:p-12 lg:pb-12 dark:bg-slate-900">
+        <div
+          suppressHydrationWarning
+          className="relative rounded-[22px] sm:rounded-[36px] lg:rounded-[40px] border border-slate-500/20 bg-card px-5 pt-5 pb-7 xs:px-6 xs:pt-5 xs:pb-8 sm:px-10 sm:py-8 lg:p-12 lg:pb-12 dark:bg-slate-900"
+        >
           <div className="grid grid-cols-1 items-center gap-5 sm:gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
             {/* Left Column: Heading, Category Pills, 3 Stat Cards, Google Play CTA */}
             <motion.div
@@ -1209,14 +1212,14 @@ export function SwipePlayground({ initialJobs }: SwipePlaygroundProps = {}) {
                               ? "bg-[#ECFDF3] dark:bg-emerald-950/40 text-[#067647] dark:text-emerald-300 border-[#A6F4C5] dark:border-emerald-800/50"
                               : decision === "skipped"
                                 ? "bg-[#FEF3F2] dark:bg-rose-950/40 text-[#B42318] dark:text-rose-300 border-[#FECDCA] dark:border-rose-800/50"
-                                : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200/90 dark:border-slate-800 hover:border-slate-300"
+                                : "bg-card dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200/90 dark:border-slate-800 hover:border-slate-300"
                         )}
                       >
                         <span
                           className={cn(
                             "h-2 w-2 rounded-full shrink-0",
                             isCurrent
-                              ? "bg-white"
+                              ? "bg-card"
                               : decision === "applied"
                                 ? "bg-[#12B76A]"
                                 : decision === "skipped"
@@ -1242,7 +1245,7 @@ export function SwipePlayground({ initialJobs }: SwipePlaygroundProps = {}) {
               {/* 3 Stat Cards */}
               <div className="order-4 sm:order-none sm:mt-7 grid grid-cols-3 gap-2 sm:gap-3.5 w-full max-w-lg">
                 {/* Applied */}
-                <div className="rounded-2xl border border-slate-200/90 bg-white p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900 shadow-xs text-center sm:text-left transition-all hover:border-slate-300">
+                <div className="rounded-2xl border border-slate-200/90 bg-card p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900 shadow-xs text-center sm:text-left transition-all hover:border-slate-300">
                   <p className="text-2xl xs:text-3xl sm:text-4xl font-semibold text-[#16A34A] dark:text-[#22C55E] leading-none tracking-tight">
                     {appliedCount}
                   </p>
@@ -1252,7 +1255,7 @@ export function SwipePlayground({ initialJobs }: SwipePlaygroundProps = {}) {
                 </div>
 
                 {/* Skipped */}
-                <div className="rounded-2xl border border-slate-200/90 bg-white p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900 shadow-xs text-center sm:text-left transition-all hover:border-slate-300">
+                <div className="rounded-2xl border border-slate-200/90 bg-card p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900 shadow-xs text-center sm:text-left transition-all hover:border-slate-300">
                   <p className="text-2xl xs:text-3xl sm:text-4xl font-semibold text-[#DC2626] dark:text-[#EF4444] leading-none tracking-tight">
                     {skippedCount}
                   </p>
@@ -1262,7 +1265,7 @@ export function SwipePlayground({ initialJobs }: SwipePlaygroundProps = {}) {
                 </div>
 
                 {/* Reviewed */}
-                <div className="rounded-2xl border border-slate-200/90 bg-white p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900 shadow-xs text-center sm:text-left transition-all hover:border-slate-300">
+                <div className="rounded-2xl border border-slate-200/90 bg-card p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900 shadow-xs text-center sm:text-left transition-all hover:border-slate-300">
                   <p className="text-2xl xs:text-3xl sm:text-4xl font-semibold text-slate-800 dark:text-white leading-none tracking-wide">
                     {reviewedCount}/{SWIPES_PER_ROUND}
                   </p>
@@ -1293,7 +1296,7 @@ export function SwipePlayground({ initialJobs }: SwipePlaygroundProps = {}) {
                       transition={{ duration: 0.2 }}
                       type="button"
                       onClick={handleUndo}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl border border-slate-200/90 bg-white hover:bg-slate-50 text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 px-2.5 xs:px-3 sm:px-5 py-2.5 sm:py-3 text-[11px] xs:text-xs sm:text-sm font-medium transition-all shadow-2xs select-none shrink-0 whitespace-nowrap cursor-pointer active:scale-95"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl border border-slate-200/90 bg-card hover:bg-slate-50 text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 px-2.5 xs:px-3 sm:px-5 py-2.5 sm:py-3 text-[11px] xs:text-xs sm:text-sm font-medium transition-all shadow-2xs select-none shrink-0 whitespace-nowrap cursor-pointer active:scale-95"
                     >
                       <RotateCcw className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
                       <span>Undo last swipe</span>
@@ -1317,21 +1320,21 @@ export function SwipePlayground({ initialJobs }: SwipePlaygroundProps = {}) {
                 {!isCompleted && nextJob && (
                   <>
                     <div
-                      className="absolute -bottom-2 inset-x-2.5 h-10 rounded-[24px] border border-slate-200/70 bg-white/95 shadow-[0_6px_16px_-3px_rgba(0,0,0,0.06)] dark:border-slate-800 dark:bg-slate-900/90 pointer-events-none"
+                      className="absolute -bottom-2 inset-x-2.5 h-10 rounded-[24px] border border-slate-200/70 bg-card/95 shadow-[0_6px_16px_-3px_rgba(0,0,0,0.06)] dark:border-slate-800 dark:bg-slate-900/90 pointer-events-none"
                       aria-hidden="true"
                     />
                     <div
-                      className="absolute -bottom-4 inset-x-5 h-10 rounded-[24px] border border-slate-200/50 bg-white/80 shadow-[0_10px_22px_-4px_rgba(0,0,0,0.08)] dark:border-slate-800 dark:bg-slate-900/75 pointer-events-none"
+                      className="absolute -bottom-4 inset-x-5 h-10 rounded-[24px] border border-slate-200/50 bg-card/80 shadow-[0_10px_22px_-4px_rgba(0,0,0,0.08)] dark:border-slate-800 dark:bg-slate-900/75 pointer-events-none"
                       aria-hidden="true"
                     />
                     <div
-                      className="absolute -bottom-6 inset-x-7.5 h-10 rounded-[24px] border border-slate-200/30 bg-white/60 shadow-[0_14px_28px_-6px_rgba(0,0,0,0.1)] dark:border-slate-800 dark:bg-slate-900/60 pointer-events-none"
+                      className="absolute -bottom-6 inset-x-7.5 h-10 rounded-[24px] border border-slate-200/30 bg-card/60 shadow-[0_14px_28px_-6px_rgba(0,0,0,0.1)] dark:border-slate-800 dark:bg-slate-900/60 pointer-events-none"
                       aria-hidden="true"
                     />
 
                     {/* Behind card preview for depth */}
                     <div
-                      className="absolute inset-0 rounded-[24px] border border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-900 opacity-90 shadow-md translate-y-1 scale-[0.99] pointer-events-none"
+                      className="absolute inset-0 rounded-[24px] border border-slate-200/80 bg-card dark:border-slate-800 dark:bg-slate-900 opacity-90 shadow-md translate-y-1 scale-[0.99] pointer-events-none"
                       aria-hidden="true"
                     />
                   </>
@@ -1346,7 +1349,7 @@ export function SwipePlayground({ initialJobs }: SwipePlaygroundProps = {}) {
                       animate={{ scale: 1, opacity: 1, y: 0 }}
                       exit={{ scale: 0.94, opacity: 0 }}
                       transition={{ type: "spring", stiffness: 320, damping: 26 }}
-                      className="relative h-full w-full rounded-[24px] border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xl shadow-slate-900/6 dark:border-slate-800 dark:bg-slate-900 flex flex-col items-center justify-center text-center overflow-hidden"
+                      className="relative h-full w-full rounded-[24px] border border-slate-200/90 bg-card p-6 sm:p-8 shadow-xl shadow-slate-900/6 dark:border-slate-800 dark:bg-slate-900 flex flex-col items-center justify-center text-center overflow-hidden"
                     >
                       {/* Success Checkmark Circle (Matching Image 1) */}
                       <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-[#ECFDF3] dark:bg-emerald-950/50 flex items-center justify-center mb-4 sm:mb-5 shadow-2xs">

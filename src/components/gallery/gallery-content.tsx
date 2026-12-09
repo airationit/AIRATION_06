@@ -296,7 +296,7 @@ export function GalleryContent() {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95 }}
         transition={{ duration: 0.4, delay: index * 0.04 }}
-        className="group relative overflow-hidden rounded-lg border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 shadow-sm transition-shadow duration-300 flex flex-col h-full"
+        className="group relative overflow-hidden rounded-lg border border-slate-200/80 dark:border-slate-800/80 bg-card dark:bg-slate-900 shadow-sm transition-shadow duration-300 flex flex-col h-full"
       >
         <div
           onClick={() => openLightbox(originalIndex)}
@@ -311,7 +311,7 @@ export function GalleryContent() {
             sizes={isHero ? "100vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"}
           />
         </div>
-        <div className="px-5 py-4 flex flex-col justify-start h-[104px] shrink-0 bg-white dark:bg-slate-900">
+        <div className="px-5 py-4 flex flex-col justify-start h-[104px] shrink-0 bg-card dark:bg-slate-900">
           <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors line-clamp-1">
             {item.title}
           </h3>
@@ -424,7 +424,7 @@ export function GalleryContent() {
 
                 {/* Play Container & Text with Bold Left Line at Bottom Left */}
                 <div className="relative z-10 flex items-center gap-4 text-left">
-                  <div className="relative flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/20 backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-600 group-hover:border-brand-400 shadow-xl">
+                  <div className="relative flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-full border border-white/40 bg-card/20 backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-600 group-hover:border-brand-400 shadow-xl">
                     <Play className="h-6 w-6 sm:h-7 sm:w-7 text-white fill-white ml-0.5" />
                   </div>
                   <div className="border-l-4 border-brand-500 pl-4 py-0.5">
@@ -528,7 +528,7 @@ export function GalleryContent() {
                   </p>
 
                   {/* Image Counter */}
-                  <div className="inline-flex items-center bg-white/10 backdrop-blur-sm rounded-full px-4 py-2">
+                  <div className="inline-flex items-center bg-card/10 backdrop-blur-sm rounded-full px-4 py-2">
                     <span className="text-sm text-white font-medium">
                       {lightboxIndex + 1} / {GALLERY_ITEMS.length}
                     </span>

@@ -442,7 +442,7 @@ function SwipeCard({
       className="touch-none select-none"
     >
       {/* Card Body with Exact Layout from the App */}
-      <div className="relative h-full w-full rounded-[22px] xs:rounded-[26px] border border-slate-200/90 !bg-white p-3 xs:p-3.5 sm:p-4 shadow-lg flex flex-col justify-between dark:border-slate-800 dark:!bg-slate-900 overflow-hidden" style={{ backgroundColor: "#ffffff" }}>
+      <div className="relative h-full w-full rounded-[22px] xs:rounded-[26px] border border-slate-200/90 !bg-card p-3 xs:p-3.5 sm:p-4 shadow-lg flex flex-col justify-between dark:border-slate-800 dark:!bg-slate-900 overflow-hidden" style={{ backgroundColor: "#ffffff" }}>
         {/* Dynamic Stamp Overlays during manual drag OR programmatic auto-swiping */}
         {isTop && (
           <>
@@ -486,7 +486,7 @@ function SwipeCard({
                 <img
                   src={job.companyLogo}
                   alt={job.company}
-                  className="h-7 w-7 xs:h-8 xs:w-8 shrink-0 rounded-xl object-contain bg-white dark:bg-slate-800 p-0.5 border border-slate-200/60 dark:border-slate-700 shadow-2xs"
+                  className="h-7 w-7 xs:h-8 xs:w-8 shrink-0 rounded-xl object-contain bg-card dark:bg-slate-800 p-0.5 border border-slate-200/60 dark:border-slate-700 shadow-2xs"
                   onError={(e) => {
                     (e.target as HTMLElement).style.display = "none";
                   }}
@@ -543,7 +543,7 @@ function SwipeCard({
           {/* Meta Grid (2x2 with colored outlined icons) */}
           <div className="mt-2 grid grid-cols-2 gap-1.5 xs:gap-2">
             {/* Location */}
-            <div className="flex items-center gap-2 rounded-xl border border-slate-100 bg-white p-1.5 xs:p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-slate-800 dark:bg-slate-900 min-w-0">
+            <div className="flex items-center gap-2 rounded-xl border border-slate-100 bg-card p-1.5 xs:p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-slate-800 dark:bg-slate-900 min-w-0">
               <MapPin className="h-3.5 w-3.5 text-purple-500 stroke-[2] shrink-0" />
               <span className="truncate text-[10px] xs:text-[10.5px] font-bold text-slate-800 dark:text-slate-200">
                 {job.location}
@@ -551,7 +551,7 @@ function SwipeCard({
             </div>
 
             {/* Salary */}
-            <div className="flex items-center gap-2 rounded-xl border border-slate-100 bg-white p-1.5 xs:p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-slate-800 dark:bg-slate-900 min-w-0">
+            <div className="flex items-center gap-2 rounded-xl border border-slate-100 bg-card p-1.5 xs:p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-slate-800 dark:bg-slate-900 min-w-0">
               <RupeeCircleIcon />
               <span className="truncate text-[10px] xs:text-[10.5px] font-bold text-slate-800 dark:text-slate-200">
                 {job.salary}
@@ -559,7 +559,7 @@ function SwipeCard({
             </div>
 
             {/* Experience */}
-            <div className="flex items-center gap-2 rounded-xl border border-slate-100 bg-white p-1.5 xs:p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-slate-800 dark:bg-slate-900 min-w-0">
+            <div className="flex items-center gap-2 rounded-xl border border-slate-100 bg-card p-1.5 xs:p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-slate-800 dark:bg-slate-900 min-w-0">
               <Briefcase className="h-3.5 w-3.5 text-blue-500 stroke-[2] shrink-0" />
               <span className="truncate text-[10px] xs:text-[10.5px] font-bold text-slate-800 dark:text-slate-200">
                 {job.experience}
@@ -567,7 +567,7 @@ function SwipeCard({
             </div>
 
             {/* Type */}
-            <div className="flex items-center gap-2 rounded-xl border border-slate-100 bg-white p-1.5 xs:p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-slate-800 dark:bg-slate-900 min-w-0">
+            <div className="flex items-center gap-2 rounded-xl border border-slate-100 bg-card p-1.5 xs:p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-slate-800 dark:bg-slate-900 min-w-0">
               <Clock className="h-3.5 w-3.5 text-orange-500 stroke-[2] shrink-0" />
               <span className="truncate text-[10px] xs:text-[10.5px] font-bold text-slate-800 dark:text-slate-200">
                 {job.type}
@@ -640,7 +640,7 @@ function SwipeCard({
             type="button"
             onClick={(e) => e.stopPropagation()}
             aria-label="Hirance Action"
-            className="h-9 w-9 shrink-0 flex items-center justify-center rounded-full border border-slate-100 bg-white shadow-md hover:scale-105 active:scale-95 transition-all dark:bg-slate-800 dark:border-slate-700 cursor-pointer"
+            className="h-9 w-9 shrink-0 flex items-center justify-center rounded-full border border-slate-100 bg-card shadow-md hover:scale-105 active:scale-95 transition-all dark:bg-slate-800 dark:border-slate-700 cursor-pointer"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -863,7 +863,7 @@ export function CandidatePhoneMockup({ initialJobs }: CandidatePhoneMockupProps 
           </div>
 
           {/* Bottom App Navigation Bar */}
-          <div className="px-3 xs:px-4 py-1.5 bg-white border-t border-slate-100 dark:bg-slate-900 dark:border-slate-800 flex items-center justify-around select-none">
+          <div className="px-3 xs:px-4 py-1.5 bg-card border-t border-slate-100 dark:bg-slate-900 dark:border-slate-800 flex items-center justify-around select-none">
             {/* Swipe (Active) */}
             <button
               type="button"

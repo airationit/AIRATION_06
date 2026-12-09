@@ -80,7 +80,7 @@ interface PillarCardProps {
 }
 
 const PillarCard = ({ icon, title, description }: PillarCardProps) => (
-  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 shadow-sm hover:border-blue-300 dark:hover:border-blue-700 transition-colors duration-200">
+  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-card dark:bg-slate-900/60 p-5 shadow-sm hover:border-blue-300 dark:hover:border-blue-700 transition-colors duration-200">
     <div className="flex items-center gap-3 mb-3">
       <span className="flex items-center justify-center w-9 h-9 rounded-lg bg-blue-600/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 shrink-0">
         {icon}
@@ -141,12 +141,12 @@ const TableOfContents = () => {
 
 export function TrustSafetyContent() {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 pt-20 md:pt-24">
+    <div className="min-h-screen bg-card dark:bg-slate-950 text-slate-900 dark:text-slate-100 pt-20 md:pt-24">
       <ReadingProgress />
       <ScrollToTop />
 
       {/* Hero */}
-      <div className="bg-white dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
+      <div className="bg-card dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12 py-10 sm:py-12">
           <div className="max-w-[820px]">
             <div className="flex items-center gap-1.5 text-[12.5px] text-slate-400 dark:text-slate-500 font-medium mb-5">
@@ -247,7 +247,7 @@ export function TrustSafetyContent() {
                 { icon: <Lock className="w-4 h-4" />, title: "Transparent AI Matching", description: "Our job matching algorithm is based solely on professional merit — skills, experience, and preferences. We do not discriminate based on personal characteristics." },
                 { icon: <Eye className="w-4 h-4" />, title: "Ongoing Monitoring", description: "Our trust & safety team actively monitors the platform for policy violations, fake listings, and suspicious activity around the clock." },
               ].map((item) => (
-                <div key={item.title} className="flex gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
+                <div key={item.title} className="flex gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-card dark:bg-slate-900/60 p-5">
                   <span className="flex items-center justify-center w-9 h-9 rounded-lg bg-blue-600/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5">
                     {item.icon}
                   </span>
@@ -271,7 +271,7 @@ export function TrustSafetyContent() {
                 { label: "Contact Us", href: "/contact", desc: "Reach our team directly" },
               ].map((item) => (
                 <Link key={item.label} href={item.href}
-                  className="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 px-4 py-3.5 hover:border-blue-400 dark:hover:border-blue-600 transition-colors duration-200 group"
+                  className="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-card dark:bg-slate-900/60 px-4 py-3.5 hover:border-blue-400 dark:hover:border-blue-600 transition-colors duration-200 group"
                 >
                   <div className="flex-1 min-w-0">
                     <p className="text-[14px] font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{item.label}</p>

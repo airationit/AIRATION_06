@@ -151,7 +151,7 @@ function PlanCard({ plan }: { plan: SubscriptionPlan }) {
           : undefined
       }
       className={cn(
-        "relative flex flex-col rounded-2xl border bg-white px-5 py-6 shadow-sm transition-shadow hover:shadow-md",
+        "relative flex flex-col rounded-2xl border bg-card px-5 py-6 shadow-sm transition-shadow hover:shadow-md",
         isPopular ? "border-[#15803D] shadow-md" : "border-[#77A387]"
       )}
     >
@@ -250,7 +250,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
     EMPLOYER_PRICING_FAQ_CATEGORIES[0];
 
   return (
-    <main className="min-h-screen bg-white text-foreground">
+    <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pt-8 sm:pb-10">
         {/* Heading */}
         <div className="text-center mb-10">
@@ -270,7 +270,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
         </div>
 
         {/* 4-item Info Bar */}
-        <div className="mt-8 rounded-2xl border border-slate-200/90 bg-white px-4 py-3.5 shadow-2xs">
+        <div className="mt-8 rounded-2xl border border-slate-200/90 bg-card px-4 py-3.5 shadow-2xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-0 lg:divide-x lg:divide-slate-200">
             {[
               { icon: <Receipt className="h-3.5 w-3.5" />, text: "Excl. 18% GST" },
@@ -362,7 +362,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Card 1: Follow us */}
-            <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xs">
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-card p-6 shadow-2xs">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
@@ -390,10 +390,10 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                 ].map((platform) => (
                   <a
                     key={platform.name}
-                    href={siteConfig.links.employer}
+                    href="https://employer.hirance.com/rewards"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-12.5 items-center justify-between rounded-xl border border-slate-200 px-3.5 text-xs font-medium text-slate-800 hover:bg-slate-50 transition-colors"
+                    className="flex h-12.5 items-center justify-between rounded-xl border border-slate-200 bg-[#FAFCFF] px-3.5 text-xs font-medium text-slate-800 hover:bg-slate-50 transition-colors"
                   >
                     <span className="flex items-center gap-2.5">
                       <Image
@@ -412,7 +412,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
             </div>
 
             {/* Card 2: Refer a company */}
-            <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xs">
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-card p-6 shadow-2xs">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
@@ -433,7 +433,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
 
                 <div className="mt-5 flex flex-col gap-3">
                   <div className="flex h-12.5 items-center gap-2.5 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-3.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white border border-emerald-200 text-[#15803D]">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-card border border-emerald-200 text-[#15803D]">
                       <Check className="h-3 w-3 stroke-[2.5]" />
                     </span>
                     <div className="min-w-0">
@@ -447,7 +447,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                   </div>
 
                   <a
-                    href={siteConfig.links.employer}
+                    href="https://employer.hirance.com/referrals"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex h-11.5 w-full items-center justify-center gap-1.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-xs font-semibold text-white transition-colors"
@@ -519,7 +519,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                   <div
                     key={faq.question}
                     className={cn(
-                      "rounded-xl border bg-white transition-colors",
+                      "rounded-xl border bg-card transition-colors",
                       isOpen
                         ? "border-[#8A8A8A] shadow-2xs"
                         : "border-slate-200/80"

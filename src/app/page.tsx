@@ -48,13 +48,13 @@ export default async function Home() {
     : undefined;
 
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-white dark:bg-background">
+    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-background dark:bg-background">
       {/* Hero section */}
       <Hero initialJobs={liveJobs} />
 
       {/* Main content sections scrolling normally */}
       <TrustedBy initialCompanies={companiesRes?.data} />
-      
+
       {/* 3-Card Swipe Showcase Section */}
       <JobSwipeShowcase />
 

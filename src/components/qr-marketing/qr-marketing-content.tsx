@@ -162,7 +162,7 @@ function InteractiveJobSwipeShowcase() {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-blue-100/90 dark:border-blue-900/40 bg-white/95 dark:bg-card/90 p-6 sm:p-10 lg:p-12 shadow-xs">
+    <div className="relative overflow-hidden rounded-3xl border border-blue-100/90 dark:border-blue-900/40 bg-card/95 dark:bg-card/90 p-6 sm:p-10 lg:p-12 shadow-xs">
       {/* Subtle ambient lighting glows matching homescreen theme */}
       <div
         className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl"
@@ -253,7 +253,7 @@ function InteractiveJobSwipeShowcase() {
         <div className="lg:col-span-5 flex flex-col items-center justify-center relative select-none">
           <div className="relative w-[300px] sm:w-[325px] h-[440px] flex items-center justify-center">
             {/* Background Stack Illusion */}
-            <div className="absolute inset-0 translate-y-3 scale-[0.95] rounded-[26px] border border-slate-200/60 bg-white/70 dark:border-slate-800 dark:bg-slate-900/60 opacity-60 shadow-md" />
+            <div className="absolute inset-0 translate-y-3 scale-[0.95] rounded-[26px] border border-slate-200/60 bg-card/70 dark:border-slate-800 dark:bg-slate-900/60 opacity-60 shadow-md" />
 
             <AnimatePresence mode="wait">
               {action === "idle" ? (
@@ -297,7 +297,7 @@ function InteractiveJobSwipeShowcase() {
                         ease: "easeInOut",
                       }
                   }
-                  className="relative w-full rounded-[26px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-2xl shadow-slate-900/10 dark:shadow-black/40 flex flex-col justify-between overflow-hidden cursor-grab active:cursor-grabbing"
+                  className="relative w-full rounded-[26px] border border-slate-200 dark:border-slate-800 bg-card dark:bg-slate-900 p-4 sm:p-5 shadow-2xl shadow-slate-900/10 dark:shadow-black/40 flex flex-col justify-between overflow-hidden cursor-grab active:cursor-grabbing"
                 >
                   {/* Dynamic subtle stamp glow when dragging or vibrating */}
                   {dragX > 20 && (
@@ -437,7 +437,7 @@ function InteractiveJobSwipeShowcase() {
                     </button>
 
                     {/* Hirance Center Badge */}
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-xs p-1">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 dark:border-slate-700 bg-card dark:bg-slate-800 shadow-xs p-1">
                       <Image
                         src="/images/icon.png"
                         alt="Hirance"
@@ -468,7 +468,7 @@ function InteractiveJobSwipeShowcase() {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  className="w-full h-full rounded-[26px] bg-white dark:bg-slate-900 border-2 border-emerald-500/60 shadow-2xl p-6 flex flex-col items-center justify-center text-center"
+                  className="w-full h-full rounded-[26px] bg-card dark:bg-slate-900 border-2 border-emerald-500/60 shadow-2xl p-6 flex flex-col items-center justify-center text-center"
                 >
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500 text-white mb-3 shadow-lg shadow-emerald-500/30">
                     <Check className="h-8 w-8 stroke-[3]" />
@@ -490,7 +490,7 @@ function InteractiveJobSwipeShowcase() {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  className="w-full h-full rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 flex flex-col items-center justify-center text-center"
+                  className="w-full h-full rounded-[26px] bg-card dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 flex flex-col items-center justify-center text-center"
                 >
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-500 text-white mb-3 shadow-lg shadow-rose-500/30">
                     <X className="h-8 w-8 stroke-[3]" />
@@ -582,7 +582,7 @@ export function QrMarketingContent() {
                 className="mt-6 sm:mt-7 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-2.5 w-full text-left"
               >
                 {/* 1. One-Tap Apply */}
-                <div className="flex items-center gap-2 rounded-2xl border border-blue-100/90 dark:border-blue-900/40 bg-white/90 dark:bg-card/90 p-2.5 shadow-2xs">
+                <div className="flex items-center gap-2 rounded-2xl border border-blue-100/90 dark:border-blue-900/40 bg-card/90 dark:bg-card/90 p-2.5 shadow-2xs">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/50 text-[#0066FF]">
                     <Zap className="h-4 w-4 fill-current" />
                   </div>
@@ -594,7 +594,7 @@ export function QrMarketingContent() {
                 </div>
 
                 {/* 2. Real-time Alerts */}
-                <div className="flex items-center gap-2 rounded-2xl border border-blue-100/90 dark:border-blue-900/40 bg-white/90 dark:bg-card/90 p-2.5 shadow-2xs">
+                <div className="flex items-center gap-2 rounded-2xl border border-blue-100/90 dark:border-blue-900/40 bg-card/90 dark:bg-card/90 p-2.5 shadow-2xs">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/50 text-[#0066FF]">
                     <Bell className="h-4 w-4 fill-current" />
                   </div>
@@ -606,7 +606,7 @@ export function QrMarketingContent() {
                 </div>
 
                 {/* 3. Direct HR Chat */}
-                <div className="flex items-center gap-2 rounded-2xl border border-blue-100/90 dark:border-blue-900/40 bg-white/90 dark:bg-card/90 p-2.5 shadow-2xs">
+                <div className="flex items-center gap-2 rounded-2xl border border-blue-100/90 dark:border-blue-900/40 bg-card/90 dark:bg-card/90 p-2.5 shadow-2xs">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/50 text-[#0066FF]">
                     <MessageSquare className="h-4 w-4 fill-current" />
                   </div>
@@ -618,7 +618,7 @@ export function QrMarketingContent() {
                 </div>
 
                 {/* 4. No Ghosting Guaranteed */}
-                <div className="flex items-center gap-2 rounded-2xl border border-blue-100/90 dark:border-blue-900/40 bg-white/90 dark:bg-card/90 p-2.5 shadow-2xs">
+                <div className="flex items-center gap-2 rounded-2xl border border-blue-100/90 dark:border-blue-900/40 bg-card/90 dark:bg-card/90 p-2.5 shadow-2xs">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/50 text-[#0066FF]">
                     <ShieldCheck className="h-4 w-4 fill-current" />
                   </div>
@@ -678,7 +678,7 @@ export function QrMarketingContent() {
         {/* ========================================================================= */}
         <section
           aria-labelledby="employer-banner-heading"
-          className="mt-6 sm:mt-10 rounded-3xl border border-blue-100/90 dark:border-blue-900/40 bg-white/95 dark:bg-card/90 p-6 sm:p-8 lg:p-9 shadow-xs"
+          className="mt-6 sm:mt-10 rounded-3xl border border-blue-100/90 dark:border-blue-900/40 bg-card/95 dark:bg-card/90 p-6 sm:p-8 lg:p-9 shadow-xs"
         >
           {/* Header Row: Highlighted For Employers with Icon + Learn More Link */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 sm:mb-8 text-left">
@@ -703,7 +703,7 @@ export function QrMarketingContent() {
               href={siteConfig.links.employer}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/90 dark:border-blue-800 bg-white dark:bg-card hover:bg-blue-50/80 dark:hover:bg-blue-950/40 px-5 py-2.5 text-xs sm:text-sm font-bold text-[#2563EB] shadow-xs transition-all hover:shadow-sm shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/90 dark:border-blue-800 bg-card dark:bg-card hover:bg-blue-50/80 dark:hover:bg-blue-950/40 px-5 py-2.5 text-xs sm:text-sm font-bold text-[#2563EB] shadow-xs transition-all hover:shadow-sm shrink-0"
             >
               <span>Learn more about hiring on Hirance</span>
               <ChevronRight className="h-4 w-4 stroke-[2.5]" />
