@@ -53,7 +53,7 @@ export function EmployerFeatures() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-0 rounded-2xl border border-blue-100/80 bg-[#FAFCFF] px-3 py-3 dark:border-slate-800 dark:bg-slate-900/60 sm:rounded-3xl sm:px-5 sm:py-4 lg:px-6"
+          className="my-10 rounded-2xl border border-blue-100/80 bg-[#FAFCFF] px-3 py-3 dark:border-slate-800 dark:bg-slate-900/60 sm:rounded-3xl sm:px-5 sm:py-4 lg:px-6"
         >
           <div className="flex flex-row flex-wrap items-center justify-between gap-3 sm:flex-nowrap sm:gap-5">
             {/* Left: Banner Illustration */}
@@ -194,9 +194,11 @@ export function EmployerFeatures() {
                 <div className="flex min-w-0">
                   {/* Left Mini Sidebar matching Image 3 */}
                   <div className="w-11 shrink-0 border-r border-slate-100 bg-slate-50/70 p-2 flex flex-col items-center gap-4 dark:border-slate-800 dark:bg-slate-900/60 sm:w-14 sm:gap-5 sm:p-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white font-bold text-sm shadow-xs">
-                      H
-                    </div>
+                    <img
+                      src="/pics/logoHirance.png"
+                      alt="Hirance"
+                      className="h-6 w-6 object-contain"
+                    />
 
                     <div className="flex flex-col items-center gap-3 text-slate-400">
                       <div className="p-1.5 hover:text-slate-700 dark:hover:text-white transition-colors">
@@ -350,131 +352,131 @@ export function EmployerFeatures() {
                       </>
                     ) : (
                       <>
-                    {/* Header Row: Analytics Title & Date Filter */}
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-montserrat text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                        Analytics
-                      </h4>
-                      <div className="flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-300">
-                        <span>Last 30 days</span>
-                        <ChevronDown className="h-3 w-3 text-slate-400" />
-                      </div>
-                    </div>
-
-                    {/* 4 KPI Stat Cards matching Image 3 */}
-                    <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-3">
-                      {/* Card 1: Total Applications */}
-                      <div className="rounded-lg border border-blue-100 bg-blue-50/40 p-2 dark:border-blue-900/30 dark:bg-blue-950/20 sm:rounded-xl sm:p-3 flex items-center gap-1.5 sm:gap-2.5">
-                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400 sm:h-8 sm:w-8">
-                          <Users className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                        </div>
-                        <div>
-                          <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-none">
-                            124
+                        {/* Header Row: Analytics Title & Date Filter */}
+                        <div className="flex items-center justify-between">
+                          <h4 className="font-montserrat text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                            Analytics
+                          </h4>
+                          <div className="flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                            <span>Last 30 days</span>
+                            <ChevronDown className="h-3 w-3 text-slate-400" />
                           </div>
-                          <div className="text-[10px] text-slate-500 font-medium mt-0.5">
-                            Total Applications
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Card 2: Shortlisted */}
-                      <div className="rounded-lg border border-emerald-100 bg-emerald-50/40 p-2 dark:border-emerald-900/30 dark:bg-emerald-950/20 sm:rounded-xl sm:p-3 flex items-center gap-1.5 sm:gap-2.5">
-                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400 sm:h-8 sm:w-8">
-                          <CheckCircle2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                        </div>
-                        <div>
-                          <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-none">
-                            28
-                          </div>
-                          <div className="text-[10px] text-slate-500 font-medium mt-0.5">
-                            Shortlisted
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Card 3: Interviews */}
-                      <div className="rounded-lg border border-purple-100 bg-purple-50/40 p-2 dark:border-purple-900/30 dark:bg-purple-950/20 sm:rounded-xl sm:p-3 flex items-center gap-1.5 sm:gap-2.5">
-                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-purple-100 text-purple-600 dark:bg-purple-900/40 dark:text-purple-400 sm:h-8 sm:w-8">
-                          <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                        </div>
-                        <div>
-                          <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-none">
-                            12
-                          </div>
-                          <div className="text-[10px] text-slate-500 font-medium mt-0.5">
-                            Interviews
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Card 4: Hired */}
-                      <div className="rounded-lg border border-amber-100 bg-amber-50/40 p-2 dark:border-amber-900/30 dark:bg-amber-950/20 sm:rounded-xl sm:p-3 flex items-center gap-1.5 sm:gap-2.5">
-                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400 sm:h-8 sm:w-8">
-                          <Trophy className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                        </div>
-                        <div>
-                          <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-none">
-                            5
-                          </div>
-                          <div className="text-[10px] text-slate-500 font-medium mt-0.5">
-                            Hired
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Chart Box: Applications Over Time with Tooltip */}
-                    <div className="rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 p-3 sm:p-4">
-                      <div className="text-xs font-bold text-slate-800 dark:text-slate-200 mb-2">
-                        Applications Over Time
-                      </div>
-
-                      <div className="relative pt-6 pb-1">
-                        {/* Tooltip Badge matching Image 3: "32 Applications" */}
-                        <div className="absolute top-0 left-[68%] -translate-x-1/2 flex flex-col items-center">
-                          <span className="rounded-md bg-slate-900 dark:bg-white px-2 py-0.5 text-[10px] font-bold text-white dark:text-slate-900 shadow-sm whitespace-nowrap">
-                            32 Applications
-                          </span>
-                          <span className="h-1.5 w-1.5 rounded-full bg-blue-600 mt-1 ring-2 ring-white dark:ring-slate-900" />
-                          <span className="h-8 border-l border-dashed border-blue-400" />
                         </div>
 
-                        {/* Smooth Wave Chart */}
-                        <svg
-                          viewBox="0 0 500 130"
-                          className="w-full h-16 sm:h-20 overflow-visible"
-                        >
-                          <defs>
-                            <linearGradient
-                              id="chartGradient"
-                              x1="0"
-                              y1="0"
-                              x2="0"
-                              y2="1"
+                        {/* 4 KPI Stat Cards matching Image 3 */}
+                        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-3">
+                          {/* Card 1: Total Applications */}
+                          <div className="rounded-lg border border-blue-100 bg-blue-50/40 p-2 dark:border-blue-900/30 dark:bg-blue-950/20 sm:rounded-xl sm:p-3 flex items-center gap-1.5 sm:gap-2.5">
+                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400 sm:h-8 sm:w-8">
+                              <Users className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                            </div>
+                            <div>
+                              <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-none">
+                                124
+                              </div>
+                              <div className="text-[10px] text-slate-500 font-medium mt-0.5">
+                                Total Applications
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Card 2: Shortlisted */}
+                          <div className="rounded-lg border border-emerald-100 bg-emerald-50/40 p-2 dark:border-emerald-900/30 dark:bg-emerald-950/20 sm:rounded-xl sm:p-3 flex items-center gap-1.5 sm:gap-2.5">
+                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400 sm:h-8 sm:w-8">
+                              <CheckCircle2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                            </div>
+                            <div>
+                              <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-none">
+                                28
+                              </div>
+                              <div className="text-[10px] text-slate-500 font-medium mt-0.5">
+                                Shortlisted
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Card 3: Interviews */}
+                          <div className="rounded-lg border border-purple-100 bg-purple-50/40 p-2 dark:border-purple-900/30 dark:bg-purple-950/20 sm:rounded-xl sm:p-3 flex items-center gap-1.5 sm:gap-2.5">
+                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-purple-100 text-purple-600 dark:bg-purple-900/40 dark:text-purple-400 sm:h-8 sm:w-8">
+                              <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                            </div>
+                            <div>
+                              <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-none">
+                                12
+                              </div>
+                              <div className="text-[10px] text-slate-500 font-medium mt-0.5">
+                                Interviews
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Card 4: Hired */}
+                          <div className="rounded-lg border border-amber-100 bg-amber-50/40 p-2 dark:border-amber-900/30 dark:bg-amber-950/20 sm:rounded-xl sm:p-3 flex items-center gap-1.5 sm:gap-2.5">
+                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400 sm:h-8 sm:w-8">
+                              <Trophy className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                            </div>
+                            <div>
+                              <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-none">
+                                5
+                              </div>
+                              <div className="text-[10px] text-slate-500 font-medium mt-0.5">
+                                Hired
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Chart Box: Applications Over Time with Tooltip */}
+                        <div className="rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 p-3 sm:p-4">
+                          <div className="text-xs font-bold text-slate-800 dark:text-slate-200 mb-2">
+                            Applications Over Time
+                          </div>
+
+                          <div className="relative pt-6 pb-1">
+                            {/* Tooltip Badge matching Image 3: "32 Applications" */}
+                            <div className="absolute top-0 left-[68%] -translate-x-1/2 flex flex-col items-center">
+                              <span className="rounded-md bg-slate-900 dark:bg-white px-2 py-0.5 text-[10px] font-bold text-white dark:text-slate-900 shadow-sm whitespace-nowrap">
+                                32 Applications
+                              </span>
+                              <span className="h-1.5 w-1.5 rounded-full bg-blue-600 mt-1 ring-2 ring-white dark:ring-slate-900" />
+                              <span className="h-8 border-l border-dashed border-blue-400" />
+                            </div>
+
+                            {/* Smooth Wave Chart */}
+                            <svg
+                              viewBox="0 0 500 130"
+                              className="w-full h-16 sm:h-20 overflow-visible"
                             >
-                              <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.35" />
-                              <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.0" />
-                            </linearGradient>
-                          </defs>
+                              <defs>
+                                <linearGradient
+                                  id="chartGradient"
+                                  x1="0"
+                                  y1="0"
+                                  x2="0"
+                                  y2="1"
+                                >
+                                  <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.35" />
+                                  <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.0" />
+                                </linearGradient>
+                              </defs>
 
-                          {/* Gradient Area Fill */}
-                          <path
-                            d="M0,100 C70,110 100,60 170,80 C240,100 270,40 340,30 C410,20 440,90 500,75 L500,130 L0,130 Z"
-                            fill="url(#chartGradient)"
-                          />
+                              {/* Gradient Area Fill */}
+                              <path
+                                d="M0,100 C70,110 100,60 170,80 C240,100 270,40 340,30 C410,20 440,90 500,75 L500,130 L0,130 Z"
+                                fill="url(#chartGradient)"
+                              />
 
-                          {/* Smooth Stroke Line */}
-                          <path
-                            d="M0,100 C70,110 100,60 170,80 C240,100 270,40 340,30 C410,20 440,90 500,75"
-                            fill="none"
-                            stroke="#2563EB"
-                            strokeWidth="2.5"
-                            strokeLinecap="round"
-                          />
-                        </svg>
-                      </div>
-                    </div>
+                              {/* Smooth Stroke Line */}
+                              <path
+                                d="M0,100 C70,110 100,60 170,80 C240,100 270,40 340,30 C410,20 440,90 500,75"
+                                fill="none"
+                                stroke="#2563EB"
+                                strokeWidth="2.5"
+                                strokeLinecap="round"
+                              />
+                            </svg>
+                          </div>
+                        </div>
                       </>
                     )}
                   </div>

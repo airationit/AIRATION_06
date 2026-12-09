@@ -351,7 +351,7 @@ const CompanyLogoItem = memo(function CompanyLogoItem({
     >
       <div className="flex items-center justify-center h-12 sm:h-14 md:h-16 min-w-0 grayscale contrast-125 opacity-80 hover:opacity-100 hover:grayscale-0 transition-all duration-300">
         <img
-          src="/pics/com_logo1.svg"
+          src={logoUrl}
           alt={name}
           loading="lazy"
           decoding="async"
@@ -455,30 +455,50 @@ export function TrustedBy({ initialCompanies }: TrustedByProps) {
     };
   }, [initialCompanies]);
 
-  // Distribute into 2 balanced rows - strictly companies with logos from API
+const LOCAL_COMPANY_LOGOS: CompanyItem[] = [
+  "3 wheels ai.svg",
+  "agrasheel.svg",
+  "airation sofftech.svg",
+  "akaash digiworld.svg",
+  "akaash.svg",
+  "birla group.svg",
+  "brimo.svg",
+  "click retina.svg",
+  "columbus 2.svg",
+  "creesynch.svg",
+  "dataman.svg",
+  "digicoders.svg",
+  "digital brain.svg",
+  "digital search.svg",
+  "flair up.svg",
+  "Franciscan.svg",
+  "hanumant.svg",
+  "i creative cloud.svg",
+  "iph technology.svg",
+  "marg.svg",
+  "ng technology.svg",
+  "omniventra.svg",
+  "orange solutions.svg",
+  "programming.svg",
+  "sagar informatics.svg",
+  "sigma.svg",
+  "stackdot.svg",
+  "Trienviro 360 Business Solution.svg",
+  "we know technology.svg",
+  "websofy.svg",
+].map((file, idx) => ({
+  id: idx + 1,
+  company_name: file.replace(/\.svg$/i, ""),
+  company_logo: `/pics/company-logos/${encodeURIComponent(file)}`,
+}));
+
+  // Distribute 30 local logos: 15 on upper row, 15 on bottom row
   const { row1, row2 } = useMemo(() => {
-    const withLogos = (companyList || []).filter((c) => {
-      if (!c) return false;
-      const name = (c.company_name || "").trim();
-      if (!name) return false;
-      const url = c.company_logo?.trim();
-      return url && url !== "null" && url !== "undefined" && url !== "brand-icon";
-    });
-
-    if (withLogos.length === 0) {
-      return { row1: [], row2: [] };
-    }
-
-    const r1: CompanyItem[] = [];
-    const r2: CompanyItem[] = [];
-
-    withLogos.forEach((c, idx) => {
-      if (idx % 2 === 0) r1.push(c);
-      else r2.push(c);
-    });
-
-    return { row1: r1, row2: r2 };
-  }, [companyList]);
+    return {
+      row1: LOCAL_COMPANY_LOGOS.slice(0, 15),
+      row2: LOCAL_COMPANY_LOGOS.slice(15, 30),
+    };
+  }, []);
 
   if (row1.length === 0 && row2.length === 0) {
     return null;

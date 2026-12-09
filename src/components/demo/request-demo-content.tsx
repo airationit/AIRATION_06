@@ -18,6 +18,8 @@ import {
   CalendarCheck,
   User,
   ExternalLink,
+  Briefcase,
+  ArrowLeft,
 } from "lucide-react";
 import { Footer, InteractiveDots } from "@/components/shared";
 import {
@@ -49,6 +51,14 @@ const INITIAL_FORM: FormState = {
 };
 
 const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+
+const HEARD_ABOUT_OPTIONS = [
+  { label: "LinkedIn", icon: "/icons/linkedin.png" },
+  { label: "Website", icon: "globe" },
+  { label: "Instagram", icon: "/icons/instagram.png" },
+  { label: "Facebook", icon: "/icons/facebook.png" },
+  { label: "Other", icon: null },
+] as const;
 
 function toLocalDateString(date: Date): string {
   const y = date.getFullYear();
@@ -148,6 +158,7 @@ export function RequestDemoContent() {
   const [emailError, setEmailError] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [selectedSourceOption, setSelectedSourceOption] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
 
   const selectedDateStr = useMemo(
@@ -346,7 +357,7 @@ export function RequestDemoContent() {
           )}
         >
           {step === "confirmed" ? (
-            <div className="flex flex-col items-center justify-center bg-[#FCFCFC] px-6 py-12 text-center sm:px-10 sm:py-14">
+            <div className="flex flex-col items-center justify-center bg-white px-5 py-8 text-center sm:px-7 sm:py-10">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#15803D] text-white shadow-sm">
                 <CalendarCheck className="h-7 w-7" />
               </div>
@@ -451,22 +462,33 @@ export function RequestDemoContent() {
 
               <div className="my-6 h-px w-full max-w-xl bg-slate-100" />
 
-              <div className="flex flex-wrap items-center justify-center gap-6">
+              <div className="flex flex-col items-center gap-5">
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href="https://employer.hirance.com/login"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-8 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-700"
+                  >
+                    <Briefcase className="h-4 w-4" />
+                    <span>Post Jobs</span>
+                  </a>
+                  <Link
+                    href="/employers"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50"
+                  >
+                    <span>Explore Hirance</span>
+                    <ExternalLink className="h-4 w-4 text-slate-700" />
+                  </Link>
+                </div>
+
                 <Link
-                  href="/employers"
-                  className="rounded-xl bg-[#2563EB] px-6 py-2.5 text-md font-semibold text-white shadow-xs transition hover:bg-blue-700"
+                  href="/"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-slate-800"
                 >
-                  Go to Homepage
+                  <ArrowLeft className="h-4 w-4" />
+                  <span>Back to Homepage</span>
                 </Link>
-                <a
-                  href="https://employer.hirance.com/login"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-md font-medium text-blue-600 underline underline-offset-4 transition hover:text-blue-800"
-                >
-                  <span>Explore Hirance</span>
-                  <ExternalLink className="h-3.5 w-3.5 text-blue-600" />
-                </a>
               </div>
             </div>
           ) : (
@@ -554,7 +576,7 @@ export function RequestDemoContent() {
               {step === "calendar" ? (
                 <div className="grid grid-cols-1 md:grid-cols-[1fr_240px]">
                   {/* Center Calendar */}
-                  <div className="border-b border-slate-200 p-6 md:border-b-0 md:border-r">
+                  <div className="border-b border-slate-200 p-4 sm:p-6 md:border-b-0 md:border-r">
                     <div className="flex items-center justify-between mb-6">
                       <h3 className="text-base font-semibold text-slate-900">
                         {monthName}{" "}
@@ -580,7 +602,7 @@ export function RequestDemoContent() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-7 gap-2 text-center text-[11px] font-semibold tracking-wider text-slate-500 mb-2">
+                    <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[10px] sm:text-[11px] font-semibold tracking-wider text-slate-500 mb-2">
                       {WEEKDAYS.map((day) => (
                         <div key={day} className="py-1">
                           {day}
@@ -588,7 +610,7 @@ export function RequestDemoContent() {
                       ))}
                     </div>
 
-                    <div className="grid grid-cols-7 gap-2">
+                    <div className="grid grid-cols-7 gap-1 sm:gap-2">
                       {calendarDays.map((date, idx) => {
                         if (!date) {
                           return <div key={`empty-${idx}`} className="h-10" />;
@@ -604,7 +626,7 @@ export function RequestDemoContent() {
                             disabled={!available}
                             onClick={() => setSelectedDate(date)}
                             className={cn(
-                              "relative mx-auto flex h-10 w-10 flex-col items-center justify-center rounded-lg text-sm font-semibold transition",
+                              "relative mx-auto flex h-9 w-9 sm:h-10 sm:w-10 flex-col items-center justify-center rounded-lg text-xs sm:text-sm font-semibold transition",
                               selected
                                 ? "bg-[#2563EB] text-white shadow-xs"
                                 : available
@@ -699,7 +721,8 @@ export function RequestDemoContent() {
                                   : "border-slate-200 bg-white text-slate-800 hover:border-blue-500 hover:bg-blue-50/40 hover:text-blue-700"
                               )}
                             >
-                              {formatIsoTime(slot.start, timeFormat)}
+                              {formatIsoTime(slot.start, timeFormat)} -{" "}
+                              {formatIsoTime(slot.end, timeFormat)}
                             </button>
                           );
                         })
@@ -826,19 +849,56 @@ export function RequestDemoContent() {
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="demo-source"
-                      className="block text-sm font-semibold text-slate-800 mb-1"
-                    >
+                    <label className="block text-sm font-semibold text-slate-800 mb-2">
                       How did you hear about us?
                     </label>
-                    <input
-                      id="demo-source"
-                      type="text"
-                      value={form.source}
-                      onChange={(e) => handleChange("source", e.target.value)}
-                      className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
-                    />
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {HEARD_ABOUT_OPTIONS.map((option) => {
+                        const isSelected = selectedSourceOption === option.label;
+                        return (
+                          <button
+                            key={option.label}
+                            type="button"
+                            onClick={() => {
+                              setSelectedSourceOption(option.label);
+                              if (option.label === "Other") {
+                                handleChange("source", "");
+                              } else {
+                                handleChange("source", option.label);
+                              }
+                            }}
+                            className={cn(
+                              "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[0.8125rem] font-medium transition",
+                              isSelected
+                                ? "border-[#2563EB] bg-blue-50/70 text-slate-900"
+                                : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                            )}
+                          >
+                            {option.icon === "globe" ? (
+                              <Globe className="h-4 w-4 text-slate-500" />
+                            ) : option.icon ? (
+                              <img
+                                src={option.icon}
+                                alt=""
+                                className="h-4 w-4 object-contain"
+                              />
+                            ) : null}
+                            <span>{option.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {selectedSourceOption === "Other" && (
+                      <input
+                        id="demo-source"
+                        type="text"
+                        placeholder="Please specify (e.g., Event, Referral, Email, etc.)"
+                        value={form.source}
+                        onChange={(e) => handleChange("source", e.target.value)}
+                        className="mt-3 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[0.8125rem] text-slate-900 placeholder:text-slate-400 outline-none transition autofill:shadow-[inset_0_0_0px_1000px_rgb(255,255,255)] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+                      />
+                    )}
                   </div>
 
                   <div>
