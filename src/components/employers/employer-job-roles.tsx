@@ -105,16 +105,7 @@ export function EmployerJobRoles() {
   return (
     <section className="py-[45px] px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div>
-          <h2 className="font-montserrat text-2xl sm:text-[30px] font-semibold tracking-tight text-slate-900 dark:text-white">
-            Hire across popular Job roles
-          </h2>
-          <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
-            Find the right talent for every team, from tech to operations.
-          </p>
-        </div>
-
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
           {ROLE_CATEGORIES.map((role) => {
             const Icon = role.icon;
             return (
@@ -123,10 +114,7 @@ export function EmployerJobRoles() {
                 href={siteConfig.links.employer}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(
-                  "group flex items-center gap-3 rounded-xl px-4 py-3.5 transition-all duration-300 ease-out hover:scale-[1.03]",
-                  role.bgClass
-                )}
+                className="group flex items-center gap-3 rounded-xl border border-slate-200/80 bg-card px-4 py-3.5 transition-all duration-300 ease-out hover:scale-[1.03] dark:border-slate-800"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white bg-[#FFFFFF] text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">

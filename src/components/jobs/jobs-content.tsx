@@ -16,6 +16,12 @@ import {
   Loader2,
   ChevronDown,
   Sparkles,
+  Code2,
+  BarChart3,
+  Palette,
+  Layers,
+  TrendingUp,
+  Home,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Job, getJobs } from "@/lib/jobs-data";
@@ -27,6 +33,7 @@ import { useMasterdataStore } from "@/store/masterdata-store";
 import { POPULAR_CITIES } from "@/config/jobs-taxonomy";
 import { cn } from "@/lib/utils";
 import { Footer, InteractiveDots } from "@/components/shared";
+import { SwipePlayground } from "@/components/sections/swipe-playground";
 import { faqs } from "./jobs-faq-data";
 
 interface JobsContentProps {
@@ -68,6 +75,7 @@ export function JobsContent({
   const {
     loadMasterdata,
     jobRoles,
+    roleCategories,
     cities,
     workModes,
     jobTypes,
@@ -91,11 +99,11 @@ export function JobsContent({
   const [jobs, setJobs] = useState<Job[]>(initialJobs);
   const [totalJobs, setTotalJobs] = useState<number>(initialTotalJobs);
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const pageSize = 11;
   const [totalPages, setTotalPages] = useState<number>(
-    Math.max(1, Math.ceil(initialTotalJobs / 12))
+    Math.max(1, Math.ceil(initialTotalJobs / pageSize))
   );
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const pageSize = 12;
   const streamTopRef = useRef<HTMLDivElement>(null);
 
   // Comprehensive filter state strictly matching jobs_browse.md query parameters
@@ -538,52 +546,15 @@ export function JobsContent({
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 max-w-7xl pb-0">
-        {/* Breadcrumb Navigation */}
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center space-x-2 text-xs text-muted-foreground"
-        >
-          <Link href="/" className="hover:text-foreground transition-colors">
-            Home
-          </Link>
-          <ChevronRight className="h-3 w-3 text-muted-foreground/60" />
-          <Link href="/jobs" className="hover:text-foreground transition-colors">
-            Jobs
-          </Link>
-          {breadcrumbLabel && breadcrumbLabel !== "All Jobs" && (
-            <>
-              <ChevronRight className="h-3 w-3 text-muted-foreground/60" />
-              <span className="font-medium text-foreground truncate max-w-[200px] sm:max-w-none">
-                {breadcrumbLabel}
-              </span>
-            </>
-          )}
-        </nav>
-
         {/* PAGE HERO / TITLE HEADER */}
-        <div className="mt-6 mb-6 sm:mt-8 sm:mb-8">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <div>
-              <h1 className="text-[1.8rem] font-bold tracking-tight text-foreground">
-                {heading}
-              </h1>
-              <p className="mt-2.5 max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
-                {subheading}
-              </p>
-            </div>
-
-            {/* Live Count Indicator */}
-            <div className="flex items-center gap-2 self-start md:self-end rounded-xl border border-border/80 bg-card px-3.5 py-2 text-xs font-semibold text-foreground shadow-2xs shrink-0">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>
-                {totalJobs > 0 ? `${totalJobs} Live Openings` : `${initialTotalJobs} Positions`}
-              </span>
-            </div>
-          </div>
+        <div className="mt-6 mb-6 sm:mt-8 sm:mb-8 text-center">
+          <h1 className="font-montserrat text-2xl sm:text-[2rem] font-semibold tracking-tight text-foreground">
+            Your Next Job, One Swipe
+          </h1>
         </div>
 
         {/* FULL-WIDTH PROFESSIONAL SEARCH SECTION OVER FILTERS & CARDS */}
-        <div className="relative overflow-hidden mb-8 rounded-2xl border border-border/70 bg-card/60 dark:bg-card/40 p-4 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.03)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.15)] backdrop-blur-xl before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-brand-500/30 before:to-transparent">
+        <div className="relative overflow-hidden mb-8 rounded-2xl border border-border/70 bg-card dark:bg-card/40 p-4 sm:p-5 backdrop-blur-xl">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -602,7 +573,7 @@ export function JobsContent({
                   setFilters((f) => ({ ...f, search: e.target.value }));
                   setCurrentPage(1);
                 }}
-                className="h-11 sm:h-12 w-full rounded-xl border border-border/80 bg-background pl-10 pr-9 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+                className="h-11 sm:h-12 w-full rounded-xl border border-border/80 bg-card pl-10 pr-9 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
               />
               {filters.search && (
                 <button
@@ -616,7 +587,7 @@ export function JobsContent({
             </div>
 
             {/* 2. City / Location Select */}
-            <div className="relative w-full md:w-48 lg:w-52">
+            <div className="relative w-full md:w-56 lg:w-64">
               <MapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <select
                 value={filters.citySlug || "all"}
@@ -632,7 +603,7 @@ export function JobsContent({
                   }));
                   setCurrentPage(1);
                 }}
-                className="h-11 sm:h-12 w-full rounded-xl border border-border/80 bg-background pl-10 pr-8 text-xs sm:text-sm font-medium text-foreground focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer"
+                className="h-11 sm:h-12 w-full appearance-none rounded-xl border border-border/80 bg-card pl-10 pr-8 text-xs sm:text-sm font-medium text-foreground focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer"
               >
                 <option value="all">All Locations</option>
                 {cities && cities.length > 0 ? (
@@ -652,10 +623,11 @@ export function JobsContent({
                   ))
                 )}
               </select>
+              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             </div>
 
             {/* 3. Experience Level Select */}
-            <div className="relative w-full md:w-44 lg:w-48">
+            <div className="relative w-full md:w-48 lg:w-52">
               <Briefcase className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <select
                 value={filters.experienceId}
@@ -663,7 +635,7 @@ export function JobsContent({
                   setFilters((f) => ({ ...f, experienceId: e.target.value }));
                   setCurrentPage(1);
                 }}
-                className="h-11 sm:h-12 w-full rounded-xl border border-border/80 bg-background pl-10 pr-8 text-xs sm:text-sm font-medium text-foreground focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer"
+                className="h-11 sm:h-12 w-full appearance-none rounded-xl border border-border/80 bg-card pl-10 pr-8 text-xs sm:text-sm font-medium text-foreground focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer"
               >
                 <option value="">All Experience</option>
                 {experienceRanges && experienceRanges.length > 0 ? (
@@ -681,12 +653,13 @@ export function JobsContent({
                   </>
                 )}
               </select>
+              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             </div>
 
             {/* 4. Professional Search Button on Right */}
             <button
               type="submit"
-              className="inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 sm:px-8 text-sm font-bold text-white shadow-sm transition-all hover:bg-brand-500 hover:shadow-md active:scale-98 cursor-pointer shrink-0"
+              className="inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 sm:px-8 text-[0.84375rem] font-bold text-white shadow-sm transition-all hover:bg-brand-500 hover:shadow-md active:scale-98 cursor-pointer shrink-0"
             >
               <Search className="h-4 w-4" />
               <span>Search Jobs</span>
@@ -694,11 +667,7 @@ export function JobsContent({
           </form>
 
           {/* Quick Discovery Shortcut Pills (Apna style) */}
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-border/50 text-xs">
-            <span className="text-muted-foreground font-medium mr-1 flex items-center gap-1">
-              <Sparkles className="h-3 w-3 text-brand-600 dark:text-brand-400" />
-              Popular:
-            </span>
+          <div className="mt-3.5 flex flex-wrap items-center gap-2 text-xs">
             <button
               type="button"
               onClick={() => {
@@ -713,7 +682,7 @@ export function JobsContent({
                 "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
                 filters.citySlug === "remote"
                   ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
+                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
               )}
             >
               Work from Home
@@ -740,7 +709,7 @@ export function JobsContent({
                     (e.label.toLowerCase().includes("fresher") || Number(e.min_experience) === 0)
                 )
                   ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
+                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
               )}
             >
               Freshers (0-1 yrs)
@@ -765,7 +734,7 @@ export function JobsContent({
                 "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
                 filters.citySlug === "bangalore"
                   ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
+                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
               )}
             >
               Bangalore
@@ -790,7 +759,7 @@ export function JobsContent({
                 "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
                 filters.citySlug === "lucknow"
                   ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
+                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
               )}
             >
               Lucknow
@@ -815,7 +784,7 @@ export function JobsContent({
                 "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
                 filters.citySlug === "delhi-ncr"
                   ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
+                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
               )}
             >
               Delhi NCR
@@ -840,7 +809,7 @@ export function JobsContent({
                 "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
                 filters.citySlug === "mumbai"
                   ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
+                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
               )}
             >
               Mumbai
@@ -865,7 +834,7 @@ export function JobsContent({
                 "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
                 filters.citySlug === "pune"
                   ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
+                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
               )}
             >
               Pune
@@ -890,7 +859,7 @@ export function JobsContent({
                 "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
                 filters.citySlug === "hyderabad"
                   ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
+                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
               )}
             >
               Hyderabad
@@ -915,7 +884,7 @@ export function JobsContent({
                 "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
                 filters.citySlug === "noida"
                   ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
+                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
               )}
             >
               Noida
@@ -940,7 +909,7 @@ export function JobsContent({
                 "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
                 filters.citySlug === "gurgaon"
                   ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
+                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
               )}
             >
               Gurgaon
@@ -980,10 +949,153 @@ export function JobsContent({
           )}
         </div>
 
+        {/* Featured Job Categories (6 from API) + Remote Work Mode */}
+        {(roleCategories.length > 0 || workModes.length > 0) && (
+          <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+            {roleCategories.slice(0, 6).map((cat) => {
+              const lower = cat.name.toLowerCase();
+              const Icon = lower.includes("ai") || lower.includes("machine")
+                ? Sparkles
+                : lower.includes("software") || lower.includes("engineer") || lower.includes("dev")
+                  ? Code2
+                  : lower.includes("analys") || lower.includes("business")
+                    ? BarChart3
+                    : lower.includes("design") || lower.includes("ui")
+                      ? Palette
+                      : lower.includes("product")
+                        ? Layers
+                        : lower.includes("sales")
+                          ? TrendingUp
+                          : Briefcase;
+              const isActive = filters.roleId === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => {
+                    setFilters((f) => ({
+                      ...f,
+                      roleId: f.roleId === cat.id ? "" : cat.id,
+                      roleSlug: "",
+                    }));
+                    setCurrentPage(1);
+                  }}
+                  title={cat.name}
+                  className={cn(
+                    "flex items-center justify-between gap-2 rounded-xl border bg-card px-3 py-2.5 text-left transition-colors cursor-pointer",
+                    isActive
+                      ? "border-brand-500 bg-brand-50/50 dark:bg-brand-950/30"
+                      : "border-border/80 hover:border-brand-500/40"
+                  )}
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-slate-600 dark:text-slate-300">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span className="truncate text-xs font-semibold text-foreground">
+                      {cat.name}
+                    </span>
+                  </div>
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                </button>
+              );
+            })}
+
+            {(() => {
+              const remoteMode = workModes.find(
+                (w) => w.name.trim().toLowerCase() === "remote"
+              );
+              if (!remoteMode) return null;
+              const isRemoteActive = filters.workModeId === remoteMode.id;
+              return (
+                <button
+                  key={remoteMode.id}
+                  type="button"
+                  onClick={() => {
+                    setFilters((f) => ({
+                      ...f,
+                      workModeId: f.workModeId === remoteMode.id ? "" : remoteMode.id,
+                    }));
+                    setCurrentPage(1);
+                  }}
+                  title={remoteMode.name}
+                  className={cn(
+                    "flex items-center justify-between gap-2 rounded-xl border bg-card px-3 py-2.5 text-left transition-colors cursor-pointer",
+                    isRemoteActive
+                      ? "border-brand-500 bg-brand-50/50 dark:bg-brand-950/30"
+                      : "border-border/80 hover:border-brand-500/40"
+                  )}
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-slate-600 dark:text-slate-300">
+                      <Home className="h-4 w-4" />
+                    </span>
+                    <span className="truncate text-xs font-semibold text-foreground">
+                      {remoteMode.name}
+                    </span>
+                  </div>
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                </button>
+              );
+            })()}
+          </div>
+        )}
+
+        {/* Top Bar: Jobs Count + Sort + Mobile Filter Trigger */}
+        <div className="mb-4 flex items-center justify-between px-1">
+          <div className="flex items-center gap-3">
+            <p className="text-[0.9375rem] font-medium text-[#475569] dark:text-slate-400">
+              <strong className="font-bold text-slate-900 dark:text-white">
+                {totalJobs}
+              </strong>{" "}
+              {totalJobs === 1 ? "job found" : "jobs found"}
+            </p>
+            {isLoading && (
+              <span className="flex items-center gap-1.5 text-xs font-medium text-brand-600 dark:text-brand-400">
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <span>Updating jobs...</span>
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            {/* Sort / Ordering Dropdown */}
+            <div className="relative flex items-center rounded-xl border border-border/80 bg-card px-3 h-9.5">
+              <span className="text-xs text-muted-foreground mr-1.5 whitespace-nowrap">
+                Sort by:
+              </span>
+              <select
+                value={filters.ordering}
+                onChange={(e) => {
+                  setFilters((f) => ({ ...f, ordering: e.target.value }));
+                  setCurrentPage(1);
+                }}
+                className="bg-transparent pr-4 text-xs font-semibold text-foreground focus:outline-none cursor-pointer"
+              >
+                <option value="relevance">Relevance</option>
+                <option value="-published_at">Newest First</option>
+                <option value="published_at">Oldest First</option>
+                <option value="-compatibility_score">Most Relevant</option>
+                <option value="-created_at">Recently Created</option>
+              </select>
+            </div>
+
+            {/* Mobile Filters Button Trigger */}
+            <button
+              type="button"
+              onClick={() => setIsMobileDrawerOpen(true)}
+              className="lg:hidden inline-flex h-9.5 items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3.5 text-xs font-semibold text-foreground shadow-2xs hover:bg-muted cursor-pointer"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 text-brand-600" />
+              <span>Filters</span>
+            </button>
+          </div>
+        </div>
+
         {/* Main 2-Column Layout: Left Filters + Middle Jobs List */}
-        <div className="grid grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-12 gap-8 items-stretch">
           {/* LEFT SIDEBAR: FILTERS */}
-          <div className="col-span-12 lg:col-span-4 xl:col-span-3 lg:self-stretch">
+          <div className="col-span-12 lg:col-span-4 xl:col-span-3">
             <JobFiltersSidebar
               filters={filters}
               onChange={(newFilters) => {
@@ -999,73 +1111,14 @@ export function JobsContent({
           </div>
 
           {/* MIDDLE SCREEN: JOB LISTINGS */}
-          <div ref={streamTopRef} className="col-span-12 lg:col-span-8 xl:col-span-9 space-y-5">
-            {/* Stream Header Toolbar: Results count + Sort + Mobile Filter Trigger */}
-            <div className="flex items-center justify-between px-1">
-              <span className="text-xs sm:text-sm text-muted-foreground font-medium flex items-center gap-2">
-                {isLoading ? (
-                  <span className="flex items-center gap-1.5 text-brand-600 dark:text-brand-400">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    <span>Updating jobs...</span>
-                  </span>
-                ) : (
-                  <span>
-                    Showing{" "}
-                    <strong className="text-foreground">
-                      {totalJobs === 0 ? 0 : (currentPage - 1) * pageSize + 1}–
-                      {Math.min(currentPage * pageSize, totalJobs)}
-                    </strong>{" "}
-                    of <strong className="text-foreground">{totalJobs}</strong>{" "}
-                    {totalJobs === 1 ? "opening" : "openings"}
-                  </span>
-                )}
-              </span>
-
-              <div className="flex items-center gap-2.5">
-                {/* Sort / Ordering Dropdown */}
-                <div className="relative flex items-center">
-                  <ArrowUpDown className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-                  <select
-                    value={filters.ordering}
-                    onChange={(e) => {
-                      setFilters((f) => ({ ...f, ordering: e.target.value }));
-                      setCurrentPage(1);
-                    }}
-                    className="h-9.5 rounded-xl border border-border/80 bg-background pl-8.5 pr-7 text-xs font-semibold text-foreground focus:border-brand-500 focus:outline-none cursor-pointer"
-                  >
-                    <option value="relevance">Relevance</option>
-                    <option value="-published_at">Newest First</option>
-                    <option value="published_at">Oldest First</option>
-                    <option value="-compatibility_score">Most Relevant</option>
-                    <option value="-created_at">Recently Created</option>
-                  </select>
-                </div>
-
-                {/* Mobile Filters Button Trigger */}
-                <button
-                  type="button"
-                  onClick={() => setIsMobileDrawerOpen(true)}
-                  className="flex lg:hidden h-9.5 items-center gap-1.5 rounded-xl border border-border/80 bg-background px-3 text-xs font-semibold text-foreground hover:bg-muted cursor-pointer"
-                >
-                  <SlidersHorizontal className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />
-                  <span>Filters</span>
-                  {activeTags.length > 0 && (
-                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-[10px] font-bold text-white">
-                      {activeTags.length}
-                    </span>
-                  )}
-                </button>
-              </div>
-            </div>
-
-            {/* Job Listings Grid with Skeleton Loading State */}
+          <div ref={streamTopRef} className="col-span-12 lg:col-span-8 xl:col-span-9 flex flex-col gap-5">
             {isLoading ? (
-              <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 sm:gap-3.5 items-stretch">
+              <div className="grid grid-cols-1 gap-4">
                 <JobCardSkeleton count={pageSize} />
               </div>
             ) : jobs.length > 0 ? (
               <>
-                <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 sm:gap-3.5 items-stretch">
+                <div className="grid grid-cols-1 gap-4">
                   {jobs.map((job, idx) => (
                     <JobCard key={job.id} job={job} index={idx} />
                   ))}
@@ -1073,7 +1126,7 @@ export function JobsContent({
 
                 {/* Enhanced Server-Side Pagination Controls */}
                 {totalPages > 1 && (
-                  <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/60 pt-6">
+                  <div className="mt-6 lg:mt-auto flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/60 pt-6">
                     {/* Left status badge */}
                     <div className="text-xs text-muted-foreground font-medium order-2 sm:order-1">
                       Page <strong className="text-foreground">{currentPage}</strong> of{" "}
@@ -1089,7 +1142,7 @@ export function JobsContent({
                         disabled={currentPage === 1 || isLoading}
                         onClick={() => handlePageChange(1)}
                         aria-label="First page"
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border/70 bg-card text-muted-foreground transition-all hover:border-brand-500/40 hover:text-foreground hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border/70 bg-card text-muted-foreground transition-all hover:border-brand-500/40 hover:text-foreground hover:bg-muted disabled:text-muted-foreground/40 disabled:border-border/50 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
                       >
                         <ChevronsLeft className="h-4 w-4" />
                       </button>
@@ -1100,7 +1153,7 @@ export function JobsContent({
                         disabled={currentPage === 1 || isLoading}
                         onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
                         aria-label="Previous page"
-                        className="inline-flex h-9 items-center gap-1 rounded-xl border border-border/70 bg-card px-2.5 sm:px-3 text-xs font-medium text-foreground transition-all hover:border-brand-500/40 hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
+                        className="inline-flex h-9 items-center gap-1 rounded-xl border border-border/70 bg-card px-2.5 sm:px-3 text-xs font-medium text-foreground transition-all hover:border-brand-500/40 hover:bg-muted disabled:text-muted-foreground/40 disabled:border-border/50 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
                       >
                         <ChevronLeft className="h-4 w-4" />
                         <span className="hidden sm:inline">Prev</span>
@@ -1147,7 +1200,7 @@ export function JobsContent({
                         disabled={currentPage === totalPages || isLoading}
                         onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
                         aria-label="Next page"
-                        className="inline-flex h-9 items-center gap-1 rounded-xl border border-border/70 bg-card px-2.5 sm:px-3 text-xs font-medium text-foreground transition-all hover:border-brand-500/40 hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
+                        className="inline-flex h-9 items-center gap-1 rounded-xl border border-border/70 bg-card px-2.5 sm:px-3 text-xs font-medium text-foreground transition-all hover:border-brand-500/40 hover:bg-muted disabled:text-muted-foreground/40 disabled:border-border/50 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
                       >
                         <span className="hidden sm:inline">Next</span>
                         <ChevronRight className="h-4 w-4" />
@@ -1159,7 +1212,7 @@ export function JobsContent({
                         disabled={currentPage === totalPages || isLoading}
                         onClick={() => handlePageChange(totalPages)}
                         aria-label="Last page"
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border/70 bg-card text-muted-foreground transition-all hover:border-brand-500/40 hover:text-foreground hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border/70 bg-card text-muted-foreground transition-all hover:border-brand-500/40 hover:text-foreground hover:bg-muted disabled:text-muted-foreground/40 disabled:border-border/50 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
                       >
                         <ChevronsRight className="h-4 w-4" />
                       </button>
@@ -1192,88 +1245,8 @@ export function JobsContent({
           </div>
         </div>
 
-        {/* FAQ Section - Matching How It Works Page Style */}
-        <section id="faq" className="relative pt-14 pb-8 sm:pt-16 sm:pb-10 overflow-hidden border-t border-border/30">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 relative z-10">
-
-            {/* Section Header (Clean & Professional) */}
-            <div className="text-center space-y-2.5">
-              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
-                Frequently Asked{" "}
-                <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-brand-600 dark:from-brand-400 dark:via-indigo-300 dark:to-sky-300 bg-clip-text text-transparent">
-                  Questions
-                </span>
-              </h2>
-              <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
-                Everything you need to know about finding jobs on Hirance.
-              </p>
-            </div>
-
-            {/* Category Filter Pills */}
-            <div className="mt-8 flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
-              {["All Questions", "Candidates", "Employers", "General"].map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => {
-                    setActiveCategory(cat);
-                    setOpenFaq(0);
-                  }}
-                  className={`rounded-full px-5 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 ${activeCategory === cat
-                    ? "bg-brand-600 text-white shadow-md shadow-brand-600/20"
-                    : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground"
-                    }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            {/* Accordion FAQ Items (4-sided rounded border card) */}
-            <div className="mt-10 divide-y divide-border/40 border border-border/60 rounded-xl px-5 py-3.5 sm:px-8 sm:py-4 shadow-sm">
-              {filteredFaqs.map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div key={idx} className="py-3 sm:py-3.5 first:pt-0 last:pb-0 transition-colors">
-                    <button
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      aria-expanded={isOpen}
-                      aria-controls={`faq-answer-${idx}`}
-                      className="flex w-full items-start justify-between gap-4 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-lg py-1"
-                    >
-                      <span className="text-base font-medium text-foreground group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-                        {faq.question}
-                      </span>
-                      <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 transition-transform duration-200 ${isOpen ? "rotate-180 bg-brand-600 text-white dark:text-white" : ""
-                          }`}
-                      >
-                        <ChevronDown className="h-4 w-4" />
-                      </span>
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          id={`faq-answer-${idx}`}
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <p className="pt-3 pb-1 text-sm sm:text-base leading-relaxed text-muted-foreground">
-                            {faq.answer}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
-
-          </div>
-        </section>
+        {/* Interactive Swipe Playground Section */}
+        <SwipePlayground />
       </div>
 
       {/* Full-Width Programmatic SEO Career Hubs */}

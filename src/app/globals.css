@@ -44,6 +44,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-whitecard: var(--whitecard);
+  --color-filter-text: var(--filter-text);
   --font-sans: var(--font-montserrat);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-google-sans-flex);
@@ -135,6 +136,7 @@
   --background: #F8F9FA;
   --foreground: #0F172A;
   --card: #FFFFFF;
+  --filter-text: #475569;
   --card-foreground: #0F172A;
   --popover: #FFFFFF;
   --popover-foreground: #0F172A;

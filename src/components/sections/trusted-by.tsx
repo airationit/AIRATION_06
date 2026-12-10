@@ -487,7 +487,7 @@ const LOCAL_COMPANY_LOGOS: CompanyItem[] = [
   "we know technology.svg",
   "websofy.svg",
 ].map((file, idx) => ({
-  id: idx + 1,
+  id: String(idx + 1),
   company_name: file.replace(/\.svg$/i, ""),
   company_logo: `/pics/company-logos/${encodeURIComponent(file)}`,
 }));

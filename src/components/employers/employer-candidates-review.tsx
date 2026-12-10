@@ -292,40 +292,18 @@ function CandidateCard({ c }: { c: CandidateCardData }) {
           <h3 className="text-[14px] font-semibold text-slate-900 dark:text-white truncate">
             {c.role}
           </h3>
-          <p className="mt-0.5 text-[10.5px] text-slate-400 truncate">
+          <p className="mt-0.5 text-[0.71875rem] text-slate-400 truncate">
             {c.appliedAgo}
           </p>
         </div>
 
-        {/* Match status pill */}
-        <div
-          className={cn(
-            "mt-2.5 flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-medium",
-            c.matchTone === "high" &&
-            "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300",
-            c.matchTone === "medium" &&
-            "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300",
-            c.matchTone === "low" &&
-            "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
-          )}
-        >
-          {c.matchTone === "high" ? (
-            <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-          ) : c.matchTone === "medium" ? (
-            <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-          ) : (
-            <XCircle className="h-3.5 w-3.5 shrink-0" />
-          )}
-          <span className="truncate">{c.matchNote}</span>
-        </div>
-
         {/* Experience & Education pills */}
         <div className="mt-4 flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 px-2 py-0.5 text-[11px] font-semibold text-slate-900 dark:text-slate-100">
+          <span className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-card px-[10px] py-[5px] text-[0.71875rem] font-semibold text-slate-900 dark:text-slate-100">
             <Briefcase className="h-3 w-3 text-slate-700 dark:text-slate-300" />
             {c.experience}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 px-2 py-0.5 text-[11px] font-semibold text-slate-900 dark:text-slate-100">
+          <span className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-card px-[10px] py-[5px] text-[0.71875rem] font-semibold text-slate-900 dark:text-slate-100">
             <GraduationCap className="h-3 w-3 text-slate-700 dark:text-slate-300" />
             {c.education}
           </span>
@@ -336,7 +314,7 @@ function CandidateCard({ c }: { c: CandidateCardData }) {
           {c.skills.map((skill) => (
             <span
               key={skill}
-              className="shrink-0 whitespace-nowrap rounded-[4px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[9.5px] font-medium text-slate-600 dark:text-slate-300"
+              className="inline-flex h-[25px] shrink-0 items-center whitespace-nowrap rounded-[6px] bg-slate-100 dark:bg-slate-800 pt-[3px] pr-2 pb-[4px] pl-2 text-[9.5px] font-medium text-slate-600 dark:text-slate-300"
             >
               {skill}
             </span>
@@ -348,7 +326,7 @@ function CandidateCard({ c }: { c: CandidateCardData }) {
       </div>
 
       {/* Bottom Action Row */}
-      <div className="mt-3.5 flex items-center gap-1.5 border-t border-slate-100/90 dark:border-slate-800/60 pt-3">
+      <div className="mt-3.5 flex items-center gap-1.5 pt-3">
         <span className="inline-flex h-8 items-center justify-center gap-1 rounded-lg border border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/40 px-2.5 text-[11px] font-semibold text-rose-600 dark:text-rose-400 shrink-0">
           <X className="h-3 w-3" />
           <span>Skip</span>

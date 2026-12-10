@@ -1142,9 +1142,8 @@ export function SwipePlayground({ initialJobs }: SwipePlaygroundProps = {}) {
       <div className="mx-auto max-w-7xl px-3 xs:px-4 sm:px-6 lg:px-8 w-full">
         {/* Top Floating Badge Pill (Matching Image 1) */}
         <div className="mb-3.5 sm:mb-8 flex justify-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-card px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-[1.2rem] font-medium text-slate-800 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
-            <span>Don&apos;t just look.</span>
-            <span className="font-bold text-blue-600 dark:text-blue-400">Try it yourself.</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-card px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-xl font-semibold text-slate-800 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
+            <span>Don&apos;t just look.Try it yourself.</span>
             <span className="flex h-5 w-5 sm:h-5.5 sm:w-5.5 items-center justify-center rounded-full bg-blue-600 text-white shadow-xs">
               <ArrowDown className="h-3 w-3 stroke-[2.5]" />
             </span>
@@ -1154,7 +1153,7 @@ export function SwipePlayground({ initialJobs }: SwipePlaygroundProps = {}) {
         {/* Main White Rounded Container Card (Matching Image 1) */}
         <div
           suppressHydrationWarning
-          className="relative rounded-[22px] sm:rounded-[36px] lg:rounded-[40px] border border-slate-500/20 bg-card px-5 pt-5 pb-7 xs:px-6 xs:pt-5 xs:pb-8 sm:px-10 sm:py-8 lg:p-12 lg:pb-12 dark:bg-slate-900"
+          className="relative rounded-2xl sm:rounded-3xl lg:rounded-4xl border border-slate-500/20 bg-card px-5 pt-5 pb-7 xs:px-6 xs:pt-5 xs:pb-8 sm:px-10 sm:py-8 lg:p-12 lg:pb-12 dark:bg-slate-900"
         >
           <div className="grid grid-cols-1 items-center gap-5 sm:gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
             {/* Left Column: Heading, Category Pills, 3 Stat Cards, Google Play CTA */}

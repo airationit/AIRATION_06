@@ -18,7 +18,6 @@ const isExternalHref = (href: string) =>
   href.startsWith("http") || href.startsWith("mailto:")
 
 const EMPLOYER_NAV = [
-  { label: "Features", href: "/employers/#features" },
   { label: "Pricing", href: "/employers/pricing" },
   { label: "Get Demo", href: "/employers/demo" },
 ]
@@ -100,8 +99,8 @@ export function Navbar({ className }: NavbarProps) {
           "sticky top-0 sm:relative z-50 py-4 sm:py-5",
           isHome
             ? scrolled
-              ? "border-b border-border/50 bg-card/95 backdrop-blur-md shadow-2xs sm:bg-transparent sm:backdrop-blur-none sm:shadow-none dark:bg-slate-950/95 sm:dark:bg-transparent dark:border-slate-800"
-              : "border-b border-border/50 bg-card/95 backdrop-blur-md shadow-none sm:bg-transparent sm:backdrop-blur-none dark:bg-slate-950/95 sm:dark:bg-transparent dark:border-slate-800"
+              ? "border-b border-border/50 bg-card shadow-2xs dark:bg-slate-950/95 dark:border-slate-800"
+              : "border-b border-border/50 bg-card shadow-none dark:bg-slate-950/95 dark:border-slate-800"
             : "border-b border-border/50 bg-card shadow-2xs dark:border-slate-800 dark:bg-slate-950",
           "px-4 sm:px-10 lg:px-16 xl:px-24",
           className

@@ -57,10 +57,12 @@ export function JobFiltersSidebar({
 }: JobFiltersSidebarProps) {
   const {
     jobRoles,
+    roleCategories,
     workModes,
     jobTypes,
     workShifts,
     salaryRanges,
+    experienceRanges,
     cities,
   } = useMasterdataStore();
 
@@ -68,11 +70,14 @@ export function JobFiltersSidebar({
   const [citySearch, setCitySearch] = useState("");
   const [showAllRoles, setShowAllRoles] = useState(false);
   const [showAllCities, setShowAllCities] = useState(false);
+  const [showAllCategories, setShowAllCategories] = useState(false);
 
   // Accordion toggle states
   const [expandedSections, setExpandedSections] = useState({
+    category: true,
     role: true,
     workMode: true,
+    experience: true,
     jobType: true,
     workShift: true,
     salary: true,
@@ -163,15 +168,15 @@ export function JobFiltersSidebar({
     const rawList =
       jobRoles && jobRoles.length > 0
         ? jobRoles.map((r) => ({
-            id: r.id,
-            name: r.name,
-            slug: r.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-          }))
+          id: r.id,
+          name: r.name,
+          slug: r.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        }))
         : POPULAR_JOB_ROLES.map((r) => ({
-            id: r.slug,
-            name: r.label,
-            slug: r.slug,
-          }));
+          id: r.slug,
+          name: r.label,
+          slug: r.slug,
+        }));
 
     const seen = new Set<string>();
     return rawList.filter((r) => {
@@ -315,6 +320,7 @@ export function JobFiltersSidebar({
     let count = 0;
     if (filters.roleId || filters.roleSlug) count++;
     if (filters.workModeId) count++;
+    if (filters.experienceId) count++;
     if (filters.jobTypeId) count++;
     if (filters.workShiftId) count++;
     if (filters.salaryRangeId) count++;
@@ -325,8 +331,7 @@ export function JobFiltersSidebar({
   const desktopHeader = (
     <div className="flex items-center justify-between border-b border-border/70 px-5 py-4 shrink-0 bg-card">
       <div className="flex items-center gap-2">
-        <SlidersHorizontal className="h-4 w-4 text-brand-600 dark:text-brand-400" />
-        <h2 className="text-sm font-bold tracking-tight text-foreground">Filters</h2>
+        <h2 className="text-md font-semibold tracking-tight text-foreground">Filters</h2>
         {activeFiltersCount > 0 && (
           <span className="flex h-5 min-w-5 px-1.5 items-center justify-center rounded-full bg-brand-600 text-[10px] font-bold text-white">
             {activeFiltersCount}
@@ -334,107 +339,115 @@ export function JobFiltersSidebar({
         )}
       </div>
 
-      {activeFiltersCount > 0 && (
-        <button
-          type="button"
-          onClick={onReset}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 transition-colors cursor-pointer"
-        >
-          <RotateCcw className="h-3 w-3" />
-          <span>Reset</span>
-        </button>
-      )}
+      <button
+        type="button"
+        onClick={onReset}
+        className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+      >
+        Clear all
+      </button>
     </div>
   );
 
   const filterSections = (
     <div className="space-y-4">
 
-      {/* 1. JOB ROLE SECTION */}
-      <div className="border-b border-border/70 pb-4">
+      {/* 6. LOCATION / CITY SECTION */}
+      <div className="pb-1">
         <button
           type="button"
-          onClick={() => toggleSection("role")}
-          className="flex w-full items-center justify-between py-1 text-left text-sm font-bold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+          onClick={() => toggleSection("location")}
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
         >
           <span className="flex items-center gap-2">
-            <Briefcase className="h-3.5 w-3.5 text-muted-foreground" />
-            Job Role
+            Location
           </span>
           <ChevronDown
             className={cn(
               "h-4 w-4 text-muted-foreground transition-transform duration-200",
-              expandedSections.role && "rotate-180"
+              expandedSections.location && "rotate-180"
             )}
           />
         </button>
 
-        {expandedSections.role && (
+        {expandedSections.location && (
           <div className="mt-3 space-y-2.5">
             <div className="relative">
               <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="text"
-                placeholder="Search job roles..."
-                value={roleSearch}
-                onChange={(e) => setRoleSearch(e.target.value)}
-                className="h-8 w-full rounded-lg border border-border/80 bg-background pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-brand-500 focus:outline-none"
+                placeholder="Search city..."
+                value={citySearch}
+                onChange={(e) => setCitySearch(e.target.value)}
+                className="h-8 w-full rounded-lg border border-border/80 bg-background pl-8 pr-3 text-xs text-[#475569] placeholder:text-muted-foreground/60 focus:border-brand-500 focus:outline-none"
               />
             </div>
 
-            <div className="space-y-1 pr-1 max-h-56 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:rgba(156,163,175,0.4)_transparent]">
-              {filteredRoles.map((role) => {
-                const isSelected =
-                  filters.roleId === role.id ||
-                  filters.roleSlug === role.slug ||
-                  filters.roleId === role.slug;
+            <div className="space-y-1.5 pr-1 max-h-52 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:rgba(156,163,175,0.4)_transparent]">
+              {filteredCities.map((city) => {
+                const isChecked = filters.citySlug === city.slug || filters.cityId === city.id;
                 return (
-                  <button
-                    key={role.id}
-                    type="button"
-                    onClick={() => {
-                      if (isSelected) {
-                        onChange({ ...filters, roleId: "", roleSlug: "" });
-                      } else {
-                        onChange({ ...filters, roleId: role.id, roleSlug: role.slug });
-                      }
-                    }}
-                    className={cn(
-                      "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs transition-all cursor-pointer",
-                      isSelected
-                        ? "bg-brand-50 font-bold text-brand-700 dark:bg-brand-950/40 dark:text-brand-300"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                    )}
+                  <label
+                    key={city.id ? `${city.id}-${city.slug}` : city.slug}
+                    className="flex items-center gap-2.5 cursor-pointer select-none group/opt py-1"
                   >
-                    <span className="truncate">{role.name}</span>
-                    {isSelected && <Check className="h-3.5 w-3.5 text-brand-600 shrink-0" />}
-                  </button>
+                    <div
+                      className={cn(
+                        "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
+                        isChecked
+                          ? "border-brand-600 bg-brand-600 text-white"
+                          : "border-muted-foreground/40 group-hover/opt:border-brand-500"
+                      )}
+                    >
+                      {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
+                    </div>
+                    <input
+                      type="checkbox"
+                      className="sr-only"
+                      checked={isChecked}
+                      onChange={() =>
+                        onChange({
+                          ...filters,
+                          cityId: isChecked ? "" : city.id,
+                          citySlug: isChecked ? "all" : city.slug,
+                        })
+                      }
+                    />
+                    <span
+                      className={cn(
+                        "text-[0.8125rem] font-medium transition-colors",
+                        isChecked
+                          ? "font-bold text-brand-600 dark:text-brand-400"
+                          : "text-filter-text group-hover/opt:text-foreground"
+                      )}
+                    >
+                      {city.name}
+                    </span>
+                  </label>
                 );
               })}
             </div>
 
-            {availableRoles.length > 4 && !roleSearch && (
+            {availableCities.length > 4 && !citySearch && (
               <button
                 type="button"
-                onClick={() => setShowAllRoles(!showAllRoles)}
-                className="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline pt-1 block cursor-pointer"
+                onClick={() => setShowAllCities(!showAllCities)}
+                className="text-[0.8125rem] font-semibold text-[#2563EB] hover:text-blue-700 pt-1 block cursor-pointer"
               >
-                {showAllRoles ? "Show less" : `Show ${availableRoles.length - 4} more >`}
+                {showAllCities ? "Show less" : "View More"}
               </button>
             )}
           </div>
         )}
       </div>
-
       {/* 2. WORK MODE SECTION */}
-      <div className="border-b border-border/70 pb-4">
+      <div className="border-t border-b border-border/70 pt-4 pb-4">
         <button
           type="button"
           onClick={() => toggleSection("workMode")}
-          className="flex w-full items-center justify-between py-1 text-left text-sm font-bold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
         >
           <span className="flex items-center gap-2">
-            <Building2 className="h-3.5 w-3.5 text-muted-foreground" />
             Work Mode
           </span>
           <ChevronDown
@@ -494,10 +507,10 @@ export function JobFiltersSidebar({
                   />
                   <span
                     className={cn(
-                      "text-xs sm:text-[13px] transition-colors",
+                      "text-xs sm:text-[13px] font-medium transition-colors",
                       isChecked
                         ? "font-bold text-brand-600 dark:text-brand-400"
-                        : "text-foreground/90 group-hover/opt:text-foreground"
+                        : "text-filter-text group-hover/opt:text-foreground"
                     )}
                   >
                     {mode.name}
@@ -509,15 +522,368 @@ export function JobFiltersSidebar({
         )}
       </div>
 
+      {/* EXPERIENCE SECTION */}
+      <div className="border-b border-border/70 pb-4">
+        <button
+          type="button"
+          onClick={() => toggleSection("experience")}
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+        >
+          <span className="flex items-center gap-2">
+            <span>Experience</span>
+          </span>
+          <ChevronDown
+            className={cn(
+              "h-4 w-4 text-muted-foreground transition-transform duration-200",
+              expandedSections.experience && "rotate-180"
+            )}
+          />
+        </button>
+
+        {expandedSections.experience && (
+          <div className="mt-2.5 space-y-2">
+            {(experienceRanges && experienceRanges.length > 0
+              ? experienceRanges
+              : [
+                { id: "exp-0-1", label: "0-1 yrs (Freshers)" },
+                { id: "exp-1-3", label: "1-3 yrs" },
+                { id: "exp-3-5", label: "3-5 yrs" },
+                { id: "exp-5+", label: "5+ yrs" },
+              ]
+            ).map((exp) => {
+              const isChecked = filters.experienceId === exp.id;
+              return (
+                <label
+                  key={exp.id}
+                  onClick={() => {
+                    onChange({
+                      ...filters,
+                      experienceId: isChecked ? "" : exp.id,
+                    });
+                  }}
+                  className="flex items-center gap-2.5 cursor-pointer group py-0.5"
+                >
+                  <div
+                    className={cn(
+                      "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
+                      isChecked
+                        ? "border-brand-600 bg-brand-600 text-white"
+                        : "border-[#6B7280] bg-background group-hover:border-brand-500/60"
+                    )}
+                  >
+                    {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
+                  </div>
+                  <span
+                    className={cn(
+                      "text-[0.8125rem] font-medium transition-colors",
+                      isChecked
+                        ? "font-semibold text-foreground"
+                        : "text-filter-text group-hover:text-foreground"
+                    )}
+                  >
+                    {exp.label}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* 5. SALARY RANGE SECTION */}
+      <div className="border-b border-border/70 pb-4">
+        <button
+          type="button"
+          onClick={() => toggleSection("salary")}
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+        >
+          <span className="flex items-center gap-2">
+            Salary Range
+          </span>
+          <ChevronDown
+            className={cn(
+              "h-4 w-4 text-muted-foreground transition-transform duration-200",
+              expandedSections.salary && "rotate-180"
+            )}
+          />
+        </button>
+
+        {expandedSections.salary && (
+          <div className="mt-3 space-y-2">
+            {availableSalaryRanges.map((sal) => {
+              const isChecked = filters.salaryRangeId === sal.id || filters.salaryRangeId === sal.label;
+              return (
+                <label
+                  key={sal.id}
+                  className="flex items-center gap-3 cursor-pointer select-none group/opt py-1"
+                >
+                  <div
+                    className={cn(
+                      "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
+                      isChecked
+                        ? "border-brand-600 bg-brand-600 text-white"
+                        : "border-muted-foreground/40 group-hover/opt:border-brand-500"
+                    )}
+                  >
+                    {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
+                  </div>
+                  <input
+                    type="checkbox"
+                    className="sr-only"
+                    checked={isChecked}
+                    onChange={() =>
+                      onChange({
+                        ...filters,
+                        salaryRangeId: isChecked ? "" : sal.id,
+                      })
+                    }
+                  />
+                  <span
+                    className={cn(
+                      "text-xs sm:text-[13px] font-medium transition-colors",
+                      isChecked
+                        ? "font-bold text-brand-600 dark:text-brand-400"
+                        : "text-filter-text group-hover/opt:text-foreground"
+                    )}
+                  >
+                    {sal.label}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* JOB CATEGORIES SECTION */}
+      <div className="border-b border-border/70 pb-4">
+        <button
+          type="button"
+          onClick={() => toggleSection("category")}
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+        >
+          <span className="flex items-center gap-2">
+            <span>Job Categories</span>
+          </span>
+          <ChevronDown
+            className={cn(
+              "h-4 w-4 text-muted-foreground transition-transform duration-200",
+              expandedSections.category && "rotate-180"
+            )}
+          />
+        </button>
+
+        {expandedSections.category && (
+          <div className="mt-2.5 space-y-2">
+            {(showAllCategories
+              ? roleCategories
+              : roleCategories.slice(0, 5)
+            ).map((cat) => {
+              const isChecked =
+                filters.search.toLowerCase() === cat.name.toLowerCase();
+              return (
+                <label
+                  key={cat.id}
+                  onClick={() => {
+                    onChange({
+                      ...filters,
+                      search: isChecked ? "" : cat.name,
+                    });
+                  }}
+                  className="flex items-center gap-2.5 cursor-pointer group py-0.5"
+                >
+                  <div
+                    className={cn(
+                      "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
+                      isChecked
+                        ? "border-brand-600 bg-brand-600 text-white"
+                        : "border-[#6B7280] bg-background group-hover:border-brand-500/60"
+                    )}
+                  >
+                    {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
+                  </div>
+                  <span
+                    className={cn(
+                      "text-[0.8125rem] font-medium transition-colors truncate",
+                      isChecked
+                        ? "font-semibold text-filter-text"
+                        : "text-filter-text group-hover:text-foreground"
+                    )}
+                  >
+                    {cat.name}
+                  </span>
+                </label>
+              );
+            })}
+            {roleCategories.length > 5 && (
+              <button
+                type="button"
+                onClick={() => setShowAllCategories((prev) => !prev)}
+                className="text-[0.8125rem] font-semibold text-[#2563EB] hover:text-blue-700 cursor-pointer pt-1"
+              >
+                {showAllCategories ? "Show less" : "View More"}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* JOB CATEGORIES SECTION */}
+      <div className="border-b border-border/70 pb-4">
+        <button
+          type="button"
+          onClick={() => toggleSection("category")}
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+        >
+          <span className="flex items-center gap-2">
+            <span>Job Categories</span>
+          </span>
+          <ChevronDown
+            className={cn(
+              "h-4 w-4 text-muted-foreground transition-transform duration-200",
+              expandedSections.category && "rotate-180"
+            )}
+          />
+        </button>
+
+        {expandedSections.category && (
+          <div className="mt-2.5 space-y-2">
+            {(showAllCategories
+              ? roleCategories
+              : roleCategories.slice(0, 5)
+            ).map((cat) => {
+              const isChecked =
+                filters.search.toLowerCase() === cat.name.toLowerCase();
+              return (
+                <label
+                  key={cat.id}
+                  onClick={() => {
+                    onChange({
+                      ...filters,
+                      search: isChecked ? "" : cat.name,
+                    });
+                  }}
+                  className="flex items-center gap-2.5 cursor-pointer group py-0.5"
+                >
+                  <div
+                    className={cn(
+                      "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
+                      isChecked
+                        ? "border-brand-600 bg-brand-600 text-white"
+                        : "border-[#6B7280] bg-background group-hover:border-brand-500/60"
+                    )}
+                  >
+                    {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
+                  </div>
+                  <span
+                    className={cn(
+                      "text-[0.8125rem] font-medium transition-colors truncate",
+                      isChecked
+                        ? "font-semibold text-foreground"
+                        : "text-filter-text group-hover:text-foreground"
+                    )}
+                  >
+                    {cat.name}
+                  </span>
+                </label>
+              );
+            })}
+            {roleCategories.length > 5 && (
+              <button
+                type="button"
+                onClick={() => setShowAllCategories((prev) => !prev)}
+                className="text-[0.8125rem] font-semibold text-[#2563EB] hover:text-blue-700 cursor-pointer pt-1"
+              >
+                {showAllCategories ? "Show less" : "View More"}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* 1. JOB ROLE SECTION */}
+      <div className="border-b border-border/70 pb-4">
+        <button
+          type="button"
+          onClick={() => toggleSection("role")}
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+        >
+          <span className="flex items-center gap-2">
+            Job Role
+          </span>
+          <ChevronDown
+            className={cn(
+              "h-4 w-4 text-muted-foreground transition-transform duration-200",
+              expandedSections.role && "rotate-180"
+            )}
+          />
+        </button>
+
+        {expandedSections.role && (
+          <div className="mt-3 space-y-2.5">
+            <div className="relative">
+              <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+              <input
+                type="text"
+                placeholder="Search job roles..."
+                value={roleSearch}
+                onChange={(e) => setRoleSearch(e.target.value)}
+                className="h-8 w-full rounded-lg border border-border/80 bg-background pl-8 pr-3 text-xs text-[#475569] placeholder:text-muted-foreground/60 focus:border-brand-500 focus:outline-none"
+              />
+            </div>
+
+            <div className="space-y-1 pr-1 max-h-56 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:rgba(156,163,175,0.4)_transparent]">
+              {filteredRoles.map((role) => {
+                const isSelected =
+                  filters.roleId === role.id ||
+                  filters.roleSlug === role.slug ||
+                  filters.roleId === role.slug;
+                return (
+                  <button
+                    key={role.id}
+                    type="button"
+                    onClick={() => {
+                      if (isSelected) {
+                        onChange({ ...filters, roleId: "", roleSlug: "" });
+                      } else {
+                        onChange({ ...filters, roleId: role.id, roleSlug: role.slug });
+                      }
+                    }}
+                    className={cn(
+                      "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[0.8125rem] font-medium transition-all cursor-pointer",
+                      isSelected
+                        ? "bg-brand-50 font-bold text-brand-700 dark:bg-brand-950/40 dark:text-brand-300"
+                        : "text-filter-text hover:bg-muted hover:text-foreground"
+                    )}
+                  >
+                    <span className="truncate">{role.name}</span>
+                    {isSelected && <Check className="h-3.5 w-3.5 text-brand-600 shrink-0" />}
+                  </button>
+                );
+              })}
+            </div>
+
+            {availableRoles.length > 4 && !roleSearch && (
+              <button
+                type="button"
+                onClick={() => setShowAllRoles(!showAllRoles)}
+                className="text-[0.8125rem] font-semibold text-[#2563EB] hover:text-blue-700 pt-1 block cursor-pointer"
+              >
+                {showAllRoles ? "Show less" : "View More"}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+
       {/* 3. JOB TYPE SECTION */}
       <div className="border-b border-border/70 pb-4">
         <button
           type="button"
           onClick={() => toggleSection("jobType")}
-          className="flex w-full items-center justify-between py-1 text-left text-sm font-bold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
         >
           <span className="flex items-center gap-2">
-            <Clock className="h-3.5 w-3.5 text-muted-foreground" />
             Job Type
           </span>
           <ChevronDown
@@ -596,10 +962,10 @@ export function JobFiltersSidebar({
                   />
                   <span
                     className={cn(
-                      "text-xs sm:text-[13px] transition-colors",
+                      "text-xs sm:text-[13px] font-medium transition-colors",
                       isChecked
                         ? "font-bold text-brand-600 dark:text-brand-400"
-                        : "text-foreground/90 group-hover/opt:text-foreground"
+                        : "text-filter-text group-hover/opt:text-foreground"
                     )}
                   >
                     {type.name}
@@ -616,10 +982,9 @@ export function JobFiltersSidebar({
         <button
           type="button"
           onClick={() => toggleSection("workShift")}
-          className="flex w-full items-center justify-between py-1 text-left text-sm font-bold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
         >
           <span className="flex items-center gap-2">
-            <Sun className="h-3.5 w-3.5 text-muted-foreground" />
             Work Shift
           </span>
           <ChevronDown
@@ -704,10 +1069,10 @@ export function JobFiltersSidebar({
                   />
                   <span
                     className={cn(
-                      "text-xs sm:text-[13px] transition-colors",
+                      "text-xs sm:text-[13px] font-medium transition-colors",
                       isChecked
                         ? "font-bold text-brand-600 dark:text-brand-400"
-                        : "text-foreground/90 group-hover/opt:text-foreground"
+                        : "text-filter-text group-hover/opt:text-foreground"
                     )}
                   >
                     {shift.name}
@@ -719,161 +1084,6 @@ export function JobFiltersSidebar({
         )}
       </div>
 
-      {/* 5. SALARY RANGE SECTION */}
-      <div className="border-b border-border/70 pb-4">
-        <button
-          type="button"
-          onClick={() => toggleSection("salary")}
-          className="flex w-full items-center justify-between py-1 text-left text-sm font-bold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
-        >
-          <span className="flex items-center gap-2">
-            <IndianRupee className="h-3.5 w-3.5 text-muted-foreground" />
-            Salary Range
-          </span>
-          <ChevronDown
-            className={cn(
-              "h-4 w-4 text-muted-foreground transition-transform duration-200",
-              expandedSections.salary && "rotate-180"
-            )}
-          />
-        </button>
-
-        {expandedSections.salary && (
-          <div className="mt-3 space-y-2">
-            {availableSalaryRanges.map((sal) => {
-              const isChecked = filters.salaryRangeId === sal.id || filters.salaryRangeId === sal.label;
-              return (
-                <label
-                  key={sal.id}
-                  className="flex items-center gap-3 cursor-pointer select-none group/opt py-1"
-                >
-                  <div
-                    className={cn(
-                      "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
-                      isChecked
-                        ? "border-brand-600 bg-brand-600 text-white"
-                        : "border-muted-foreground/40 group-hover/opt:border-brand-500"
-                    )}
-                  >
-                    {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
-                  </div>
-                  <input
-                    type="checkbox"
-                    className="sr-only"
-                    checked={isChecked}
-                    onChange={() =>
-                      onChange({
-                        ...filters,
-                        salaryRangeId: isChecked ? "" : sal.id,
-                      })
-                    }
-                  />
-                  <span
-                    className={cn(
-                      "text-xs sm:text-[13px] transition-colors",
-                      isChecked
-                        ? "font-bold text-brand-600 dark:text-brand-400"
-                        : "text-foreground/90 group-hover/opt:text-foreground"
-                    )}
-                  >
-                    {sal.label}
-                  </span>
-                </label>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      {/* 6. LOCATION / CITY SECTION */}
-      <div className="pb-1">
-        <button
-          type="button"
-          onClick={() => toggleSection("location")}
-          className="flex w-full items-center justify-between py-1 text-left text-sm font-bold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
-        >
-          <span className="flex items-center gap-2">
-            <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
-            Location & Cities
-          </span>
-          <ChevronDown
-            className={cn(
-              "h-4 w-4 text-muted-foreground transition-transform duration-200",
-              expandedSections.location && "rotate-180"
-            )}
-          />
-        </button>
-
-        {expandedSections.location && (
-          <div className="mt-3 space-y-2.5">
-            <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-              <input
-                type="text"
-                placeholder="Search city..."
-                value={citySearch}
-                onChange={(e) => setCitySearch(e.target.value)}
-                className="h-8 w-full rounded-lg border border-border/80 bg-background pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-brand-500 focus:outline-none"
-              />
-            </div>
-
-            <div className="space-y-1.5 pr-1 max-h-52 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:rgba(156,163,175,0.4)_transparent]">
-              {filteredCities.map((city) => {
-                const isChecked = filters.citySlug === city.slug || filters.cityId === city.id;
-                return (
-                  <label
-                    key={city.id ? `${city.id}-${city.slug}` : city.slug}
-                    className="flex items-center gap-2.5 cursor-pointer select-none group/opt py-1"
-                  >
-                    <div
-                      className={cn(
-                        "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
-                        isChecked
-                          ? "border-brand-600 bg-brand-600 text-white"
-                          : "border-muted-foreground/40 group-hover/opt:border-brand-500"
-                      )}
-                    >
-                      {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
-                    </div>
-                    <input
-                      type="checkbox"
-                      className="sr-only"
-                      checked={isChecked}
-                      onChange={() =>
-                        onChange({
-                          ...filters,
-                          cityId: isChecked ? "" : city.id,
-                          citySlug: isChecked ? "all" : city.slug,
-                        })
-                      }
-                    />
-                    <span
-                      className={cn(
-                        "text-xs transition-colors",
-                        isChecked
-                          ? "font-bold text-brand-600 dark:text-brand-400"
-                          : "text-foreground/90 group-hover/opt:text-foreground"
-                      )}
-                    >
-                      {city.name}
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-
-            {availableCities.length > 4 && !citySearch && (
-              <button
-                type="button"
-                onClick={() => setShowAllCities(!showAllCities)}
-                className="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline pt-1 block cursor-pointer"
-              >
-                {showAllCities ? "Show less" : `Show ${availableCities.length - 4} more >`}
-              </button>
-            )}
-          </div>
-        )}
-      </div>
     </div>
   );
 
@@ -882,12 +1092,12 @@ export function JobFiltersSidebar({
       {/* Desktop Sticky Sidebar */}
       <aside
         ref={asideRef}
-        className="sticky top-6 hidden lg:flex flex-col w-full rounded-2xl border border-border/80 bg-card shadow-[0_4px_24px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.2)] max-h-[calc(100vh-3rem)] overflow-hidden overscroll-contain"
+        className="hidden lg:flex flex-col w-full overflow-hidden rounded-2xl border border-border/80 bg-card shadow-[0_4px_24px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.2)]"
       >
         {desktopHeader}
         <div
           ref={scrollContainerRef}
-          className="flex-1 overflow-y-auto px-5 py-4 space-y-4 overscroll-contain pb-6 [scrollbar-width:thin] [scrollbar-color:rgba(156,163,175,0.4)_transparent] will-change-scroll"
+          className="px-5 py-4 space-y-4 pb-6"
         >
           {filterSections}
         </div>
@@ -906,7 +1116,6 @@ export function JobFiltersSidebar({
           <div className="relative ml-auto flex h-full w-full max-w-xs flex-col bg-card shadow-2xl">
             <div className="flex items-center justify-between border-b border-border px-5 py-4 shrink-0">
               <div className="flex items-center gap-2">
-                <SlidersHorizontal className="h-4 w-4 text-brand-600 dark:text-brand-400" />
                 <span className="text-base font-bold text-foreground">Filter Jobs</span>
                 {activeFiltersCount > 0 && (
                   <span className="flex h-5 min-w-5 px-1.5 items-center justify-center rounded-full bg-brand-600 text-[10px] font-bold text-white">

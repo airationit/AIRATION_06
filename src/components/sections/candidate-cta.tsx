@@ -49,21 +49,18 @@ export function CandidateCTA({ className }: CandidateCTAProps) {
             </div>
 
             <div className="flex w-full shrink-0 items-center justify-center gap-3 sm:gap-5 md:w-auto">
-              <a
-                href={siteConfig.links.playStore}
-                target="_blank"
-                rel="noopener noreferrer"
+              <div
                 aria-label="Scan the QR code to download Hirance on Google Play"
                 className="hidden shrink-0 border border-slate-200/80 bg-card p-1.5 sm:block"
               >
                 <Image
                   src="/images/qr.png"
-                  alt=""
+                  alt="QR code to download Hirance on Google Play"
                   width={64}
                   height={64}
                   className="block h-14 w-14 object-contain sm:h-16 sm:w-16"
                 />
-              </a>
+              </div>
               <a
                 href={siteConfig.links.playStore}
                 target="_blank"

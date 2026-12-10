@@ -130,7 +130,7 @@ export function HeroVideoCard({ className }: HeroVideoCardProps) {
                 href={siteConfig.links.playStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex h-[53px] w-[254px] items-center justify-center gap-1.5 xs:gap-2 rounded-full bg-[#2563EB] active:bg-[#1B5AE6] text-xs sm:text-sm font-semibold text-white transition-all duration-200 hover:bg-brand-500 hover:shadow-[0_0_28px_rgba(37,99,235,0.6)] hover:scale-[1.02] active:scale-[0.98]"
+                className="group inline-flex h-13 w-64 items-center justify-center gap-1.5 xs:gap-2 rounded-full bg-[#2563EB] active:bg-[#1B5AE6] text-xs sm:text-sm font-semibold text-white transition-all duration-200 hover:bg-brand-500 hover:shadow-[0_0_28px_rgba(37,99,235,0.6)] hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>Start Swiping</span>
                 <ArrowRight className="h-3.5 w-3.5 xs:h-4 xs:w-4 transition-transform group-hover:translate-x-1" />

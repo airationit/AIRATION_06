@@ -45,7 +45,7 @@ export function EmployerFeatures() {
   }, []);
 
   return (
-    <section id="features" className="scroll-mt-24 px-4 pt-6 pb-8 sm:px-6 sm:pt-8 sm:pb-12 lg:px-8 lg:pb-16">
+    <section id="features" className="scroll-mt-24 px-4 pt-0 pb-8 sm:px-6 sm:pt-0 sm:pb-12 lg:px-8 lg:pb-16">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:gap-6">
         {/* Top Banner: "Hire faster on the go" matching Image 3 */}
         <motion.div
