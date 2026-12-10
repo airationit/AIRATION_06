@@ -28,6 +28,7 @@ import {
   type DemoSlot,
 } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { siteConfig } from "@/config/site";
 
 type Step = "calendar" | "details" | "confirmed";
 type TimeFormat = "12h" | "24h";
@@ -465,7 +466,7 @@ export function RequestDemoContent() {
               <div className="flex flex-col items-center gap-7">
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   <a
-                    href="https://employer.hirance.com/login"
+                    href={`${siteConfig.links.employer.replace(/\/$/, "")}/login`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex h-[55px] w-[212px] items-center justify-center gap-2 rounded-[14px] bg-[#2563EB] text-base font-semibold text-white shadow-xs transition hover:bg-blue-700"

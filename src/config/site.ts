@@ -3,15 +3,15 @@ export const siteConfig = {
   tagline: "Next-Gen Swipe-Based Hiring Platform",
   description:
     "Hirance is a next-generation swipe-based hiring platform. Fastest way to post & apply for jobs with zero forms, zero scrolling, zero waiting, and instant AI match scores.",
-  url: "https://hirance.com",
-  ogImage: "https://hirance.com/images/hirance-social.png",
-  logo: "https://hirance.com/images/icon.png",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://hirance.com",
+  ogImage: `${process.env.NEXT_PUBLIC_SITE_URL || "https://hirance.com"}/images/hirance-social.png`,
+  logo: `${process.env.NEXT_PUBLIC_SITE_URL || "https://hirance.com"}/images/icon.png`,
   socialTitle: "Hirance - Next-Gen Swipe-Based Hiring Platform",
   socialDescription: "Discover job opportunities and connect with employers on Hirance.",
   links: {
     // Google Play store listing
-    playStore: "https://play.google.com/store/apps/details?id=com.hirance",
-    employer: "https://employer.hirance.com/",
+    playStore: process.env.NEXT_PUBLIC_CANDIDATE_URL || "https://play.google.com/store/apps/details?id=com.hirance",
+    employer: process.env.NEXT_PUBLIC_EMPLOYER_URL || "https://employer.hirance.com/",
     twitter: "#",
     github: "#",
   },
@@ -28,7 +28,7 @@ export const siteConfig = {
     {
       id: "candidates",
       label: "Candidates",
-      href: "https://play.google.com/store/apps/details?id=com.hirance",
+      href: process.env.NEXT_PUBLIC_CANDIDATE_URL || "https://play.google.com/store/apps/details?id=com.hirance",
       hint: "Mobile app",
       cta: "Download App",
       external: true,

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { siteConfig } from "@/config/site";
 
 export function AppPromoBanner() {
   return (
@@ -10,7 +11,7 @@ export function AppPromoBanner() {
     >
       <div className="mx-auto max-w-7xl px-3 xs:px-4 sm:px-6 lg:px-8 w-full">
         <a
-          href="https://play.google.com/store/apps/details?id=com.hirance"
+          href={siteConfig.links.playStore}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Apply with a swipe, stay ahead — Get Hirance on Google Play"

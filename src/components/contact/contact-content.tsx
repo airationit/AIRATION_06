@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { Footer, InteractiveDots } from "@/components/shared";
 import { submitContactLead } from "@/lib/api/contact";
+import { siteConfig } from "@/config/site";
 
 // 5 Clean & Professional Contact FAQs Data
 const contactFaqs = [
@@ -300,7 +301,7 @@ export function ContactContent() {
               <div className="relative mt-4 flex flex-wrap items-center gap-3">
                 {/* Google Play Button */}
                 <a
-                  href="https://play.google.com/store/apps/details?id=com.hirance"
+                  href={siteConfig.links.playStore}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex items-center gap-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 px-4 py-2.5 text-white shadow-md shadow-blue-600/20 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"

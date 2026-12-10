@@ -1,4 +1,4 @@
-import { apiClient } from "./client";
+import { apiClient, API_V1_URL } from "./client";
 import { ApiResponse, PaginatedResponse } from "@/types/api";
 import { JobListItem, JobDetail, JobSearchParams, JobSitemapData } from "@/types/jobs";
 
@@ -70,7 +70,7 @@ export async function fetchJobDetail(
   options?: { revalidate?: number | false }
 ): Promise<JobDetail | null> {
   console.log('[fetchJobDetail] Fetching job ID:', id);
-  console.log('[fetchJobDetail] API URL:', `${process.env.NEXT_PUBLIC_API_URL || 'https://api.hirance.com'}/api/v1/jobs/${id}/`);
+  console.log('[fetchJobDetail] API URL:', `${API_V1_URL}/jobs/${id}/`);
   
   try {
     const res = await apiClient<ApiResponse<JobDetail>>(`/api/v1/jobs/${id}/`, {

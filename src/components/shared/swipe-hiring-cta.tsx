@@ -1,4 +1,5 @@
 import { GooglePlayButton } from "./google-play-button";
+import { siteConfig } from "@/config/site";
 
 interface SwipeHiringCtaProps {
   className?: string;
@@ -30,7 +31,7 @@ export function SwipeHiringCta({ className = "" }: SwipeHiringCtaProps) {
               <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
                 <GooglePlayButton label="Apply for Jobs" />
                 <a
-                  href="https://employer.hirance.com/"
+                  href={siteConfig.links.employer}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-11 sm:h-12 items-center justify-center rounded-full border border-slate-200/90 dark:border-border bg-card dark:bg-card px-6 sm:px-7 text-xs sm:text-sm font-bold text-slate-800 dark:text-white shadow-xs transition-all hover:bg-slate-50 dark:hover:bg-muted/80 active:scale-95"

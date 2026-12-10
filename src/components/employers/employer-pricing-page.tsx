@@ -390,7 +390,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                 ].map((platform) => (
                   <a
                     key={platform.name}
-                    href="https://employer.hirance.com/rewards"
+                    href={`${siteConfig.links.employer.replace(/\/$/, "")}/rewards`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex h-12.5 items-center justify-between rounded-xl border border-slate-200 bg-[#FAFCFF] px-3.5 text-xs font-medium text-slate-800 hover:bg-slate-50 transition-colors"
@@ -447,7 +447,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                   </div>
 
                   <a
-                    href="https://employer.hirance.com/referrals"
+                    href={`${siteConfig.links.employer.replace(/\/$/, "")}/referrals`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex h-11.5 w-full items-center justify-center gap-1.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-xs font-semibold text-white transition-colors"

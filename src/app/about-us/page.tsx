@@ -73,7 +73,7 @@ export default function AboutUsPage() {
         name: "Hirance",
         url: "https://hirance.com",
         sameAs: [
-          "https://play.google.com/store/apps/details?id=com.hirance",
+          siteConfig.links.playStore,
         ],
       },
     },

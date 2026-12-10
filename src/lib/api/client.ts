@@ -1,4 +1,5 @@
 export const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.hirance.com";
+export const API_V1_URL = process.env.NEXT_PUBLIC_API_V1_URL || `${BASE_URL}/api/v1`;
 
 interface FetchOptions extends Omit<RequestInit, "headers"> {
   headers?: Record<string, string>;

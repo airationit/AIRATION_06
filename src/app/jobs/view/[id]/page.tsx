@@ -8,6 +8,7 @@ import { generateJobTitle } from "@/lib/seo/generateJobTitle";
 import { generateJobDescription } from "@/lib/seo/generateJobDescription";
 import { generateJobKeywords } from "@/lib/seo/generateJobKeywords";
 import { buildJobJsonLd } from "@/lib/seo/buildJobJsonLd";
+import { API_V1_URL } from "@/lib/api/client";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -128,7 +129,7 @@ export default async function JobDetailPage({ params }: PageProps) {
                 View All Jobs
               </a>
               <a 
-                href={`https://api.hirance.com/api/v1/jobs/${id}/`}
+                href={`${API_V1_URL}/jobs/${id}/`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded border border-gray-300 px-4 py-2 text-sm font-semibold hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"

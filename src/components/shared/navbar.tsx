@@ -257,7 +257,7 @@ export function Navbar({ className }: NavbarProps) {
                       >
                         {linkElement}
                         <div className="absolute top-full left-0 pt-2 hidden group-hover:block z-50">
-                          <div className="flex w-[500px] bg-card rounded-2xl shadow-xl border border-border/50 p-5 divide-x divide-border/40 relative">
+                          <div className="flex w-125 bg-card rounded-2xl shadow-xl border border-border/50 p-5 divide-x divide-border/40 relative">
                             <div className="flex-1 flex flex-col gap-3.5 pr-4">
                               {item.subNav.leftSections ? (
                                 item.subNav.leftSections.map((sec: any, secIdx: number) => (
@@ -299,7 +299,7 @@ export function Navbar({ className }: NavbarProps) {
 
                                     {subItem.flyoutItems && (
                                       <div className="absolute top-0 left-full pl-2 hidden group-hover/rightItem:block z-50">
-                                        <div className="w-[230px] bg-card rounded-xl shadow-xl border border-border/50 p-3 flex flex-col gap-1.5">
+                                        <div className="w-60 bg-card rounded-xl shadow-xl border border-border/50 p-3 flex flex-col gap-1.5">
                                           <h5 className="text-xs font-bold text-slate-900 tracking-tight mb-0.5">
                                             Popular {subItem.label.replace(/^Jobs By /, "")}
                                           </h5>
@@ -363,7 +363,7 @@ export function Navbar({ className }: NavbarProps) {
       <div
         ref={actionsRef}
         className={cn(
-          "pointer-events-auto fixed top-3.5 right-6 z-[60] hidden items-center gap-2 rounded-full px-2 py-1.5 transition-all duration-300 ease-out sm:top-4 sm:right-10 lg:flex lg:right-16 xl:right-24",
+          "pointer-events-auto fixed top-3.5 right-6 z-60 hidden items-center gap-2 rounded-full px-2 py-1.5 transition-all duration-300 ease-out sm:top-4 sm:right-10 lg:flex lg:right-16 xl:right-24",
           scrolled
             ? "border border-border/50 bg-card/95 shadow-[0_10px_36px_-18px_rgba(15,23,42,0.22)] backdrop-blur-md dark:bg-slate-900/95"
             : "border border-transparent bg-transparent shadow-none"
@@ -376,7 +376,7 @@ export function Navbar({ className }: NavbarProps) {
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
-                "inline-flex h-[44px] w-[137px] items-center justify-center bg-black text-[15px] font-semibold text-white transition-all hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40 shadow-xs",
+                "inline-flex h-11 w-37 items-center justify-center bg-black text-[15px] font-semibold text-white transition-all hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40 shadow-xs",
                 scrolled ? "rounded-[26px]" : "rounded-xl"
               )}
               aria-label="Post Jobs on Hirance"
@@ -385,7 +385,7 @@ export function Navbar({ className }: NavbarProps) {
               Post Jobs
             </a>
             <a
-              href="https://play.google.com/store/apps/details?id=com.hirance"
+              href={siteConfig.links.playStore}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-10 items-center gap-1.5 px-3.5 text-sm font-medium text-slate-700 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40"
@@ -433,7 +433,7 @@ export function Navbar({ className }: NavbarProps) {
         aria-expanded={menuOpen}
         tabIndex={0}
         className={cn(
-          "fixed top-4 right-4 z-[60] flex h-10 w-10 items-center justify-center rounded-full border text-foreground transition-all duration-300 ease-out sm:top-5 sm:right-10 lg:hidden",
+          "fixed top-4 right-4 z-60 flex h-10 w-10 items-center justify-center rounded-full border text-foreground transition-all duration-300 ease-out sm:top-5 sm:right-10 lg:hidden",
           "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40",
           scrolled || menuOpen
             ? "border-border/50 bg-card/95 shadow-[0_10px_36px_-18px_rgba(15,23,42,0.22)] backdrop-blur-md dark:bg-slate-900/95"
@@ -465,9 +465,9 @@ export function Navbar({ className }: NavbarProps) {
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
               data-lenis-prevent
-              className="fixed inset-x-4 top-16 z-[65] flex flex-col max-h-[calc(100dvh-5rem)] sm:max-h-[calc(100dvh-6.5rem)] overflow-hidden rounded-2xl border border-border/50 bg-card dark:bg-slate-900 p-4 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.3)] sm:inset-x-10 sm:top-20 lg:hidden"
+              className="fixed inset-x-4 top-16 z-65 flex flex-col max-h-[calc(100dvh-5rem)] sm:max-h-[calc(100dvh-6.5rem)] overflow-hidden rounded-2xl border border-border/50 bg-card dark:bg-slate-900 p-4 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.3)] sm:inset-x-10 sm:top-20 lg:hidden"
             >
-              <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch] scrollbar-none [&::-webkit-scrollbar]:hidden">
                 {isEmployersPage ? (
                   <div className="flex flex-col gap-1 py-1">
                     <p className="px-3 pb-2 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
@@ -570,7 +570,7 @@ export function Navbar({ className }: NavbarProps) {
                               {mobileJobsOpen && (
                                 <div
                                   data-lenis-prevent
-                                  className="pl-3 pb-2 flex flex-col gap-2 border-l-2 border-brand-500/20 ml-4 mt-1 max-h-[200px] sm:max-h-[220px] overflow-y-auto no-scrollbar touch-pan-y overscroll-contain pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                                  className="pl-3 pb-2 flex flex-col gap-2 border-l-2 border-brand-500/20 ml-4 mt-1 max-h-50 sm:max-h-55 overflow-y-auto no-scrollbar touch-pan-y overscroll-contain pr-1 scrollbar-none [&::-webkit-scrollbar]:hidden"
                                 >
                                   {item.subNav.leftSections ? (
                                     item.subNav.leftSections.map((sec: any, secIdx: number) => (
