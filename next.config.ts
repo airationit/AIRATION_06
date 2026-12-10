@@ -39,6 +39,19 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/j/:path*",
+        headers: [
+          { key: "Cache-Control", value: "no-store, no-cache, must-revalidate" },
+        ],
+      },
+      {
+        source: "/",
+        has: [{ type: "query", key: "ref", value: ".*" }],
+        headers: [
+          { key: "Cache-Control", value: "no-store, no-cache, must-revalidate" },
+        ],
+      },
+      {
         source: "/.well-known/:path*",
         headers: [
           { key: "Content-Type", value: "application/json" },
@@ -55,11 +68,23 @@ const nextConfig: NextConfig = {
     ];
   },
 
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          has: [{ type: "query", key: "ref", value: "(?<code>.*)" }],
+          destination: "/j/:code",
+        },
+      ],
+    };
+  },
+
   async redirects() {
     return [
       {
         source:
-          "/((?!api|_next|favicon|favicons|icons|images|models|pics|videos|about|blog|companies|company|contact|cookies|delete-account|download-app|feedback|fonts|fraud-alert|free-job-alerts|gallery|grievances|how-it-works|job-search|jobs|mobile-privacy-policy|privacy|qr-marketing|request-demo|terms|trust-and-safety|vulnerability-disclosure|apple-app-site-association|robots|sitemap|manifest|og|hiranceiconlogo|\\.well-known).+)",
+          "/((?!api|_next|favicon|favicons|icons|images|models|pics|videos|about|blog|companies|company|contact|cookies|delete-account|download-app|feedback|fonts|fraud-alert|free-job-alerts|gallery|grievances|how-it-works|j|job-search|jobs|mobile-privacy-policy|privacy|qr-marketing|request-demo|terms|trust-and-safety|vulnerability-disclosure|apple-app-site-association|robots|sitemap|manifest|og|hiranceiconlogo|\\.well-known).+)",
         destination: "/",
         permanent: false,
       },
