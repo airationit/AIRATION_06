@@ -117,7 +117,7 @@ export function EmployerJobRoles() {
                 className="group flex items-center gap-3 rounded-xl border border-slate-200/80 bg-card px-4 py-3.5 transition-all duration-300 ease-out hover:scale-[1.03] dark:border-slate-800"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white bg-[#FFFFFF] text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+                  <span className="flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-[9px] border border-[#F3F3F3] bg-[#F8F9FA] text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
                     <Icon className="h-4 w-4" />
                   </span>
                   <span className="text-[13px] font-semibold text-slate-900 dark:text-white truncate">
