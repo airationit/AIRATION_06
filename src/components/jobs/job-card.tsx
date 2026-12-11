@@ -103,22 +103,25 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
                     if (trimmed.toLowerCase() === "pan india") {
                       return <span>Remote</span>;
                     }
-                    const parts = trimmed
-                      .split(",")
-                      .map((p) => p.trim())
-                      .filter(Boolean);
-                    if (parts.length <= 2) {
-                      return <span>{trimmed}</span>;
+                    const cityList = trimmed.includes(";")
+                      ? trimmed
+                        .split(";")
+                        .map((entry) => entry.split(",")[0].trim())
+                        .filter(Boolean)
+                      : [trimmed.split(",")[0].trim()].filter(Boolean);
+
+                    if (cityList.length <= 2) {
+                      return <span>{cityList.join(", ") || trimmed}</span>;
                     }
-                    const remainingCities = parts.slice(2).join(", ");
+                    const remainingCities = cityList.slice(2).join(", ");
                     return (
                       <span>
-                        {parts.slice(0, 2).join(", ")}{" "}
+                        {cityList.slice(0, 2).join(", ")}{" "}
                         <span
                           title={remainingCities}
                           className="relative inline-block group/loc cursor-default font-medium text-[#2563EB]"
                         >
-                          +{parts.length - 2} more
+                          +{cityList.length - 2} more
                           <span className="pointer-events-none invisible absolute bottom-full left-1/2 z-20 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded-lg border border-border/80 bg-popover px-2.5 py-1 text-xs font-medium text-popover-foreground opacity-0 shadow-md transition-opacity duration-150 group-hover/loc:visible group-hover/loc:opacity-100">
                             {remainingCities}
                           </span>
@@ -165,7 +168,7 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
       </div>
 
       {/* Bottom Footer: Posted time */}
-      <div className="mt-4 border-t border-border/50 pt-3 text-xs text-muted-foreground">
+      <div className="mt-4 border-t border-border/50 pt-3 text-xs text-[#94A3B8]">
         {formatRelativeTime(job.postedDate)
           .replace(/^Posted\s+today$/i, "Posted Today")
           .replace(/^Posted\s+(?!Today$)/i, "")}

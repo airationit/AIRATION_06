@@ -35,7 +35,11 @@ export interface JobListItem {
   work_mode: (EntityRef & { display_order?: number }) | null;
   work_shift?: (EntityRef & { display_order?: number }) | null;
   experience_level: { id?: string; label?: string; name?: string } | null;
+  experience_min_years?: number | null;
+  experience_max_years?: number | null;
+  internship_duration_months?: number | null;
   notice_period?: number | null;
+  internship_duration_months?: number | null;
   salary_min: number | string | null;
   salary_max: number | string | null;
   currency: Currency | null;
@@ -92,6 +96,9 @@ export interface JobDetail {
   work_mode: EntityRef | null;
   work_shift?: EntityRef | null;
   experience_level: EntityRef | null;
+  experience_min_years?: number | null;
+  experience_max_years?: number | null;
+  internship_duration_months?: number | null;
   salary_min: number | string | null;
   salary_max: number | string | null;
   currency: Currency | null;

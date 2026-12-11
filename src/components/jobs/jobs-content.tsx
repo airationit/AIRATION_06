@@ -116,6 +116,8 @@ export function JobsContent({
     workShiftId: workShiftSlug || "",
     experienceId: experienceSlug || "",
     salaryRangeId: "",
+    minSalary: "",
+    maxSalary: "",
     cityId: "",
     citySlug: citySlug || "all",
     stateId: "",
@@ -296,6 +298,15 @@ export function JobsContent({
           else if (activeFilters.salaryRangeId === "sal-4") { resolvedMinSalary = 100000; }
         }
 
+        if (activeFilters.minSalary) {
+          const parsedMin = Number(activeFilters.minSalary);
+          if (!Number.isNaN(parsedMin) && parsedMin >= 0) resolvedMinSalary = parsedMin;
+        }
+        if (activeFilters.maxSalary) {
+          const parsedMax = Number(activeFilters.maxSalary);
+          if (!Number.isNaN(parsedMax) && parsedMax >= 0) resolvedMaxSalary = parsedMax;
+        }
+
         const res = await getJobs({
           roleSlug: activeFilters.roleSlug,
           roleId: activeFilters.roleId,
@@ -333,7 +344,7 @@ export function JobsContent({
   // Snapshot of initial server-rendered state — skip API if nothing has changed
   // (Strict Mode safe: comparing values, not a flag that mutates on first run)
   const initialStateKey = useRef(
-    JSON.stringify({ page: 1, search: initialSearch || "", roleSlug, citySlug: citySlug || "all", experienceSlug: experienceSlug || "", workModeSlug: workModeSlug || "", jobTypeSlug: jobTypeSlug || "", workShiftSlug: workShiftSlug || "" })
+    JSON.stringify({ page: 1, search: initialSearch || "", roleSlug, citySlug: citySlug || "all", experienceSlug: experienceSlug || "", workModeSlug: workModeSlug || "", jobTypeSlug: jobTypeSlug || "", workShiftSlug: workShiftSlug || "", minSalary: "", maxSalary: "" })
   );
 
   // Trigger server-side fetch on page or filter changes (debounced for search text)
@@ -347,10 +358,17 @@ export function JobsContent({
       workModeSlug: filters.workModeId,
       jobTypeSlug: filters.jobTypeId,
       workShiftSlug: filters.workShiftId,
+      minSalary: filters.minSalary || "",
+      maxSalary: filters.maxSalary || "",
     });
 
-    // Skip if state matches the initial server-rendered snapshot
-    if (currentKey === initialStateKey.current) return;
+    // Restore initial server-rendered jobs if state returns to the initial snapshot
+    if (currentKey === initialStateKey.current) {
+      setJobs(initialJobs);
+      setTotalJobs(initialTotalJobs);
+      setTotalPages(Math.max(1, Math.ceil(initialTotalJobs / pageSize)));
+      return;
+    }
 
     const timer = setTimeout(
       () => {
@@ -379,6 +397,8 @@ export function JobsContent({
       workShiftId: "",
       experienceId: "",
       salaryRangeId: "",
+      minSalary: "",
+      maxSalary: "",
       cityId: "",
       citySlug: "all",
       stateId: "",
@@ -714,239 +734,63 @@ export function JobsContent({
             >
               Freshers (0-1 yrs)
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "bangalore" ? "all" : "bangalore";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "bangalore"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Bangalore
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "lucknow" ? "all" : "lucknow";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "lucknow"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Lucknow
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "delhi-ncr" ? "all" : "delhi-ncr";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "delhi-ncr"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Delhi NCR
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "mumbai" ? "all" : "mumbai";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "mumbai"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Mumbai
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "pune" ? "all" : "pune";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "pune"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Pune
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "hyderabad" ? "all" : "hyderabad";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "hyderabad"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Hyderabad
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "noida" ? "all" : "noida";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "noida"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Noida
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "gurgaon" ? "all" : "gurgaon";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "gurgaon"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Gurgaon
-            </button>
+            {[
+              { label: "Bangalore", slug: "bangalore" },
+              { label: "Lucknow", slug: "lucknow" },
+              { label: "Delhi NCR", slug: "delhi-ncr" },
+              { label: "Mumbai", slug: "mumbai" },
+              { label: "Pune", slug: "pune" },
+              { label: "Hyderabad", slug: "hyderabad" },
+              { label: "Noida", slug: "noida" },
+              { label: "Gurgaon", slug: "gurgaon" },
+            ].map(({ label, slug }) => {
+              const selectedSlugs =
+                filters.citySlug && filters.citySlug !== "all"
+                  ? filters.citySlug.split(",").filter(Boolean)
+                  : [];
+              const isSelected = selectedSlugs.includes(slug);
+              return (
+                <button
+                  key={slug}
+                  type="button"
+                  onClick={() => {
+                    setFilters((f) => {
+                      const current =
+                        f.citySlug && f.citySlug !== "all"
+                          ? f.citySlug.split(",").filter(Boolean)
+                          : [];
+                      const nextSlugs = current.includes(slug)
+                        ? current.filter((s) => s !== slug)
+                        : [...current, slug];
+                      const nextCitySlug = nextSlugs.length > 0 ? nextSlugs.join(",") : "all";
+                      const matchedIds = nextSlugs
+                        .map((s) =>
+                          cities.find(
+                            (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === s
+                          )?.id
+                        )
+                        .filter(Boolean);
+                      return {
+                        ...f,
+                        citySlug: nextCitySlug,
+                        cityId: matchedIds.length === 1 ? matchedIds[0]! : "",
+                      };
+                    });
+                    setCurrentPage(1);
+                  }}
+                  className={cn(
+                    "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
+                    isSelected
+                      ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
+                      : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
+                  )}
+                >
+                  {label}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Active Filter Tags */}
-          {activeTags.length > 0 && (
-            <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-border/60 pt-3">
-              <span className="text-xs text-muted-foreground font-medium mr-1">
-                Active filters:
-              </span>
-              {activeTags.map((tag) => (
-                <span
-                  key={tag.id}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-brand-500/20 bg-brand-50/80 dark:bg-brand-950/30 px-2.5 py-1 text-xs font-medium text-brand-700 dark:text-brand-300"
-                >
-                  <span>{tag.label}</span>
-                  <button
-                    type="button"
-                    onClick={tag.onRemove}
-                    className="rounded-full hover:bg-brand-200/50 dark:hover:bg-brand-800/50 p-0.5"
-                  >
-                    <X className="h-3 w-3" />
-                  </button>
-                </span>
-              ))}
-
-              <button
-                type="button"
-                onClick={handleResetFilters}
-                className="text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors ml-auto cursor-pointer"
-              >
-                Clear All
-              </button>
-            </div>
-          )}
         </div>
 
         {/* Featured Job Categories (6 from API) + Remote Work Mode */}
@@ -967,7 +811,8 @@ export function JobsContent({
                         : lower.includes("sales")
                           ? TrendingUp
                           : Briefcase;
-              const isActive = filters.roleId === cat.id;
+              const isActive =
+                filters.search.trim().toLowerCase() === cat.name.trim().toLowerCase();
               return (
                 <button
                   key={cat.id}
@@ -975,7 +820,8 @@ export function JobsContent({
                   onClick={() => {
                     setFilters((f) => ({
                       ...f,
-                      roleId: f.roleId === cat.id ? "" : cat.id,
+                      search: isActive ? "" : cat.name,
+                      roleId: "",
                       roleSlug: "",
                     }));
                     setCurrentPage(1);
@@ -984,15 +830,20 @@ export function JobsContent({
                   className={cn(
                     "flex items-center justify-between gap-2 rounded-xl border bg-card px-3 py-2.5 text-left transition-colors cursor-pointer",
                     isActive
-                      ? "border-brand-500 bg-brand-50/50 dark:bg-brand-950/30"
+                      ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
                       : "border-border/80 hover:border-brand-500/40"
                   )}
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-slate-600 dark:text-slate-300">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F1F1F1] text-slate-600 dark:text-slate-300">
                       <Icon className="h-4 w-4" />
                     </span>
-                    <span className="truncate text-xs font-semibold text-foreground">
+                    <span
+                      className={cn(
+                        "truncate text-xs font-semibold",
+                        isActive ? "text-brand-700 dark:text-brand-300" : "text-foreground"
+                      )}
+                    >
                       {cat.name}
                     </span>
                   </div>
@@ -1002,9 +853,10 @@ export function JobsContent({
             })}
 
             {(() => {
-              const remoteMode = workModes.find(
-                (w) => w.name.trim().toLowerCase() === "remote"
-              );
+              const remoteMode = workModes.find((w) => {
+                const lower = w.name.trim().toLowerCase();
+                return lower.includes("remote") || lower.includes("home") || lower.includes("wfh");
+              });
               if (!remoteMode) return null;
               const isRemoteActive = filters.workModeId === remoteMode.id;
               return (
@@ -1022,7 +874,7 @@ export function JobsContent({
                   className={cn(
                     "flex items-center justify-between gap-2 rounded-xl border bg-card px-3 py-2.5 text-left transition-colors cursor-pointer",
                     isRemoteActive
-                      ? "border-brand-500 bg-brand-50/50 dark:bg-brand-950/30"
+                      ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
                       : "border-border/80 hover:border-brand-500/40"
                   )}
                 >
@@ -1030,8 +882,13 @@ export function JobsContent({
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-slate-600 dark:text-slate-300">
                       <Home className="h-4 w-4" />
                     </span>
-                    <span className="truncate text-xs font-semibold text-foreground">
-                      {remoteMode.name}
+                    <span
+                      className={cn(
+                        "truncate text-xs font-semibold",
+                        isRemoteActive ? "text-brand-700 dark:text-brand-300" : "text-foreground"
+                      )}
+                    >
+                      Remote
                     </span>
                   </div>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />

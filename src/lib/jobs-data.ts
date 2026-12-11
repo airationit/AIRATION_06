@@ -210,7 +210,21 @@ export function normalizeJobItem(raw: JobListItem | JobDetail): Job {
   // Experience level resolution
   const expObj = raw.experience_level as { id?: string; label?: string; name?: string } | null;
   const rawLabel = (expObj?.label || expObj?.name || "").replace(/[\uFFFD\u2013\u2014]/g, "-").trim();
-  const expLabel = rawLabel || "Open to All";
+  const minExp = typeof raw.experience_min_years === "number" ? raw.experience_min_years : undefined;
+  const maxExp = typeof raw.experience_max_years === "number" ? raw.experience_max_years : undefined;
+  const numericExpLabel =
+    minExp === 0 && maxExp === 0
+      ? "Fresher"
+      : minExp === 0 && maxExp !== undefined && maxExp >= 60
+        ? "Open to All"
+      : minExp !== undefined && maxExp !== undefined
+        ? `${minExp}-${maxExp} Yrs`
+        : minExp !== undefined
+          ? `${minExp}+ Yrs`
+          : maxExp !== undefined
+            ? `0-${maxExp} Yrs`
+            : "";
+  const expLabel = rawLabel || numericExpLabel || "Fresher";
   let expSlug = "";
   if (expLabel && expLabel.toLowerCase() !== "open to all") {
     const expLower = expLabel.toLowerCase();

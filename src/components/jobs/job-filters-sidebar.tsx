@@ -28,6 +28,8 @@ export interface JobFilterValues {
   workShiftId: string;
   experienceId: string;
   salaryRangeId: string;
+  minSalary?: string;
+  maxSalary?: string;
   cityId: string;
   citySlug: string;
   stateId: string;
@@ -84,77 +86,6 @@ export function JobFiltersSidebar({
     location: true,
   });
 
-  const asideRef = useRef<HTMLElement>(null);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-
-  // Isolate scrolling: scrolling over the filter sidebar only scrolls this section up & down, never the page/right section
-  useEffect(() => {
-    const asideEl = asideRef.current;
-    if (!asideEl) return;
-
-    let isHovered = false;
-
-    const onMouseEnter = () => {
-      isHovered = true;
-    };
-    const onMouseLeave = () => {
-      isHovered = false;
-    };
-
-    const onGlobalWheel = (e: WheelEvent) => {
-      const container = scrollContainerRef.current;
-      if (!container) return;
-
-      const target = e.target as HTMLElement | null;
-      const isOverAside = isHovered || (target ? asideEl.contains(target) : false);
-
-      if (isOverAside) {
-        // Stop the window/page and right-side job cards from scrolling completely
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-
-        // Check if cursor is over an inner list with its own scroll (e.g. roles search or cities list)
-        const nestedScrollable = target?.closest?.(
-          ".max-h-56, .max-h-52"
-        ) as HTMLElement | null;
-
-        // Normalize delta for physical Windows mouse wheels (deltaMode 1 = lines) vs trackpads (deltaMode 0 = pixels)
-        let delta = e.deltaY;
-        if (e.deltaMode === 1) {
-          delta *= 36;
-        } else if (e.deltaMode === 2) {
-          delta *= container.clientHeight;
-        }
-
-        if (delta === 0) return;
-
-        let targetEl: HTMLElement = container;
-        if (nestedScrollable && nestedScrollable.scrollHeight > nestedScrollable.clientHeight) {
-          const canScrollNested =
-            delta > 0
-              ? nestedScrollable.scrollTop + nestedScrollable.clientHeight < nestedScrollable.scrollHeight - 1
-              : nestedScrollable.scrollTop > 0;
-          if (canScrollNested) {
-            targetEl = nestedScrollable;
-          }
-        }
-
-        targetEl.scrollBy({ top: delta, behavior: "auto" });
-      }
-    };
-
-    asideEl.addEventListener("mouseenter", onMouseEnter);
-    asideEl.addEventListener("mouseleave", onMouseLeave);
-    window.addEventListener("wheel", onGlobalWheel, { passive: false, capture: true });
-
-    return () => {
-      asideEl.removeEventListener("mouseenter", onMouseEnter);
-      asideEl.removeEventListener("mouseleave", onMouseLeave);
-      window.removeEventListener("wheel", onGlobalWheel, { capture: true });
-    };
-  }, []);
-
   const toggleSection = (section: keyof typeof expandedSections) => {
     const nextState = !expandedSections[section];
     setExpandedSections((prev) => ({ ...prev, [section]: nextState }));
@@ -195,8 +126,15 @@ export function JobFiltersSidebar({
     return showAllRoles ? list : list.slice(0, 4);
   }, [availableRoles, roleSearch, showAllRoles]);
 
-  // 2. Work Modes list matching exact options: Work from Office, Field Job, Work from Home
+  // 2. Work Modes list from API (/masterdata/work-modes/), with fallback
   const availableWorkModes = useMemo(() => {
+    if (workModes && workModes.length > 0) {
+      return workModes.map((m) => ({
+        id: m.id,
+        name: m.name,
+        aliases: [m.id, m.name.toLowerCase(), m.name.toLowerCase().replace(/\s+/g, "-")],
+      }));
+    }
     return [
       {
         id: "585ed3ae-c9eb-4f89-a715-33544efa1c07",
@@ -214,10 +152,17 @@ export function JobFiltersSidebar({
         aliases: ["bf5f80ba-b651-47c0-be52-9978569789d7", "remote", "wfh", "mode-remote", "work-from-home", "home"],
       },
     ];
-  }, []);
+  }, [workModes]);
 
-  // 3. Job Types list matching exact options: Full Time, Part Time, Both (Full-Time/Part-Time)
+  // 3. Job Types list from API (/masterdata/job-types/), with fallback
   const availableJobTypes = useMemo(() => {
+    if (jobTypes && jobTypes.length > 0) {
+      return jobTypes.map((t) => ({
+        id: t.id,
+        name: t.name,
+        aliases: [t.id, t.name.toLowerCase(), t.name.toLowerCase().replace(/\s+/g, "-")],
+      }));
+    }
     return [
       {
         id: "c2e13590-f69f-4bd4-9545-09cf81daae9e",
@@ -235,10 +180,17 @@ export function JobFiltersSidebar({
         aliases: ["28ecf748-85c0-4deb-9133-8f24ec85fc11", "both", "both-full-time-part-time"],
       },
     ];
-  }, []);
+  }, [jobTypes]);
 
-  // 4. Work Shifts list matching exact options: Day Shift, Night Shift, Hybrid
+  // 4. Work Shifts list from API (/masterdata/work-shifts/), with fallback
   const availableWorkShifts = useMemo(() => {
+    if (workShifts && workShifts.length > 0) {
+      return workShifts.map((s) => ({
+        id: s.id,
+        name: s.name,
+        aliases: [s.id, s.name.toLowerCase(), s.name.toLowerCase().replace(/\s+/g, "-")],
+      }));
+    }
     return [
       {
         id: "f7d70b0b-57c0-4014-8002-7d170de4c299",
@@ -256,7 +208,7 @@ export function JobFiltersSidebar({
         aliases: ["8a5eafb2-daef-4246-9e58-5331a2c94dcd", "hybrid", "hybrid-shift", "shift-hybrid", "rotational"],
       },
     ];
-  }, []);
+  }, [workShifts]);
 
   // 5. Salary Ranges list from /masterdata/salary-ranges/
   const availableSalaryRanges = useMemo(() => {
@@ -323,7 +275,7 @@ export function JobFiltersSidebar({
     if (filters.experienceId) count++;
     if (filters.jobTypeId) count++;
     if (filters.workShiftId) count++;
-    if (filters.salaryRangeId) count++;
+    if (filters.salaryRangeId || filters.minSalary || filters.maxSalary) count++;
     if (filters.cityId || (filters.citySlug && filters.citySlug !== "all")) count++;
     return count;
   }, [filters]);
@@ -357,7 +309,7 @@ export function JobFiltersSidebar({
         <button
           type="button"
           onClick={() => toggleSection("location")}
-          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground transition-colors cursor-pointer"
         >
           <span className="flex items-center gap-2">
             Location
@@ -396,7 +348,7 @@ export function JobFiltersSidebar({
                         "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
                         isChecked
                           ? "border-brand-600 bg-brand-600 text-white"
-                          : "border-muted-foreground/40 group-hover/opt:border-brand-500"
+                          : "border-[#6B7280] group-hover/opt:border-brand-500"
                       )}
                     >
                       {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
@@ -445,7 +397,7 @@ export function JobFiltersSidebar({
         <button
           type="button"
           onClick={() => toggleSection("workMode")}
-          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground transition-colors cursor-pointer"
         >
           <span className="flex items-center gap-2">
             Work Mode
@@ -482,7 +434,7 @@ export function JobFiltersSidebar({
                       "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
                       isChecked
                         ? "border-brand-600 bg-brand-600 text-white"
-                        : "border-muted-foreground/40 group-hover/opt:border-brand-500"
+                        : "border-[#6B7280] group-hover/opt:border-brand-500"
                     )}
                   >
                     {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
@@ -527,7 +479,7 @@ export function JobFiltersSidebar({
         <button
           type="button"
           onClick={() => toggleSection("experience")}
-          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground transition-colors cursor-pointer"
         >
           <span className="flex items-center gap-2">
             <span>Experience</span>
@@ -595,7 +547,7 @@ export function JobFiltersSidebar({
         <button
           type="button"
           onClick={() => toggleSection("salary")}
-          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground transition-colors cursor-pointer"
         >
           <span className="flex items-center gap-2">
             Salary Range
@@ -608,51 +560,120 @@ export function JobFiltersSidebar({
           />
         </button>
 
-        {expandedSections.salary && (
-          <div className="mt-3 space-y-2">
-            {availableSalaryRanges.map((sal) => {
-              const isChecked = filters.salaryRangeId === sal.id || filters.salaryRangeId === sal.label;
-              return (
-                <label
-                  key={sal.id}
-                  className="flex items-center gap-3 cursor-pointer select-none group/opt py-1"
-                >
+        {expandedSections.salary && (() => {
+          const DEFAULT_SALARY_MIN = 5000;
+          const DEFAULT_SALARY_MAX = 200000;
+
+          const parsedMin = Number(filters.minSalary);
+          const parsedMax = Number(filters.maxSalary);
+
+          const currentMin = Number.isFinite(parsedMin) && filters.minSalary !== "" && filters.minSalary !== undefined
+            ? Math.min(Math.max(DEFAULT_SALARY_MIN, parsedMin), DEFAULT_SALARY_MAX)
+            : DEFAULT_SALARY_MIN;
+
+          const currentMax = Number.isFinite(parsedMax) && filters.maxSalary !== "" && filters.maxSalary !== undefined
+            ? Math.max(Math.min(DEFAULT_SALARY_MAX, parsedMax), currentMin)
+            : DEFAULT_SALARY_MAX;
+
+          const formatSalaryLabel = (val: number, isMax = false) => {
+            if (isMax && val >= DEFAULT_SALARY_MAX) return "₹2L+";
+            if (val >= 100000) {
+              const lakhs = val / 100000;
+              return `₹${Number.isInteger(lakhs) ? lakhs : lakhs.toFixed(1)}L`;
+            }
+            return `₹${Math.round(val / 1000)}k`;
+          };
+
+          const span = DEFAULT_SALARY_MAX - DEFAULT_SALARY_MIN;
+          const leftPct = ((currentMin - DEFAULT_SALARY_MIN) / span) * 100;
+          const rightPct = 100 - ((currentMax - DEFAULT_SALARY_MIN) / span) * 100;
+
+          const updateSalaryRange = (nextMin: number, nextMax: number) => {
+            const clampedMin = Math.min(Math.max(DEFAULT_SALARY_MIN, nextMin), DEFAULT_SALARY_MAX);
+            const clampedMax = Math.max(Math.min(DEFAULT_SALARY_MAX, nextMax), clampedMin);
+            onChange({
+              ...filters,
+              salaryRangeId: "",
+              minSalary: clampedMin <= DEFAULT_SALARY_MIN ? "" : String(clampedMin),
+              maxSalary: clampedMax >= DEFAULT_SALARY_MAX ? "" : String(clampedMax),
+            });
+          };
+
+          return (
+            <div className="mt-3 space-y-3">
+              {/* Horizontal Dual Range Slider */}
+              <div className="pt-1 space-y-2">
+                <div className="flex items-center justify-between text-[0.8125rem] font-medium text-filter-text">
+                  <span>{formatSalaryLabel(currentMin)}</span>
+                  <span>{formatSalaryLabel(currentMax, true)}</span>
+                </div>
+                <div className="relative h-1.5 w-full rounded-full bg-muted">
                   <div
-                    className={cn(
-                      "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
-                      isChecked
-                        ? "border-brand-600 bg-brand-600 text-white"
-                        : "border-muted-foreground/40 group-hover/opt:border-brand-500"
-                    )}
-                  >
-                    {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
-                  </div>
-                  <input
-                    type="checkbox"
-                    className="sr-only"
-                    checked={isChecked}
-                    onChange={() =>
-                      onChange({
-                        ...filters,
-                        salaryRangeId: isChecked ? "" : sal.id,
-                      })
-                    }
+                    className="absolute top-0 bottom-0 rounded-full bg-brand-600"
+                    style={{ left: `${leftPct}%`, right: `${rightPct}%` }}
                   />
-                  <span
-                    className={cn(
-                      "text-xs sm:text-[13px] font-medium transition-colors",
-                      isChecked
-                        ? "font-bold text-brand-600 dark:text-brand-400"
-                        : "text-filter-text group-hover/opt:text-foreground"
-                    )}
-                  >
-                    {sal.label}
-                  </span>
-                </label>
-              );
-            })}
-          </div>
-        )}
+                  <input
+                    type="range"
+                    min={DEFAULT_SALARY_MIN}
+                    max={DEFAULT_SALARY_MAX}
+                    step={5000}
+                    value={currentMin}
+                    aria-label="Minimum salary"
+                    onChange={(e) => updateSalaryRange(Number(e.target.value), currentMax)}
+                    className="pointer-events-none absolute inset-0 h-1.5 w-full appearance-none bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-brand-600 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:cursor-pointer"
+                  />
+                  <input
+                    type="range"
+                    min={DEFAULT_SALARY_MIN}
+                    max={DEFAULT_SALARY_MAX}
+                    step={5000}
+                    value={currentMax}
+                    aria-label="Maximum salary"
+                    onChange={(e) => updateSalaryRange(currentMin, Number(e.target.value))}
+                    className="pointer-events-none absolute inset-0 h-1.5 w-full appearance-none bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-brand-600 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:cursor-pointer"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="mb-1 block text-[11px] font-medium text-muted-foreground">
+                    Min (₹)
+                  </label>
+                  <input
+                    type="number"
+                    min={DEFAULT_SALARY_MIN}
+                    max={DEFAULT_SALARY_MAX}
+                    step={1000}
+                    value={currentMin}
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      updateSalaryRange(Number.isFinite(val) ? val : DEFAULT_SALARY_MIN, currentMax);
+                    }}
+                    className="w-full rounded-xl border border-border/80 bg-background px-3 py-1.5 text-[0.8125rem] font-medium text-filter-text placeholder:text-muted-foreground/60 focus:border-brand-500 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-[11px] font-medium text-muted-foreground">
+                    Max (₹)
+                  </label>
+                  <input
+                    type="number"
+                    min={DEFAULT_SALARY_MIN}
+                    max={DEFAULT_SALARY_MAX}
+                    step={1000}
+                    value={currentMax}
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      updateSalaryRange(currentMin, Number.isFinite(val) ? val : DEFAULT_SALARY_MAX);
+                    }}
+                    className="w-full rounded-xl border border-border/80 bg-background px-3 py-1.5 text-[0.8125rem] font-medium text-filter-text placeholder:text-muted-foreground/60 focus:border-brand-500 focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        })()}
       </div>
 
       {/* JOB CATEGORIES SECTION */}
@@ -660,7 +681,7 @@ export function JobFiltersSidebar({
         <button
           type="button"
           onClick={() => toggleSection("category")}
-          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground transition-colors cursor-pointer"
         >
           <span className="flex items-center gap-2">
             <span>Job Categories</span>
@@ -680,7 +701,7 @@ export function JobFiltersSidebar({
               : roleCategories.slice(0, 5)
             ).map((cat) => {
               const isChecked =
-                filters.search.toLowerCase() === cat.name.toLowerCase();
+                filters.search.trim().toLowerCase() === cat.name.trim().toLowerCase();
               return (
                 <label
                   key={cat.id}
@@ -688,6 +709,8 @@ export function JobFiltersSidebar({
                     onChange({
                       ...filters,
                       search: isChecked ? "" : cat.name,
+                      roleId: "",
+                      roleSlug: "",
                     });
                   }}
                   className="flex items-center gap-2.5 cursor-pointer group py-0.5"
@@ -728,85 +751,12 @@ export function JobFiltersSidebar({
         )}
       </div>
 
-      {/* JOB CATEGORIES SECTION */}
-      <div className="border-b border-border/70 pb-4">
-        <button
-          type="button"
-          onClick={() => toggleSection("category")}
-          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
-        >
-          <span className="flex items-center gap-2">
-            <span>Job Categories</span>
-          </span>
-          <ChevronDown
-            className={cn(
-              "h-4 w-4 text-muted-foreground transition-transform duration-200",
-              expandedSections.category && "rotate-180"
-            )}
-          />
-        </button>
-
-        {expandedSections.category && (
-          <div className="mt-2.5 space-y-2">
-            {(showAllCategories
-              ? roleCategories
-              : roleCategories.slice(0, 5)
-            ).map((cat) => {
-              const isChecked =
-                filters.search.toLowerCase() === cat.name.toLowerCase();
-              return (
-                <label
-                  key={cat.id}
-                  onClick={() => {
-                    onChange({
-                      ...filters,
-                      search: isChecked ? "" : cat.name,
-                    });
-                  }}
-                  className="flex items-center gap-2.5 cursor-pointer group py-0.5"
-                >
-                  <div
-                    className={cn(
-                      "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
-                      isChecked
-                        ? "border-brand-600 bg-brand-600 text-white"
-                        : "border-[#6B7280] bg-background group-hover:border-brand-500/60"
-                    )}
-                  >
-                    {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
-                  </div>
-                  <span
-                    className={cn(
-                      "text-[0.8125rem] font-medium transition-colors truncate",
-                      isChecked
-                        ? "font-semibold text-foreground"
-                        : "text-filter-text group-hover:text-foreground"
-                    )}
-                  >
-                    {cat.name}
-                  </span>
-                </label>
-              );
-            })}
-            {roleCategories.length > 5 && (
-              <button
-                type="button"
-                onClick={() => setShowAllCategories((prev) => !prev)}
-                className="text-[0.8125rem] font-semibold text-[#2563EB] hover:text-blue-700 cursor-pointer pt-1"
-              >
-                {showAllCategories ? "Show less" : "View More"}
-              </button>
-            )}
-          </div>
-        )}
-      </div>
-
       {/* 1. JOB ROLE SECTION */}
       <div className="border-b border-border/70 pb-4">
         <button
           type="button"
           onClick={() => toggleSection("role")}
-          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground transition-colors cursor-pointer"
         >
           <span className="flex items-center gap-2">
             Job Role
@@ -881,7 +831,7 @@ export function JobFiltersSidebar({
         <button
           type="button"
           onClick={() => toggleSection("jobType")}
-          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground transition-colors cursor-pointer"
         >
           <span className="flex items-center gap-2">
             Job Type
@@ -918,7 +868,7 @@ export function JobFiltersSidebar({
                       "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
                       isChecked
                         ? "border-brand-600 bg-brand-600 text-white"
-                        : "border-muted-foreground/40 group-hover/opt:border-brand-500"
+                        : "border-[#6B7280] group-hover/opt:border-brand-500"
                     )}
                   >
                     {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
@@ -982,7 +932,7 @@ export function JobFiltersSidebar({
         <button
           type="button"
           onClick={() => toggleSection("workShift")}
-          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground hover:text-brand-600 transition-colors cursor-pointer"
+          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-foreground transition-colors cursor-pointer"
         >
           <span className="flex items-center gap-2">
             Work Shift
@@ -1019,7 +969,7 @@ export function JobFiltersSidebar({
                       "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
                       isChecked
                         ? "border-brand-600 bg-brand-600 text-white"
-                        : "border-muted-foreground/40 group-hover/opt:border-brand-500"
+                        : "border-[#6B7280] group-hover/opt:border-brand-500"
                     )}
                   >
                     {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
@@ -1089,14 +1039,12 @@ export function JobFiltersSidebar({
 
   return (
     <>
-      {/* Desktop Sticky Sidebar */}
+      {/* Desktop Sidebar */}
       <aside
-        ref={asideRef}
         className="hidden lg:flex flex-col w-full overflow-hidden rounded-2xl border border-border/80 bg-card shadow-[0_4px_24px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.2)]"
       >
         {desktopHeader}
         <div
-          ref={scrollContainerRef}
           className="px-5 py-4 space-y-4 pb-6"
         >
           {filterSections}
