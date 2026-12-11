@@ -43,14 +43,14 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, delay: Math.min(index * 0.02, 0.1) }}
-      className="font-google-sans group relative flex flex-col rounded-2xl border border-border/80 bg-card p-5 transition-all duration-200 hover:border-brand-500/40 hover:shadow-md hover:shadow-brand-500/5 dark:hover:border-brand-400/30"
+      className="font-google-sans group relative flex min-h-40 flex-col rounded-[18px] border border-border/80 bg-card p-4 transition-all duration-200 hover:border-brand-500/40 hover:shadow-md hover:shadow-brand-500/5 dark:hover:border-brand-400/30 sm:p-5"
     >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         {/* Left Content */}
-        <div className="min-w-0 flex-1 space-y-3">
+        <div className="min-w-0 flex-1 space-y-2">
           {/* Top Row: Logo + Title + Company */}
-          <div className="flex items-start gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-muted/40 font-mono text-sm font-bold text-brand-600 dark:text-brand-400 shadow-2xs">
+          <div className="flex items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-muted/40 font-mono text-xl font-medium text-brand-600 shadow-2xs dark:text-brand-400">
               {job.companyLogo && !imgError ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -71,14 +71,14 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
               >
                 {job.title}
               </Link>
-              <div className="mt-0.5 text-sm text-muted-foreground">
+              <div className="mt-0.5 text-sm font-medium text-muted-foreground">
                 <span>{job.company}</span>
               </div>
             </div>
           </div>
 
           {/* Meta Row: Experience | Salary | Location */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground sm:text-[13px]">
             <span className="inline-flex items-center gap-1.5">
               <Briefcase className="h-3.5 w-3.5 shrink-0" />
               <span>{formatExp(job.experience)}</span>
@@ -145,10 +145,10 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
         </div>
 
         {/* Right Actions: View Job + Apply Job */}
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <Link
             href={`/jobs/${job.slug}`}
-            className="inline-flex h-11 w-[7.8125rem] items-center justify-center rounded-lg border border-border/80 bg-card text-xs sm:text-sm font-semibold text-foreground transition-colors hover:bg-muted/60"
+            className="inline-flex h-10 w-28 items-center justify-center rounded-lg border border-border/80 bg-card text-xs font-semibold text-foreground transition-colors hover:bg-muted/60 sm:w-31 sm:text-[13px]"
           >
             View Job
           </Link>
@@ -156,7 +156,7 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
             href={siteConfig.links.playStore}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 w-[7.8125rem] items-center justify-center gap-1.5 rounded-lg border border-[#15803D] bg-[#15803D] text-xs sm:text-sm font-semibold text-white shadow-2xs transition-colors hover:border-[#166534] hover:bg-[#166534]"
+            className="inline-flex h-10 w-28 items-center justify-center gap-1.5 rounded-lg border border-[#15803D] bg-[#15803D] text-xs font-semibold text-white shadow-2xs transition-colors hover:border-[#166534] hover:bg-[#166534] sm:w-31 sm:text-sm"
           >
             <span>Apply Job</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -165,7 +165,7 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
       </div>
 
       {/* Bottom Footer: Posted time */}
-      <div className="mt-4 border-t border-border/50 pt-3 text-xs text-muted-foreground">
+      <div className="mt-3 border-t border-border/50 pt-2 text-xs text-muted-foreground">
         {formatRelativeTime(job.postedDate)
           .replace(/^Posted\s+today$/i, "Posted Today")
           .replace(/^Posted\s+(?!Today$)/i, "")}

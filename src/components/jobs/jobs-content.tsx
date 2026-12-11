@@ -30,9 +30,8 @@ import { JobCardSkeleton } from "./job-card-skeleton";
 import { JobFiltersSidebar, JobFilterValues } from "./job-filters-sidebar";
 import { JobSeoLinks } from "./job-seo-links";
 import { useMasterdataStore } from "@/store/masterdata-store";
-import { POPULAR_CITIES } from "@/config/jobs-taxonomy";
 import { cn } from "@/lib/utils";
-import { Footer, InteractiveDots } from "@/components/shared";
+import { Footer } from "@/components/shared";
 import { SwipePlayground } from "@/components/sections/swipe-playground";
 import { faqs } from "./jobs-faq-data";
 
@@ -87,9 +86,7 @@ export function JobsContent({
 
   // Stable refs so executeSearch doesn't recreate when masterdata loads
   const skillsRef = useRef(skills);
-  const salaryRangesRef = useRef(salaryRanges);
   useEffect(() => { skillsRef.current = skills; }, [skills]);
-  useEffect(() => { salaryRangesRef.current = salaryRanges; }, [salaryRanges]);
 
   useEffect(() => {
     loadMasterdata();
@@ -111,11 +108,13 @@ export function JobsContent({
     search: initialSearch || "",
     roleId: "",
     roleSlug: roleSlug,
+    categoryId: "",
     workModeId: workModeSlug || "",
     jobTypeId: jobTypeSlug || "",
     workShiftId: workShiftSlug || "",
     experienceId: experienceSlug || "",
-    salaryRangeId: "",
+    minSalary: undefined,
+    maxSalary: undefined,
     cityId: "",
     citySlug: citySlug || "all",
     stateId: "",
@@ -271,49 +270,28 @@ export function JobsContent({
           activeFilters.selectedSkillIds.length > 0
             ? skillsRef.current
               .filter((s) => activeFilters.selectedSkillIds.includes(s.id))
-              .map((s) => s.name)
+              .map((s) => s.id)
               .join(",")
             : undefined;
-
-        const salObj = activeFilters.salaryRangeId
-          ? salaryRangesRef.current.find((s) => s.id === activeFilters.salaryRangeId)
-          : undefined;
-
-        let resolvedMinSalary =
-          salObj?.min_salary != null && Number(salObj.min_salary) > 0
-            ? Math.round(Number(salObj.min_salary))
-            : undefined;
-        let resolvedMaxSalary =
-          salObj?.max_salary != null && Number(salObj.max_salary) > 0
-            ? Math.round(Number(salObj.max_salary))
-            : undefined;
-
-        // Fallback for default UI IDs if masterdata is still syncing
-        if (activeFilters.salaryRangeId && resolvedMinSalary === undefined && resolvedMaxSalary === undefined) {
-          if (activeFilters.salaryRangeId === "sal-1") resolvedMaxSalary = 25000;
-          else if (activeFilters.salaryRangeId === "sal-2") { resolvedMinSalary = 25000; resolvedMaxSalary = 50000; }
-          else if (activeFilters.salaryRangeId === "sal-3") { resolvedMinSalary = 50000; resolvedMaxSalary = 100000; }
-          else if (activeFilters.salaryRangeId === "sal-4") { resolvedMinSalary = 100000; }
-        }
 
         const res = await getJobs({
           roleSlug: activeFilters.roleSlug,
           roleId: activeFilters.roleId,
+          categoryId: activeFilters.categoryId,
           citySlug: activeFilters.citySlug,
           cityId: activeFilters.cityId,
           stateId: activeFilters.stateId,
           experienceSlug: activeFilters.experienceId,
           experienceId: activeFilters.experienceId,
-          salaryRangeId: activeFilters.salaryRangeId,
-          minSalary: resolvedMinSalary,
-          maxSalary: resolvedMaxSalary,
+          minSalary: activeFilters.minSalary,
+          maxSalary: activeFilters.maxSalary,
           jobTypeId: activeFilters.jobTypeId,
           workModeId: activeFilters.workModeId,
           workShiftId: activeFilters.workShiftId,
           skills: skillsQuery,
           isFreeForCandidates: activeFilters.isFreeForCandidates,
           search: activeFilters.search,
-          ordering: activeFilters.ordering as any,
+          ordering: activeFilters.ordering,
           page: pageToFetch,
           limit: pageSize,
         });
@@ -374,17 +352,19 @@ export function JobsContent({
       search: "",
       roleId: "",
       roleSlug: "",
+      categoryId: "",
       workModeId: "",
       jobTypeId: "",
       workShiftId: "",
       experienceId: "",
-      salaryRangeId: "",
+      minSalary: undefined,
+      maxSalary: undefined,
       cityId: "",
       citySlug: "all",
       stateId: "",
       selectedSkillIds: [],
       isFreeForCandidates: false,
-      ordering: "relevance",
+      ordering: "-published_at",
     });
     setCurrentPage(1);
   };
@@ -392,6 +372,15 @@ export function JobsContent({
   // Active filter label tags for quick dismissal
   const activeTags = useMemo(() => {
     const tags: { id: string; label: string; onRemove: () => void }[] = [];
+
+    if (filters.categoryId) {
+      const category = roleCategories.find((item) => item.id === filters.categoryId);
+      tags.push({
+        id: "category",
+        label: category?.name || "Job category",
+        onRemove: () => setFilters((current) => ({ ...current, categoryId: "" })),
+      });
+    }
 
     if (filters.search) {
       tags.push({
@@ -474,18 +463,17 @@ export function JobsContent({
       });
     }
 
-    if (filters.salaryRangeId) {
-      const salObj = salaryRanges.find((s) => s.id === filters.salaryRangeId || s.label === filters.salaryRangeId);
-      const fallbackLabels: Record<string, string> = {
-        "sal-1": "Up to ₹25,000 / mo",
-        "sal-2": "₹25,000 - ₹50,000 / mo",
-        "sal-3": "₹50,000 - ₹1,00,000 / mo",
-        "sal-4": "₹1,00,000+ / mo",
-      };
+    if (filters.minSalary !== undefined || filters.maxSalary !== undefined) {
+      const code = salaryRanges[0]?.currency?.code || "INR";
+      const formatValue = (value: number | undefined) => value === undefined ? "Any" : new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: code,
+        maximumFractionDigits: 0,
+      }).format(value);
       tags.push({
         id: "salary",
-        label: salObj?.label || fallbackLabels[filters.salaryRangeId] || "Salary Range",
-        onRemove: () => setFilters((f) => ({ ...f, salaryRangeId: "" })),
+        label: `${formatValue(filters.minSalary)} – ${formatValue(filters.maxSalary)}`,
+        onRemove: () => setFilters((f) => ({ ...f, minSalary: undefined, maxSalary: undefined })),
       });
     }
 
@@ -520,6 +508,7 @@ export function JobsContent({
   }, [
     filters,
     jobRoles,
+    roleCategories,
     cities,
     workModes,
     jobTypes,
@@ -530,21 +519,7 @@ export function JobsContent({
   ]);
 
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-background dark:bg-background pt-6 sm:pt-8 transition-colors">
-      {/* Unified interactive dot canvas matching homescreen page */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <InteractiveDots />
-      </div>
-
-      {/* Subtle ambient lighting consistent with site design */}
-      <div
-        className="pointer-events-none absolute inset-0 -z-10"
-        aria-hidden="true"
-      >
-        <div className="absolute left-1/2 top-[10%] h-[24rem] w-[38rem] -translate-x-1/2 rounded-full bg-brand-400/10 blur-[130px]" />
-        <div className="absolute right-[-8%] top-[30%] h-[20rem] w-[24rem] rounded-full bg-sky-300/10 blur-[120px]" />
-      </div>
-
+    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-background pt-6 transition-colors sm:pt-8">
       <div className="container mx-auto px-4 sm:px-6 max-w-7xl pb-0">
         {/* PAGE HERO / TITLE HEADER */}
         <div className="mt-6 mb-6 sm:mt-8 sm:mb-8 text-center">
@@ -554,13 +529,13 @@ export function JobsContent({
         </div>
 
         {/* FULL-WIDTH PROFESSIONAL SEARCH SECTION OVER FILTERS & CARDS */}
-        <div className="relative overflow-hidden mb-8 rounded-2xl border border-border/70 bg-card dark:bg-card/40 p-4 sm:p-5 backdrop-blur-xl">
+        <div className="relative mb-7 rounded-[18px] border border-border/70 bg-card p-4 shadow-sm sm:mb-8 sm:p-5">
           <form
             onSubmit={(e) => {
               e.preventDefault();
               setCurrentPage(1);
             }}
-            className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5"
+            className="flex flex-col items-stretch gap-3 lg:flex-row lg:items-center"
           >
             {/* 1. Keyword / Title / Skill Search Input */}
             <div className="relative flex-1 min-w-[220px]">
@@ -573,7 +548,7 @@ export function JobsContent({
                   setFilters((f) => ({ ...f, search: e.target.value }));
                   setCurrentPage(1);
                 }}
-                className="h-11 sm:h-12 w-full rounded-xl border border-border/80 bg-card pl-10 pr-9 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+                className="h-11 w-full rounded-xl border border-border/80 bg-card pl-10 pr-9 text-xs text-foreground placeholder:text-muted-foreground/60 transition-all focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 sm:text-sm lg:h-12"
               />
               {filters.search && (
                 <button
@@ -587,7 +562,7 @@ export function JobsContent({
             </div>
 
             {/* 2. City / Location Select */}
-            <div className="relative w-full md:w-56 lg:w-64">
+            <div className="relative w-full lg:w-52">
               <MapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <select
                 value={filters.citySlug || "all"}
@@ -603,31 +578,23 @@ export function JobsContent({
                   }));
                   setCurrentPage(1);
                 }}
-                className="h-11 sm:h-12 w-full appearance-none rounded-xl border border-border/80 bg-card pl-10 pr-8 text-xs sm:text-sm font-medium text-foreground focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer"
+                className="h-11 w-full appearance-none rounded-xl border border-border/80 bg-card pl-10 pr-8 text-xs font-medium text-foreground transition-all focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 sm:text-sm lg:h-12"
               >
                 <option value="all">All Locations</option>
-                {cities && cities.length > 0 ? (
-                  cities.map((c) => {
-                    const slug = c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-                    return (
-                      <option key={c.id} value={slug}>
-                        {c.name}
-                      </option>
-                    );
-                  })
-                ) : (
-                  POPULAR_CITIES.map((c) => (
-                    <option key={c.slug} value={c.slug}>
-                      {c.name}
+                {cities.map((city) => {
+                  const slug = city.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+                  return (
+                    <option key={city.id} value={slug}>
+                      {city.name}
                     </option>
-                  ))
-                )}
+                  );
+                })}
               </select>
               <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             </div>
 
             {/* 3. Experience Level Select */}
-            <div className="relative w-full md:w-48 lg:w-52">
+            <div className="relative w-full lg:w-52">
               <Briefcase className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <select
                 value={filters.experienceId}
@@ -635,23 +602,14 @@ export function JobsContent({
                   setFilters((f) => ({ ...f, experienceId: e.target.value }));
                   setCurrentPage(1);
                 }}
-                className="h-11 sm:h-12 w-full appearance-none rounded-xl border border-border/80 bg-card pl-10 pr-8 text-xs sm:text-sm font-medium text-foreground focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer"
+                className="h-11 w-full appearance-none rounded-xl border border-border/80 bg-card pl-10 pr-8 text-xs font-medium text-foreground transition-all focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 sm:text-sm lg:h-12"
               >
                 <option value="">All Experience</option>
-                {experienceRanges && experienceRanges.length > 0 ? (
-                  experienceRanges.map((exp) => (
-                    <option key={exp.id} value={exp.id}>
-                      {exp.label}
-                    </option>
-                  ))
-                ) : (
-                  <>
-                    <option value="exp-0-1">0-1 yrs (Freshers)</option>
-                    <option value="exp-1-3">1-3 yrs</option>
-                    <option value="exp-3-5">3-5 yrs</option>
-                    <option value="exp-5+">5+ yrs</option>
-                  </>
-                )}
+                {experienceRanges.map((experience) => (
+                  <option key={experience.id} value={experience.id}>
+                    {experience.label}
+                  </option>
+                ))}
               </select>
               <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             </div>
@@ -659,7 +617,7 @@ export function JobsContent({
             {/* 4. Professional Search Button on Right */}
             <button
               type="submit"
-              className="inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 sm:px-8 text-[0.84375rem] font-bold text-white shadow-sm transition-all hover:bg-brand-500 hover:shadow-md active:scale-98 cursor-pointer shrink-0"
+              className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 text-[0.84375rem] font-bold text-white shadow-sm transition-all hover:bg-brand-500 hover:shadow-md active:scale-98 lg:h-12"
             >
               <Search className="h-4 w-4" />
               <span>Search Jobs</span>
@@ -967,7 +925,7 @@ export function JobsContent({
                         : lower.includes("sales")
                           ? TrendingUp
                           : Briefcase;
-              const isActive = filters.roleId === cat.id;
+              const isActive = filters.categoryId === cat.id;
               return (
                 <button
                   key={cat.id}
@@ -975,7 +933,8 @@ export function JobsContent({
                   onClick={() => {
                     setFilters((f) => ({
                       ...f,
-                      roleId: f.roleId === cat.id ? "" : cat.id,
+                      categoryId: f.categoryId === cat.id ? "" : cat.id,
+                      roleId: "",
                       roleSlug: "",
                     }));
                     setCurrentPage(1);
@@ -1072,11 +1031,10 @@ export function JobsContent({
                 }}
                 className="bg-transparent pr-4 text-xs font-semibold text-foreground focus:outline-none cursor-pointer"
               >
-                <option value="relevance">Relevance</option>
                 <option value="-published_at">Newest First</option>
                 <option value="published_at">Oldest First</option>
-                <option value="-compatibility_score">Most Relevant</option>
                 <option value="-created_at">Recently Created</option>
+                <option value="created_at">Oldest Created</option>
               </select>
             </div>
 

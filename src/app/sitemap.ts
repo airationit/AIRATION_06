@@ -215,7 +215,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       liveJobRoutes = sitemapData.jobs.map((job) => {
         const jobSlug = (job as any).slug || generateJobSlug(job.title, "", job.city || "india", job.id);
         return {
-          url: `${baseUrl}/jobs/view/${jobSlug}`,
+          url: `${baseUrl}/jobs/${jobSlug}`,
           lastModified: job.updatedAt ? new Date(job.updatedAt) : now,
           changeFrequency: "daily",
           priority: 0.75,

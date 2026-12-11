@@ -125,6 +125,106 @@ export interface JobDetail {
   closed_at?: string | null;
 }
 
+export interface PublicJobSearchParams {
+  company_id?: string;
+  category_id?: string;
+  job_role?: string;
+  job_type?: string;
+  work_mode?: string;
+  work_shift?: string;
+  experience_min_years?: number;
+  experience_max_years?: number;
+  city?: string;
+  state?: string;
+  min_salary?: number;
+  max_salary?: number;
+  skills?: string;
+  is_free_for_candidates?: boolean;
+  search?: string;
+  ordering?: "published_at" | "-published_at" | "created_at" | "-created_at";
+  page?: number;
+  page_size?: number;
+}
+
+export interface PublicJobListItem {
+  id: string;
+  slug: string;
+  title: string;
+  company_name: string;
+  company_logo: string;
+  experience: {
+    min_years: number | null;
+    max_years: number | null;
+  };
+  salary: {
+    min: string | null;
+    max: string | null;
+    currency: string | null;
+  };
+  location: string;
+  skills: {
+    required: string[];
+    additional: string[];
+    custom: string[];
+  };
+  published_at: string | null;
+}
+
+export interface PublicJobDetail {
+  id: string;
+  slug: string;
+  title: string;
+  company: JobCompanyRef | null;
+  created_by?: { id: string; name?: string } | null;
+  company_name: string;
+  company_logo: string;
+  description: string;
+  responsibilities?: string | null;
+  education_level?: string | { id?: string; level?: string; name?: string } | null;
+  education_specialization?: string | null;
+  english_proficiency?: string | null;
+  notice_period?: number | null;
+  job_role: EntityRef | null;
+  role_category?: EntityRef | null;
+  job_type: EntityRef | null;
+  work_mode: EntityRef | null;
+  work_shift?: EntityRef | null;
+  experience_min_years: number | null;
+  experience_max_years: number | null;
+  salary_min: string | null;
+  salary_max: string | null;
+  currency: Currency | null;
+  salary_period?: string | null;
+  internship_duration_months?: number | null;
+  is_pan_india?: boolean;
+  perks_benefits?: string[];
+  location: string;
+  required_skills: EntityRef[];
+  additional_skills?: EntityRef[];
+  custom_skills?: string[];
+  match_threshold?: number | null;
+  is_free_for_candidates?: boolean;
+  number_of_openings: number;
+  is_walk_in?: boolean;
+  is_online_interview?: boolean;
+  compatibility_score?: number | null;
+  compatibility_tips?: string[];
+  compatibility_breakdown?: Record<string, unknown> | null;
+  can_apply?: boolean;
+  reason?: string | null;
+  badge_active?: boolean;
+  applied?: boolean;
+  status: string | number;
+  published_at: string | null;
+  application_deadline?: string | null;
+  expired_at?: string | null;
+  views_count?: number;
+  applications_count?: number;
+  created_at: string;
+  updated_at?: string | null;
+  closed_at?: string | null;
+}
+
 /**
  * Minimal Job summary for Sitemap List API (GET /jobs/sitemap-list)
  */
