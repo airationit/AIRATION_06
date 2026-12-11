@@ -1,14 +1,6 @@
 import { apiClient } from "./client";
 import { ApiResponse, PaginatedResponse } from "@/types/api";
-import {
-  JobListItem,
-  JobDetail,
-  JobSearchParams,
-  JobSitemapData,
-  PublicJobDetail,
-  PublicJobSearchParams,
-  PublicJobListItem,
-} from "@/types/jobs";
+import { JobListItem, JobDetail, JobSearchParams, JobSitemapData } from "@/types/jobs";
 
 /**
  * Fetch candidate-facing public jobs list with filters and search (GET /api/v1/jobs/)
@@ -89,87 +81,6 @@ export async function fetchJobDetail(
     return res.data || null;
   } catch (error) {
     console.error(`[fetchJobDetail] Error for ID ${id}:`, error);
-    return null;
-  }
-}
-
-/** Fetch the public, paginated job cards documented by public-job-list-api.md. */
-export async function fetchPublicJobs(
-  params?: PublicJobSearchParams,
-  options?: { revalidate?: number | false }
-): Promise<PaginatedResponse<PublicJobListItem>> {
-  try {
-    const queryParams: Record<string, string | number | boolean | undefined> = {};
-
-    if (params) {
-      for (const key of [
-        "company_id",
-        "category_id",
-        "job_role",
-        "job_type",
-        "work_mode",
-        "work_shift",
-        "city",
-        "state",
-        "skills",
-        "search",
-        "ordering",
-      ] as const) {
-        const value = params[key];
-        if (value !== undefined && value !== "") queryParams[key] = value;
-      }
-
-      for (const key of [
-        "experience_min_years",
-        "experience_max_years",
-        "min_salary",
-        "max_salary",
-        "page",
-        "page_size",
-      ] as const) {
-        const value = params[key];
-        if (value !== undefined && value !== null) queryParams[key] = value;
-      }
-
-      if (params.is_free_for_candidates !== undefined) {
-        queryParams.is_free_for_candidates = params.is_free_for_candidates;
-      }
-    }
-
-    return await apiClient<PaginatedResponse<PublicJobListItem>>("/api/v1/public/job/", {
-      params: queryParams,
-      revalidate: options?.revalidate ?? 60,
-    });
-  } catch (error) {
-    console.error("fetchPublicJobs error:", error);
-    return {
-      success: false,
-      message: error instanceof Error ? error.message : "Failed to fetch public jobs",
-      data: [],
-      pagination: {
-        count: 0,
-        total_pages: 1,
-        current_page: 1,
-        next: null,
-        previous: null,
-      },
-    };
-  }
-}
-
-/** Fetch a full public job detail by the exact slug returned by fetchPublicJobs. */
-export async function fetchPublicJobDetail(
-  slug: string,
-  options?: { revalidate?: number | false }
-): Promise<PublicJobDetail | null> {
-  try {
-    const response = await apiClient<ApiResponse<PublicJobDetail>>(
-      `/api/v1/jobs/${encodeURIComponent(slug)}/`,
-      { revalidate: options?.revalidate ?? 120 }
-    );
-    return response.data || null;
-  } catch (error) {
-    console.error(`fetchPublicJobDetail error for slug ${slug}:`, error);
     return null;
   }
 }

@@ -1,25 +1,6 @@
-import {
-  fetchJobs as apiFetchJobs,
-  fetchJobDetail as apiFetchJobDetail,
-  fetchPublicJobs,
-  fetchPublicJobDetail,
-} from "@/lib/api/jobs";
-import {
-  fetchCities,
-  fetchExperienceRanges,
-  fetchJobRoles,
-  fetchJobTypes,
-  fetchRoleCategories,
-  fetchWorkModes,
-  fetchWorkShifts,
-} from "@/lib/api/masterdata";
-import {
-  JobListItem,
-  JobDetail,
-  JobSearchParams,
-  PublicJobDetail,
-  PublicJobListItem,
-} from "@/types/jobs";
+import { fetchJobs as apiFetchJobs, fetchJobDetail as apiFetchJobDetail } from "@/lib/api/jobs";
+import { fetchExperienceRanges, fetchSalaryRanges } from "@/lib/api/masterdata";
+import { JobListItem, JobDetail, JobSearchParams } from "@/types/jobs";
 
 export interface Job {
   id: string;
@@ -307,116 +288,10 @@ export function normalizeJobItem(raw: JobListItem | JobDetail): Job {
   };
 }
 
-function formatPublicExperience(minYears: number | null, maxYears: number | null): string {
-  if (minYears == null && maxYears == null) return "Open to All";
-  if (minYears === 0 && maxYears != null && maxYears <= 1) return "Fresher";
-  if (minYears != null && maxYears != null) return `${minYears}-${maxYears} Yrs`;
-  if (minYears != null) return `${minYears}+ Yrs`;
-  return `Up to ${maxYears} Yrs`;
-}
-
-function getExperienceSlug(minYears: number | null, maxYears: number | null): string {
-  if (minYears === 0 && maxYears != null && maxYears <= 1) return "freshers";
-  if (minYears != null && minYears >= 5) return "senior-level";
-  if (minYears != null && minYears >= 1) return "mid-level";
-  return "";
-}
-
-function normalizePublicListItem(raw: PublicJobListItem): Job {
-  const { cityName, citySlug } = resolveCityFromLocation(undefined, raw.location);
-  const salaryMin = raw.salary.min == null ? undefined : Number(raw.salary.min);
-  const salaryMax = raw.salary.max == null ? undefined : Number(raw.salary.max);
-
-  return {
-    id: raw.id,
-    slug: raw.slug,
-    title: raw.title,
-    company: raw.company_name || "",
-    companyLogo: raw.company_logo || null,
-    location: raw.location || "",
-    cityName,
-    citySlug,
-    roleName: raw.title,
-    roleSlug: raw.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-    jobType: "",
-    experience: formatPublicExperience(raw.experience.min_years, raw.experience.max_years),
-    experienceSlug: getExperienceSlug(raw.experience.min_years, raw.experience.max_years),
-    salaryMin,
-    salaryMax,
-    salaryRange: formatSalary(salaryMin, salaryMax, { code: raw.salary.currency || undefined }),
-    skills: [...raw.skills.required, ...raw.skills.additional, ...raw.skills.custom],
-    matchScore: 0,
-    postedDate: raw.published_at || "",
-    isVerified: false,
-  };
-}
-
-function normalizePublicDetail(raw: PublicJobDetail): Job {
-  const { cityName, citySlug } = resolveCityFromLocation(undefined, raw.location);
-  const salaryMin = raw.salary_min == null ? undefined : Number(raw.salary_min);
-  const salaryMax = raw.salary_max == null ? undefined : Number(raw.salary_max);
-  const educationLevel = typeof raw.education_level === "string"
-    ? raw.education_level
-    : raw.education_level?.level || raw.education_level?.name || "";
-  const requiredSkills = raw.required_skills || [];
-  const skills = [
-    ...requiredSkills.map((skill) => skill.name),
-    ...(raw.additional_skills || []).map((skill) => skill.name),
-    ...(raw.custom_skills || []),
-  ];
-
-  return {
-    id: raw.id,
-    slug: raw.slug,
-    title: raw.title,
-    company: raw.company_name || raw.company?.company_name || "",
-    companyId: raw.company?.id,
-    companyLogo: raw.company_logo || raw.company?.company_logo || null,
-    location: raw.location || "",
-    cityName,
-    citySlug,
-    jobRoleId: raw.job_role?.id,
-    roleName: raw.job_role?.name || raw.title,
-    roleSlug: (raw.job_role?.name || raw.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-    roleCategoryId: raw.role_category?.id,
-    roleCategoryName: raw.role_category?.name,
-    jobTypeId: raw.job_type?.id,
-    jobType: raw.job_type?.name || "",
-    workModeId: raw.work_mode?.id,
-    workMode: raw.work_mode?.name || "",
-    workShiftId: raw.work_shift?.id,
-    workShift: raw.work_shift?.name,
-    experience: formatPublicExperience(raw.experience_min_years, raw.experience_max_years),
-    experienceSlug: getExperienceSlug(raw.experience_min_years, raw.experience_max_years),
-    salaryMin,
-    salaryMax,
-    salaryRange: formatSalary(salaryMin, salaryMax, raw.currency),
-    openings: raw.number_of_openings,
-    isFree: raw.is_free_for_candidates,
-    skills,
-    requiredSkills,
-    matchScore: raw.compatibility_score || 0,
-    postedDate: raw.published_at || raw.created_at || "",
-    isVerified: Boolean(raw.badge_active),
-    canApply: raw.can_apply,
-    viewsCount: raw.views_count,
-    applicationsCount: raw.applications_count,
-    description: raw.description || "",
-    responsibilities: raw.responsibilities || undefined,
-    educationLevel: educationLevel || undefined,
-    educationSpecialization: raw.education_specialization || undefined,
-    englishProficiency: raw.english_proficiency || undefined,
-    isWalkIn: Boolean(raw.is_walk_in),
-    applicationDeadline: raw.application_deadline || undefined,
-    department: raw.role_category?.name || raw.job_role?.name || undefined,
-  };
-}
-
 /**
  * Public Job fetching adapter querying the live Hirance API directly
  */
 export async function getJobs(params: {
-  categoryId?: string;
   roleSlug?: string;
   roleId?: string;
   citySlug?: string;
@@ -430,6 +305,7 @@ export async function getJobs(params: {
   workModeId?: string;
   workShift?: string;
   workShiftId?: string;
+  salaryRangeId?: string;
   minSalary?: number;
   maxSalary?: number;
   skills?: string;
@@ -437,234 +313,218 @@ export async function getJobs(params: {
   search?: string;
   page?: number;
   limit?: number;
-  ordering?: string;
+  ordering?: JobSearchParams["ordering"];
 }): Promise<JobsQueryResponse> {
-  const page = Math.max(1, params.page || 1);
-  const limit = Math.min(100, Math.max(1, params.limit || 12));
-  const toSlug = (value: string) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const isUuid = (value?: string): value is string =>
-    Boolean(value && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value));
+  const page = params.page || 1;
+  const limit = params.limit || 12;
 
   try {
-    const needsRoles = Boolean(params.roleSlug || (params.roleId && !isUuid(params.roleId)));
-    const needsCategories = Boolean(params.categoryId && !isUuid(params.categoryId));
-    const needsCities = Boolean((params.citySlug && params.citySlug !== "all" && !params.cityId) || (params.cityId && !isUuid(params.cityId)));
-    const needsModes = Boolean((params.workMode && !isUuid(params.workMode)) || (params.workModeId && !isUuid(params.workModeId)));
-    const needsTypes = Boolean((params.jobType && !isUuid(params.jobType)) || (params.jobTypeId && !isUuid(params.jobTypeId)));
-    const needsShifts = Boolean((params.workShift && !isUuid(params.workShift)) || (params.workShiftId && !isUuid(params.workShiftId)));
-    const needsExperiences = Boolean(params.experienceId || params.experienceSlug);
-    const [roles, categories, cities, modes, types, shifts, experienceRanges] = await Promise.all([
-      needsRoles ? fetchJobRoles() : Promise.resolve([]),
-      needsCategories ? fetchRoleCategories() : Promise.resolve([]),
-      needsCities ? fetchCities() : Promise.resolve([]),
-      needsModes ? fetchWorkModes() : Promise.resolve([]),
-      needsTypes ? fetchJobTypes() : Promise.resolve([]),
-      needsShifts ? fetchWorkShifts() : Promise.resolve([]),
-      needsExperiences ? fetchExperienceRanges() : Promise.resolve([]),
-    ]);
+    let effectiveCityId = params.cityId;
+    let citySearchText = "";
 
-    const resolveOptionId = <T extends { id: string; name: string }>(
-      options: T[],
-      value: string | undefined,
-      matches: (option: T) => boolean
-    ) => options.find((option) => option.id === value || toSlug(option.name) === toSlug(value || "") || matches(option))?.id;
-
-    const searchTerms = [params.search?.trim()].filter((term): term is string => Boolean(term));
-    let roleId = isUuid(params.roleId) ? params.roleId : undefined;
-    const roleValue = roleId ? undefined : params.roleId || params.roleSlug;
-    if (roleValue) {
-      roleId = resolveOptionId(roles, roleValue, () => false);
-      if (!isUuid(roleId)) searchTerms.push(roleValue.replace(/-/g, " "));
+    // 1. Precise City Resolution: If citySlug is specified but cityId is missing, inspect live public jobs to resolve city ID
+    if (params.citySlug && params.citySlug !== "all" && !effectiveCityId) {
+      const allJobsRes = await apiFetchJobs({ page_size: 100 }, { revalidate: 60 });
+      if (allJobsRes && Array.isArray(allJobsRes.data)) {
+        for (const rawJob of allJobsRes.data) {
+          const titleLower = (rawJob.title || "").toLowerCase().trim();
+          if (titleLower === "new" || titleLower === "test" || titleLower === "demo" || titleLower.length < 2) {
+            continue;
+          }
+          const { citySlug: itemSlug } = resolveCityFromLocation(rawJob.city?.name, rawJob.location);
+          if (itemSlug === params.citySlug && rawJob.city?.id) {
+            effectiveCityId = rawJob.city.id;
+            break;
+          }
+        }
+      }
+      if (!effectiveCityId) {
+        citySearchText = params.citySlug.replace(/-/g, " ");
+      }
     }
 
-    let categoryId = isUuid(params.categoryId) ? params.categoryId : undefined;
-    if (!categoryId && params.categoryId) {
-      categoryId = resolveOptionId(categories, params.categoryId, () => false);
+    const searchTerms = [
+      params.search,
+      params.roleSlug ? params.roleSlug.replace(/-/g, " ") : undefined,
+      citySearchText || undefined,
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+    let effectiveExpId = params.experienceId;
+    if (!effectiveExpId && params.experienceSlug) {
+      try {
+        const ranges = await fetchExperienceRanges();
+        const matched = ranges.find(
+          (r) =>
+            r.id === params.experienceSlug ||
+            (params.experienceSlug === "freshers" &&
+              (r.label.toLowerCase().includes("fresher") || Number(r.min_experience) === 0))
+        );
+        if (matched) effectiveExpId = matched.id;
+      } catch {
+        // Fallback silently if masterdata fetch fails
+      }
     }
 
-    let cityId = isUuid(params.cityId) ? params.cityId : undefined;
-    const cityValue = cityId ? undefined : params.citySlug && params.citySlug !== "all" ? params.citySlug : params.cityId;
-    if (cityValue) {
-      cityId = cities.find((city) => toSlug(city.name) === toSlug(cityValue))?.id;
-      if (!isUuid(cityId)) searchTerms.push(cityValue.replace(/-/g, " "));
+    // Resolve min_salary and max_salary amounts from salaryRangeId if not directly supplied
+    let resolvedMinSalary = params.minSalary;
+    let resolvedMaxSalary = params.maxSalary;
+
+    if (params.salaryRangeId && (resolvedMinSalary === undefined || resolvedMaxSalary === undefined)) {
+      try {
+        const ranges = await fetchSalaryRanges();
+        const matched = ranges.find((r) => r.id === params.salaryRangeId || r.label === params.salaryRangeId);
+        if (matched) {
+          if (matched.min_salary != null && Number(matched.min_salary) > 0) {
+            resolvedMinSalary = Math.round(Number(matched.min_salary));
+          }
+          if (matched.max_salary != null && Number(matched.max_salary) > 0) {
+            resolvedMaxSalary = Math.round(Number(matched.max_salary));
+          }
+        }
+      } catch {
+        // Fallback silently if masterdata fetch fails
+      }
+
+      if (resolvedMinSalary === undefined && resolvedMaxSalary === undefined) {
+        if (params.salaryRangeId === "sal-1") resolvedMaxSalary = 25000;
+        else if (params.salaryRangeId === "sal-2") { resolvedMinSalary = 25000; resolvedMaxSalary = 50000; }
+        else if (params.salaryRangeId === "sal-3") { resolvedMinSalary = 50000; resolvedMaxSalary = 100000; }
+        else if (params.salaryRangeId === "sal-4") { resolvedMinSalary = 100000; }
+      }
     }
 
-    const workModeValue = params.workModeId || params.workMode;
-    let workModeId = isUuid(workModeValue) ? workModeValue : undefined;
-    if (!workModeId && workModeValue) {
-      const modeValue = toSlug(workModeValue).replace(/-jobs$/, "");
-      workModeId = resolveOptionId(modes, modeValue, (mode) =>
-        (modeValue.includes("remote") || modeValue.includes("home"))
-          ? /remote|home/i.test(mode.name)
-          : modeValue.includes("field")
-            ? /field/i.test(mode.name)
-            : modeValue.includes("office") || modeValue.includes("onsite")
-              ? /office|onsite|on-site/i.test(mode.name)
-              : false
-      );
-    }
-
-    const jobTypeValue = params.jobTypeId || params.jobType;
-    let jobTypeId = isUuid(jobTypeValue) ? jobTypeValue : undefined;
-    if (!jobTypeId && jobTypeValue) {
-      const typeValue = toSlug(jobTypeValue).replace(/-jobs$/, "");
-      jobTypeId = resolveOptionId(types, typeValue, (type) => typeValue.includes(toSlug(type.name)));
-    }
-
-    const workShiftValue = params.workShiftId || params.workShift;
-    let workShiftId = isUuid(workShiftValue) ? workShiftValue : undefined;
-    if (!workShiftId && workShiftValue) {
-      const shiftValue = toSlug(workShiftValue).replace(/-jobs$/, "");
-      workShiftId = resolveOptionId(shifts, shiftValue, (shift) => shiftValue.includes(toSlug(shift.name)));
-    }
-
-    const experienceValue = params.experienceId || params.experienceSlug;
-    const experienceRange = experienceRanges.find((range) =>
-      range.id === experienceValue ||
-      toSlug(range.label) === toSlug(experienceValue || "") ||
-      ((experienceValue === "freshers" || experienceValue?.includes("fresher")) &&
-        (range.label.toLowerCase().includes("fresher") || Number(range.min_experience) === 0))
-    );
-    const experienceMin = experienceRange
-      ? Number(experienceRange.min_experience)
-      : experienceValue && isUuid(experienceValue)
-        ? undefined
-        : experienceValue === "freshers" || experienceValue?.includes("fresher")
-          ? 0
-          : undefined;
-    const experienceMax = experienceRange
-      ? Number(experienceRange.max_experience)
-      : experienceValue === "freshers" || experienceValue?.includes("fresher")
-        ? 1
-        : undefined;
-
-    let minSalary = params.minSalary;
-    let maxSalary = params.maxSalary;
-
-    const validSkillIds = (params.skills || "").split(",").map((id) => id.trim()).filter(isUuid);
-    const allowedOrdering = new Set(["published_at", "-published_at", "created_at", "-created_at"]);
-    const ordering = params.ordering && allowedOrdering.has(params.ordering)
-      ? params.ordering as "published_at" | "-published_at" | "created_at" | "-created_at"
-      : "-published_at";
-
-    const response = await fetchPublicJobs({
-      category_id: isUuid(categoryId) ? categoryId : undefined,
-      job_role: isUuid(roleId) ? roleId : undefined,
-      city: isUuid(cityId) ? cityId : undefined,
-      state: isUuid(params.stateId) ? params.stateId : undefined,
-      job_type: isUuid(jobTypeId) ? jobTypeId : undefined,
-      work_mode: isUuid(workModeId) ? workModeId : undefined,
-      work_shift: isUuid(workShiftId) ? workShiftId : undefined,
-      experience_min_years: experienceMin,
-      experience_max_years: experienceMax,
-      min_salary: minSalary != null ? Math.round(Number(minSalary)) : undefined,
-      max_salary: maxSalary != null ? Math.round(Number(maxSalary)) : undefined,
-      skills: validSkillIds.length ? validSkillIds.join(",") : undefined,
-      is_free_for_candidates: params.isFreeForCandidates ? true : undefined,
-      search: searchTerms.length ? searchTerms.join(" ") : undefined,
-      ordering,
+    const apiParams: JobSearchParams = {
       page,
       page_size: limit,
-    }, { revalidate: 60 });
+      job_role: params.roleId || undefined,
+      city: effectiveCityId || undefined,
+      state: params.stateId || undefined,
+      job_type: params.jobTypeId || params.jobType || undefined,
+      work_mode: params.workModeId || params.workMode || undefined,
+      work_shift: params.workShiftId || params.workShift || undefined,
+      experience_level: effectiveExpId || undefined,
+      min_salary: resolvedMinSalary != null ? Math.round(Number(resolvedMinSalary)) : undefined,
+      max_salary: resolvedMaxSalary != null ? Math.round(Number(resolvedMaxSalary)) : undefined,
+      skills: params.skills || undefined,
+      is_free_for_candidates: params.isFreeForCandidates || undefined,
+      search: searchTerms || undefined,
+      ordering:
+        params.ordering && params.ordering !== "relevance"
+          ? params.ordering
+          : searchTerms
+          ? "relevance"
+          : "-published_at",
+    };
 
-    const jobs = response.data.map(normalizePublicListItem);
-    const totalJobs = response.pagination?.count ?? jobs.length;
-    return {
-      jobs,
-      totalJobs,
-      page: response.pagination?.current_page ?? page,
-      totalPages: response.pagination?.total_pages ?? Math.max(1, Math.ceil(totalJobs / limit)),
-      activeFilters: {
-        role: params.roleSlug,
-        city: params.citySlug,
-        jobType: params.jobType,
-        experience: params.experienceSlug,
-      },
-    };
+    const response = await apiFetchJobs(apiParams, { revalidate: 60 });
+
+    if (response && response.success && Array.isArray(response.data) && response.data.length > 0) {
+      const validRawJobs = response.data.filter((rawJob) => {
+        const titleLower = (rawJob.title || "").toLowerCase().trim();
+        return titleLower !== "new" && titleLower !== "test" && titleLower !== "demo" && titleLower.length >= 2;
+      });
+
+      if (validRawJobs.length > 0) {
+        const normalizedJobs = validRawJobs.map(normalizeJobItem);
+        const totalCount = response.pagination?.count || normalizedJobs.length;
+        const totalPages = response.pagination?.total_pages || Math.max(1, Math.ceil(totalCount / limit));
+
+        return {
+          jobs: normalizedJobs,
+          totalJobs: totalCount,
+          page: response.pagination?.current_page ?? page,
+          totalPages,
+          activeFilters: {
+            role: params.roleSlug,
+            city: params.citySlug,
+            jobType: params.jobType,
+            experience: params.experienceSlug,
+          },
+        };
+      }
+    }
+
+    // 2. Comprehensive Fallback for City Slugs (handles both city relation & location text matches)
+    if (params.citySlug && params.citySlug !== "all") {
+      const allJobsRes = await apiFetchJobs({ page_size: 100 }, { revalidate: 60 });
+      if (allJobsRes && Array.isArray(allJobsRes.data)) {
+        const matchingRawJobs = allJobsRes.data.filter((rawJob) => {
+          const titleLower = (rawJob.title || "").toLowerCase().trim();
+          if (titleLower === "new" || titleLower === "test" || titleLower === "demo" || titleLower.length < 2) {
+            return false;
+          }
+          const { citySlug: itemSlug } = resolveCityFromLocation(rawJob.city?.name, rawJob.location);
+          return itemSlug === params.citySlug;
+        });
+
+        if (matchingRawJobs.length > 0) {
+          const normalized = matchingRawJobs.map(normalizeJobItem);
+          const startIdx = (page - 1) * limit;
+          const paginated = normalized.slice(startIdx, startIdx + limit);
+          return {
+            jobs: paginated,
+            totalJobs: normalized.length,
+            page,
+            totalPages: Math.max(1, Math.ceil(normalized.length / limit)),
+            activeFilters: {
+              role: params.roleSlug,
+              city: params.citySlug,
+              jobType: params.jobType,
+              experience: params.experienceSlug,
+            },
+          };
+        }
+      }
+    }
   } catch (error) {
-    console.error("Public jobs API error:", error);
-    return {
-      jobs: [],
-      totalJobs: 0,
-      page,
-      totalPages: 1,
-      activeFilters: {
-        role: params.roleSlug,
-        city: params.citySlug,
-        jobType: params.jobType,
-        experience: params.experienceSlug,
-      },
-    };
+    console.error("Live jobs API error:", error);
   }
+
+  return {
+    jobs: [],
+    totalJobs: 0,
+    page: 1,
+    totalPages: 1,
+    activeFilters: {
+      role: params.roleSlug,
+      city: params.citySlug,
+      jobType: params.jobType,
+      experience: params.experienceSlug,
+    },
+  };
 }
 
 /**
  * Fetch a single job detail by ID or Slug strictly from live API
  */
 export async function getJobById(slugOrId: string): Promise<Job | null> {
-  if (!slugOrId) return null;
-
-  const publicDetail = await fetchPublicJobDetail(slugOrId, { revalidate: 120 });
-  if (publicDetail) return normalizePublicDetail(publicDetail);
-
   const cleanId = extractJobId(slugOrId);
-  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cleanId);
-  if (isUuid) {
-    const legacyDetail = await apiFetchJobDetail(cleanId, { revalidate: 120 });
-    if (legacyDetail) return normalizeJobItem(legacyDetail);
+  console.log('[getJobById] Input:', slugOrId);
+  console.log('[getJobById] Extracted ID:', cleanId);
+  
+  if (!cleanId) {
+    console.error('[getJobById] No valid ID extracted from:', slugOrId);
+    return null;
   }
 
-  // Older job links may end with an 8-character ID suffix instead of the
-  // exact public slug. Resolve that alias against public cards, then fetch the
-  // full record using its UUID.
-  const shortId = slugOrId.match(/([0-9a-f]{8})$/i)?.[1]?.toLowerCase();
-  if (!shortId) return null;
-
-  const searchSlug = slugOrId.replace(/-[0-9a-f]{8}$/i, "");
-  const slugParts = searchSlug.split("-").filter(Boolean);
-  const searchQueries = Array.from(new Set([
-    slugParts.join(" "),
-    slugParts.slice(-2).join(" "),
-    slugParts.slice(-3).join(" "),
-  ].filter((query) => query.length >= 3)));
-  if (searchQueries.length === 0) return null;
-
-  const [latestJobs, ...searchResults] = await Promise.all([
-    fetchPublicJobs({ page: 1, page_size: 100 }, { revalidate: 60 }),
-    ...searchQueries.map((search) =>
-      fetchPublicJobs({ search, page: 1, page_size: 100 }, { revalidate: 60 })
-    ),
-  ]);
-  const matchingJobsById = new Map<string, PublicJobListItem>();
-  for (const job of [...latestJobs.data, ...searchResults.flatMap((result) => result.data)]) {
-    matchingJobsById.set(job.id, job);
+  try {
+    console.log('[getJobById] Fetching job detail for ID:', cleanId);
+    const detail = await apiFetchJobDetail(cleanId, { revalidate: 120 });
+    console.log('[getJobById] API Response:', detail ? 'Job found' : 'No job data');
+    
+    if (detail) {
+      const normalized = normalizeJobItem(detail);
+      console.log('[getJobById] Normalized job:', normalized?.title || 'Unknown');
+      return normalized;
+    }
+  } catch (error) {
+    console.error(`[getJobById] Error for ${cleanId}:`, error);
   }
-  const matchingJobs = Array.from(matchingJobsById.values());
-  const requestedTokens = searchSlug.toLowerCase().split(/[^a-z0-9]+/).filter((token) => token.length > 1);
-  const scoreMatch = (job: PublicJobListItem) => {
-    const cardText = `${job.slug} ${job.company_name} ${job.title}`.toLowerCase();
-    return requestedTokens.filter((token) => cardText.includes(token)).length;
-  };
-  const exactSlugMatch = matchingJobs.find((job) => job.slug.toLowerCase() === slugOrId.toLowerCase());
-  const shortIdMatch = shortId
-    ? matchingJobs.find((job) => job.id.replace(/-/g, "").toLowerCase().includes(shortId))
-    : undefined;
-  const rankedMatches = matchingJobs
-    .map((job) => ({ job, score: scoreMatch(job) }))
-    .filter((match) => match.score >= 2)
-    .sort((a, b) => b.score - a.score);
-  const bestMatchIsUnique = rankedMatches.length > 0 &&
-    (rankedMatches.length === 1 || rankedMatches[0].score > rankedMatches[1].score);
-  const matchingJob = exactSlugMatch || shortIdMatch || (bestMatchIsUnique ? rankedMatches[0].job : undefined);
-  if (!matchingJob) return null;
 
-  const detailById = await apiFetchJobDetail(matchingJob.id, { revalidate: 120 });
-  if (detailById) return normalizeJobItem(detailById);
-
-  const detailByCanonicalSlug = await fetchPublicJobDetail(matchingJob.slug, { revalidate: 120 });
-  return detailByCanonicalSlug
-    ? normalizePublicDetail(detailByCanonicalSlug)
-    : normalizePublicListItem(matchingJob);
+  console.warn('[getJobById] Returning null for:', cleanId);
+  return null;
 }
 
 /**

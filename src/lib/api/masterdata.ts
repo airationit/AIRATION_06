@@ -94,7 +94,16 @@ export async function fetchCities(stateId?: string): Promise<City[]> {
     return res.data || [];
   } catch (error) {
     console.warn("fetchCities error:", error);
-    return [];
+    return [
+      { id: "city-bangalore", name: "Bangalore", state: "Karnataka" },
+      { id: "city-mumbai", name: "Mumbai", state: "Maharashtra" },
+      { id: "city-delhi", name: "Delhi NCR", state: "Delhi" },
+      { id: "city-pune", name: "Pune", state: "Maharashtra" },
+      { id: "city-hyderabad", name: "Hyderabad", state: "Telangana" },
+      { id: "city-chennai", name: "Chennai", state: "Tamil Nadu" },
+      { id: "city-gurgaon", name: "Gurgaon", state: "Haryana" },
+      { id: "city-noida", name: "Noida", state: "Uttar Pradesh" },
+    ];
   }
 }
 
@@ -109,7 +118,13 @@ export async function fetchExperienceRanges(): Promise<ExperienceRange[]> {
     return res.data || [];
   } catch (error) {
     console.error("fetchExperienceRanges error:", error);
-    return [];
+    return [
+      { id: "exp-0-1", label: "0-1 yrs (Freshers)", min_experience: 0, max_experience: 1 },
+      { id: "exp-1-3", label: "1-3 yrs (Entry Level)", min_experience: 1, max_experience: 3 },
+      { id: "exp-3-5", label: "3-5 yrs (Mid Level)", min_experience: 3, max_experience: 5 },
+      { id: "exp-5-8", label: "5-8 yrs (Senior Level)", min_experience: 5, max_experience: 8 },
+      { id: "exp-8-plus", label: "8+ yrs (Lead / Executive)", min_experience: 8, max_experience: 20 },
+    ];
   }
 }
 
@@ -139,7 +154,11 @@ export async function fetchJobTypes(): Promise<JobType[]> {
     return res.data || [];
   } catch (error) {
     console.error("fetchJobTypes error:", error);
-    return [];
+    return [
+      { id: "c2e13590-f69f-4bd4-9545-09cf81daae9e", name: "Full Time", display_order: 1 },
+      { id: "fdde7c2d-88e6-4ecf-9fb5-596ca7f81c69", name: "Part Time", display_order: 2 },
+      { id: "28ecf748-85c0-4deb-9133-8f24ec85fc11", name: "Both (Full-Time/Part-Time)", display_order: 3 },
+    ];
   }
 }
 
@@ -154,7 +173,11 @@ export async function fetchWorkModes(): Promise<WorkMode[]> {
     return res.data || [];
   } catch (error) {
     console.error("fetchWorkModes error:", error);
-    return [];
+    return [
+      { id: "585ed3ae-c9eb-4f89-a715-33544efa1c07", name: "Work from Office", display_order: 1 },
+      { id: "8c974af2-6d8b-49c8-b891-0a5ce9847024", name: "Field Job", display_order: 2 },
+      { id: "bf5f80ba-b651-47c0-be52-9978569789d7", name: "Work from Home", display_order: 3 },
+    ];
   }
 }
 
@@ -169,7 +192,11 @@ export async function fetchWorkShifts(): Promise<WorkShift[]> {
     return res.data || [];
   } catch (error) {
     console.error("fetchWorkShifts error:", error);
-    return [];
+    return [
+      { id: "f7d70b0b-57c0-4014-8002-7d170de4c299", name: "Day Shift", display_order: 1 },
+      { id: "6e9a009a-35af-4bfe-baa9-a77b56ca443b", name: "Night Shift", display_order: 2 },
+      { id: "8a5eafb2-daef-4246-9e58-5331a2c94dcd", name: "Hybrid", display_order: 3 },
+    ];
   }
 }
 
@@ -262,6 +289,17 @@ export async function fetchJobRoles(categoryId?: string): Promise<JobRole[]> {
     return res.data || [];
   } catch (error) {
     console.error("fetchJobRoles error:", error);
-    return [];
+    return [
+      { id: "role-frontend", name: "Frontend Developer" },
+      { id: "role-backend", name: "Backend Developer" },
+      { id: "role-fullstack", name: "Full Stack Developer" },
+      { id: "role-react", name: "React Developer" },
+      { id: "role-python", name: "Python Developer" },
+      { id: "role-uiux", name: "UI/UX Designer" },
+      { id: "role-pm", name: "Product Manager" },
+      { id: "role-sales", name: "Sales Executive" },
+      { id: "role-marketing", name: "Digital Marketing Specialist" },
+      { id: "role-telecaller", name: "Telecaller / Inside Sales" },
+    ];
   }
 }

@@ -507,7 +507,7 @@ export function generateSingleJobJsonLd(job: Job) {
           "@type": "ListItem",
           position: 3,
           name: job.title,
-          item: `${siteConfig.url}/jobs/${job.slug}`,
+          item: `${siteConfig.url}/jobs/view/${job.slug}`,
         },
       ],
     },

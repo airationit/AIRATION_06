@@ -83,7 +83,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
     }
   };
 
-  const shareUrl = `${siteConfig.url}/jobs/${job.slug}`;
+  const shareUrl = `${siteConfig.url}/jobs/view/${job.slug}`;
   const shareText = `Check out this opening for ${job.title} at ${job.company} on Hirance!`;
 
   // Helper function to blur company name in text
@@ -542,7 +542,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
                   {relatedJobs.slice(0, 3).map((relJob) => (
                     <Link
                       key={relJob.id}
-                      href={`/jobs/${relJob.slug}`}
+                      href={`/jobs/view/${relJob.slug}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group block rounded-lg border border-border/80 bg-card p-4 shadow-2xs transition-all hover:shadow-sm space-y-3"

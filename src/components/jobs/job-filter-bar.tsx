@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Search, MapPin, ArrowRight } from "lucide-react";
+import { POPULAR_CITIES, POPULAR_JOB_ROLES } from "@/config/jobs-taxonomy";
 import { useMasterdataStore } from "@/store/masterdata-store";
 
 interface JobFilterBarProps {
@@ -37,10 +38,13 @@ export function JobFilterBar({
 
   // Combine taxonomy with live masterdata and deduplicate by slug
   const availableRoles = useMemo<{ slug: string; label: string }[]>(() => {
-    const rolesList = jobRoles.map((role) => ({
-      slug: role.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-      label: role.name,
-    }));
+    const rolesList: { slug: string; label: string }[] =
+      jobRoles.length > 0
+        ? jobRoles.map((r) => ({
+            slug: r.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+            label: r.name,
+          }))
+        : POPULAR_JOB_ROLES.map((r) => ({ slug: r.slug, label: r.label }));
 
     const seen = new Set<string>();
     return rolesList.filter((r) => {
@@ -51,10 +55,13 @@ export function JobFilterBar({
   }, [jobRoles]);
 
   const availableCities = useMemo<{ slug: string; name: string }[]>(() => {
-    const citiesList = cities.map((city) => ({
-      slug: city.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-      name: city.name,
-    }));
+    const citiesList: { slug: string; name: string }[] =
+      cities.length > 0
+        ? cities.map((c) => ({
+            slug: c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+            name: c.name,
+          }))
+        : POPULAR_CITIES.map((c) => ({ slug: c.slug, name: c.name }));
 
     const seen = new Set<string>();
     return citiesList.filter((c) => {

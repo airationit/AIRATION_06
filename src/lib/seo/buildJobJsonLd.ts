@@ -24,7 +24,7 @@ export function buildJobJsonLd(job: Job): object[] {
     stripHtml(job.description) ||
     `Apply for ${job.title} at ${job.company} in ${job.location}. Salary: ${job.salaryRange || "Competitive"}. View role details and apply directly on Hirance.`;
 
-  const canonicalUrl = `${BASE_URL}/jobs/${job.slug}`;
+  const canonicalUrl = `${BASE_URL}/jobs/view/${job.slug}`;
 
   // validThrough: applicationDeadline or 60 days from now
   const validThrough =

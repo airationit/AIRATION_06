@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
-import { cache } from "react";
 import { parseJobSlug, generateJobSeoData, generateJobsJsonLd } from "@/lib/seo-engine";
-import { getJobs, getJobById, getRelatedJobs } from "@/lib/jobs-data";
+import { getJobs, getJobById } from "@/lib/jobs-data";
 import { JobsContent } from "@/components/jobs/jobs-content";
-import { JobDetailContent } from "@/components/jobs/job-detail-content";
 import { siteConfig } from "@/config/site";
-import { generateJobTitle } from "@/lib/seo/generateJobTitle";
-import { generateJobDescription } from "@/lib/seo/generateJobDescription";
-import { generateJobKeywords } from "@/lib/seo/generateJobKeywords";
-import { buildJobJsonLd } from "@/lib/seo/buildJobJsonLd";
 import {
   fetchWorkModes,
   fetchJobTypes,
@@ -17,14 +11,13 @@ import {
   fetchJobRoles,
   fetchCities,
 } from "@/lib/api/masterdata";
+import { redirect } from "next/navigation";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
 export const dynamicParams = true;
-
-const getCachedJob = cache(async (slug: string) => getJobById(slug));
 
 export async function generateStaticParams() {
   const params: { slug: string }[] = [];
@@ -117,35 +110,16 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
 
-  const job = await getCachedJob(slug);
-  if (job) {
-    const title = generateJobTitle(job);
-    const description = generateJobDescription(job);
-    const isExpired = job.applicationDeadline && new Date(job.applicationDeadline) < new Date();
-    const canonicalUrl = `${siteConfig.url}/jobs/${job.slug}`;
-
-    return {
-      title,
-      description,
-      keywords: generateJobKeywords(job),
-      alternates: { canonical: canonicalUrl },
-      robots: isExpired ? { index: false, follow: true } : { index: true, follow: true },
-      openGraph: {
-        type: "website",
-        locale: "en_IN",
-        url: canonicalUrl,
-        title,
-        description,
-        siteName: siteConfig.name,
-        images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: `${job.title} at ${job.company} – Apply on Hirance` }],
-      },
-      twitter: {
-        card: "summary_large_image",
-        title,
-        description,
-        images: [siteConfig.ogImage],
-      },
-    };
+  // Check if slug is UUID
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug);
+  if (isUuid) {
+    const singleJob = await getJobById(slug);
+    if (singleJob) {
+      return {
+        title: `${singleJob.title} at ${singleJob.company} (${singleJob.location}) | Hirance`,
+        description: `Apply for ${singleJob.title} at ${singleJob.company} in ${singleJob.location}. Salary: ${singleJob.salaryRange}. Swipe to apply on Hirance.`,
+      };
+    }
   }
 
   const parsed = parseJobSlug(slug);
@@ -196,20 +170,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function DynamicJobCategoryPage({ params }: PageProps) {
   const { slug } = await params;
 
-  const job = await getCachedJob(slug);
-  if (job) {
-    const relatedJobs = await getRelatedJobs(job, 6);
-    const jsonLd = buildJobJsonLd(job);
-
-    return (
-      <>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <JobDetailContent job={job} relatedJobs={relatedJobs} />
-      </>
-    );
+  // If slug contains a UUID (e.g. direct job detail URL), redirect to clean /jobs/view/[slug]
+  const hasUuid = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.test(slug);
+  if (hasUuid) {
+    redirect(`/jobs/view/${slug}`);
   }
 
   const parsed = parseJobSlug(slug);
