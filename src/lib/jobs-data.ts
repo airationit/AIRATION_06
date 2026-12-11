@@ -33,6 +33,7 @@ export interface Job {
   salaryMax?: number;
   salaryRange: string;
   openings?: number;
+  internshipDurationMonths?: number | null;
   isFree?: boolean;
   skills: string[];
   requiredSkills?: { id: string; name: string }[];
@@ -278,6 +279,7 @@ export function normalizeJobItem(raw: JobListItem | JobDetail): Job {
     requiredSkills: raw.required_skills || [],
     matchScore,
     postedDate: raw.published_at || raw.created_at || "",
+    internshipDurationMonths: raw.internship_duration_months ?? null,
     isVerified: Boolean(
       raw.badge_active ??
       raw.is_verified ??

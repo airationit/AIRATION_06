@@ -75,6 +75,7 @@ export function JobFiltersSidebar({
   const [showAllCategories, setShowAllCategories] = useState(false);
 
   // Accordion toggle states
+  const [salaryUnit, setSalaryUnit] = useState<"lpa" | "monthly">("lpa");
   const [expandedSections, setExpandedSections] = useState({
     category: true,
     role: true,
@@ -345,7 +346,7 @@ export function JobFiltersSidebar({
                   >
                     <div
                       className={cn(
-                        "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
+                        "flex h-4 w-4 shrink-0 items-center justify-center rounded-none border transition-all",
                         isChecked
                           ? "border-brand-600 bg-brand-600 text-white"
                           : "border-[#6B7280] group-hover/opt:border-brand-500"
@@ -431,7 +432,7 @@ export function JobFiltersSidebar({
                 >
                   <div
                     className={cn(
-                      "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
+                      "flex h-4 w-4 shrink-0 items-center justify-center rounded-none border transition-all",
                       isChecked
                         ? "border-brand-600 bg-brand-600 text-white"
                         : "border-[#6B7280] group-hover/opt:border-brand-500"
@@ -517,10 +518,10 @@ export function JobFiltersSidebar({
                 >
                   <div
                     className={cn(
-                      "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
+                      "flex h-4 w-4 shrink-0 items-center justify-center rounded-none border transition-all",
                       isChecked
                         ? "border-brand-600 bg-brand-600 text-white"
-                        : "border-[#6B7280] bg-background group-hover:border-brand-500/60"
+                        : "border-[#6B7280] bg-card group-hover:border-brand-500/60"
                     )}
                   >
                     {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
@@ -561,21 +562,30 @@ export function JobFiltersSidebar({
         </button>
 
         {expandedSections.salary && (() => {
-          const DEFAULT_SALARY_MIN = 5000;
-          const DEFAULT_SALARY_MAX = 200000;
+          const isLpa = salaryUnit === "lpa";
+          const DEFAULT_SALARY_MIN = isLpa ? 0 : 5000;
+          const DEFAULT_SALARY_MAX = isLpa ? 5000000 : 200000;
+          const STEP = isLpa ? 100000 : 5000;
 
           const parsedMin = Number(filters.minSalary);
           const parsedMax = Number(filters.maxSalary);
 
-          const currentMin = Number.isFinite(parsedMin) && filters.minSalary !== "" && filters.minSalary !== undefined
-            ? Math.min(Math.max(DEFAULT_SALARY_MIN, parsedMin), DEFAULT_SALARY_MAX)
-            : DEFAULT_SALARY_MIN;
+          const currentMin =
+            Number.isFinite(parsedMin) && filters.minSalary !== "" && filters.minSalary !== undefined
+              ? Math.min(Math.max(DEFAULT_SALARY_MIN, parsedMin), DEFAULT_SALARY_MAX)
+              : DEFAULT_SALARY_MIN;
 
-          const currentMax = Number.isFinite(parsedMax) && filters.maxSalary !== "" && filters.maxSalary !== undefined
-            ? Math.max(Math.min(DEFAULT_SALARY_MAX, parsedMax), currentMin)
-            : DEFAULT_SALARY_MAX;
+          const currentMax =
+            Number.isFinite(parsedMax) && filters.maxSalary !== "" && filters.maxSalary !== undefined
+              ? Math.max(Math.min(DEFAULT_SALARY_MAX, parsedMax), currentMin)
+              : DEFAULT_SALARY_MAX;
 
           const formatSalaryLabel = (val: number, isMax = false) => {
+            if (isLpa) {
+              const lpa = Math.round((val / 100000) * 10) / 10;
+              if (isMax && val >= DEFAULT_SALARY_MAX) return "₹50+ LPA";
+              return `₹${lpa} LPA`;
+            }
             if (isMax && val >= DEFAULT_SALARY_MAX) return "₹2L+";
             if (val >= 100000) {
               const lakhs = val / 100000;
@@ -599,77 +609,180 @@ export function JobFiltersSidebar({
             });
           };
 
+          const presets = isLpa
+            ? [
+              { label: "0-3 Lakhs", min: 0, max: 300000 },
+              { label: "3-6 Lakhs", min: 300000, max: 600000 },
+              { label: "6-10 Lakhs", min: 600000, max: 1000000 },
+              { label: "10-15 Lakhs", min: 1000000, max: 1500000 },
+            ]
+            : [
+              { label: "₹5k-₹20k", min: 5000, max: 20000 },
+              { label: "₹20k-₹50k", min: 20000, max: 50000 },
+              { label: "₹50k-₹1L", min: 50000, max: 100000 },
+              { label: "₹1L-₹2L", min: 100000, max: 200000 },
+            ];
+
           return (
-            <div className="mt-3 space-y-3">
+            <div className="mt-3 space-y-3.5">
+              {/* LPA / Per Month Toggle */}
+              <div className="grid grid-cols-2 rounded-xl bg-muted p-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSalaryUnit("lpa");
+                    onChange({ ...filters, salaryRangeId: "", minSalary: "", maxSalary: "" });
+                  }}
+                  className={cn(
+                    "rounded-lg py-1.5 text-xs font-semibold transition-all cursor-pointer",
+                    isLpa
+                      ? "bg-card text-foreground shadow-2xs"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  LPA
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSalaryUnit("monthly");
+                    onChange({ ...filters, salaryRangeId: "", minSalary: "", maxSalary: "" });
+                  }}
+                  className={cn(
+                    "rounded-lg py-1.5 text-xs font-semibold transition-all cursor-pointer",
+                    !isLpa
+                      ? "bg-card text-foreground shadow-2xs"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  Per Month
+                </button>
+              </div>
+
               {/* Horizontal Dual Range Slider */}
-              <div className="pt-1 space-y-2">
-                <div className="flex items-center justify-between text-[0.8125rem] font-medium text-filter-text">
-                  <span>{formatSalaryLabel(currentMin)}</span>
-                  <span>{formatSalaryLabel(currentMax, true)}</span>
-                </div>
+              <div className="pt-2 space-y-2.5">
                 <div className="relative h-1.5 w-full rounded-full bg-muted">
                   <div
-                    className="absolute top-0 bottom-0 rounded-full bg-brand-600"
+                    className="absolute top-0 bottom-0 rounded-full bg-[#0F172A]"
                     style={{ left: `${leftPct}%`, right: `${rightPct}%` }}
                   />
                   <input
                     type="range"
                     min={DEFAULT_SALARY_MIN}
                     max={DEFAULT_SALARY_MAX}
-                    step={5000}
+                    step={STEP}
                     value={currentMin}
                     aria-label="Minimum salary"
                     onChange={(e) => updateSalaryRange(Number(e.target.value), currentMax)}
-                    className="pointer-events-none absolute inset-0 h-1.5 w-full appearance-none bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-brand-600 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:cursor-pointer"
+                    className="pointer-events-none absolute inset-0 h-1.5 w-full appearance-none bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-[#0F172A] [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:cursor-pointer"
                   />
                   <input
                     type="range"
                     min={DEFAULT_SALARY_MIN}
                     max={DEFAULT_SALARY_MAX}
-                    step={5000}
+                    step={STEP}
                     value={currentMax}
                     aria-label="Maximum salary"
                     onChange={(e) => updateSalaryRange(currentMin, Number(e.target.value))}
-                    className="pointer-events-none absolute inset-0 h-1.5 w-full appearance-none bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-brand-600 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:cursor-pointer"
+                    className="pointer-events-none absolute inset-0 h-1.5 w-full appearance-none bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-[#0F172A] [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:cursor-pointer"
                   />
+                </div>
+                <div className="flex items-center justify-between text-[0.8125rem] font-medium text-filter-text">
+                  <span>{formatSalaryLabel(currentMin)}</span>
+                  <span>{formatSalaryLabel(currentMax, true)}</span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="mb-1 block text-[11px] font-medium text-muted-foreground">
-                    Min (₹)
-                  </label>
-                  <input
-                    type="number"
-                    min={DEFAULT_SALARY_MIN}
-                    max={DEFAULT_SALARY_MAX}
-                    step={1000}
-                    value={currentMin}
-                    onChange={(e) => {
-                      const val = Number(e.target.value);
-                      updateSalaryRange(Number.isFinite(val) ? val : DEFAULT_SALARY_MIN, currentMax);
-                    }}
-                    className="w-full rounded-xl border border-border/80 bg-background px-3 py-1.5 text-[0.8125rem] font-medium text-filter-text placeholder:text-muted-foreground/60 focus:border-brand-500 focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-[11px] font-medium text-muted-foreground">
-                    Max (₹)
-                  </label>
-                  <input
-                    type="number"
-                    min={DEFAULT_SALARY_MIN}
-                    max={DEFAULT_SALARY_MAX}
-                    step={1000}
-                    value={currentMax}
-                    onChange={(e) => {
-                      const val = Number(e.target.value);
-                      updateSalaryRange(currentMin, Number.isFinite(val) ? val : DEFAULT_SALARY_MAX);
-                    }}
-                    className="w-full rounded-xl border border-border/80 bg-background px-3 py-1.5 text-[0.8125rem] font-medium text-filter-text placeholder:text-muted-foreground/60 focus:border-brand-500 focus:outline-none"
-                  />
-                </div>
+              {/* API Salary Ranges Checkboxes */}
+              <div className="space-y-2 pt-0.5">
+                {availableSalaryRanges.map((sal) => {
+                  const isChecked =
+                    filters.salaryRangeId === sal.id || filters.salaryRangeId === sal.label;
+                  return (
+                    <label
+                      key={sal.id}
+                      className="flex items-center gap-3 cursor-pointer select-none group/opt py-0.5"
+                    >
+                      <div
+                        className={cn(
+                          "flex h-4 w-4 shrink-0 items-center justify-center rounded-none border transition-all",
+                          isChecked
+                            ? "border-[#0F172A] bg-[#0F172A] text-white"
+                            : "border-[#6B7280] bg-card group-hover/opt:border-[#0F172A]"
+                        )}
+                      >
+                        {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
+                      </div>
+                      <input
+                        type="checkbox"
+                        className="sr-only"
+                        checked={isChecked}
+                        onChange={() => {
+                          if (isChecked) {
+                            onChange({
+                              ...filters,
+                              minSalary: "",
+                              maxSalary: "",
+                              salaryRangeId: "",
+                            });
+                            return;
+                          }
+                          // Resolve min/max from API object or label (e.g. "₹30k–₹50k", "₹1L–₹1.5L", "₹2L+")
+                          const parseLabelAmount = (part: string): number | undefined => {
+                            const match = part.match(/([\d.]+)\s*(k|l)?/i);
+                            if (!match) return undefined;
+                            const num = Number(match[1]);
+                            if (!Number.isFinite(num)) return undefined;
+                            const unit = (match[2] || "").toLowerCase();
+                            if (unit === "l") return Math.round(num * 100000);
+                            if (unit === "k") return Math.round(num * 1000);
+                            return Math.round(num);
+                          };
+                          const salRecord = sal as {
+                            min_salary?: number | string | null;
+                            max_salary?: number | string | null;
+                            label: string;
+                          };
+                          let nextMin =
+                            salRecord.min_salary != null ? Number(salRecord.min_salary) : undefined;
+                          let nextMax =
+                            salRecord.max_salary != null ? Number(salRecord.max_salary) : undefined;
+                          if (nextMin === undefined && nextMax === undefined && salRecord.label) {
+                            const parts = salRecord.label.split(/[-–—]/).map((p) => p.trim());
+                            if (parts.length >= 2) {
+                              nextMin = parseLabelAmount(parts[0]);
+                              nextMax = parseLabelAmount(parts[1]);
+                            } else if (parts.length === 1) {
+                              nextMin = parseLabelAmount(parts[0]);
+                            }
+                          }
+                          onChange({
+                            ...filters,
+                            salaryRangeId: sal.id,
+                            minSalary:
+                              nextMin !== undefined && nextMin > DEFAULT_SALARY_MIN
+                                ? String(nextMin)
+                                : "",
+                            maxSalary:
+                              nextMax !== undefined && nextMax < DEFAULT_SALARY_MAX
+                                ? String(nextMax)
+                                : "",
+                          });
+                        }}
+                      />
+                      <span
+                        className={cn(
+                          "text-[0.8125rem] font-medium transition-colors",
+                          isChecked
+                            ? "font-semibold text-foreground"
+                            : "text-filter-text group-hover/opt:text-foreground"
+                        )}
+                      >
+                        {sal.label}
+                      </span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
           );
@@ -717,10 +830,10 @@ export function JobFiltersSidebar({
                 >
                   <div
                     className={cn(
-                      "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
+                      "flex h-4 w-4 shrink-0 items-center justify-center rounded-none border transition-all",
                       isChecked
                         ? "border-brand-600 bg-brand-600 text-white"
-                        : "border-[#6B7280] bg-background group-hover:border-brand-500/60"
+                        : "border-[#6B7280] bg-card group-hover:border-brand-500/60"
                     )}
                   >
                     {isChecked && <Check className="h-3 w-3 stroke-[3]" />}
@@ -865,7 +978,7 @@ export function JobFiltersSidebar({
                 >
                   <div
                     className={cn(
-                      "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
+                      "flex h-4 w-4 shrink-0 items-center justify-center rounded-none border transition-all",
                       isChecked
                         ? "border-brand-600 bg-brand-600 text-white"
                         : "border-[#6B7280] group-hover/opt:border-brand-500"
@@ -966,7 +1079,7 @@ export function JobFiltersSidebar({
                 >
                   <div
                     className={cn(
-                      "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-all",
+                      "flex h-4 w-4 shrink-0 items-center justify-center rounded-none border transition-all",
                       isChecked
                         ? "border-brand-600 bg-brand-600 text-white"
                         : "border-[#6B7280] group-hover/opt:border-brand-500"

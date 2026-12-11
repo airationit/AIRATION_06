@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { MapPin, Briefcase, ArrowRight } from "lucide-react";
+import { MapPin, Briefcase, ArrowRight, GraduationCap, Calendar, Wallet } from "lucide-react";
 import { Job } from "@/lib/jobs-data";
 import { formatRelativeTime } from "@/lib/html-utils";
 import { siteConfig } from "@/config/site";
@@ -65,13 +65,23 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
             </div>
 
             <div className="min-w-0 flex-1">
-              <Link
-                href={`/jobs/${job.slug}`}
-                className="block text-base font-bold leading-snug text-foreground transition-colors group-hover:text-brand-600 dark:group-hover:text-brand-400"
-              >
-                {job.title}
-              </Link>
-              <div className="mt-0.5 text-sm text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Link
+                  href={`/jobs/view/${job.slug}`}
+                  className="block text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-brand-600 dark:group-hover:text-brand-400"
+                >
+                  {job.title}
+                </Link>
+                {(job.internshipDurationMonths != null || job.salaryRange === "Unpaid") && (
+                  <span className="inline-flex shrink-0 rounded-full bg-gradient-to-r from-[#2563EB] to-[#002B91] p-[1px]">
+                    <span className="inline-flex h-[1.6875rem] items-center gap-1.5 rounded-full bg-card px-3 text-xs font-semibold text-[#002B91]">
+                      <GraduationCap className="h-3.5 w-3.5 shrink-0" />
+                      <span>Internship</span>
+                    </span>
+                  </span>
+                )}
+              </div>
+              <div className="mt-0.5 text-base text-muted-foreground">
                 <span>{job.company}</span>
               </div>
             </div>
@@ -84,11 +94,24 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
               <span>{formatExp(job.experience)}</span>
             </span>
 
-            {job.salaryRange && (
+            <span className="text-border">|</span>
+            {!job.salaryRange || job.salaryRange === "Unpaid" ? (
+              <span className="inline-flex items-center gap-1.5 font-medium text-muted-foreground">
+                <Wallet className="h-3.5 w-3.5 shrink-0" />
+                <span>Unpaid</span>
+              </span>
+            ) : (
+              <span className="font-semibold text-foreground">
+                {job.salaryRange}
+              </span>
+            )}
+
+            {job.internshipDurationMonths != null && (
               <>
                 <span className="text-border">|</span>
-                <span className="font-semibold text-foreground">
-                  {job.salaryRange}
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="h-3.5 w-3.5 shrink-0" />
+                  <span>{job.internshipDurationMonths} months</span>
                 </span>
               </>
             )}
@@ -136,7 +159,7 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
 
           {/* Skills Row */}
           {job.skills && job.skills.length > 0 && (
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.8125rem] text-muted-foreground">
               {job.skills.slice(0, 5).map((skill, idx) => (
                 <span key={skill} className="inline-flex items-center gap-2">
                   {idx > 0 && <span className="text-muted-foreground/50">·</span>}
@@ -150,7 +173,7 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
         {/* Right Actions: View Job + Apply Job */}
         <div className="flex shrink-0 items-center gap-2.5">
           <Link
-            href={`/jobs/${job.slug}`}
+            href={`/jobs/view/${job.slug}`}
             className="inline-flex h-11 w-[7.8125rem] items-center justify-center rounded-lg border border-border/80 bg-card text-xs sm:text-sm font-semibold text-foreground transition-colors hover:bg-muted/60"
           >
             View Job

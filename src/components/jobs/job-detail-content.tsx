@@ -28,7 +28,6 @@ import { Job } from "@/lib/jobs-data";
 import { siteConfig } from "@/config/site";
 import { formatRelativeTime } from "@/lib/html-utils";
 import { RichDescription } from "./rich-description";
-import { HiddenCompanyName } from "./hidden-company-name";
 import { Footer, InteractiveDots } from "@/components/shared";
 
 interface JobDetailContentProps {
@@ -99,7 +98,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
           <span key={index}>
             {part}
             {index < parts.length - 1 && (
-              <HiddenCompanyName name={job.company} />
+              <span>{job.company}</span>
             )}
           </span>
         ))}
@@ -179,7 +178,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <HiddenCompanyName name={job.company} className="text-xs font-medium text-muted-foreground" />
+                    <span className="text-xs font-medium text-muted-foreground">{job.company}</span>
                     {job.isVerified && (
                       <span className="inline-flex items-center text-xs text-brand-600 dark:text-brand-400">
                         <CheckCircle2 className="h-3 w-3" />
@@ -283,7 +282,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
               {/* Title & Metadata */}
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <HiddenCompanyName name={job.company} className="text-xs sm:text-sm font-semibold text-foreground/90" />
+                  <span className="text-xs sm:text-sm font-semibold text-foreground/90">{job.company}</span>
                   {job.isVerified && (
                     <span
                       title="Verified Employer"
@@ -432,7 +431,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
                     content={job.description}
                     fallbackText={
                       <>
-                        We are hiring a {job.title} to join <HiddenCompanyName name={job.company} />. You will collaborate with the team on key objectives, deliver quality outcomes, and advance your career in a dynamic environment.
+                        We are hiring a {job.title} to join <span>{job.company}</span>. You will collaborate with the team on key objectives, deliver quality outcomes, and advance your career in a dynamic environment.
                       </>
                     }
                   />
@@ -567,7 +566,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
                           <h4 className="text-sm font-semibold text-foreground group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors line-clamp-1">
                             {relJob.title}
                           </h4>
-                          <HiddenCompanyName name={relJob.company} className="mt-0.5 text-xs text-muted-foreground font-medium" />
+                          <span className="mt-0.5 block text-xs text-muted-foreground font-medium">{relJob.company}</span>
                         </div>
                       </div>
 
@@ -639,7 +638,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
               </div>
 
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Connect directly with <HiddenCompanyName name={job.company} />&apos;s recruitment team. Download the mobile app and swipe to apply instantly.
+                Connect directly with <span>{job.company}</span>&apos;s recruitment team. Download the mobile app and swipe to apply instantly.
               </p>
 
               <a
@@ -665,7 +664,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
               </span>
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground text-center">
-              Common questions about this {job.title} opening at <HiddenCompanyName name={job.company} />.
+              Common questions about this {job.title} opening at <span>{job.company}</span>.
             </p>
           </div>
 
