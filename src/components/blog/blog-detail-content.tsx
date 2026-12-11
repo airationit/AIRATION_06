@@ -18,15 +18,13 @@ import {
   Eye,
   ChevronDown,
   ChevronRight,
-  Sparkles,
-  Users,
   FileText,
   Building2,
 } from "lucide-react";
 import { BlogDetail, BlogSection } from "@/types/blogs";
 import { JobListItem } from "@/types/jobs";
 import { recordBlogView, formatBlogReadTime } from "@/lib/api/blogs";
-import { Footer, InteractiveDots, GooglePlayButton } from "@/components/shared";
+import { Footer, InteractiveDots } from "@/components/shared";
 import { siteConfig } from "@/config/site";
 
 interface BlogDetailContentProps {
@@ -438,20 +436,20 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
   return (
 
 
-    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-background text-foreground">
+    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-[#f8f9fa] text-foreground">
       {/* Background Dots Canvas */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <InteractiveDots />
       </div>
 
-      <div className="mx-auto max-w-[1200px] w-full px-4 sm:px-6 lg:px-8 lg:flex lg:gap-12 lg:items-start pt-16 sm:pt-24 pb-16">
+      <div className="mx-auto w-full max-w-[1280px] px-4 pb-16 pt-7 sm:px-6 sm:pt-8 lg:flex lg:items-start lg:gap-10 xl:gap-12">
 
         {/* Left Column (Main Content) */}
         <div className="flex-1 min-w-0">
 
           {/* Breadcrumbs Navigation */}
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center gap-2 text-[13px] font-medium text-slate-500">
+          <nav aria-label="Breadcrumb" className="mb-6 min-w-0 overflow-x-auto">
+            <ol className="flex w-max items-center gap-2 whitespace-nowrap text-[13px] font-medium text-slate-500">
               <li>
                 <Link href="/" className="hover:text-blue-600 transition-colors">Home</Link>
               </li>
@@ -461,7 +459,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
               </li>
               <li aria-hidden="true" className="text-slate-300">/</li>
               <li>
-                <Link href={`/blog`} className="hover:text-blue-600 transition-colors">
+                <Link href={post.category?.slug ? `/blog/category/${post.category.slug}` : "/blog"} className="hover:text-blue-600 transition-colors">
                   {post.category?.name || "News"}
                 </Link>
               </li>
@@ -473,7 +471,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
           </nav>
 
           {/* Meta Information Row */}
-          <div className="flex flex-wrap items-center gap-3 text-[13px] font-medium text-slate-500 dark:text-slate-400 mb-8">
+          <div className="mb-5 flex flex-wrap items-center gap-3 text-[12px] font-medium text-slate-500 dark:text-slate-400 sm:mb-6">
             <span className="font-bold text-blue-600 tracking-wide uppercase">
               {post.category?.name || "NEWS"}
             </span>
@@ -498,17 +496,17 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="text-2xl font-semibold tracking-tight sm:text-3xl lg:text-[32px] text-slate-900 dark:text-white leading-[1.25] mb-4"
+            className="mb-3 text-2xl font-semibold leading-[1.2] tracking-tight text-slate-900 dark:text-white sm:text-3xl lg:text-[32px]"
           >
             {post.title}
           </motion.h1>
 
-          <p className="mt-3 text-[14px] sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 mb-6">
+          <p className="mb-5 mt-2 max-w-3xl text-[14px] leading-relaxed text-slate-600 dark:text-slate-300 sm:text-[15px]">
             {post.excerpt}
           </p>
 
           {/* Author and Share Row */}
-          <div className="flex flex-wrap items-center justify-between gap-4 py-4 mb-8">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-y border-slate-200/80 py-3 sm:mb-7">
             <div className="flex items-center gap-3">
               {post.author?.avatar ? (
                 <img
@@ -580,12 +578,11 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
 
           {/* Cover Image */}
           {post.cover_image?.url && (
-            <div className="mb-6 w-full overflow-hidden rounded-3xl border border-border shadow-sm">
+            <div className="mb-6 aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm sm:mb-7 sm:aspect-[3.2/1]">
               <img
                 src={post.cover_image.url}
                 alt={post.cover_image.alt || post.title}
-                className="w-full h-auto object-cover"
-                style={{ maxHeight: "600px" }}
+                className="h-full w-full object-cover"
               />
             </div>
           )}
@@ -668,30 +665,30 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
           {/* Dynamic Real-Time CTA Card from API */}
           {(() => {
             const cta = post.cta;
-            const title = cta?.title || "Find Jobs";
+            const title = cta?.title || "Hire Smarter and Fill Roles Faster";
             const description =
               cta?.description ||
-              "Explore thousands of IT & corporate jobs that match your skills and career goals. Get hired faster with Hirance.";
-            const buttonText = cta?.button_text || "Explore Jobs";
-            const buttonUrl = cta?.button_url || "/jobs";
+              "Find the right candidates and connect with them directly through Hirance.";
+            const buttonText = cta?.button_text || "Start Hiring";
+            const buttonUrl = cta?.button_url || siteConfig.links.employer;
             const isExternal =
               buttonUrl.startsWith("http://") || buttonUrl.startsWith("https://");
 
             return (
-              <div className="mt-16 mb-10 rounded-[24px] bg-gradient-to-r from-[#f5f8ff] to-[#f9fbff] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 border border-blue-100/50 shadow-sm">
-                <div className="flex items-center gap-5">
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[20px] bg-card shadow-sm border border-blue-50 text-blue-600">
-                    {cta?.type === "employer" ? (
-                      <Building2 className="h-7 w-7" />
-                    ) : (
-                      <Briefcase className="h-7 w-7" />
-                    )}
-                  </div>
-                  <div>
-                    <h3 className="text-[22px] font-semibold text-slate-900 leading-tight">
+              <div className="my-8 flex flex-col items-start gap-4 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-4">
+                <div className="flex min-w-0 items-center gap-3">
+                  {post.cover_image?.url ? (
+                    <img src={post.cover_image.url} alt="" className="h-12 w-16 shrink-0 rounded-md object-cover" loading="lazy" />
+                  ) : (
+                    <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-md bg-blue-50 text-blue-600" aria-hidden="true">
+                      {cta?.type === "employer" ? <Building2 className="h-5 w-5" /> : <Briefcase className="h-5 w-5" />}
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-semibold leading-tight text-slate-900">
                       {title}
                     </h3>
-                    <p className="text-[14px] text-slate-500 mt-1 max-w-[440px] leading-relaxed">
+                    <p className="mt-1 line-clamp-2 max-w-[440px] text-xs leading-relaxed text-slate-500">
                       {description}
                     </p>
                   </div>
@@ -701,14 +698,14 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                     href={buttonUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center justify-center rounded-full bg-blue-600 px-7 py-3 text-[15px] font-bold text-white hover:bg-blue-700 transition-colors shadow-[0_4px_14px_0_rgba(37,99,235,0.39)] hover:shadow-[0_6px_20px_rgba(37,99,235,0.23)]"
+                    className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-[#15803d] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
                   >
                     {buttonText} <ArrowRight className="ml-2 h-4 w-4 stroke-[2.5]" />
                   </a>
                 ) : (
                   <Link
                     href={buttonUrl}
-                    className="shrink-0 inline-flex items-center justify-center rounded-full bg-blue-600 px-7 py-3 text-[15px] font-bold text-white hover:bg-blue-700 transition-colors shadow-[0_4px_14px_0_rgba(37,99,235,0.39)] hover:shadow-[0_6px_20px_rgba(37,99,235,0.23)]"
+                    className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-[#15803d] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
                   >
                     {buttonText} <ArrowRight className="ml-2 h-4 w-4 stroke-[2.5]" />
                   </Link>
@@ -801,11 +798,11 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
         </div>
 
         {/* Right Sidebar */}
-        <aside className="w-full lg:w-[320px] xl:w-[340px] shrink-0 mt-16 lg:mt-0 space-y-8 lg:sticky lg:top-24">
+        <aside className="mt-8 w-full shrink-0 space-y-5 lg:sticky lg:top-24 lg:mt-0 lg:w-[320px] xl:w-[340px]">
 
           {/* On This Page (TOC) */}
           {post.sections && post.sections.some(s => s.type === "heading") && (
-            <div className="rounded-2xl bg-card/60 dark:bg-card/50 p-5 sm:p-6 shadow-sm backdrop-blur-md flex flex-col max-h-[calc(100vh-8rem)]">
+            <div className="flex max-h-[calc(100dvh-7rem)] flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
               <div className="flex items-center justify-between mb-4 shrink-0">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">
                   On This Page
@@ -866,37 +863,9 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
             </div>
           )}
 
-          {/* Related Articles Mini */}
-          {relatedPosts.length > 0 && (
-            <div className="rounded-2xl border border-border/70 bg-card/50 dark:bg-card/40 p-6 shadow-sm backdrop-blur-md">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground mb-5">
-                Related Articles
-              </h3>
-              <div className="space-y-5">
-                {relatedPosts.slice(0, 3).map((rel) => (
-                  <Link key={rel.id} href={`/blog/${rel.slug}`} className="group flex gap-4">
-                    <div className="h-[3.25rem] w-[4.5rem] shrink-0 overflow-hidden rounded-xl bg-muted border border-border/50">
-                      {rel.cover_image?.url && (
-                        <img src={rel.cover_image.url} alt={rel.title} className="h-full w-full object-cover transition-transform group-hover:scale-105" />
-                      )}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h4 className="text-[11px] font-bold text-foreground group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
-                        {rel.title}
-                      </h4>
-                      <p className="mt-1 text-[9px] text-muted-foreground uppercase font-medium">
-                        {formatBlogReadTime(rel.read_time)} read
-                      </p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-
           {/* Card: "Explore Jobs" */}
           {featuredJobs && featuredJobs.length > 0 && (
-            <div className="mt-8 rounded-[24px] border border-slate-200/80 dark:border-border/60 bg-card dark:bg-card p-6 shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
@@ -914,9 +883,11 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
               </div>
 
               <div className="space-y-3">
-                {featuredJobs.slice(0, 2).map((job: any) => {
-                  const salary = job.salary_range || (job.salary_min ? `₹ ${Math.round(job.salary_min / 1000)}k - ${Math.round(job.salary_max / 1000)}k` : "Best in Industry");
-                  const workMode = job.work_mode?.name || job.work_mode || "Full Time";
+                {featuredJobs.slice(0, 2).map((job) => {
+                  const salary = job.salary_min !== null && job.salary_max !== null
+                    ? `${job.currency?.symbol || "₹"} ${job.salary_min} - ${job.salary_max}`
+                    : "Salary not listed";
+                  const workMode = job.work_mode?.name || "Full Time";
                   const location = job.location || "India";
 
                   return (
@@ -970,61 +941,15 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
             </div>
           )}
 
-          {/* Card: "Popular Categories" */}
-          <div className="mt-8 rounded-[24px] border border-slate-200/80 dark:border-border/60 bg-card dark:bg-card p-6 shadow-sm">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-[16px] font-semibold text-slate-900 dark:text-white">
-                Popular Categories
-              </h3>
-              <span className="text-[11px] font-medium text-slate-400">
-                11 categories
-              </span>
-            </div>
-
-            <div className="divide-y divide-slate-100 dark:divide-border/40">
-              {[
-                { name: "Career Advice", slug: "career-advice", count: 3, icon: Briefcase, color: "bg-blue-50 text-blue-600 dark:bg-blue-900/30" },
-                { name: "News", slug: "news", count: 1, icon: Sparkles, color: "bg-sky-50 text-sky-600 dark:bg-sky-900/30" },
-                { name: "Interview Advice", slug: "interview-advice", count: 1, icon: Users, color: "bg-orange-50 text-orange-600 dark:bg-orange-900/30" },
-                { name: "Fresher Advice", slug: "fresher-advice", count: 1, icon: Sparkles, color: "bg-rose-50 text-rose-600 dark:bg-rose-900/30" },
-              ].map((cat) => {
-                const Icon = cat.icon;
-                return (
-                  <Link
-                    key={cat.slug}
-                    href={`/blog/category/${cat.slug}`}
-                    className="w-full py-3 flex items-center justify-between text-left group cursor-pointer transition-colors"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${cat.color}`}>
-                        <Icon className="h-4 w-4" />
-                      </div>
-                      <span className="text-[13px] font-medium text-slate-700 dark:text-slate-300 group-hover:text-blue-600 transition-colors truncate">
-                        {cat.name}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-1.5 shrink-0 ml-2">
-                      <span className="text-xs font-semibold text-blue-600">
-                        {cat.count}
-                      </span>
-                      <ChevronRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-blue-600 transition-colors" />
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-
           {/* App Promo Card */}
-          <div className="mt-8 rounded-[28px] bg-[#f4f7fc] dark:bg-card p-8 pb-10 text-center border border-transparent shadow-sm">
-            <div className="mx-auto w-48 mb-6 flex justify-center">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 text-center shadow-sm">
+            <div className="mx-auto mb-4 flex w-48 justify-center">
               <img src="/images/mockup.png" alt="Hirance App" className="w-full max-w-[170px] h-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.12)]" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             </div>
-            <h3 className="text-[20px] font-extrabold text-slate-900 dark:text-white mb-2">Get Hired Faster</h3>
-            <p className="text-[13.5px] text-slate-600 dark:text-slate-400 mb-7 leading-relaxed max-w-[240px] mx-auto">Join thousands of candidates already getting hired faster with Hirance.</p>
-            <a href={siteConfig.links.playStore} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#2962ff] to-[#5138ed] px-6 py-3.5 text-[14.5px] font-bold text-white hover:opacity-95 transition-opacity w-full shadow-[0_8px_20px_-6px_rgba(41,98,255,0.5)]">
-              Download App <ArrowRight className="ml-2 h-4 w-4 stroke-[2.5]" />
+            <h3 className="mb-2 text-base font-semibold text-slate-900 dark:text-white">Get Hired Faster</h3>
+            <p className="mx-auto mb-4 max-w-[240px] text-xs leading-relaxed text-slate-600 dark:text-slate-400">Find a role that fits your skills and career goals with Hirance.</p>
+            <a href={siteConfig.links.playStore} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 w-full items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-700 focus-visible:ring-offset-2">
+              Download App <ArrowRight className="ml-2 h-4 w-4" />
             </a>
           </div>
         </aside>
@@ -1033,7 +958,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
       {/* Dynamic CTA Section Removed as requested */}
       {/* Dynamic Frequently Asked Questions from Backend */}
       {post.faq && post.faq.length > 0 && (
-        <section className="relative border-t border-border/50 py-16">
+        <section className="relative border-t border-slate-200 py-12 sm:py-14">
           <div className="mx-auto max-w-3xl px-6">
             <div className="text-center mb-10">
               <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-2 block">Quick Answers</span>
@@ -1057,10 +982,10 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
 
       {/* Related Posts Section */}
       {relatedPosts.length > 0 && (
-        <section className="relative border-t border-border/50 py-16">
-          <div className="mx-auto max-w-5xl px-6">
+        <section className="relative border-t border-slate-200 py-10 sm:py-12">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+              <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 Related Insights
               </h2>
               <Link
@@ -1071,7 +996,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
               </Link>
             </div>
 
-            <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {relatedPosts.map((relPost) => {
                 const categoryName =
                   typeof relPost.category === "string"
@@ -1081,15 +1006,15 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                 return (
                   <div
                     key={relPost.id}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/70 bg-card/80 dark:bg-card/40 shadow-[0_8px_30px_rgb(0,0,0,0.03)] backdrop-blur-xl transition-all duration-300 hover:border-blue-500/40 hover:-translate-y-1"
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md lg:min-h-[406px]"
                   >
                     {/* Banner Header with Image or Gradient */}
-                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted/30 border-b border-border/50">
+                    <div className="relative aspect-[2.2/1] w-full overflow-hidden bg-slate-100">
                       {relPost.cover_image?.url ? (
                         <img
                           src={relPost.cover_image.url}
                           alt={relPost.cover_image.alt || relPost.title}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                           loading="lazy"
                         />
                       ) : (
@@ -1097,10 +1022,10 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                       )}
                     </div>
 
-                    <div className="p-5 flex flex-col justify-between flex-1">
+                    <div className="flex flex-1 flex-col justify-between p-4">
                       <div>
                         <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
-                          <span className="font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                          <span className="font-semibold uppercase tracking-wider text-blue-600">
                             {categoryName}
                           </span>
                           <span className="inline-flex items-center gap-1 text-[11px] font-medium">
@@ -1108,16 +1033,16 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                             <span>{formatBlogReadTime(relPost.read_time)}</span>
                           </span>
                         </div>
-                        <h3 className="text-base font-bold text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
+                        <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900 transition-colors group-hover:text-blue-600">
                           <Link href={`/blog/${relPost.slug}`}>
                             {relPost.title}
                           </Link>
                         </h3>
-                        <p className="mt-2 text-xs leading-relaxed text-muted-foreground line-clamp-2">
+                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-500">
                           {relPost.excerpt}
                         </p>
                       </div>
-                      <div className="mt-4 pt-3.5 border-t border-border/50 flex items-center justify-between text-xs text-muted-foreground">
+                      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs text-slate-500">
                         <span className="text-[11px] font-medium">
                           {formatDate(relPost.published_at)}
                         </span>

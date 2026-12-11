@@ -32,6 +32,8 @@ interface BlogsStoreState {
   totalPages: number;
   pageSize: number;
   isLoading: boolean;
+  hasLoaded: boolean;
+  hydrationKey: string | null;
   error: string | null;
 
   // Filters
@@ -45,8 +47,13 @@ interface BlogsStoreState {
     tags?: BlogTag[],
     page?: number,
     totalPages?: number,
-    featuredBlog?: BlogListItem | null
+    featuredBlog?: BlogListItem | null,
+    filters?: Partial<BlogFilterState>,
+    hasLoaded?: boolean,
+    error?: string | null,
+    hydrationKey?: string
   ) => void;
+  applyFilters: (filters: Partial<BlogFilterState>, page?: number) => void;
   setCategory: (category: string) => void;
   setTag: (tag: string) => void;
   setSearch: (search: string) => void;
@@ -65,6 +72,8 @@ const initialFilters: BlogFilterState = {
   featured: undefined,
 };
 
+let blogRequestId = 0;
+
 export const useBlogsStore = create<BlogsStoreState>((set, get) => ({
   blogs: [],
   featuredBlog: null,
@@ -73,8 +82,10 @@ export const useBlogsStore = create<BlogsStoreState>((set, get) => ({
   totalBlogs: 0,
   currentPage: 1,
   totalPages: 1,
-  pageSize: 6,
+  pageSize: 10,
   isLoading: false,
+  hasLoaded: false,
+  hydrationKey: null,
   error: null,
   filters: initialFilters,
 
@@ -85,8 +96,13 @@ export const useBlogsStore = create<BlogsStoreState>((set, get) => ({
     tags = [],
     page = 1,
     totalPages = 1,
-    featuredBlog = null
+    featuredBlog = null,
+    filters = {},
+    hasLoaded = true,
+    error = null,
+    hydrationKey = ""
   ) => {
+    blogRequestId += 1;
     // Determine featured blog if not provided
     const featured =
       featuredBlog ||
@@ -102,45 +118,65 @@ export const useBlogsStore = create<BlogsStoreState>((set, get) => ({
       currentPage: page,
       totalPages: totalPages > 0 ? totalPages : Math.ceil(totalCount / get().pageSize) || 1,
       featuredBlog: featured,
+      filters: {
+        ...initialFilters,
+        ...filters,
+        category: filters.category?.trim().toLowerCase() || "all",
+        search: filters.search?.trim() || "",
+        tag: filters.tag?.trim() || "",
+      },
+      isLoading: false,
+      hasLoaded,
+      hydrationKey,
+      error,
     });
   },
 
+  applyFilters: (nextFilters, page = 1) => {
+    const current = get();
+    const filters = {
+      ...current.filters,
+      ...nextFilters,
+      category: nextFilters.category?.trim().toLowerCase() ?? current.filters.category,
+      search: nextFilters.search?.trim() ?? current.filters.search,
+      tag: nextFilters.tag?.trim() ?? current.filters.tag,
+    };
+    const nextPage = Math.max(1, Math.floor(page));
+    const hasChanged =
+      filters.category !== current.filters.category ||
+      filters.search !== current.filters.search ||
+      filters.tag !== current.filters.tag ||
+      filters.ordering !== current.filters.ordering ||
+      filters.featured !== current.filters.featured ||
+      nextPage !== current.currentPage;
+
+    if (!hasChanged) return;
+
+    set({ filters, currentPage: nextPage });
+    void get().loadBlogs();
+  },
+
   setCategory: (category: string) => {
-    set((state) => ({
-      filters: {
-        ...state.filters,
-        category: category.toLowerCase(),
-        tag: "", // Reset tag when switching category
-      },
-      currentPage: 1,
-    }));
-    get().loadBlogs();
+    const selectedCategory = category.trim().toLowerCase();
+    const current = get().filters.category;
+    get().applyFilters({
+      category: selectedCategory === current ? "all" : selectedCategory,
+      tag: "",
+    }, 1);
   },
 
   setTag: (tag: string) => {
-    set((state) => ({
-      filters: {
-        ...state.filters,
-        tag: state.filters.tag === tag ? "" : tag, // Toggle tag
-      },
-      currentPage: 1,
-    }));
-    get().loadBlogs();
+    const selectedTag = tag.trim();
+    const current = get().filters.tag;
+    get().applyFilters({ tag: current.toLowerCase() === selectedTag.toLowerCase() ? "" : selectedTag }, 1);
   },
 
   setSearch: (search: string) => {
-    set((state) => ({
-      filters: { ...state.filters, search },
-      currentPage: 1,
-    }));
+    get().applyFilters({ search: search.trim() }, 1);
   },
 
   setOrdering: (ordering: string) => {
-    set((state) => ({
-      filters: { ...state.filters, ordering },
-      currentPage: 1,
-    }));
-    get().loadBlogs();
+    get().applyFilters({ ordering }, 1);
   },
 
   setPage: (page: number) => {
@@ -151,14 +187,20 @@ export const useBlogsStore = create<BlogsStoreState>((set, get) => ({
   },
 
   resetFilters: () => {
-    set({
-      filters: initialFilters,
-      currentPage: 1,
-    });
-    get().loadBlogs();
+    const current = get();
+    const wasAlreadyReset =
+      current.filters.category === initialFilters.category &&
+      current.filters.search === initialFilters.search &&
+      current.filters.tag === initialFilters.tag &&
+      current.filters.ordering === initialFilters.ordering &&
+      current.filters.featured === initialFilters.featured &&
+      current.currentPage === 1;
+    if (wasAlreadyReset) void current.loadBlogs();
+    else current.applyFilters(initialFilters, 1);
   },
 
   loadBlogs: async () => {
+    const requestId = ++blogRequestId;
     const { filters, currentPage, pageSize } = get();
     set({ isLoading: true, error: null });
 
@@ -174,6 +216,8 @@ export const useBlogsStore = create<BlogsStoreState>((set, get) => ({
       };
 
       const response = await apiFetchBlogs(params, { revalidate: 30 });
+
+      if (requestId !== blogRequestId) return;
 
       if (response.success) {
         // If on page 1 with no filters, update featured post as well
@@ -195,18 +239,30 @@ export const useBlogsStore = create<BlogsStoreState>((set, get) => ({
           currentPage: response.pagination?.current_page ?? currentPage,
           featuredBlog: newFeatured,
           isLoading: false,
+          hasLoaded: true,
+          error: null,
         });
       } else {
         set({
+          blogs: [],
+          totalBlogs: 0,
+          totalPages: 1,
+          currentPage,
           isLoading: false,
-          error: null,
+          hasLoaded: true,
+          error: response.message || "Unable to load articles. Please try again.",
         });
       }
     } catch (error) {
-      console.warn("Notice: Using client cache for blogs:", error);
+      if (requestId !== blogRequestId) return;
       set({
+        blogs: [],
+        totalBlogs: 0,
+        totalPages: 1,
+        currentPage,
         isLoading: false,
-        error: null,
+        hasLoaded: true,
+        error: error instanceof Error ? error.message : "Unable to load articles. Please try again.",
       });
     }
   },

@@ -4,9 +4,26 @@ import { notFound } from "next/navigation";
 import { fetchBlogBySlug, fetchBlogSitemap, fetchBlogs } from "@/lib/api/blogs";
 import { BlogDetailContent } from "@/components/blog/blog-detail-content";
 import { fetchJobs } from "@/lib/api/jobs";
+import type { BlogListItem, BlogRelatedPost } from "@/types/blogs";
+import type { JobListItem } from "@/types/jobs";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+function toRelatedPost(post: BlogListItem): BlogRelatedPost {
+  return {
+    id: post.id,
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt,
+    category: post.category,
+    read_time: post.read_time,
+    published_at: post.published_at,
+    cover_image: post.cover_image?.url
+      ? { url: post.cover_image.url, alt: post.cover_image.alt || post.title }
+      : null,
+  };
 }
 
 export async function generateStaticParams() {
@@ -103,7 +120,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   // Fetch dynamic featured jobs for the sidebar
-  let featuredJobs: any[] = [];
+  let featuredJobs: JobListItem[] = [];
   try {
     const jobsRes = await fetchJobs({ ordering: "-published_at", page_size: 2 }, { revalidate: 3600 });
     if (jobsRes?.data) {
@@ -120,12 +137,12 @@ export default async function BlogPostPage({ params }: PageProps) {
       if (recentBlogs?.data) {
         const idx = recentBlogs.data.findIndex((b) => b.slug === post.slug);
         if (idx !== -1) {
-          if (idx < recentBlogs.data.length - 1) post.previous_post = recentBlogs.data[idx + 1] as any;
-          if (idx > 0) post.next_post = recentBlogs.data[idx - 1] as any;
+          if (idx < recentBlogs.data.length - 1) post.previous_post = toRelatedPost(recentBlogs.data[idx + 1]);
+          if (idx > 0) post.next_post = toRelatedPost(recentBlogs.data[idx - 1]);
         } else {
           // If not in the first 10, just use the latest two as generic suggestions
-          post.next_post = recentBlogs.data[0] as any;
-          if (recentBlogs.data.length > 1) post.previous_post = recentBlogs.data[1] as any;
+          post.next_post = toRelatedPost(recentBlogs.data[0]);
+          if (recentBlogs.data.length > 1) post.previous_post = toRelatedPost(recentBlogs.data[1]);
         }
       }
     } catch (e) {
