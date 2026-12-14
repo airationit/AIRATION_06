@@ -80,6 +80,7 @@ export function JobsContent({
 }: JobsContentProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeCategory, setActiveCategory] = useState<string>("All Questions");
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
 
   const filteredFaqs = faqs.filter(
     (faq) => activeCategory === "All Questions" || faq.category === activeCategory
@@ -534,7 +535,7 @@ export function JobsContent({
       });
     }
 
-    if (filters.salaryRangeId) {
+    if (filters.salaryRangeId || filters.minSalary || filters.maxSalary) {
       const salObj = salaryRanges.find((s) => s.id === filters.salaryRangeId || s.label === filters.salaryRangeId);
       const fallbackLabels: Record<string, string> = {
         "sal-1": "Up to ₹25,000 / mo",
@@ -542,10 +543,22 @@ export function JobsContent({
         "sal-3": "₹50,000 - ₹1,00,000 / mo",
         "sal-4": "₹1,00,000+ / mo",
       };
+      const salaryBounds = [
+        filters.minSalary ? `₹${Number(filters.minSalary).toLocaleString("en-IN")}` : "",
+        filters.maxSalary ? `₹${Number(filters.maxSalary).toLocaleString("en-IN")}` : "",
+      ].filter(Boolean);
       tags.push({
         id: "salary",
-        label: salObj?.label || fallbackLabels[filters.salaryRangeId] || "Salary Range",
-        onRemove: () => setFilters((f) => ({ ...f, salaryRangeId: "" })),
+        label:
+          salObj?.label ||
+          fallbackLabels[filters.salaryRangeId] ||
+          (salaryBounds.length === 2
+            ? `${salaryBounds[0]} – ${salaryBounds[1]}`
+            : salaryBounds[0]
+              ? `From ${salaryBounds[0]}`
+              : `Up to ${salaryBounds[1]}`),
+        onRemove: () =>
+          setFilters((f) => ({ ...f, salaryRangeId: "", minSalary: "", maxSalary: "" })),
       });
     }
 
@@ -1032,6 +1045,63 @@ export function JobsContent({
 
           {/* MIDDLE SCREEN: JOB LISTINGS */}
           <div ref={streamTopRef} className="col-span-12 lg:col-span-8 xl:col-span-9 flex flex-col gap-5">
+            {activeTags.length > 0 && (
+              <div role="group" aria-label="Active filters" className="flex flex-wrap items-center gap-2">
+                {activeTags.slice(0, 4).map((tag) => (
+                  <button
+                    key={tag.id}
+                    type="button"
+                    onClick={tag.onRemove}
+                    aria-label={`Remove ${tag.label} filter`}
+                    className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-800 transition-colors hover:border-brand-300 hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:border-brand-800 dark:bg-brand-950/40 dark:text-brand-200 dark:hover:bg-brand-900/50"
+                  >
+                    <span className="truncate">{tag.label}</span>
+                    <X aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                  </button>
+                ))}
+
+                {activeTags.length > 4 && (
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setShowMoreFilters((isOpen) => !isOpen)}
+                      aria-expanded={showMoreFilters}
+                      aria-controls="more-active-filters"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-brand-300 bg-brand-50 px-3 text-xs font-semibold text-brand-800 transition-colors hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:border-brand-700 dark:bg-brand-950/40 dark:text-brand-200 dark:hover:bg-brand-900/50"
+                    >
+                      +{activeTags.length - 4} more
+                      <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", showMoreFilters && "rotate-180")} />
+                    </button>
+
+                    {showMoreFilters && (
+                      <div
+                        id="more-active-filters"
+                        role="group"
+                        aria-label="More active filters"
+                        className="absolute left-0 top-full z-20 mt-2 flex min-w-64 max-w-[min(24rem,calc(100vw-2rem))] flex-wrap gap-2 rounded-xl border border-border bg-card p-3 shadow-lg"
+                      >
+                        {activeTags.slice(4).map((tag) => (
+                          <button
+                            key={tag.id}
+                            type="button"
+                            onClick={() => {
+                              tag.onRemove();
+                              if (activeTags.length <= 5) setShowMoreFilters(false);
+                            }}
+                            aria-label={`Remove ${tag.label} filter`}
+                            className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-800 transition-colors hover:border-brand-300 hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:border-brand-800 dark:bg-brand-950/40 dark:text-brand-200 dark:hover:bg-brand-900/50"
+                          >
+                            <span className="truncate">{tag.label}</span>
+                            <X aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
             {isLoading ? (
               <div className="grid grid-cols-1 gap-4">
                 <JobCardSkeleton count={pageSize} />
