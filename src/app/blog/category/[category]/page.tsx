@@ -8,6 +8,7 @@ interface CategoryPageProps {
   searchParams?: Promise<{
     page?: string;
     search?: string;
+    tag?: string;
   }>;
 }
 
