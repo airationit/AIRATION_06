@@ -130,7 +130,7 @@ function SectionBlockRenderer({ section, index, headingIndex }: { section: BlogS
             <img
               src={section.url}
               alt={section.alt || "Article illustration"}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-top"
               loading="lazy"
             />
           </div>
@@ -501,7 +501,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                 <img
                   src={post.author.avatar}
                   alt={post.author.name}
-                  className="h-11 w-11 rounded-full object-cover shadow-sm"
+                  className="h-11 w-11 rounded-full object-cover object-top shadow-sm"
                 />
               ) : (
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-50 text-blue-600 font-bold shadow-sm">
@@ -567,11 +567,11 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
 
           {/* Cover Image */}
           {post.cover_image?.url && (
-            <div className="mb-6 aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm sm:mb-7 sm:aspect-[3.2/1]">
+            <div className="mb-6 aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm sm:mb-7 sm:aspect-[3.2/1.5]">
               <img
                 src={post.cover_image.url}
                 alt={post.cover_image.alt || post.title}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
             </div>
           )}
@@ -667,7 +667,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
               <div className="my-8 flex flex-col items-start gap-4 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-4">
                 <div className="flex min-w-0 items-center gap-3">
                   {post.cover_image?.url ? (
-                    <img src={post.cover_image.url} alt="" className="h-12 w-16 shrink-0 rounded-md object-cover" loading="lazy" />
+                    <img src={post.cover_image.url} alt="" className="h-20 shrink-0 rounded-md object-cover object-top" loading="lazy" />
                   ) : (
                     <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-md bg-blue-50 text-blue-600" aria-hidden="true">
                       {cta?.type === "employer" ? <Building2 className="h-5 w-5" /> : <Briefcase className="h-5 w-5" />}
@@ -738,7 +738,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                     </div>
                     {prev.cover_image?.url ? (
                       <div className="h-[68px] w-[88px] shrink-0 overflow-hidden rounded-[14px]">
-                        <img src={prev.cover_image.url} alt={prev.title} className="h-full w-full object-cover" />
+                        <img src={prev.cover_image.url} alt={prev.title} className="h-full w-full object-cover object-top" />
                       </div>
                     ) : (
                       <div className="h-[68px] w-[88px] shrink-0 rounded-[14px] bg-slate-100 flex items-center justify-center">
@@ -753,7 +753,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                   <Link href={`/blog/${next.slug}`} className="flex items-center gap-4 rounded-[20px] border border-slate-200/60 bg-card p-4 w-full sm:w-1/2 group hover:shadow-md transition-shadow">
                     {next.cover_image?.url ? (
                       <div className="h-[68px] w-[88px] shrink-0 overflow-hidden rounded-[14px]">
-                        <img src={next.cover_image.url} alt={next.title} className="h-full w-full object-cover" />
+                        <img src={next.cover_image.url} alt={next.title} className="h-full w-full object-cover object-top" />
                       </div>
                     ) : (
                       <div className="h-[68px] w-[88px] shrink-0 rounded-[14px] bg-slate-100 flex items-center justify-center">
@@ -1003,7 +1003,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                         <img
                           src={relPost.cover_image.url}
                           alt={relPost.cover_image.alt || relPost.title}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                           loading="lazy"
                         />
                       ) : (

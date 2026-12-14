@@ -549,7 +549,7 @@ export function BlogListContent({
             {allBackendCategories.filter((item) => item.slug !== "all").map((category) => {
               const active = filters.category === category.slug.toLowerCase();
               return <button key={category.slug} type="button" onClick={() => handleCategoryChange(category.slug)} aria-pressed={active} className={active ? "w-[min(78%,15rem)] shrink-0 snap-start overflow-hidden rounded-xl border border-emerald-700 bg-white p-[0.4375rem] text-left shadow-2xs" : "w-[min(78%,15rem)] shrink-0 snap-start overflow-hidden rounded-xl border border-[#e2e8f0] bg-white p-[0.4375rem] text-left shadow-2xs transition-shadow hover:shadow-md"}>
-                <div className="relative aspect-[227/88] overflow-hidden rounded bg-slate-100">{category.img && <Image src={category.img} alt="" fill sizes="(max-width: 20rem) 78vw, 14rem" className="object-cover" />}</div>
+                <div className="relative aspect-[227/88] overflow-hidden rounded bg-slate-100">{category.img && <Image src={category.img} alt="" fill sizes="(max-width: 20rem) 78vw, 14rem" className="object-cover object-top" />}</div>
                 <span className="block wrap-break-word px-2 pt-2.5 text-[0.8125rem] font-semibold leading-snug text-gray-900">{category.name}</span>
                 <span className="block px-2 pb-2 pt-1 text-xs leading-normal text-gray-500">{category.post_count ?? 0} articles</span>
               </button>;
@@ -569,12 +569,12 @@ export function BlogListContent({
         : <>
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1.27fr)_minmax(0,1fr)] lg:gap-6">
             {displayPosts[0] && <article className="relative overflow-hidden rounded-2xl border border-[#ededed] bg-white shadow-2xs transition-shadow hover:shadow-md"><Link href={"/blog/" + displayPosts[0].slug} className="group flex h-full flex-col p-4 sm:p-5 lg:p-6">
-              <div className="aspect-[16/7] w-full shrink-0 overflow-hidden rounded-sm bg-slate-100 lg:aspect-[3.38/1]">{displayPosts[0].cover_image?.url && <img src={displayPosts[0].cover_image.url} alt={displayPosts[0].cover_image.alt || displayPosts[0].title} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />}</div>
+              <div className="aspect-[16/7] w-full shrink-0 overflow-hidden rounded-sm bg-slate-100 lg:aspect-[3.38/1]">{displayPosts[0].cover_image?.url && <img src={displayPosts[0].cover_image.url} alt={displayPosts[0].cover_image.alt || displayPosts[0].title} className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]" />}</div>
               <div className="pt-4"><p className="text-[0.6875rem] font-semibold uppercase tracking-wider text-[#4c4c4c]">{displayPosts[0].category?.name || "Hiring & Recruitment"}</p><h3 className="mt-1.5 line-clamp-2 text-lg font-semibold leading-snug transition-colors group-hover:text-[#15803d] sm:text-xl">{displayPosts[0].title}</h3><p className="mt-5 pr-10 text-[0.8125rem] text-slate-500">{formatDate(displayPosts[0].published_at)} · {formatBlogReadTime(displayPosts[0].read_time)}</p></div>
             </Link><button type="button" onClick={(event) => openShare(event, { title: displayPosts[0].title, slug: displayPosts[0].slug, category: displayPosts[0].category?.name, image: displayPosts[0].cover_image?.url })} aria-label={"Share " + displayPosts[0].title} className="absolute bottom-4 right-4 sm:bottom-5 sm:right-5 rounded-full p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"><Share2 className="h-4 w-4" /></button></article>}
             <div className="flex flex-col justify-between divide-y divide-slate-100 rounded-2xl border border-[#ededed] bg-white px-4 py-2 shadow-2xs sm:px-6 lg:py-3">
               {displayPosts.slice(1, 4).map((post) => <article key={post.id} className="py-2"><Link href={"/blog/" + post.slug} className="group flex min-h-[4.25rem] items-center gap-3 sm:gap-4">
-                <div className="aspect-[104/68] w-[clamp(4rem,24%,6.5rem)] shrink-0 overflow-hidden rounded-md bg-slate-100">{post.cover_image?.url && <img src={post.cover_image.url} alt={post.cover_image.alt || post.title} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" loading="lazy" />}</div>
+                <div className="aspect-[104/68] w-[clamp(4rem,24%,6.5rem)] shrink-0 overflow-hidden rounded-md bg-slate-100">{post.cover_image?.url && <img src={post.cover_image.url} alt={post.cover_image.alt || post.title} className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]" loading="lazy" />}</div>
                 <div className="min-w-0"><p className="text-[0.625rem] font-semibold uppercase tracking-wider text-[#4c4c4c]">{post.category?.name || "Career insights"}</p><h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug transition-colors group-hover:text-[#15803d]">{post.title}</h3><p className="mt-1 text-xs text-slate-500">{formatDate(post.published_at)} · {formatBlogReadTime(post.read_time)}</p></div>
               </Link></article>)}
             </div>
@@ -583,7 +583,7 @@ export function BlogListContent({
           <div className="mt-10 grid auto-rows-fr gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {displayPosts.slice(4, 10).map((post, index) => <article key={post.id} className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#ededed] bg-white shadow-2xs transition-shadow hover:shadow-md">
               <Link href={"/blog/" + post.slug} className="flex min-h-0 flex-1 flex-col">
-                <div className="aspect-[2.22/1] w-full shrink-0 overflow-hidden bg-slate-100">{post.cover_image?.url && <img src={post.cover_image.url} alt={post.cover_image.alt || post.title} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" loading="lazy" />}</div>
+                <div className="aspect-[2.22/1] w-full shrink-0 overflow-hidden bg-slate-100">{post.cover_image?.url && <img src={post.cover_image.url} alt={post.cover_image.alt || post.title} className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]" loading="lazy" />}</div>
                 <div className="flex-1 p-5 sm:px-6 sm:pb-4 sm:pt-6">
                   <p className={`inline-flex items-center rounded-md px-2.5 py-1 text-[0.6875rem] font-semibold ${blogBadgeStyles[index % blogBadgeStyles.length]}`}>{post.category?.name || "Career advice"}</p>
                   <h3 className="mt-3 line-clamp-2 text-base font-semibold leading-snug text-slate-900 transition-colors group-hover:text-[#15803d]">{post.title}</h3>
@@ -592,7 +592,7 @@ export function BlogListContent({
               </Link>
               <div className="flex shrink-0 items-center justify-between border-t border-slate-100 px-5 py-4 sm:px-6">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  {post.author?.avatar ? <img src={post.author.avatar} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" loading="lazy" /> : <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-blue-50 text-xs font-semibold text-blue-600" aria-hidden="true">{post.author?.name?.charAt(0) || "H"}</span>}
+                  {post.author?.avatar ? <img src={post.author.avatar} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover object-top" loading="lazy" /> : <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-blue-50 text-xs font-semibold text-blue-600" aria-hidden="true">{post.author?.name?.charAt(0) || "H"}</span>}
                   <span className="min-w-0"><span className="block truncate text-[0.625rem] font-semibold text-slate-800">{post.author?.name || "Hirance Editorial"}</span><span className="mt-0.5 block text-[0.5625rem] text-slate-500">{formatDate(post.published_at)} · {formatBlogReadTime(post.read_time)}</span></span>
                 </div>
                 <button type="button" onClick={(event) => openShare(event, { title: post.title, slug: post.slug, category: post.category?.name, image: post.cover_image?.url })} aria-label={"Share " + post.title} className="ml-2 shrink-0 rounded-full p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"><Share2 className="h-3.5 w-3.5" /></button>
@@ -662,7 +662,7 @@ export function BlogListContent({
                   <img
                     src={shareTarget.image}
                     alt={shareTarget.title}
-                    className="h-12 w-12 rounded-xl object-cover shrink-0 border border-slate-200/80 dark:border-border/50"
+                    className="h-12 w-12 rounded-xl object-cover object-top shrink-0 border border-slate-200/80 dark:border-border/50"
                   />
                 ) : (
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600/10 dark:bg-blue-950/50 text-blue-600 shrink-0">

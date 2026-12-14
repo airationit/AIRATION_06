@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="860" viewBox="0 0 420 860" fill="none">
+ <defs>
+  <linearGradient id="metal" x1="0" y1="0" x2="420" y2="860" gradientUnits="userSpaceOnUse"><stop stop-color="#92959b"/><stop offset=".23" stop-color="#42454b"/><stop offset=".5" stop-color="#777b82"/><stop offset=".8" stop-color="#303238"/><stop offset="1" stop-color="#a1a4aa"/></linearGradient>
+  <linearGradient id="button"><stop stop-color="#42454b"/><stop offset=".5" stop-color="#92959b"/><stop offset="1" stop-color="#34363b"/></linearGradient>
+  <radialGradient id="lens"><stop stop-color="#50658d"/><stop offset=".45" stop-color="#19233c"/><stop offset="1" stop-color="#08090e"/></radialGradient>
+  <clipPath id="screen"><rect x="20" y="16" width="380" height="828" rx="46"/></clipPath>
+ </defs>
+ <!-- Physical buttons -->
+ <g fill="url(#button)" stroke="#36383d" stroke-width=".6">
+ <rect x="3" y="124" width="9" height="33" rx="3"/>
+ <rect x="3" y="180" width="9" height="65" rx="3"/>
+ <rect x="3" y="260" width="9" height="65" rx="3"/>
+ <rect x="408" y="205" width="9" height="96" rx="3"/>
+ </g>
+ <!-- Screenshot or video can be positioned behind the transparent screen -->
+ <g clip-path="url(#screen)" id="screen-content"/>
+ <!-- Outer chassis and inner bezel: actual transparent cutout -->
+ <path fill="url(#metal)" fill-rule="evenodd" d="M66 4H354A58 58 0 0 1 412 62V798A58 58 0 0 1 354 856H66A58 58 0 0 1 8 798V62A58 58 0 0 1 66 4ZM66 10H354A52 52 0 0 1 406 62V798A52 52 0 0 1 354 850H66A52 52 0 0 1 14 798V62A52 52 0 0 1 66 10Z"/>
+ <rect x="9" y="5" width="402" height="850" rx="57" stroke="#b1b3b8" stroke-opacity=".65"/>
+ <path fill="#09090b" fill-rule="evenodd" d="M66 10H354A52 52 0 0 1 406 62V798A52 52 0 0 1 354 850H66A52 52 0 0 1 14 798V62A52 52 0 0 1 66 10ZM66 16H354A46 46 0 0 1 400 62V798A46 46 0 0 1 354 844H66A46 46 0 0 1 20 798V62A46 46 0 0 1 66 16Z"/>
+ <g stroke="#202126" stroke-width="3"><path d="M8 82h6M406 82h6M8 778h6M406 778h6"/></g>
+ <!-- Dynamic Island and optical details -->
+ <rect x="150" y="30" width="120" height="34" rx="17" fill="#08080a"/>
+ <circle cx="252" cy="47" r="7" fill="#111217"/>
+ <circle cx="252" cy="47" r="5" fill="url(#lens)"/>
+ <circle cx="250.5" cy="45.5" r="1.2" fill="#8499bf" opacity=".55"/>
+ <rect x="188" y="12" width="44" height="2" rx="1" fill="#35363a"/>
+</svg>
