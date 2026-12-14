@@ -25,6 +25,7 @@ import { BlogDetail, BlogSection } from "@/types/blogs";
 import { JobListItem } from "@/types/jobs";
 import { formatBlogReadTime } from "@/lib/api/blogs";
 import { Footer, InteractiveDots } from "@/components/shared";
+import { RTEViewer } from "@/components/blog/rte-viewer";
 import { siteConfig } from "@/config/site";
 
 interface BlogDetailContentProps {
@@ -52,43 +53,7 @@ function SectionBlockRenderer({ section, index, headingIndex }: { section: BlogS
   switch (section.type) {
     case "paragraph":
       return (
-        <div key={index} className="my-5 space-y-4">
-          {section.content.split("\n\n").map((para, pIdx) => {
-            // Check if this paragraph is a "pseudo-list" (multiple short lines)
-            const lines = para.split("\n");
-            if (lines.length > 2 && lines.every((l) => l.trim().length > 0 && l.length < 100)) {
-              return (
-                <ul key={pIdx} className="my-4 space-y-2.5 pl-1">
-                  {lines.map((line, lIdx) => {
-                    const numberMatch = line.trim().match(/^(\d+)[\.\)]\s*(.*)$/);
-                    if (numberMatch) {
-                      return (
-                        <li key={lIdx} className="text-[14px] sm:text-[15px] leading-relaxed text-foreground/85 flex items-start">
-                          <span className="mr-2.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-[11px] font-bold mt-0.5 shadow-2xs">
-                            {numberMatch[1]}
-                          </span>
-                          <span>{numberMatch[2]}</span>
-                        </li>
-                      );
-                    }
-                    return (
-                      <li key={lIdx} className="text-[14px] sm:text-[15px] leading-relaxed text-foreground/85 flex items-start">
-                        <span className="mr-2.5 mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-900 dark:bg-slate-200"></span>
-                        <span>{line}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              );
-            }
-
-            return (
-              <p key={pIdx} className="text-[14px] sm:text-[15px] leading-relaxed sm:leading-7 text-slate-700 dark:text-slate-300 whitespace-pre-line tracking-normal">
-                {para}
-              </p>
-            );
-          })}
-        </div>
+        <RTEViewer key={index} content={section.content} className="my-5" />
       );
 
     case "heading": {
@@ -152,9 +117,7 @@ function SectionBlockRenderer({ section, index, headingIndex }: { section: BlogS
             <Info className="h-4 w-4 shrink-0" />
             <span>{section.title}</span>
           </div>
-          <p className="mt-2 text-[13px] sm:text-[14px] leading-relaxed text-foreground/90 font-medium">
-            {section.content}
-          </p>
+          <RTEViewer content={section.content} className="mt-2 font-medium text-foreground/90 [&_p]:my-2" />
         </div>
       );
 
