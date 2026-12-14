@@ -51,6 +51,19 @@ interface JobsContentProps {
   initialSearch?: string;
 }
 
+const DEFAULT_REMOTE_WORK_MODE_ID = "bf5f80ba-b651-47c0-be52-9978569789d7";
+
+function isRemoteWorkMode(id: string, name = "") {
+  const normalizedId = id.toLowerCase();
+  const value = `${id} ${name}`.toLowerCase().replace(/[_-]+/g, " ");
+  return (
+    normalizedId === DEFAULT_REMOTE_WORK_MODE_ID ||
+    value.includes("remote") ||
+    value.includes("wfh") ||
+    value.includes("work from home")
+  );
+}
+
 export function JobsContent({
   initialJobs,
   totalJobs: initialTotalJobs,
@@ -99,7 +112,7 @@ export function JobsContent({
   const [jobs, setJobs] = useState<Job[]>(initialJobs);
   const [totalJobs, setTotalJobs] = useState<number>(initialTotalJobs);
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const pageSize = 11;
+  const pageSize = 10;
   const [totalPages, setTotalPages] = useState<number>(
     Math.max(1, Math.ceil(initialTotalJobs / pageSize))
   );
@@ -125,6 +138,34 @@ export function JobsContent({
     isFreeForCandidates: false,
     ordering: "-published_at",
   });
+
+  const remoteWorkModeId =
+    workModes.find((mode) => isRemoteWorkMode(mode.id, mode.name))?.id ||
+    DEFAULT_REMOTE_WORK_MODE_ID;
+  const selectedCitySlugs =
+    filters.citySlug && filters.citySlug !== "all"
+      ? filters.citySlug.split(",").filter(Boolean)
+      : [];
+  const locationOptions =
+    cities.length > 0
+      ? cities.map((city) => ({
+          slug: city.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+          name: city.name,
+        }))
+      : POPULAR_CITIES;
+  const selectedLocationLabel = selectedCitySlugs
+    .map(
+      (slug) =>
+        locationOptions.find((city) => city.slug === slug)?.name ||
+        (slug === "delhi-ncr"
+          ? "Delhi NCR"
+          : slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, " "))
+    )
+    .join(", ");
+  const showSelectedLocationOption =
+    selectedCitySlugs.length > 1 ||
+    (selectedCitySlugs.length === 1 &&
+      !locationOptions.some((city) => city.slug === selectedCitySlugs[0]));
 
   const prevPropsRef = useRef({ roleSlug, citySlug, experienceSlug, workModeSlug, jobTypeSlug, workShiftSlug, initialSearch });
 
@@ -433,15 +474,14 @@ export function JobsContent({
 
     if (filters.workModeId) {
       const modeObj = workModes.find((m) => m.id === filters.workModeId);
-      const label =
+      const fallbackLabel =
         modeObj?.name ||
         (filters.workModeId === "585ed3ae-c9eb-4f89-a715-33544efa1c07" || filters.workModeId === "onsite"
           ? "Work from Office"
           : filters.workModeId === "8c974af2-6d8b-49c8-b891-0a5ce9847024" || filters.workModeId === "field"
             ? "Field Job"
-            : filters.workModeId === "bf5f80ba-b651-47c0-be52-9978569789d7" || filters.workModeId === "remote"
-              ? "Work from Home"
-              : filters.workModeId);
+            : filters.workModeId);
+      const label = isRemoteWorkMode(filters.workModeId, modeObj?.name) ? "Remote" : fallbackLabel;
       tags.push({
         id: "mode",
         label,
@@ -510,12 +550,18 @@ export function JobsContent({
     }
 
     if (filters.citySlug && filters.citySlug !== "all") {
-      const cityObj = cities.find(
-        (c) => c.id === filters.cityId || c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === filters.citySlug
-      );
+      const citySlugs = filters.citySlug.split(",").filter(Boolean);
+      const cityNames = citySlugs.map((slug) => {
+        const city = cities.find(
+          (candidate) =>
+            candidate.id === filters.cityId ||
+            candidate.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === slug
+        );
+        return city?.name || (slug === "delhi-ncr" ? "Delhi NCR" : slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, " "));
+      });
       tags.push({
         id: "city",
-        label: cityObj?.name || (filters.citySlug === "delhi-ncr" ? "Delhi NCR" : filters.citySlug.charAt(0).toUpperCase() + filters.citySlug.slice(1).replace(/-/g, " ")),
+        label: cityNames.join(", "),
         onRemove: () =>
           setFilters((f) => ({ ...f, cityId: "", citySlug: "all" })),
       });
@@ -550,7 +596,7 @@ export function JobsContent({
   ]);
 
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-background dark:bg-background pt-6 sm:pt-8 transition-colors">
+    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-background font-montserrat dark:bg-background pt-6 sm:pt-8 transition-colors">
       {/* Unified interactive dot canvas matching homescreen page */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <InteractiveDots />
@@ -642,6 +688,9 @@ export function JobsContent({
                     </option>
                   ))
                 )}
+                {showSelectedLocationOption && (
+                  <option value={filters.citySlug}>{selectedLocationLabel}</option>
+                )}
               </select>
               <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             </div>
@@ -672,6 +721,13 @@ export function JobsContent({
                     <option value="exp-5+">5+ yrs</option>
                   </>
                 )}
+                {filters.experienceId &&
+                  !experienceRanges.some((exp) => exp.id === filters.experienceId) &&
+                  !["exp-0-1", "exp-1-3", "exp-3-5", "exp-5+"].includes(filters.experienceId) && (
+                    <option value={filters.experienceId}>
+                      {filters.experienceId.replace(/[-_]/g, " ")}
+                    </option>
+                  )}
               </select>
               <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             </div>
@@ -693,19 +749,26 @@ export function JobsContent({
               onClick={() => {
                 setFilters((f) => ({
                   ...f,
-                  citySlug: f.citySlug === "remote" ? "all" : "remote",
-                  cityId: "",
+                  workModeId: isRemoteWorkMode(
+                    f.workModeId,
+                    workModes.find((mode) => mode.id === f.workModeId)?.name
+                  )
+                    ? ""
+                    : remoteWorkModeId,
                 }));
                 setCurrentPage(1);
               }}
               className={cn(
                 "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "remote"
+                isRemoteWorkMode(
+                  filters.workModeId,
+                  workModes.find((mode) => mode.id === filters.workModeId)?.name
+                )
                   ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
                   : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
               )}
             >
-              Work from Home
+              Remote (WFH)
             </button>
             <button
               type="button"
@@ -732,7 +795,7 @@ export function JobsContent({
                   : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
               )}
             >
-              Freshers (0-1 yrs)
+              Freshers
             </button>
             {[
               { label: "Bangalore", slug: "bangalore" },
@@ -1103,7 +1166,7 @@ export function JobsContent({
         </div>
 
         {/* Interactive Swipe Playground Section */}
-        <SwipePlayground />
+        <SwipePlayground keepPadding={false} />
       </div>
 
       {/* Full-Width Programmatic SEO Career Hubs */}

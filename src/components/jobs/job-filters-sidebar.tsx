@@ -416,13 +416,15 @@ export function JobFiltersSidebar({
             {availableWorkModes.map((mode) => {
               const current = (filters.workModeId || "").toLowerCase();
               const storeMode = workModes.find((m) => m.id.toLowerCase() === current);
+              const modeIsRemote = /remote|wfh|work[\s_-]*from[\s_-]*home/i.test(`${mode.id} ${mode.name}`);
+              const currentIsRemote = /remote|wfh|work[\s_-]*from[\s_-]*home/i.test(`${current} ${storeMode?.name || ""}`);
               const isChecked =
                 current === mode.id.toLowerCase() ||
                 current === mode.name.toLowerCase() ||
                 mode.aliases.some((a) => current === a.toLowerCase()) ||
                 (storeMode && storeMode.name.toLowerCase() === mode.name.toLowerCase()) ||
                 (mode.name === "Field Job" && current.includes("field")) ||
-                (mode.name === "Work from Home" && (filters.citySlug === "remote" || current.includes("remote") || current.includes("home"))) ||
+                (modeIsRemote && currentIsRemote) ||
                 (mode.name === "Work from Office" && (current.includes("office") || current.includes("site") || current.includes("onsite")));
 
               return (

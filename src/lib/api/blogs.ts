@@ -224,10 +224,10 @@ export async function fetchBlogCategories(
       return res.data;
     }
 
-    return [{ id: null, name: "All", slug: "all", post_count: 0 }];
+    return [{ id: null, name: "All", slug: "all", img: "", post_count: 0 }];
   } catch (error) {
     console.error("fetchBlogCategories failed:", error);
-    return [{ id: null, name: "All", slug: "all", post_count: 0 }];
+    return [{ id: null, name: "All", slug: "all", img: "", post_count: 0 }];
   }
 }
 
@@ -279,24 +279,3 @@ export async function fetchBlogSitemap(
   }
 }
 
-/**
- * Record a blog view count increment
- * Endpoint: POST /api/v1/blogs/{slug}/view/
- * Reference: BLOGAPI.md Section 7
- */
-export async function recordBlogView(slug: string): Promise<boolean> {
-  if (!slug) return false;
-
-  try {
-    const cleanSlug = encodeURIComponent(slug.trim());
-    const res = await apiClient<ApiResponse<null>>(`/api/v1/blogs/${cleanSlug}/view/`, {
-      method: "POST",
-      revalidate: false,
-    });
-
-    return res?.success ?? false;
-  } catch {
-    // Analytics view count is optional; ignore if endpoint is not implemented on backend
-    return false;
-  }
-}

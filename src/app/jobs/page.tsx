@@ -77,7 +77,7 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
   const roleSlug = resolvedParams.role;
 
   const data = await getJobs({
-    limit: 11,
+    limit: 10,
     page: 1,
     search: keyword || undefined,
     workMode: workModeSlug,

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, useMemo, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search,
@@ -19,6 +20,12 @@ import { BlogCategory, BlogListItem, BlogTag } from "@/types/blogs";
 import { useBlogsStore } from "@/store/blogs-store";
 import { formatBlogReadTime } from "@/lib/api/blogs";
 import { Footer, SwipeHiringCta } from "@/components/shared";
+
+const blogBadgeStyles = [
+  "bg-orange-50 text-orange-700",
+  "bg-blue-50 text-blue-700",
+  "bg-fuchsia-50 text-fuchsia-700",
+];
 
 interface BlogListContentProps {
   initialBlogs: BlogListItem[];
@@ -507,6 +514,7 @@ export function BlogListContent({
       id: null,
       name: "All",
       slug: "all",
+      img: "",
       post_count: totalBlogs || displayPosts.length,
     };
     const rest = list.filter((c) => c.slug !== "all");
@@ -519,76 +527,73 @@ export function BlogListContent({
     rest.sort((a, b) => priority(a) - priority(b) || (b.post_count || 0) - (a.post_count || 0));
     return [allItem, ...rest];
   }, [categories, initialCategories, totalBlogs, displayPosts.length]);
-  const topicImagePosts = initialBlogs.length > 0 ? initialBlogs : FALLBACK_ARTICLES;
-
   return (
-    <main className="min-h-dvh overflow-x-clip bg-[#f8f9fa] text-slate-900">
+    <main className="min-h-dvh overflow-x-clip bg-[#f8f9fa] font-montserrat text-slate-900">
       <header className="px-4 pb-7 pt-10 sm:px-6 sm:pb-7 sm:pt-[5.125rem]">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-center text-center">
-          <h1 className="text-balance font-montserrat text-[30px] font-semibold leading-tight tracking-[-0.6px] sm:text-[40px] sm:leading-[46px] sm:tracking-[-0.8px]">Your Edge in <span className="font-lora font-medium">Careers and Hiring</span></h1>
-          <form onSubmit={(event) => { event.preventDefault(); commitSearch(searchInput); }} className="mt-4 w-full max-w-[560px] pt-2" role="search" aria-label="Search blog articles">
-            <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-white p-[7px] shadow-[0_2px_5px_rgba(15,23,42,0.04)] focus-within:border-emerald-700 focus-within:ring-2 focus-within:ring-emerald-700/15">
+        <div className="mx-auto flex max-w-[80rem] flex-col items-center text-center">
+          <h1 className="text-balance font-montserrat text-[1.875rem] font-semibold leading-tight tracking-[-0.0375rem] sm:text-[2.5rem] sm:leading-[2.875rem] sm:tracking-[-0.05rem]">Your Edge in <span className="font-lora font-medium">Careers and Hiring</span></h1>
+          <form onSubmit={(event) => { event.preventDefault(); commitSearch(searchInput); }} className="mt-4 w-full max-w-[35rem] pt-2" role="search" aria-label="Search blog articles">
+            <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-white p-[0.4375rem] shadow-[0_0.125rem_0.3125rem_rgba(15,23,42,0.04)] focus-within:border-emerald-700 focus-within:ring-2 focus-within:ring-emerald-700/15">
               <Search className="ml-3 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-              <input type="search" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Search articles, topics, or guides..." aria-label="Search articles, topics, or guides" className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[13px] outline-none placeholder:text-slate-500" />
+              <input type="search" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Search articles, topics, or guides..." aria-label="Search articles, topics, or guides" className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[0.8125rem] outline-none placeholder:text-slate-500" />
               {searchInput && <button type="button" onClick={() => commitSearch("")} className="rounded-full p-1 text-slate-400 hover:text-slate-700" aria-label="Clear search"><X className="h-4 w-4" /></button>}
-              <button type="submit" className="shrink-0 rounded-full bg-[#15803d] px-6 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700">Search</button>
+              <button type="submit" className="shrink-0 rounded-full bg-[#15803d] px-6 py-2.5 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700">Search</button>
             </div>
           </form>
         </div>
       </header>
 
-      <section aria-label="Browse topics" className="mx-auto w-full max-w-[1344px] px-4 sm:px-6 lg:px-10">
+      <section aria-label="Browse topics" className="mx-auto w-full max-w-[83rem] px-4 sm:px-6">
         <div className="relative">
           <div ref={topicListRef} className="flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {allBackendCategories.filter((item) => item.slug !== "all").map((category, index) => {
-              const article = topicImagePosts.find((post) => post.category?.slug === category.slug) ?? topicImagePosts[index % topicImagePosts.length];
+            {allBackendCategories.filter((item) => item.slug !== "all").map((category) => {
               const active = filters.category === category.slug.toLowerCase();
-              return <button key={category.slug} type="button" onClick={() => handleCategoryChange(category.slug)} aria-pressed={active} className={active ? "h-[162px] w-[220px] shrink-0 snap-start overflow-hidden rounded-[10px] border border-emerald-700 bg-white p-[7px] text-left shadow-sm sm:w-[240px]" : "h-[162px] w-[220px] shrink-0 snap-start overflow-hidden rounded-[10px] border border-[#e2e8f0] bg-white p-[7px] text-left shadow-sm transition-shadow hover:shadow-md sm:w-[240px]"}>
-                <div className="h-[88px] overflow-hidden rounded-md bg-slate-100">{article?.cover_image?.url && <img src={article.cover_image.url} alt={article.cover_image.alt || ""} className="h-full w-full object-cover" loading="lazy" />}</div>
-                <span className="block truncate px-2 pt-[10px] text-[12px] font-semibold leading-[18px] text-slate-900">{category.name}</span>
-                <span className="block px-2 pt-1 text-[10px] leading-[18px] text-slate-500">{category.post_count ?? 0} articles</span>
+              return <button key={category.slug} type="button" onClick={() => handleCategoryChange(category.slug)} aria-pressed={active} className={active ? "w-[min(78%,15rem)] shrink-0 snap-start overflow-hidden rounded-xl border border-emerald-700 bg-white p-[0.4375rem] text-left shadow-2xs" : "w-[min(78%,15rem)] shrink-0 snap-start overflow-hidden rounded-xl border border-[#e2e8f0] bg-white p-[0.4375rem] text-left shadow-2xs transition-shadow hover:shadow-md"}>
+                <div className="relative aspect-[227/88] overflow-hidden rounded bg-slate-100">{category.img && <Image src={category.img} alt="" fill sizes="(max-width: 20rem) 78vw, 14rem" className="object-cover" />}</div>
+                <span className="block wrap-break-word px-2 pt-2.5 text-[0.8125rem] font-semibold leading-snug text-gray-900">{category.name}</span>
+                <span className="block px-2 pb-2 pt-1 text-xs leading-normal text-gray-500">{category.post_count ?? 0} articles</span>
               </button>;
             })}
           </div>
-          {allBackendCategories.filter((item) => item.slug !== "all").length > 5 && <button type="button" onClick={() => topicListRef.current?.scrollBy({ left: 256, behavior: "smooth" })} className="absolute right-[-42px] top-1/2 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-blue-600 text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 lg:flex" aria-label="Show more topics"><ChevronRight className="h-4 w-4" /></button>}
+          {allBackendCategories.filter((item) => item.slug !== "all").length > 5 && <button type="button" onClick={() => topicListRef.current?.scrollBy({ left: topicListRef.current?.clientWidth ?? 0, behavior: "smooth" })} className="absolute right-0 2xl:-right-10 top-1/2 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-blue-600 text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 lg:flex" aria-label="Show more topics"><ChevronRight className="h-4 w-4" /></button>}
         </div>
       </section>
 
-      <section id="blog-feed" className="mx-auto w-full max-w-[1328px] px-4 pb-10 pt-20 sm:px-6 sm:pt-20">
+      <section id="blog-feed" className="mx-auto w-full max-w-[83rem] px-4 pb-10 pt-12 sm:px-6">
         <div className="mb-3 flex items-end justify-between gap-3">
-          <h2 className="font-montserrat text-[24px] font-semibold leading-tight tracking-[-0.4px] sm:text-[32px] sm:leading-[46px] sm:tracking-[-0.64px]">Recent Blogs</h2>
+          <h2 className="font-montserrat text-[1.5rem] font-semibold leading-tight tracking-[-0.025rem] sm:text-[2rem] sm:leading-[2.875rem] sm:tracking-[-0.04rem]">Recent Blogs</h2>
         </div>
         {error ? <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-rose-200 bg-white px-5 text-center" role="alert"><p className="font-semibold text-slate-900">Articles couldn&apos;t be loaded</p><p className="mt-1 max-w-lg text-sm text-slate-500">{error}</p><button type="button" onClick={() => { void loadBlogs(); }} className="mt-4 rounded-full bg-[#15803d] px-4 py-2 text-sm font-semibold text-white">Try again</button></div>
         : isLoading ? <div className="flex min-h-64 items-center justify-center gap-2 text-sm text-slate-500" role="status"><Loader2 className="h-5 w-5 animate-spin text-emerald-700" />Loading articles...</div>
         : displayPosts.length === 0 ? <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white text-center"><p className="font-semibold">No articles found</p><p className="mt-1 text-sm text-slate-500">Try another search or browse all topics.</p><button type="button" onClick={() => { setSearchInput(""); resetFilters(); updateBlogUrl("all", "", 1); }} className="mt-4 rounded-full bg-[#15803d] px-4 py-2 text-sm font-semibold text-white">Reset filters</button></div>
         : <>
-          <div className="grid gap-4 lg:grid-cols-[1.27fr_1fr] lg:gap-6">
-            {displayPosts[0] && <article className="relative overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md lg:h-[362px]"><Link href={"/blog/" + displayPosts[0].slug} className="group flex h-full flex-col p-4 sm:p-5 lg:p-6">
-              <div className="aspect-[16/7] w-full shrink-0 overflow-hidden rounded-lg bg-slate-100 lg:aspect-[3.38/1]">{displayPosts[0].cover_image?.url && <img src={displayPosts[0].cover_image.url} alt={displayPosts[0].cover_image.alt || displayPosts[0].title} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />}</div>
-              <div className="pt-4"><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">{displayPosts[0].category?.name || "Hiring & Recruitment"}</p><h3 className="mt-1.5 line-clamp-2 text-lg font-semibold leading-snug transition-colors group-hover:text-[#15803d] sm:text-xl">{displayPosts[0].title}</h3><p className="mt-3 text-[11px] text-slate-500">{formatDate(displayPosts[0].published_at)} · {formatBlogReadTime(displayPosts[0].read_time)}</p></div>
-            </Link><button type="button" onClick={(event) => openShare(event, { title: displayPosts[0].title, slug: displayPosts[0].slug, category: displayPosts[0].category?.name, image: displayPosts[0].cover_image?.url })} aria-label={"Share " + displayPosts[0].title} className="absolute bottom-8 right-8 rounded-full p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"><Share2 className="h-4 w-4" /></button></article>}
-            <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-4 py-2 shadow-sm sm:px-5 lg:h-[362px] lg:px-6 lg:py-6">
-              {displayPosts.slice(1, 4).map((post) => <article key={post.id} className="py-2"><Link href={"/blog/" + post.slug} className="group flex min-h-[84px] items-center gap-3 sm:gap-4">
-                <div className="h-[68px] w-[104px] shrink-0 overflow-hidden rounded-md bg-slate-100">{post.cover_image?.url && <img src={post.cover_image.url} alt={post.cover_image.alt || post.title} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" loading="lazy" />}</div>
-                <div className="min-w-0"><p className="text-[9px] font-semibold uppercase tracking-wider text-slate-500">{post.category?.name || "Career insights"}</p><h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug transition-colors group-hover:text-[#15803d]">{post.title}</h3><p className="mt-1.5 text-[10px] text-slate-500">{formatDate(post.published_at)} · {formatBlogReadTime(post.read_time)}</p></div>
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.27fr)_minmax(0,1fr)] lg:gap-6">
+            {displayPosts[0] && <article className="relative overflow-hidden rounded-2xl border border-[#ededed] bg-white shadow-2xs transition-shadow hover:shadow-md"><Link href={"/blog/" + displayPosts[0].slug} className="group flex h-full flex-col p-4 sm:p-5 lg:p-6">
+              <div className="aspect-[16/7] w-full shrink-0 overflow-hidden rounded-sm bg-slate-100 lg:aspect-[3.38/1]">{displayPosts[0].cover_image?.url && <img src={displayPosts[0].cover_image.url} alt={displayPosts[0].cover_image.alt || displayPosts[0].title} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />}</div>
+              <div className="pt-4"><p className="text-[0.6875rem] font-semibold uppercase tracking-wider text-[#4c4c4c]">{displayPosts[0].category?.name || "Hiring & Recruitment"}</p><h3 className="mt-1.5 line-clamp-2 text-lg font-semibold leading-snug transition-colors group-hover:text-[#15803d] sm:text-xl">{displayPosts[0].title}</h3><p className="mt-5 pr-10 text-[0.8125rem] text-slate-500">{formatDate(displayPosts[0].published_at)} · {formatBlogReadTime(displayPosts[0].read_time)}</p></div>
+            </Link><button type="button" onClick={(event) => openShare(event, { title: displayPosts[0].title, slug: displayPosts[0].slug, category: displayPosts[0].category?.name, image: displayPosts[0].cover_image?.url })} aria-label={"Share " + displayPosts[0].title} className="absolute bottom-4 right-4 sm:bottom-5 sm:right-5 rounded-full p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"><Share2 className="h-4 w-4" /></button></article>}
+            <div className="flex flex-col justify-between divide-y divide-slate-100 rounded-2xl border border-[#ededed] bg-white px-4 py-2 shadow-2xs sm:px-6 lg:py-3">
+              {displayPosts.slice(1, 4).map((post) => <article key={post.id} className="py-2"><Link href={"/blog/" + post.slug} className="group flex min-h-[4.25rem] items-center gap-3 sm:gap-4">
+                <div className="aspect-[104/68] w-[clamp(4rem,24%,6.5rem)] shrink-0 overflow-hidden rounded-md bg-slate-100">{post.cover_image?.url && <img src={post.cover_image.url} alt={post.cover_image.alt || post.title} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" loading="lazy" />}</div>
+                <div className="min-w-0"><p className="text-[0.625rem] font-semibold uppercase tracking-wider text-[#4c4c4c]">{post.category?.name || "Career insights"}</p><h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug transition-colors group-hover:text-[#15803d]">{post.title}</h3><p className="mt-1 text-xs text-slate-500">{formatDate(post.published_at)} · {formatBlogReadTime(post.read_time)}</p></div>
               </Link></article>)}
             </div>
           </div>
 
-          <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {displayPosts.slice(4, 10).map((post) => <article key={post.id} className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md lg:h-[475px]">
+          <div className="mt-10 grid auto-rows-fr gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {displayPosts.slice(4, 10).map((post, index) => <article key={post.id} className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#ededed] bg-white shadow-2xs transition-shadow hover:shadow-md">
               <Link href={"/blog/" + post.slug} className="flex min-h-0 flex-1 flex-col">
                 <div className="aspect-[2.22/1] w-full shrink-0 overflow-hidden bg-slate-100">{post.cover_image?.url && <img src={post.cover_image.url} alt={post.cover_image.alt || post.title} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" loading="lazy" />}</div>
                 <div className="flex-1 p-5 sm:px-6 sm:pb-4 sm:pt-6">
-                  <p className="inline-flex min-h-[25px] items-center rounded-sm bg-emerald-50 px-2.5 text-[10px] font-medium text-emerald-800">{post.category?.name || "Career advice"}</p>
-                  <h3 className="mt-3 line-clamp-2 text-[15px] font-semibold leading-[22px] text-slate-900 transition-colors group-hover:text-[#15803d]">{post.title}</h3>
-                  <p className="mt-2.5 line-clamp-5 text-[12px] leading-[17px] text-slate-500">{post.excerpt}</p>
+                  <p className={`inline-flex items-center rounded-md px-2.5 py-1 text-[0.6875rem] font-semibold ${blogBadgeStyles[index % blogBadgeStyles.length]}`}>{post.category?.name || "Career advice"}</p>
+                  <h3 className="mt-3 line-clamp-2 text-base font-semibold leading-snug text-slate-900 transition-colors group-hover:text-[#15803d]">{post.title}</h3>
+                  <p className="mt-2.5 line-clamp-4 text-[0.8125rem] leading-relaxed text-slate-600">{post.excerpt}</p>
                 </div>
               </Link>
-              <div className="flex h-[68px] shrink-0 items-center justify-between border-t border-slate-100 px-5 sm:px-6">
+              <div className="flex shrink-0 items-center justify-between border-t border-slate-100 px-5 py-4 sm:px-6">
                 <div className="flex min-w-0 items-center gap-2.5">
                   {post.author?.avatar ? <img src={post.author.avatar} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" loading="lazy" /> : <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-blue-50 text-xs font-semibold text-blue-600" aria-hidden="true">{post.author?.name?.charAt(0) || "H"}</span>}
-                  <span className="min-w-0"><span className="block truncate text-[10px] font-semibold text-slate-800">{post.author?.name || "Hirance Editorial"}</span><span className="mt-0.5 block text-[9px] text-slate-500">{formatDate(post.published_at)} · {formatBlogReadTime(post.read_time)}</span></span>
+                  <span className="min-w-0"><span className="block truncate text-[0.625rem] font-semibold text-slate-800">{post.author?.name || "Hirance Editorial"}</span><span className="mt-0.5 block text-[0.5625rem] text-slate-500">{formatDate(post.published_at)} · {formatBlogReadTime(post.read_time)}</span></span>
                 </div>
                 <button type="button" onClick={(event) => openShare(event, { title: post.title, slug: post.slug, category: post.category?.name, image: post.cover_image?.url })} aria-label={"Share " + post.title} className="ml-2 shrink-0 rounded-full p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"><Share2 className="h-3.5 w-3.5" /></button>
               </div>
@@ -596,11 +601,11 @@ export function BlogListContent({
           </div>
 
           <nav aria-label="Blog pagination" className="mt-8 flex min-h-10 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[10px] text-slate-600">Page <strong>{currentPage}</strong> of <strong>{effectiveTotalPages}</strong> ({effectiveTotalBlogs} articles)</p>
+            <p className="text-[0.625rem] text-slate-600">Page <strong>{currentPage}</strong> of <strong>{effectiveTotalPages}</strong> ({effectiveTotalBlogs} articles)</p>
             <div className="flex flex-wrap items-center gap-1.5">
-              <button type="button" disabled={currentPage <= 1 || isLoading} onClick={() => handlePageChange(currentPage - 1)} className="inline-flex h-7 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-[10px] disabled:opacity-40" aria-label="Previous page"><ChevronLeft className="h-3 w-3" />Prev</button>
-              {pageNumbers.map((number, index) => number === "..." ? <span key={"ellipsis-" + index} className="px-1 text-[10px] text-slate-400">…</span> : <button key={number} type="button" disabled={isLoading} onClick={() => handlePageChange(number)} aria-current={number === currentPage ? "page" : undefined} aria-label={"Page " + number} className={number === currentPage ? "grid h-7 w-7 place-items-center rounded-md bg-slate-900 text-[10px] text-white" : "grid h-7 w-7 place-items-center rounded-md border border-slate-200 bg-white text-[10px]"}>{number}</button>)}
-              <button type="button" disabled={currentPage >= effectiveTotalPages || isLoading} onClick={() => handlePageChange(currentPage + 1)} className="inline-flex h-7 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-[10px] disabled:opacity-40" aria-label="Next page">Next<ChevronRight className="h-3 w-3" /></button>
+              <button type="button" disabled={currentPage <= 1 || isLoading} onClick={() => handlePageChange(currentPage - 1)} className="inline-flex h-7 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-[0.625rem] disabled:opacity-40" aria-label="Previous page"><ChevronLeft className="h-3 w-3" />Prev</button>
+              {pageNumbers.map((number, index) => number === "..." ? <span key={"ellipsis-" + index} className="px-1 text-[0.625rem] text-slate-400">…</span> : <button key={number} type="button" disabled={isLoading} onClick={() => handlePageChange(number)} aria-current={number === currentPage ? "page" : undefined} aria-label={"Page " + number} className={number === currentPage ? "grid h-7 w-7 place-items-center rounded-md bg-slate-900 text-[0.625rem] text-white" : "grid h-7 w-7 place-items-center rounded-md border border-slate-200 bg-white text-[0.625rem]"}>{number}</button>)}
+              <button type="button" disabled={currentPage >= effectiveTotalPages || isLoading} onClick={() => handlePageChange(currentPage + 1)} className="inline-flex h-7 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-[0.625rem] disabled:opacity-40" aria-label="Next page">Next<ChevronRight className="h-3 w-3" /></button>
             </div>
           </nav>
         </>}
@@ -624,7 +629,7 @@ export function BlogListContent({
               exit={{ opacity: 0, scale: 0.94, y: 10 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-[420px] overflow-hidden rounded-[28px] border border-slate-200/90 dark:border-border/80 bg-card dark:bg-card p-6 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.18)] dark:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.6)]"
+              className="relative w-full max-w-[26.25rem] overflow-hidden rounded-[1.75rem] border border-slate-200/90 dark:border-border/80 bg-card dark:bg-card p-6 shadow-[0_1.5rem_3.125rem_-0.75rem_rgba(0,0,0,0.18)] dark:shadow-[0_1.5rem_3.125rem_-0.75rem_rgba(0,0,0,0.6)]"
             >
               {/* Header */}
               <div className="flex items-start justify-between gap-3">
@@ -633,10 +638,10 @@ export function BlogListContent({
                     <Share2 className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 id="share-modal-title" className="text-[17px] font-bold text-slate-900 dark:text-white leading-tight">
+                    <h3 id="share-modal-title" className="text-[1.0625rem] font-bold text-slate-900 dark:text-white leading-tight">
                       Share Article
                     </h3>
-                    <p className="text-[12px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    <p className="text-[0.75rem] text-slate-500 dark:text-slate-400 mt-0.5">
                       Share this insight with your network
                     </p>
                   </div>
@@ -666,11 +671,11 @@ export function BlogListContent({
                 )}
                 <div className="min-w-0 flex-1">
                   {shareTarget.category && (
-                    <span className="text-[10px] font-bold tracking-wider text-blue-600 dark:text-blue-400 uppercase block truncate">
+                    <span className="text-[0.625rem] font-bold tracking-wider text-blue-600 dark:text-blue-400 uppercase block truncate">
                       {shareTarget.category}
                     </span>
                   )}
-                  <h4 className="text-[13px] font-semibold text-slate-900 dark:text-white line-clamp-2 leading-snug mt-0.5">
+                  <h4 className="text-[0.8125rem] font-semibold text-slate-900 dark:text-white line-clamp-2 leading-snug mt-0.5">
                     {shareTarget.title}
                   </h4>
                 </div>
@@ -678,7 +683,7 @@ export function BlogListContent({
 
               {/* Social Channels Row */}
               <div className="space-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                   Share to
                 </span>
                 <div className="grid grid-cols-4 gap-2.5 pt-0.5">
@@ -692,7 +697,7 @@ export function BlogListContent({
                     <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#25D366] text-white shadow-xs group-hover:scale-105 transition-transform">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.487-1.761-1.66-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                     </div>
-                    <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">WhatsApp</span>
+                    <span className="text-[0.6875rem] font-semibold text-slate-700 dark:text-slate-300">WhatsApp</span>
                   </a>
 
                   {/* LinkedIn */}
@@ -705,7 +710,7 @@ export function BlogListContent({
                     <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0A66C2] text-white shadow-xs group-hover:scale-105 transition-transform">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                     </div>
-                    <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">LinkedIn</span>
+                    <span className="text-[0.6875rem] font-semibold text-slate-700 dark:text-slate-300">LinkedIn</span>
                   </a>
 
                   {/* X (Twitter) */}
@@ -718,7 +723,7 @@ export function BlogListContent({
                     <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-black dark:bg-card text-white dark:text-black shadow-xs group-hover:scale-105 transition-transform">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                     </div>
-                    <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">X</span>
+                    <span className="text-[0.6875rem] font-semibold text-slate-700 dark:text-slate-300">X</span>
                   </a>
 
                   {/* Facebook */}
@@ -731,14 +736,14 @@ export function BlogListContent({
                     <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#1877F2] text-white shadow-xs group-hover:scale-105 transition-transform">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
                     </div>
-                    <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Facebook</span>
+                    <span className="text-[0.6875rem] font-semibold text-slate-700 dark:text-slate-300">Facebook</span>
                   </a>
                 </div>
               </div>
 
               {/* Copy Link Container */}
               <div className="mt-5 pt-4 border-t border-slate-100 dark:border-border/60">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-2">
+                <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-2">
                   Copy Link
                 </span>
                 <div className="flex items-center gap-2 rounded-2xl border border-slate-200/90 dark:border-border bg-slate-50 dark:bg-muted/30 p-1.5 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100 dark:focus-within:ring-blue-950 transition-all">

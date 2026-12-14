@@ -7,6 +7,7 @@ export interface BlogCategory {
   id: string | null;
   name: string;
   slug: string;
+  img?: string;
   post_count?: number;
 }
 

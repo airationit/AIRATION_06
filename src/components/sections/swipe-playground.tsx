@@ -956,6 +956,7 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
 
 interface SwipePlaygroundProps {
   initialJobs?: JobListItem[];
+  keepPadding?: boolean;
 }
 
 interface SwipeAction {
@@ -980,7 +981,7 @@ function findNextUnreviewedIndex(
   return null;
 }
 
-export function SwipePlayground({ initialJobs }: SwipePlaygroundProps = {}) {
+export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygroundProps = {}) {
   const reducedMotion = useReducedMotion();
   const [jobs, setJobs] = useState<PlaygroundJob[]>(PLAYGROUND_JOBS);
 
@@ -1139,7 +1140,7 @@ export function SwipePlayground({ initialJobs }: SwipePlaygroundProps = {}) {
       className="relative w-full overflow-hidden pt-[45px] pb-[40px]"
       aria-labelledby="playground-heading"
     >
-      <div className="mx-auto max-w-7xl px-3 xs:px-4 sm:px-6 lg:px-8 w-full">
+      <div className={`mx-auto max-w-7xl w-full ${keepPadding ? "px-3 xs:px-4 sm:px-6 lg:px-8" : ""}`}>
         {/* Top Floating Badge Pill (Matching Image 1) */}
         <div className="mb-3.5 sm:mb-8 flex justify-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-card px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-xl font-semibold text-slate-800 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">

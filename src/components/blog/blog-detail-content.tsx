@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { BlogDetail, BlogSection } from "@/types/blogs";
 import { JobListItem } from "@/types/jobs";
-import { recordBlogView, formatBlogReadTime } from "@/lib/api/blogs";
+import { formatBlogReadTime } from "@/lib/api/blogs";
 import { Footer, InteractiveDots } from "@/components/shared";
 import { siteConfig } from "@/config/site";
 
@@ -384,17 +384,6 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
       });
     }
   }, [activeHeadingId]);
-
-  // Record view count once per session
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const sessionKey = `viewed_blog_${post.slug}`;
-      if (!sessionStorage.getItem(sessionKey)) {
-        recordBlogView(post.slug);
-        sessionStorage.setItem(sessionKey, "1");
-      }
-    }
-  }, [post.slug]);
 
   const fallbackCopy = (text: string) => {
     try {

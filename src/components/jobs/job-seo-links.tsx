@@ -120,9 +120,9 @@ export function JobSeoLinks({ currentRoleSlug, currentCitySlug }: JobSeoLinksPro
   return (
     <section
       aria-labelledby="career-directory-heading"
-      className="w-full border-t border-border/60 pt-[40px] pb-5 sm:pb-10"
+      className="w-full pb-5 sm:pb-10"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-3 sm:gap-4">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-3 sm:gap-4 border-t border-border/60 pt-10">
 
         {/* SECTION 1: JOBS BY CATEGORIES */}
         <div id="directory-categories" className="pb-2 sm:pb-2.5 border-b border-border/40 scroll-mt-32">

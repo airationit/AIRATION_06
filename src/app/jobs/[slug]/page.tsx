@@ -186,7 +186,7 @@ export default async function DynamicJobCategoryPage({ params }: PageProps) {
     jobType: parsed.jobTypeSlug,
     workShift: parsed.workShiftSlug,
     search: parsed.searchKeyword,
-    limit: 12,
+    limit: 10,
     page: 1,
   });
 
