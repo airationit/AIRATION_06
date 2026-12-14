@@ -82,7 +82,7 @@ export function JobFiltersSidebar({
     workMode: true,
     experience: true,
     jobType: true,
-    workShift: true,
+    workShift: false,
     salary: true,
     location: true,
   });
