@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -12,25 +13,47 @@ import {
   CheckCircle2,
   ArrowRight,
   ArrowUpRight,
-  Quote,
-  TrendingUp,
-  Info,
   Eye,
   ChevronDown,
   ChevronRight,
   FileText,
   Building2,
 } from "lucide-react";
-import { BlogDetail, BlogSection } from "@/types/blogs";
+import { BlogDetail } from "@/types/blogs";
 import { JobListItem } from "@/types/jobs";
 import { formatBlogReadTime } from "@/lib/api/blogs";
 import { Footer, InteractiveDots } from "@/components/shared";
-import { RTEViewer } from "@/components/blog/rte-viewer";
+import { getRteHeadings, RTEViewer, type RTEHeading } from "@/components/blog/rte-viewer";
 import { siteConfig } from "@/config/site";
 
 interface BlogDetailContentProps {
   post: BlogDetail;
   featuredJobs?: JobListItem[];
+}
+
+interface HeadingNode {
+  heading: RTEHeading;
+  children: HeadingNode[];
+}
+
+function nestHeadings(headings: RTEHeading[]): HeadingNode[] {
+  const roots: HeadingNode[] = [];
+  const parents: Array<{ level: number; node: HeadingNode }> = [];
+
+  for (const heading of headings) {
+    const node: HeadingNode = { heading, children: [] };
+    while (parents.length > 0 && parents[parents.length - 1].level >= heading.level) {
+      parents.pop();
+    }
+
+    const parent = parents[parents.length - 1]?.node;
+    if (parent) parent.children.push(node);
+    else roots.push(node);
+
+    parents.push({ level: heading.level, node });
+  }
+
+  return roots;
 }
 
 function formatDate(dateStr: string): string {
@@ -43,178 +66,6 @@ function formatDate(dateStr: string): string {
     });
   } catch {
     return dateStr;
-  }
-}
-
-/**
- * Render individual section blocks with high design polish
- */
-function SectionBlockRenderer({ section, index, headingIndex }: { section: BlogSection; index: number; headingIndex?: number }) {
-  switch (section.type) {
-    case "paragraph":
-      return (
-        <RTEViewer key={index} content={section.content} className="my-5" />
-      );
-
-    case "heading": {
-      const id = section.content.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
-      const hasNumber = /^\d+[\.\)]\s*/.test(section.content);
-      const displayTitle = hasNumber
-        ? section.content
-        : headingIndex !== undefined
-          ? `${headingIndex}. ${section.content}`
-          : section.content;
-
-      if (section.level === 2) {
-        return (
-          <div key={index} className="mt-9 mb-4 not-prose border-t border-slate-100 dark:border-slate-800/80 pt-6 first:border-t-0 first:pt-0">
-            <h2
-              id={id}
-              className="scroll-mt-24 m-0 p-0 text-[19px] sm:text-[22px] font-bold tracking-tight text-slate-900 dark:text-slate-100 leading-snug"
-            >
-              {displayTitle}
-            </h2>
-          </div>
-        );
-      }
-      return (
-        <h3
-          key={index}
-          id={id}
-          className="scroll-mt-24 mt-6 mb-3 text-[15px] sm:text-[17px] font-semibold tracking-tight text-blue-600 dark:text-blue-400 leading-snug"
-        >
-          {section.content}
-        </h3>
-      );
-    }
-
-    case "image":
-      return (
-        <figure key={index} className="my-8 overflow-hidden rounded-3xl border border-border/70 bg-card/60 shadow-sm">
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted/40">
-            <img
-              src={section.url}
-              alt={section.alt || "Article illustration"}
-              className="h-full w-full object-cover object-top"
-              loading="lazy"
-            />
-          </div>
-          {section.caption && (
-            <figcaption className="p-3.5 text-center text-xs text-muted-foreground italic border-t border-border/50">
-              {section.caption}
-            </figcaption>
-          )}
-        </figure>
-      );
-
-    case "callout":
-      return (
-        <div
-          key={index}
-          className="my-6 relative overflow-hidden rounded-2xl border border-blue-500/25 bg-blue-500/[0.05] p-4 sm:p-5 shadow-sm backdrop-blur-sm"
-        >
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-            <Info className="h-4 w-4 shrink-0" />
-            <span>{section.title}</span>
-          </div>
-          <RTEViewer content={section.content} className="mt-2 font-medium text-foreground/90 [&_p]:my-2" />
-        </div>
-      );
-
-    case "list":
-      return (
-        <ul key={index} className="my-4 space-y-2.5 pl-2">
-          {section.items.map((item, i) => {
-            const parts = item.split("**");
-            return (
-              <li key={i} className="flex items-start text-[14px] sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
-                <span className="mr-2.5 mt-0.5 text-slate-900 dark:text-slate-100 text-lg leading-none font-bold">•</span>
-                <span>
-                  {parts.length > 1 ? (
-                    <>
-                      <strong className="font-semibold text-foreground">{parts[1]}</strong>
-                      {parts.slice(2).join("**")}
-                    </>
-                  ) : (
-                    item
-                  )}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      );
-
-    case "table":
-      return (
-        <div key={index} className="my-10 w-full overflow-x-auto rounded-2xl border border-border/60 shadow-sm">
-          <table className="w-full text-left text-sm sm:text-base border-collapse">
-            {section.headers && (
-              <thead className="bg-muted/50 border-b border-border/60">
-                <tr>
-                  {section.headers.map((header, i) => (
-                    <th key={i} className="py-4 px-5 font-semibold text-foreground">
-                      {header}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-            )}
-            <tbody className="divide-y divide-border/40">
-              {section.rows.map((row, rIdx) => (
-                <tr key={rIdx} className="hover:bg-muted/20 transition-colors">
-                  {row.map((cell, cIdx) => (
-                    <td key={cIdx} className="py-4 px-5 text-muted-foreground align-top">
-                      {cell}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      );
-
-    case "quote":
-      return (
-        <blockquote
-          key={index}
-          className="my-8 relative rounded-2xl border-l-4 border-blue-600 bg-muted/40 p-6 sm:p-7 backdrop-blur-sm shadow-xs"
-        >
-          <Quote className="absolute top-4 right-4 h-8 w-8 text-blue-600/20" />
-          <p className="text-base sm:text-lg italic font-medium leading-relaxed text-foreground">
-            &ldquo;{section.quote}&rdquo;
-          </p>
-          {(section.author || section.role) && (
-            <footer className="mt-3 text-xs sm:text-sm font-semibold text-muted-foreground">
-              — {section.author}
-              {section.role && <span className="font-normal opacity-80">, {section.role}</span>}
-            </footer>
-          )}
-        </blockquote>
-      );
-
-    case "stat":
-      return (
-        <div
-          key={index}
-          className="my-8 flex flex-col items-center justify-center rounded-3xl border border-blue-500/20 bg-gradient-to-br from-blue-600/[0.08] via-indigo-600/[0.04] to-transparent p-6 text-center shadow-sm"
-        >
-          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-            <TrendingUp className="h-4 w-4" />
-            <span>Key Metric</span>
-          </div>
-          <div className="mt-2 text-3xl sm:text-4xl font-extrabold text-foreground">
-            {section.value}
-          </div>
-          <p className="mt-1 max-w-md text-xs sm:text-sm text-muted-foreground">
-            {section.label}
-          </p>
-        </div>
-      );
-
-    default:
-      return null;
   }
 }
 
@@ -247,27 +98,25 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
   const [copied, setCopied] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [activeHeadingId, setActiveHeadingId] = useState<string>("");
-  const tocListRef = useRef<HTMLUListElement>(null);
+  const headings = useMemo(() => getRteHeadings(post.content), [post.content]);
+  const headingTree = useMemo(() => nestHeadings(headings), [headings]);
+  const tocListRef = useRef<HTMLOListElement>(null);
   const isManualClickRef = useRef(false);
   const manualClickTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Track active heading on scroll & init with first heading
   useEffect(() => {
-    const headings = post.sections?.filter((s) => s.type === "heading") || [];
     if (headings.length === 0) return;
 
     const getHeadingElements = () => {
       return headings
-        .map((s) => {
-          const id = s.content.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "");
-          return document.getElementById(id);
-        })
+        .map((heading) => document.getElementById(heading.id))
         .filter(Boolean) as HTMLElement[];
     };
 
     const initialHeadingElements = getHeadingElements();
-    if (initialHeadingElements.length > 0 && !activeHeadingId) {
-      setActiveHeadingId(initialHeadingElements[0].id);
+    if (initialHeadingElements.length > 0) {
+      setActiveHeadingId((currentId) => currentId || initialHeadingElements[0].id);
     }
 
     const handleScroll = () => {
@@ -318,7 +167,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
         clearTimeout(manualClickTimerRef.current);
       }
     };
-  }, [post.sections]);
+  }, [headings]);
 
   // Keep active TOC item in view inside the TOC container when scrolling
   useEffect(() => {
@@ -384,6 +233,52 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
   };
 
   const relatedPosts = post.related_posts || [];
+  const renderHeadingNodes = (nodes: HeadingNode[]): ReactNode => nodes.map(({ heading, children }) => {
+    const { id, number, title } = heading;
+    const isSelected = activeHeadingId ? activeHeadingId === id : id === headings[0]?.id;
+
+    return (
+      <li key={id} data-toc-id={id} className="min-w-0">
+        <a
+          href={`#${id}`}
+          aria-current={isSelected ? "location" : undefined}
+          onClick={(event) => {
+            event.preventDefault();
+            isManualClickRef.current = true;
+            setActiveHeadingId(id);
+            if (manualClickTimerRef.current) clearTimeout(manualClickTimerRef.current);
+            manualClickTimerRef.current = setTimeout(() => {
+              isManualClickRef.current = false;
+              manualClickTimerRef.current = null;
+            }, 1600);
+
+            const element = document.getElementById(id);
+            if (element) {
+              const y = element.getBoundingClientRect().top + window.scrollY - 90;
+              window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+            }
+          }}
+          className={`group flex min-w-0 items-start gap-2.5 rounded-xl px-3 py-2 text-[13px] transition-colors ${isSelected
+            ? "bg-blue-50/90 font-semibold text-blue-700 dark:bg-blue-950/40 dark:text-blue-400"
+            : "font-medium text-slate-600 hover:bg-slate-50 hover:text-blue-600 dark:text-slate-400 dark:hover:bg-card/70"
+          }`}
+        >
+          <span className={`mt-0.5 inline-flex min-h-5 min-w-5 shrink-0 items-center justify-center rounded-md px-1 text-[10px] font-bold ${isSelected
+            ? "bg-blue-600 text-white shadow-xs ring-2 ring-blue-600/20"
+            : "bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 dark:bg-muted dark:text-slate-300 dark:group-hover:bg-blue-950/40"
+          }`}>
+            {number}
+          </span>
+          <span className="min-w-0 truncate leading-relaxed">{title}</span>
+        </a>
+        {children.length > 0 && (
+          <ol className="mt-1 space-y-1 border-l border-slate-200 pl-3 dark:border-slate-700">
+            {renderHeadingNodes(children)}
+          </ol>
+        )}
+      </li>
+    );
+  });
 
   return (
 
@@ -416,7 +311,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                 </Link>
               </li>
               <li aria-hidden="true" className="text-slate-300">/</li>
-              <li className="text-slate-900 dark:text-white truncate max-w-[200px] sm:max-w-[300px] font-semibold" aria-current="page">
+              <li className="text-slate-900 dark:text-white truncate max-w-50 sm:max-w-75 font-semibold" aria-current="page">
                 {post.title}
               </li>
             </ol>
@@ -589,29 +484,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
 
           {/* Structured Section Content */}
           <article className="prose prose-slate dark:prose-invert max-w-none">
-            {post.sections && post.sections.length > 0 ? (
-              (() => {
-                let headingCounter = 0;
-                return post.sections
-                  .filter((section, idx, arr) => {
-                    if (section.type !== "image") return true;
-                    const firstImageIdx = arr.findIndex(s => s.type === "image");
-                    if (idx === firstImageIdx) return false;
-                    return true;
-                  })
-                  .map((section, idx) => {
-                    if (section.type === "heading" && section.level === 2) {
-                      headingCounter++;
-                      return <SectionBlockRenderer key={idx} section={section} index={idx} headingIndex={headingCounter} />;
-                    }
-                    return <SectionBlockRenderer key={idx} section={section} index={idx} />;
-                  });
-              })()
-            ) : (
-              <p className="my-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                {post.excerpt}
-              </p>
-            )}
+              <RTEViewer content={post.content} className="my-5 text-base text-muted-foreground sm:text-lg" />
           </article>
 
           {/* Dynamic Real-Time CTA Card from API */}
@@ -753,65 +626,23 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
         <aside className="mt-8 w-full shrink-0 space-y-5 lg:sticky lg:top-24 lg:mt-0 lg:w-[320px] xl:w-[340px]">
 
           {/* On This Page (TOC) */}
-          {post.sections && post.sections.some(s => s.type === "heading") && (
+          {headings.length > 0 && (
             <div className="flex max-h-[calc(100dvh-7rem)] flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
               <div className="flex items-center justify-between mb-4 shrink-0">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">
                   On This Page
                 </h3>
                 <span className="text-[11px] font-medium text-slate-400">
-                  {post.sections.filter(s => s.type === "heading").length} sections
+                  {headings.length} sections
                 </span>
               </div>
-              <ul
+              <ol
                 ref={tocListRef}
-                className="space-y-1 overflow-y-auto p-1 -m-1 scroll-smooth overscroll-contain [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+                aria-label="Article heading outline"
+                className="m-0 list-none space-y-1 overflow-y-auto p-1 scroll-smooth overscroll-contain [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
               >
-                {post.sections.filter(s => s.type === "heading").map((section, idx) => {
-                  const id = section.content.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
-                  const isSelected = activeHeadingId ? activeHeadingId === id : idx === 0;
-                  return (
-                    <li
-                      key={idx}
-                      data-toc-id={id}
-                      className={`text-[13px] ${section.level === 3 ? "pl-3" : ""}`}
-                    >
-                      <a
-                        href={`#${id}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          isManualClickRef.current = true;
-                          setActiveHeadingId(id);
-                          if (manualClickTimerRef.current) {
-                            clearTimeout(manualClickTimerRef.current);
-                          }
-                          manualClickTimerRef.current = setTimeout(() => {
-                            isManualClickRef.current = false;
-                            manualClickTimerRef.current = null;
-                          }, 1600);
-
-                          const el = document.getElementById(id);
-                          if (el) {
-                            const yOffset = -90;
-                            const y = el.getBoundingClientRect().top + window.scrollY + yOffset;
-                            window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-                          }
-                        }}
-                        className={`group flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all cursor-pointer ${isSelected
-                            ? "bg-blue-50/90 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 font-semibold"
-                            : "text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-slate-50 dark:hover:bg-card/70 font-medium"
-                          }`}
-                      >
-                        <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold transition-all ${isSelected
-                            ? "bg-blue-600 text-white shadow-xs ring-2 ring-blue-600/20"
-                            : "bg-slate-100 dark:bg-muted text-slate-700 dark:text-slate-300 group-hover:bg-blue-50 dark:group-hover:bg-blue-950/40 group-hover:text-blue-600"
-                          }`}>{idx + 1}</span>
-                        <span className="truncate leading-relaxed">{section.content}</span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
+                {renderHeadingNodes(headingTree)}
+              </ol>
             </div>
           )}
 

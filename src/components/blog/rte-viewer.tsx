@@ -1,6 +1,15 @@
+import { stripHtml } from "@/lib/html-utils";
+
 interface RTEViewerProps {
   content?: string | null;
   className?: string;
+}
+
+export interface RTEHeading {
+  id: string;
+  title: string;
+  level: 1 | 2 | 3 | 4 | 5 | 6;
+  number: string;
 }
 
 const allowedTags = new Set([
@@ -34,7 +43,59 @@ const allowedTags = new Set([
 const voidTags = new Set(["br", "hr", "img"]);
 
 function normalizeContent(content: string): string {
-  return content.replace(/\\([<>"'/])/g, "$1");
+  let normalized = content;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    normalized = normalized.replace(/\\([^\w\s])/g, "$1");
+
+    const trimmed = normalized.trim();
+    if (trimmed.startsWith('"') && trimmed.endsWith('"')) {
+      try {
+        const decoded: unknown = JSON.parse(trimmed);
+        if (typeof decoded === "string" && decoded !== normalized) {
+          normalized = decoded;
+          continue;
+        }
+      } catch {
+        // Keep the source unchanged when it is not a JSON-encoded string.
+      }
+    }
+    break;
+  }
+
+  return normalized
+    .replace(/&quot;/gi, '"')
+    .replace(/&lt;(\/?(?:p|strong|b|em|i|u|s|a|figure|figcaption|img|ul|ol|li|blockquote|h[1-6]|br|hr|pre|code)\b)/gi, "<$1")
+    .replace(/&gt;/gi, ">");
+}
+
+export function getRteHeadings(content?: string | null): RTEHeading[] {
+  if (!content) return [];
+
+  const usedIds = new Map<string, number>();
+  const levelCounts = Array.from({ length: 6 }, () => 0);
+
+  return [...normalizeContent(content).matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1\s*>/gi)]
+    .map((match) => {
+      const title = stripHtml(match[2]);
+      if (!title) return null;
+
+      const level = Number(match[1]) as RTEHeading["level"];
+      const levelIndex = level - 1;
+      levelCounts[levelIndex] += 1;
+      levelCounts.fill(0, levelIndex + 1);
+
+      const baseId = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "") || "section";
+      const count = (usedIds.get(baseId) || 0) + 1;
+      usedIds.set(baseId, count);
+
+      return {
+        id: count === 1 ? baseId : `${baseId}-${count}`,
+        title,
+        level,
+        number: levelCounts.slice(0, level).filter((part) => part > 0).join("."),
+      };
+    })
+    .filter((heading): heading is RTEHeading => heading !== null);
 }
 
 function decodeUrlForValidation(value: string): string {
@@ -106,6 +167,8 @@ function sanitizeHtml(content: string): string {
     /<(script|style|iframe|object|embed|svg|math|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,
     "",
   );
+  const headings = getRteHeadings(normalized);
+  let headingIndex = 0;
 
   return normalized.replace(/<\/?([a-z][\w-]*)\b([^>]*)>/gi, (match, rawTag: string, rawAttributes: string) => {
     const tag = rawTag.toLowerCase();
@@ -114,8 +177,10 @@ function sanitizeHtml(content: string): string {
     const isClosing = /^<\//.test(match);
     if (isClosing) return voidTags.has(tag) ? "" : `</${tag}>`;
 
+    const heading = /^h[1-6]$/.test(tag) ? headings[headingIndex++] : undefined;
+    const headingId = heading ? ` id="${escapeAttribute(heading.id)}"` : "";
     const attributes = sanitizeAttributes(tag, rawAttributes);
-    return `<${tag}${attributes}${voidTags.has(tag) ? " /" : ""}>`;
+    return `<${tag}${headingId}${attributes}${voidTags.has(tag) ? " /" : ""}>`;
   });
 }
 
@@ -124,8 +189,8 @@ export function RTEViewer({ content, className = "" }: RTEViewerProps) {
   if (!value) return null;
 
   const normalized = normalizeContent(value);
-  const hasHtml = /<[a-z][\w-]*(?:\s[^>]*)?>[\s\S]*<\/[a-z][\w-]*\s*>|<(?:br|hr|img)\b/i.test(normalized);
-  const baseClassName = `text-[14px] leading-relaxed text-slate-700 dark:text-slate-300 sm:text-[15px] sm:leading-7 ${className}`;
+  const hasHtml = /<\/?[a-z][\w-]*(?:\s[^>]*)?\s*\/?>/i.test(normalized);
+  const baseClassName = `text-[14px] leading-relaxed text-slate-700 dark:text-slate-300 sm:text-[14px] sm:leading-7 ${className}`;
 
   if (!hasHtml) {
     const paragraphs = value.split(/\n{2,}/).map((paragraph) => paragraph.trim()).filter(Boolean);
@@ -163,9 +228,10 @@ export function RTEViewer({ content, className = "" }: RTEViewerProps) {
     "[&_figcaption]:mt-2 [&_figcaption]:text-center [&_figcaption]:text-xs [&_figcaption]:text-slate-500",
     "[&_figure]:my-6 [&_figure]:w-full",
     "[&_h1]:my-5 [&_h1]:text-xl [&_h1]:font-bold [&_h2]:my-5 [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:my-4 [&_h3]:text-base [&_h3]:font-semibold",
-    "[&_img]:mx-auto [&_img]:h-auto [&_img]:max-w-full [&_img]:object-top [&_img]:rounded-xl",
+    "[&_h4]:my-3 [&_h4]:text-sm [&_h4]:font-semibold [&_h5]:my-3 [&_h5]:text-sm [&_h5]:font-medium [&_h6]:my-2 [&_h6]:text-xs [&_h6]:font-semibold [&_h6]:uppercase [&_h6]:tracking-wide",
+    "[&_img]:mx-auto [&_img]:h-auto [&_img]:max-h-64 [&_img]:max-w-full [&_img]:object-top [&_img]:rounded-xl sm:[&_img]:max-h-80",
     "[&_li]:my-1 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-6",
-    "[&_p]:my-4 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0",
+    "[&_p]:my-3 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0",
     "[&_pre]:my-4 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-slate-100 [&_pre]:p-4",
     "[&_strong]:font-semibold [&_u]:underline [&_ul]:my-4 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6",
   ].join(" ");

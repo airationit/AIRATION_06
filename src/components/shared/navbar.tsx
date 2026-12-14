@@ -19,6 +19,7 @@ const isExternalHref = (href: string) =>
 
 const EMPLOYER_NAV = [
   { label: "Pricing", href: "/employers/pricing" },
+  { label: "Blog", href: "/blog" },
   { label: "Get Demo", href: "/employers/demo" },
 ]
 
@@ -145,7 +146,9 @@ export function Navbar({ className }: NavbarProps) {
                 onMouseLeave={() => setHoveredIndex(null)}
               >
                 {EMPLOYER_NAV.map((item, index) => {
-                  const isActive = pathname === item.href
+                  const isActive =
+                    pathname === item.href ||
+                    (item.href === "/blog" && pathname?.startsWith("/blog/"))
                   const isExternal = "external" in item && item.external
                   return (
                     <div key={item.label} onMouseEnter={() => setHoveredIndex(index)}>
