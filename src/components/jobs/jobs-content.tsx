@@ -64,6 +64,19 @@ function isRemoteWorkMode(id: string, name = "") {
   );
 }
 
+function selectedIds(value: string) {
+  return value.split(",").filter(Boolean);
+}
+
+function removeSelectedId(value: string, id: string) {
+  return selectedIds(value).filter((selectedId) => selectedId !== id).join(",");
+}
+
+function toNonNegativeNumber(value: string) {
+  const parsed = Number(value);
+  return value && Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;
+}
+
 export function JobsContent({
   initialJobs,
   totalJobs: initialTotalJobs,
@@ -91,6 +104,7 @@ export function JobsContent({
     jobRoles,
     roleCategories,
     cities,
+    states,
     workModes,
     jobTypes,
     workShifts,
@@ -100,9 +114,7 @@ export function JobsContent({
   } = useMasterdataStore();
 
   // Stable refs so executeSearch doesn't recreate when masterdata loads
-  const skillsRef = useRef(skills);
   const salaryRangesRef = useRef(salaryRanges);
-  useEffect(() => { skillsRef.current = skills; }, [skills]);
   useEffect(() => { salaryRangesRef.current = salaryRanges; }, [salaryRanges]);
 
   useEffect(() => {
@@ -125,10 +137,14 @@ export function JobsContent({
     search: initialSearch || "",
     roleId: "",
     roleSlug: roleSlug,
+    categoryIds: "",
+    companyIds: "",
     workModeId: workModeSlug || "",
     jobTypeId: jobTypeSlug || "",
     workShiftId: workShiftSlug || "",
     experienceId: experienceSlug || "",
+    experienceMinYears: "",
+    experienceMaxYears: "",
     salaryRangeId: "",
     minSalary: "",
     maxSalary: "",
@@ -136,7 +152,7 @@ export function JobsContent({
     citySlug: citySlug || "all",
     stateId: "",
     selectedSkillIds: [],
-    isFreeForCandidates: false,
+    isFreeForCandidates: undefined,
     ordering: "-published_at",
   });
 
@@ -311,13 +327,7 @@ export function JobsContent({
     async (pageToFetch: number, activeFilters: JobFilterValues) => {
       setIsLoading(true);
       try {
-        const skillsQuery =
-          activeFilters.selectedSkillIds.length > 0
-            ? skillsRef.current
-              .filter((s) => activeFilters.selectedSkillIds.includes(s.id))
-              .map((s) => s.name)
-              .join(",")
-            : undefined;
+        const skillsQuery = activeFilters.selectedSkillIds.join(",") || undefined;
 
         const salObj = activeFilters.salaryRangeId
           ? salaryRangesRef.current.find((s) => s.id === activeFilters.salaryRangeId)
@@ -352,11 +362,15 @@ export function JobsContent({
         const res = await getJobs({
           roleSlug: activeFilters.roleSlug,
           roleId: activeFilters.roleId,
+          categoryId: activeFilters.categoryIds,
+          companyId: activeFilters.companyIds,
           citySlug: activeFilters.citySlug,
           cityId: activeFilters.cityId,
           stateId: activeFilters.stateId,
           experienceSlug: activeFilters.experienceId,
           experienceId: activeFilters.experienceId,
+          experienceMinYears: toNonNegativeNumber(activeFilters.experienceMinYears),
+          experienceMaxYears: toNonNegativeNumber(activeFilters.experienceMaxYears),
           salaryRangeId: activeFilters.salaryRangeId,
           minSalary: resolvedMinSalary,
           maxSalary: resolvedMaxSalary,
@@ -434,10 +448,14 @@ export function JobsContent({
       search: "",
       roleId: "",
       roleSlug: "",
+      categoryIds: "",
+      companyIds: "",
       workModeId: "",
       jobTypeId: "",
       workShiftId: "",
       experienceId: "",
+      experienceMinYears: "",
+      experienceMaxYears: "",
       salaryRangeId: "",
       minSalary: "",
       maxSalary: "",
@@ -445,7 +463,7 @@ export function JobsContent({
       citySlug: "all",
       stateId: "",
       selectedSkillIds: [],
-      isFreeForCandidates: false,
+      isFreeForCandidates: undefined,
       ordering: "relevance",
     });
     setCurrentPage(1);
@@ -463,76 +481,50 @@ export function JobsContent({
       });
     }
 
-    if (filters.roleId || filters.roleSlug) {
-      const roleObj = jobRoles.find((r) => r.id === filters.roleId);
-      tags.push({
-        id: "role",
-        label: roleObj?.name || filters.roleSlug.replace(/-/g, " "),
-        onRemove: () =>
-          setFilters((f) => ({ ...f, roleId: "", roleSlug: "" })),
-      });
+    selectedIds(filters.roleId).forEach((id) => {
+      const role = jobRoles.find((item) => item.id === id);
+      tags.push({ id: `role-${id}`, label: role?.name || id, onRemove: () => setFilters((f) => ({ ...f, roleId: removeSelectedId(f.roleId, id) })) });
+    });
+    if (filters.roleSlug && !filters.roleId) {
+      tags.push({ id: "role-slug", label: filters.roleSlug.replace(/-/g, " "), onRemove: () => setFilters((f) => ({ ...f, roleSlug: "" })) });
     }
+    selectedIds(filters.categoryIds).forEach((id) => {
+      const category = roleCategories.find((item) => item.id === id);
+      tags.push({ id: `category-${id}`, label: category?.name || id, onRemove: () => setFilters((f) => ({ ...f, categoryIds: removeSelectedId(f.categoryIds, id) })) });
+    });
+    selectedIds(filters.companyIds).forEach((id) => {
+      const companyName = jobs.find((job) => job.companyId === id)?.company;
+      tags.push({ id: `company-${id}`, label: companyName || "Company", onRemove: () => setFilters((f) => ({ ...f, companyIds: removeSelectedId(f.companyIds, id) })) });
+    });
+    selectedIds(filters.workModeId).forEach((id) => {
+      const mode = workModes.find((item) => item.id === id);
+      const label = isRemoteWorkMode(id, mode?.name) ? "Remote" : mode?.name || id;
+      tags.push({ id: `mode-${id}`, label, onRemove: () => setFilters((f) => ({ ...f, workModeId: removeSelectedId(f.workModeId, id) })) });
+    });
+    selectedIds(filters.jobTypeId).forEach((id) => {
+      const type = jobTypes.find((item) => item.id === id);
+      tags.push({ id: `type-${id}`, label: type?.name || id, onRemove: () => setFilters((f) => ({ ...f, jobTypeId: removeSelectedId(f.jobTypeId, id) })) });
+    });
+    selectedIds(filters.workShiftId).forEach((id) => {
+      const shift = workShifts.find((item) => item.id === id);
+      tags.push({ id: `shift-${id}`, label: shift?.name || id, onRemove: () => setFilters((f) => ({ ...f, workShiftId: removeSelectedId(f.workShiftId, id) })) });
+    });
 
-    if (filters.workModeId) {
-      const modeObj = workModes.find((m) => m.id === filters.workModeId);
-      const fallbackLabel =
-        modeObj?.name ||
-        (filters.workModeId === "585ed3ae-c9eb-4f89-a715-33544efa1c07" || filters.workModeId === "onsite"
-          ? "Work from Office"
-          : filters.workModeId === "8c974af2-6d8b-49c8-b891-0a5ce9847024" || filters.workModeId === "field"
-            ? "Field Job"
-            : filters.workModeId);
-      const label = isRemoteWorkMode(filters.workModeId, modeObj?.name) ? "Remote" : fallbackLabel;
-      tags.push({
-        id: "mode",
-        label,
-        onRemove: () => setFilters((f) => ({ ...f, workModeId: "" })),
-      });
-    }
-
-    if (filters.jobTypeId) {
-      const typeObj = jobTypes.find((t) => t.id === filters.jobTypeId);
-      const label =
-        typeObj?.name ||
-        (filters.jobTypeId === "c2e13590-f69f-4bd4-9545-09cf81daae9e" || filters.jobTypeId === "full-time"
-          ? "Full Time"
-          : filters.jobTypeId === "fdde7c2d-88e6-4ecf-9fb5-596ca7f81c69" || filters.jobTypeId === "part-time"
-            ? "Part Time"
-            : filters.jobTypeId === "28ecf748-85c0-4deb-9133-8f24ec85fc11" || filters.jobTypeId === "both"
-              ? "Both (Full-Time/Part-Time)"
-              : filters.jobTypeId);
-      tags.push({
-        id: "type",
-        label,
-        onRemove: () => setFilters((f) => ({ ...f, jobTypeId: "" })),
-      });
-    }
-
-    if (filters.workShiftId) {
-      const shiftObj = workShifts.find((s) => s.id === filters.workShiftId);
-      const label =
-        shiftObj?.name ||
-        (filters.workShiftId === "f7d70b0b-57c0-4014-8002-7d170de4c299" || filters.workShiftId === "day"
-          ? "Day Shift"
-          : filters.workShiftId === "6e9a009a-35af-4bfe-baa9-a77b56ca443b" || filters.workShiftId === "night"
-            ? "Night Shift"
-            : filters.workShiftId === "8a5eafb2-daef-4246-9e58-5331a2c94dcd" || filters.workShiftId === "hybrid"
-              ? "Hybrid"
-              : filters.workShiftId);
-      tags.push({
-        id: "shift",
-        label,
-        onRemove: () => setFilters((f) => ({ ...f, workShiftId: "" })),
-      });
-    }
-
-    if (filters.experienceId) {
+    if (filters.experienceId && !filters.experienceMinYears && !filters.experienceMaxYears) {
       const expObj = experienceRanges.find((e) => e.id === filters.experienceId);
       tags.push({
         id: "exp",
         label: expObj?.label || filters.experienceId,
-        onRemove: () => setFilters((f) => ({ ...f, experienceId: "" })),
+        onRemove: () => setFilters((f) => ({ ...f, experienceId: "", experienceMinYears: "", experienceMaxYears: "" })),
       });
+    }
+    if (filters.experienceMinYears || filters.experienceMaxYears) {
+      const min = filters.experienceMinYears ? `${filters.experienceMinYears}+ yrs` : "Any";
+      const max = filters.experienceMaxYears ? `Up to ${filters.experienceMaxYears} yrs` : "Any";
+      tags.push({ id: "experience-range", label: `${min} · ${max}`, onRemove: () => setFilters((f) => ({ ...f, experienceId: "", experienceMinYears: "", experienceMaxYears: "" })) });
+    }
+    if (filters.isFreeForCandidates !== undefined) {
+      tags.push({ id: "free-to-apply", label: filters.isFreeForCandidates ? "Free to apply" : "Paid application", onRemove: () => setFilters((f) => ({ ...f, isFreeForCandidates: undefined })) });
     }
 
     if (filters.salaryRangeId || filters.minSalary || filters.maxSalary) {
@@ -562,23 +554,16 @@ export function JobsContent({
       });
     }
 
-    if (filters.citySlug && filters.citySlug !== "all") {
-      const citySlugs = filters.citySlug.split(",").filter(Boolean);
-      const cityNames = citySlugs.map((slug) => {
-        const city = cities.find(
-          (candidate) =>
-            candidate.id === filters.cityId ||
-            candidate.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === slug
-        );
-        return city?.name || (slug === "delhi-ncr" ? "Delhi NCR" : slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, " "));
-      });
-      tags.push({
-        id: "city",
-        label: cityNames.join(", "),
-        onRemove: () =>
-          setFilters((f) => ({ ...f, cityId: "", citySlug: "all" })),
-      });
-    }
+    selectedIds(filters.citySlug === "all" ? "" : filters.citySlug).forEach((slug, index) => {
+      const cityId = selectedIds(filters.cityId)[index] || "";
+      const city = cities.find((candidate) => candidate.id === cityId || candidate.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === slug);
+      const label = city?.name || (slug === "delhi-ncr" ? "Delhi NCR" : slug.replace(/-/g, " "));
+      tags.push({ id: `city-${slug}`, label, onRemove: () => setFilters((f) => ({ ...f, cityId: cityId ? removeSelectedId(f.cityId, cityId) : f.cityId, citySlug: removeSelectedId(f.citySlug === "all" ? "" : f.citySlug, slug) || "all" })) });
+    });
+    selectedIds(filters.stateId).forEach((id) => {
+      const state = states.find((item) => item.id === id);
+      tags.push({ id: `state-${id}`, label: state?.name || id, onRemove: () => setFilters((f) => ({ ...f, stateId: removeSelectedId(f.stateId, id) })) });
+    });
 
     filters.selectedSkillIds.forEach((skillId) => {
       const skillObj = skills.find((s) => s.id === skillId);
@@ -598,8 +583,11 @@ export function JobsContent({
     return tags;
   }, [
     filters,
+    jobs,
     jobRoles,
+    roleCategories,
     cities,
+    states,
     workModes,
     jobTypes,
     workShifts,
@@ -887,8 +875,7 @@ export function JobsContent({
                         : lower.includes("sales")
                           ? TrendingUp
                           : Briefcase;
-              const isActive =
-                filters.search.trim().toLowerCase() === cat.name.trim().toLowerCase();
+              const isActive = selectedIds(filters.categoryIds).includes(cat.id);
               return (
                 <button
                   key={cat.id}
@@ -896,9 +883,9 @@ export function JobsContent({
                   onClick={() => {
                     setFilters((f) => ({
                       ...f,
-                      search: isActive ? "" : cat.name,
-                      roleId: "",
-                      roleSlug: "",
+                      categoryIds: isActive
+                        ? removeSelectedId(f.categoryIds, cat.id)
+                        : [...selectedIds(f.categoryIds), cat.id].join(","),
                     }));
                     setCurrentPage(1);
                   }}
@@ -934,7 +921,7 @@ export function JobsContent({
                 return lower.includes("remote") || lower.includes("home") || lower.includes("wfh");
               });
               if (!remoteMode) return null;
-              const isRemoteActive = filters.workModeId === remoteMode.id;
+              const isRemoteActive = selectedIds(filters.workModeId).includes(remoteMode.id);
               return (
                 <button
                   key={remoteMode.id}
@@ -942,7 +929,9 @@ export function JobsContent({
                   onClick={() => {
                     setFilters((f) => ({
                       ...f,
-                      workModeId: f.workModeId === remoteMode.id ? "" : remoteMode.id,
+                      workModeId: selectedIds(f.workModeId).includes(remoteMode.id)
+                        ? removeSelectedId(f.workModeId, remoteMode.id)
+                        : [...selectedIds(f.workModeId), remoteMode.id].join(","),
                     }));
                     setCurrentPage(1);
                   }}

@@ -310,11 +310,15 @@ export function normalizeJobItem(raw: JobListItem | JobDetail): Job {
 export async function getJobs(params: {
   roleSlug?: string;
   roleId?: string;
+  categoryId?: string;
+  companyId?: string;
   citySlug?: string;
   cityId?: string;
   stateId?: string;
   experienceSlug?: string;
   experienceId?: string;
+  experienceMinYears?: number;
+  experienceMaxYears?: number;
   jobType?: string;
   jobTypeId?: string;
   workMode?: string;
@@ -414,6 +418,8 @@ export async function getJobs(params: {
     const apiParams: JobSearchParams = {
       page,
       page_size: limit,
+      company_id: params.companyId || undefined,
+      category_id: params.categoryId || undefined,
       job_role: params.roleId || undefined,
       city: effectiveCityId || undefined,
       state: params.stateId || undefined,
@@ -421,10 +427,12 @@ export async function getJobs(params: {
       work_mode: params.workModeId || params.workMode || undefined,
       work_shift: params.workShiftId || params.workShift || undefined,
       experience_level: effectiveExpId || undefined,
+      experience_min_years: params.experienceMinYears,
+      experience_max_years: params.experienceMaxYears,
       min_salary: resolvedMinSalary != null ? Math.round(Number(resolvedMinSalary)) : undefined,
       max_salary: resolvedMaxSalary != null ? Math.round(Number(resolvedMaxSalary)) : undefined,
       skills: params.skills || undefined,
-      is_free_for_candidates: params.isFreeForCandidates || undefined,
+      is_free_for_candidates: params.isFreeForCandidates,
       search: searchTerms || undefined,
       ordering:
         params.ordering && params.ordering !== "relevance"

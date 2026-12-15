@@ -39,7 +39,6 @@ export interface JobListItem {
   experience_max_years?: number | null;
   internship_duration_months?: number | null;
   notice_period?: number | null;
-  internship_duration_months?: number | null;
   salary_min: number | string | null;
   salary_max: number | string | null;
   currency: Currency | null;
@@ -158,6 +157,8 @@ export interface JobSearchParams {
   work_mode?: string; // Comma-separated work mode UUIDs; matches any mode
   work_shift?: string; // Comma-separated work shift UUIDs; matches any shift
   experience_level?: string; // Comma-separated experience level UUIDs
+  experience_min_years?: number;
+  experience_max_years?: number;
   city?: string; // Comma-separated city UUIDs; matches any city ID or close location spelling
   state?: string; // Comma-separated state UUIDs; matches any state
   min_salary?: number; // Jobs whose maximum salary is at least this value
