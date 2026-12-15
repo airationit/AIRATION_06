@@ -19,7 +19,12 @@ export async function fetchJobs(
       if (params.job_type) queryParams.job_type = params.job_type;
       if (params.work_mode) queryParams.work_mode = params.work_mode;
       if (params.work_shift) queryParams.work_shift = params.work_shift;
-      if (params.experience_level) queryParams.experience_level = params.experience_level;
+      if (params.experience_min_years !== undefined && params.experience_min_years >= 0) {
+        queryParams.experience_min_years = params.experience_min_years;
+      }
+      if (params.experience_max_years !== undefined && params.experience_max_years >= 0) {
+        queryParams.experience_max_years = params.experience_max_years;
+      }
       if (params.city) queryParams.city = params.city;
       if (params.state) queryParams.state = params.state;
       if (params.min_salary !== undefined && params.min_salary !== null) {

@@ -1,6 +1,7 @@
 import { fetchJobs as apiFetchJobs, fetchJobDetail as apiFetchJobDetail } from "@/lib/api/jobs";
-import { fetchExperienceRanges, fetchSalaryRanges } from "@/lib/api/masterdata";
+import { fetchSalaryRanges } from "@/lib/api/masterdata";
 import { JobListItem, JobDetail, JobSearchParams } from "@/types/jobs";
+import { EXPERIENCE_FILTERS, formatExperienceYears } from "@/config/experience-ranges";
 
 export interface Job {
   id: string;
@@ -210,7 +211,6 @@ export function normalizeJobItem(raw: JobListItem | JobDetail): Job {
 
   // Experience level resolution
   const expObj = raw.experience_level as { id?: string; label?: string; name?: string } | null;
-  const rawLabel = (expObj?.label || expObj?.name || "").replace(/[\uFFFD\u2013\u2014]/g, "-").trim();
   const minExp =
     typeof raw.experience_min_years === "number" && Number.isFinite(raw.experience_min_years) && raw.experience_min_years >= 0
       ? raw.experience_min_years
@@ -220,23 +220,7 @@ export function normalizeJobItem(raw: JobListItem | JobDetail): Job {
       ? raw.experience_max_years
       : undefined;
 
-  let numericExpLabel = "";
-  if (minExp === 0 && maxExp === 0) {
-    numericExpLabel = "Fresher Only";
-  } else if (minExp === 0 && maxExp !== undefined && maxExp > 0) {
-    numericExpLabel = `0–${maxExp} years`;
-  } else if (minExp !== undefined && minExp > 0) {
-    if (maxExp === undefined || maxExp === 0 || maxExp < minExp) {
-      numericExpLabel = `${minExp}+ years`;
-    } else {
-      numericExpLabel = `${minExp}–${maxExp} years`;
-    }
-  } else if (minExp === undefined && maxExp !== undefined && maxExp > 0) {
-    numericExpLabel = `Up to ${maxExp} years`;
-  } else {
-    numericExpLabel = "Open to all";
-  }
-  const expLabel = rawLabel || numericExpLabel;
+  const expLabel = formatExperienceYears(minExp, maxExp);
   let expSlug = "";
   if (expLabel && expLabel.toLowerCase() !== "open to all") {
     const expLower = expLabel.toLowerCase();
@@ -327,7 +311,6 @@ export async function getJobs(params: {
   cityId?: string;
   stateId?: string;
   experienceSlug?: string;
-  experienceId?: string;
   experienceMinYears?: number;
   experienceMaxYears?: number;
   jobType?: string;
@@ -382,19 +365,13 @@ export async function getJobs(params: {
       .filter(Boolean)
       .join(" ");
 
-    let effectiveExpId = params.experienceId;
-    if (!effectiveExpId && params.experienceSlug) {
-      try {
-        const ranges = await fetchExperienceRanges();
-        const matched = ranges.find(
-          (r) =>
-            r.id === params.experienceSlug ||
-            (params.experienceSlug === "freshers" &&
-              (r.label.toLowerCase().includes("fresher") || Number(r.min_experience) === 0))
-        );
-        if (matched) effectiveExpId = matched.id;
-      } catch {
-        // Fallback silently if masterdata fetch fails
+    let resolvedExperienceMinYears = params.experienceMinYears;
+    let resolvedExperienceMaxYears = params.experienceMaxYears;
+    if (params.experienceSlug && resolvedExperienceMinYears === undefined && resolvedExperienceMaxYears === undefined) {
+      const matched = EXPERIENCE_FILTERS.find((range) => range.id === params.experienceSlug);
+      if (matched) {
+        resolvedExperienceMinYears = matched.min;
+        resolvedExperienceMaxYears = matched.max;
       }
     }
 
@@ -437,9 +414,8 @@ export async function getJobs(params: {
       job_type: params.jobTypeId || params.jobType || undefined,
       work_mode: params.workModeId || params.workMode || undefined,
       work_shift: params.workShiftId || params.workShift || undefined,
-      experience_level: effectiveExpId || undefined,
-      experience_min_years: params.experienceMinYears,
-      experience_max_years: params.experienceMaxYears,
+      experience_min_years: resolvedExperienceMinYears,
+      experience_max_years: resolvedExperienceMaxYears,
       min_salary: resolvedMinSalary != null ? Math.round(Number(resolvedMinSalary)) : undefined,
       max_salary: resolvedMaxSalary != null ? Math.round(Number(resolvedMaxSalary)) : undefined,
       skills: params.skills || undefined,

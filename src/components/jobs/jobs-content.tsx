@@ -31,6 +31,7 @@ import { JobFiltersSidebar, JobFilterValues } from "./job-filters-sidebar";
 import { JobSeoLinks } from "./job-seo-links";
 import { useMasterdataStore } from "@/store/masterdata-store";
 import { POPULAR_CITIES } from "@/config/jobs-taxonomy";
+import { EXPERIENCE_FILTERS } from "@/config/experience-ranges";
 import { cn } from "@/lib/utils";
 import { Footer, InteractiveDots } from "@/components/shared";
 import { SwipePlayground } from "@/components/sections/swipe-playground";
@@ -104,11 +105,9 @@ export function JobsContent({
     jobRoles,
     roleCategories,
     cities,
-    states,
     workModes,
     jobTypes,
     workShifts,
-    experienceRanges,
     salaryRanges,
     skills,
   } = useMasterdataStore();
@@ -116,10 +115,8 @@ export function JobsContent({
   // Stable refs so executeSearch doesn't recreate when masterdata loads
   const skillsRef = useRef(skills);
   const salaryRangesRef = useRef(salaryRanges);
-  const experienceRangesRef = useRef(experienceRanges);
   useEffect(() => { skillsRef.current = skills; }, [skills]);
   useEffect(() => { salaryRangesRef.current = salaryRanges; }, [salaryRanges]);
-  useEffect(() => { experienceRangesRef.current = experienceRanges; }, [experienceRanges]);
 
   useEffect(() => {
     loadMasterdata();
@@ -142,7 +139,6 @@ export function JobsContent({
     roleId: "",
     roleSlug: roleSlug,
     categoryIds: "",
-    companyIds: "",
     workModeId: workModeSlug || "",
     jobTypeId: jobTypeSlug || "",
     workShiftId: workShiftSlug || "",
@@ -154,9 +150,7 @@ export function JobsContent({
     maxSalary: "",
     cityId: "",
     citySlug: citySlug || "all",
-    stateId: "",
     selectedSkillIds: [],
-    isFreeForCandidates: undefined,
     ordering: "-published_at",
   });
 
@@ -228,13 +222,11 @@ export function JobsContent({
       let updatedExpId = prev.experienceId;
 
       if (experienceSlug) {
-        const direct = experienceRanges.find((x) => x.id === experienceSlug);
+        const direct = EXPERIENCE_FILTERS.find((x) => x.id === experienceSlug);
         if (direct) {
           updatedExpId = direct.id;
         } else if (experienceSlug === "freshers" || experienceSlug.includes("fresher")) {
-          const e = experienceRanges.find(
-            (x) => x.label.toLowerCase().includes("fresher") || Number(x.min_experience) === 0
-          );
+          const e = EXPERIENCE_FILTERS.find((x) => x.id === "freshers");
           if (e) updatedExpId = e.id;
         }
       }
@@ -304,7 +296,7 @@ export function JobsContent({
         experienceId: updatedExpId,
       };
     });
-  }, [workModeSlug, jobTypeSlug, workShiftSlug, experienceSlug, workModes, jobTypes, workShifts, experienceRanges]);
+  }, [workModeSlug, jobTypeSlug, workShiftSlug, experienceSlug, workModes, jobTypes, workShifts]);
 
   // Smooth scroll into directory section if keyword is searching for directory
   useEffect(() => {
@@ -367,12 +359,9 @@ export function JobsContent({
           roleSlug: activeFilters.roleSlug,
           roleId: activeFilters.roleId,
           categoryId: activeFilters.categoryIds,
-          companyId: activeFilters.companyIds,
           citySlug: activeFilters.citySlug,
           cityId: activeFilters.cityId,
-          stateId: activeFilters.stateId,
           experienceSlug: activeFilters.experienceId,
-          experienceId: activeFilters.experienceId,
           experienceMinYears: toNonNegativeNumber(activeFilters.experienceMinYears),
           experienceMaxYears: toNonNegativeNumber(activeFilters.experienceMaxYears),
           salaryRangeId: activeFilters.salaryRangeId,
@@ -382,48 +371,14 @@ export function JobsContent({
           workModeId: activeFilters.workModeId,
           workShiftId: activeFilters.workShiftId,
           skills: skillsQuery,
-          isFreeForCandidates: activeFilters.isFreeForCandidates,
           search: activeFilters.search,
           ordering: activeFilters.ordering as any,
           page: pageToFetch,
           limit: pageSize,
         });
 
-        let fetchedJobs = res.jobs;
-        if (activeFilters.experienceId) {
-          const selectedExp = experienceRangesRef.current.find(
-            (e) => e.id === activeFilters.experienceId || e.label === activeFilters.experienceId
-          );
-          if (selectedExp) {
-            const isFresherFilter = selectedExp.label.toLowerCase().includes("fresher");
-            const targetMin = Number(selectedExp.min_experience ?? 0);
-            const targetMax = isFresherFilter
-              ? 0
-              : selectedExp.max_experience != null
-                ? Number(selectedExp.max_experience)
-                : Infinity;
-            fetchedJobs = fetchedJobs.filter((job) => {
-              const expText = (job.experience || "").toLowerCase();
-              if (isFresherFilter) {
-                return expText.includes("fresher") || expText.includes("0–0") || expText.includes("0-0");
-              }
-              if (expText.includes("open to all")) return true;
-              if (expText.includes("fresher")) return targetMin === 0;
-              const nums = expText.match(/\d+/g)?.map(Number) || [];
-              if (nums.length === 0) return true;
-              const jobMin = nums[0];
-              const jobMax = nums.length > 1 ? nums[1] : expText.includes("+") ? Infinity : jobMin;
-              return jobMin <= targetMax && jobMax >= targetMin;
-            });
-          }
-        }
-
-        setJobs(fetchedJobs);
-        setTotalJobs(
-          activeFilters.experienceId && fetchedJobs.length !== res.jobs.length
-            ? fetchedJobs.length
-            : res.totalJobs
-        );
+        setJobs(res.jobs);
+        setTotalJobs(res.totalJobs);
         setTotalPages(Math.max(1, res.totalPages));
       } catch (err) {
         console.error("Failed to fetch server page:", err);
@@ -486,7 +441,6 @@ export function JobsContent({
       roleId: "",
       roleSlug: "",
       categoryIds: "",
-      companyIds: "",
       workModeId: "",
       jobTypeId: "",
       workShiftId: "",
@@ -498,9 +452,7 @@ export function JobsContent({
       maxSalary: "",
       cityId: "",
       citySlug: "all",
-      stateId: "",
       selectedSkillIds: [],
-      isFreeForCandidates: undefined,
       ordering: "relevance",
     });
     setCurrentPage(1);
@@ -529,10 +481,6 @@ export function JobsContent({
       const category = roleCategories.find((item) => item.id === id);
       tags.push({ id: `category-${id}`, label: category?.name || id, onRemove: () => setFilters((f) => ({ ...f, categoryIds: removeSelectedId(f.categoryIds, id) })) });
     });
-    selectedIds(filters.companyIds).forEach((id) => {
-      const companyName = jobs.find((job) => job.companyId === id)?.company;
-      tags.push({ id: `company-${id}`, label: companyName || "Company", onRemove: () => setFilters((f) => ({ ...f, companyIds: removeSelectedId(f.companyIds, id) })) });
-    });
     selectedIds(filters.workModeId).forEach((id) => {
       const mode = workModes.find((item) => item.id === id);
       const label = isRemoteWorkMode(id, mode?.name) ? "Remote" : mode?.name || id;
@@ -548,7 +496,7 @@ export function JobsContent({
     });
 
     if (filters.experienceId && !filters.experienceMinYears && !filters.experienceMaxYears) {
-      const expObj = experienceRanges.find((e) => e.id === filters.experienceId);
+      const expObj = EXPERIENCE_FILTERS.find((e) => e.id === filters.experienceId);
       tags.push({
         id: "exp",
         label: expObj?.label || filters.experienceId,
@@ -560,10 +508,6 @@ export function JobsContent({
       const max = filters.experienceMaxYears ? `Up to ${filters.experienceMaxYears} yrs` : "Any";
       tags.push({ id: "experience-range", label: `${min} · ${max}`, onRemove: () => setFilters((f) => ({ ...f, experienceId: "", experienceMinYears: "", experienceMaxYears: "" })) });
     }
-    if (filters.isFreeForCandidates !== undefined) {
-      tags.push({ id: "free-to-apply", label: filters.isFreeForCandidates ? "Free to apply" : "Paid application", onRemove: () => setFilters((f) => ({ ...f, isFreeForCandidates: undefined })) });
-    }
-
     if (filters.salaryRangeId || filters.minSalary || filters.maxSalary) {
       const salObj = salaryRanges.find((s) => s.id === filters.salaryRangeId || s.label === filters.salaryRangeId);
       const fallbackLabels: Record<string, string> = {
@@ -597,10 +541,6 @@ export function JobsContent({
       const label = city?.name || (slug === "delhi-ncr" ? "Delhi NCR" : slug.replace(/-/g, " "));
       tags.push({ id: `city-${slug}`, label, onRemove: () => setFilters((f) => ({ ...f, cityId: cityId ? removeSelectedId(f.cityId, cityId) : f.cityId, citySlug: removeSelectedId(f.citySlug === "all" ? "" : f.citySlug, slug) || "all" })) });
     });
-    selectedIds(filters.stateId).forEach((id) => {
-      const state = states.find((item) => item.id === id);
-      tags.push({ id: `state-${id}`, label: state?.name || id, onRemove: () => setFilters((f) => ({ ...f, stateId: removeSelectedId(f.stateId, id) })) });
-    });
 
     filters.selectedSkillIds.forEach((skillId) => {
       const skillObj = skills.find((s) => s.id === skillId);
@@ -624,11 +564,9 @@ export function JobsContent({
     jobRoles,
     roleCategories,
     cities,
-    states,
     workModes,
     jobTypes,
     workShifts,
-    experienceRanges,
     salaryRanges,
     skills,
   ]);
@@ -745,22 +683,13 @@ export function JobsContent({
                 className="h-11 sm:h-12 w-full appearance-none rounded-xl border border-border/80 bg-card pl-10 pr-8 text-xs sm:text-sm font-medium text-foreground focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer"
               >
                 <option value="">All Experience</option>
-                {experienceRanges && experienceRanges.length > 0 ? (
-                  experienceRanges.map((exp) => (
+                {EXPERIENCE_FILTERS.map((exp) => (
                     <option key={exp.id} value={exp.id}>
                       {exp.label}
                     </option>
-                  ))
-                ) : (
-                  <>
-                    <option value="exp-0-1">0-1 yrs (Freshers)</option>
-                    <option value="exp-1-3">1-3 yrs</option>
-                    <option value="exp-3-5">3-5 yrs</option>
-                    <option value="exp-5+">5+ yrs</option>
-                  </>
-                )}
+                  ))}
                 {filters.experienceId &&
-                  !experienceRanges.some((exp) => exp.id === filters.experienceId) &&
+                  !EXPERIENCE_FILTERS.some((exp) => exp.id === filters.experienceId) &&
                   !["exp-0-1", "exp-1-3", "exp-3-5", "exp-5+"].includes(filters.experienceId) && (
                     <option value={filters.experienceId}>
                       {filters.experienceId.replace(/[-_]/g, " ")}
@@ -811,10 +740,7 @@ export function JobsContent({
             <button
               type="button"
               onClick={() => {
-                const fresherRange = experienceRanges.find(
-                  (e) => e.label.toLowerCase().includes("fresher") || Number(e.min_experience) === 0
-                );
-                const targetId = fresherRange ? fresherRange.id : "";
+                const targetId = "freshers";
                 if (!targetId) return;
                 setFilters((f) => ({
                   ...f,
@@ -824,11 +750,7 @@ export function JobsContent({
               }}
               className={cn(
                 "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                experienceRanges.some(
-                  (e) =>
-                    e.id === filters.experienceId &&
-                    (e.label.toLowerCase().includes("fresher") || Number(e.min_experience) === 0)
-                )
+                filters.experienceId === "freshers"
                   ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
                   : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
               )}
