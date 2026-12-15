@@ -132,6 +132,8 @@
 }
 
 :root {
+  --font-lora: Georgia, serif;
+
   /* ─── Core palette ─── */
   --background: #F8F9FA;
   --foreground: #0F172A;

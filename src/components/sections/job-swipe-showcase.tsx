@@ -554,7 +554,32 @@ export function JobSwipeShowcase() {
             />
 
             {[
-              { label: "Swipe", icon: Copy },
+              {
+                label: "Swipe",
+                icon: ({ className }: { className?: string }) => (
+                  <svg
+                    viewBox="0 0 25 25"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className={className}
+                  >
+                    <path
+                      d="M11.6892 1.52923C11.7478 1.31252 11.8899 1.12788 12.0843 1.01574C12.2788 0.903613 12.5098 0.873145 12.7267 0.931017L23.4767 3.80959C23.6941 3.86739 23.8796 4.00917 23.9924 4.20373C24.1053 4.39829 24.1362 4.62971 24.0785 4.84709L19.9535 20.2364C19.8949 20.4535 19.7526 20.6384 19.5577 20.7506C19.3628 20.8628 19.1313 20.893 18.9142 20.8346L8.1642 17.956C7.94716 17.8978 7.76208 17.7559 7.64959 17.5614C7.5371 17.3669 7.50639 17.1357 7.5642 16.9185L11.6892 1.52923Z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M10.9071 4.52734L1.52138 7.04342C1.30434 7.10161 1.11926 7.24354 1.00677 7.43806C0.894278 7.63257 0.863567 7.86378 0.921376 8.08092L5.0428 23.4702C5.10136 23.6873 5.24373 23.8723 5.43861 23.9845C5.6335 24.0966 5.86495 24.1268 6.08209 24.0684L11.4571 22.6291"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                ),
+              },
               { label: "Match", icon: Target },
               { label: "Get hired", icon: Briefcase },
             ].map((step, idx) => {

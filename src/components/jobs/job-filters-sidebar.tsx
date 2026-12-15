@@ -18,24 +18,35 @@ import {
 import { useMasterdataStore } from "@/store/masterdata-store";
 import { POPULAR_CITIES, POPULAR_JOB_ROLES } from "@/config/jobs-taxonomy";
 import { cn } from "@/lib/utils";
+import { EXPERIENCE_FILTERS } from "@/config/experience-ranges";
 
 export interface JobFilterValues {
   search: string;
   roleId: string;
   roleSlug: string;
+  categoryIds: string;
   workModeId: string;
   jobTypeId: string;
   workShiftId: string;
   experienceId: string;
+  experienceMinYears: string;
+  experienceMaxYears: string;
   salaryRangeId: string;
   minSalary?: string;
   maxSalary?: string;
   cityId: string;
   citySlug: string;
-  stateId: string;
   selectedSkillIds: string[];
-  isFreeForCandidates?: boolean;
   ordering: string;
+}
+
+function selectedIds(value: string) {
+  return value.split(",").filter(Boolean);
+}
+
+function toggleSelectedId(value: string, id: string) {
+  const ids = selectedIds(value);
+  return ids.includes(id) ? ids.filter((selectedId) => selectedId !== id).join(",") : [...ids, id].join(",");
 }
 
 interface JobFiltersSidebarProps {
@@ -64,7 +75,6 @@ export function JobFiltersSidebar({
     jobTypes,
     workShifts,
     salaryRanges,
-    experienceRanges,
     cities,
   } = useMasterdataStore();
 
@@ -271,13 +281,16 @@ export function JobFiltersSidebar({
   // Count active filters
   const activeFiltersCount = useMemo(() => {
     let count = 0;
-    if (filters.roleId || filters.roleSlug) count++;
-    if (filters.workModeId) count++;
+    count += selectedIds(filters.roleId).length || Number(Boolean(filters.roleSlug));
+    count += selectedIds(filters.categoryIds).length;
+    count += selectedIds(filters.workModeId).length;
     if (filters.experienceId) count++;
-    if (filters.jobTypeId) count++;
-    if (filters.workShiftId) count++;
+    if (filters.experienceMinYears || filters.experienceMaxYears) count++;
+    count += selectedIds(filters.jobTypeId).length;
+    count += selectedIds(filters.workShiftId).length;
     if (filters.salaryRangeId || filters.minSalary || filters.maxSalary) count++;
-    if (filters.cityId || (filters.citySlug && filters.citySlug !== "all")) count++;
+    count += selectedIds(filters.cityId).length || (filters.citySlug && filters.citySlug !== "all" ? selectedIds(filters.citySlug).length : 0);
+    count += filters.selectedSkillIds.length;
     return count;
   }, [filters]);
 
@@ -338,7 +351,9 @@ export function JobFiltersSidebar({
 
             <div className="space-y-1.5 pr-1 max-h-52 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:rgba(156,163,175,0.4)_transparent]">
               {filteredCities.map((city) => {
-                const isChecked = filters.citySlug === city.slug || filters.cityId === city.id;
+                const isChecked =
+                  selectedIds(filters.cityId).includes(city.id) ||
+                  selectedIds(filters.citySlug).includes(city.slug);
                 return (
                   <label
                     key={city.id ? `${city.id}-${city.slug}` : city.slug}
@@ -358,13 +373,21 @@ export function JobFiltersSidebar({
                       type="checkbox"
                       className="sr-only"
                       checked={isChecked}
-                      onChange={() =>
+                      onChange={() => {
+                        const citySlugs = toggleSelectedId(
+                          filters.citySlug === "all" ? "" : filters.citySlug,
+                          city.slug,
+                        );
+                        const cityIds = selectedIds(citySlugs)
+                          .map((slug) => availableCities.find((item) => item.slug === slug)?.id)
+                          .filter((id): id is string => Boolean(id))
+                          .join(",");
                         onChange({
                           ...filters,
-                          cityId: isChecked ? "" : city.id,
-                          citySlug: isChecked ? "all" : city.slug,
-                        })
-                      }
+                          cityId: cityIds,
+                          citySlug: citySlugs || "all",
+                        });
+                      }}
                     />
                     <span
                       className={cn(
@@ -414,18 +437,21 @@ export function JobFiltersSidebar({
         {expandedSections.workMode && (
           <div className="mt-3 space-y-2">
             {availableWorkModes.map((mode) => {
-              const current = (filters.workModeId || "").toLowerCase();
-              const storeMode = workModes.find((m) => m.id.toLowerCase() === current);
+              const currentIds = selectedIds(filters.workModeId);
+              const current = currentIds.join(",").toLowerCase();
+              const isSelected = currentIds.includes(mode.id);
+              const storeMode = workModes.find((m) => currentIds.includes(m.id));
               const modeIsRemote = /remote|wfh|work[\s_-]*from[\s_-]*home/i.test(`${mode.id} ${mode.name}`);
               const currentIsRemote = /remote|wfh|work[\s_-]*from[\s_-]*home/i.test(`${current} ${storeMode?.name || ""}`);
-              const isChecked =
+              const isChecked = isSelected || (currentIds.length <= 1 && (
                 current === mode.id.toLowerCase() ||
                 current === mode.name.toLowerCase() ||
                 mode.aliases.some((a) => current === a.toLowerCase()) ||
                 (storeMode && storeMode.name.toLowerCase() === mode.name.toLowerCase()) ||
                 (mode.name === "Field Job" && current.includes("field")) ||
                 (modeIsRemote && currentIsRemote) ||
-                (mode.name === "Work from Office" && (current.includes("office") || current.includes("site") || current.includes("onsite")));
+                (mode.name === "Work from Office" && (current.includes("office") || current.includes("site") || current.includes("onsite")))
+              ));
 
               return (
                 <label
@@ -447,17 +473,7 @@ export function JobFiltersSidebar({
                     className="sr-only"
                     checked={isChecked}
                     onChange={() => {
-                      if (isChecked) {
-                        onChange({
-                          ...filters,
-                          workModeId: "",
-                        });
-                      } else {
-                        onChange({
-                          ...filters,
-                          workModeId: mode.id,
-                        });
-                      }
+                      onChange({ ...filters, workModeId: toggleSelectedId(filters.workModeId, mode.id) });
                     }}
                   />
                   <span
@@ -497,15 +513,17 @@ export function JobFiltersSidebar({
 
         {expandedSections.experience && (
           <div className="mt-2.5 space-y-2">
-            {(experienceRanges && experienceRanges.length > 0
-              ? experienceRanges
-              : [
-                { id: "exp-0-1", label: "0-1 yrs (Freshers)" },
-                { id: "exp-1-3", label: "1-3 yrs" },
-                { id: "exp-3-5", label: "3-5 yrs" },
-                { id: "exp-5+", label: "5+ yrs" },
-              ]
-            ).map((exp) => {
+            <div className="grid grid-cols-2 gap-2">
+              <label className="space-y-1 text-xs text-muted-foreground">
+                <span>Minimum years</span>
+                <input type="number" min="0" placeholder="Any" value={filters.experienceMinYears} onChange={(event) => onChange({ ...filters, experienceMinYears: event.target.value })} className="h-8 w-full rounded-lg border border-border bg-background px-2 text-foreground" />
+              </label>
+              <label className="space-y-1 text-xs text-muted-foreground">
+                <span>Maximum years</span>
+                <input type="number" min="0" placeholder="Any" value={filters.experienceMaxYears} onChange={(event) => onChange({ ...filters, experienceMaxYears: event.target.value })} className="h-8 w-full rounded-lg border border-border bg-background px-2 text-foreground" />
+              </label>
+            </div>
+            {EXPERIENCE_FILTERS.map((exp) => {
               const isChecked = filters.experienceId === exp.id;
               return (
                 <label
@@ -514,6 +532,8 @@ export function JobFiltersSidebar({
                     onChange({
                       ...filters,
                       experienceId: isChecked ? "" : exp.id,
+                      experienceMinYears: isChecked ? "" : String(exp.min),
+                      experienceMaxYears: isChecked || exp.max === undefined ? "" : String(exp.max),
                     });
                   }}
                   className="flex items-center gap-2.5 cursor-pointer group py-0.5"
@@ -815,17 +835,14 @@ export function JobFiltersSidebar({
               ? roleCategories
               : roleCategories.slice(0, 5)
             ).map((cat) => {
-              const isChecked =
-                filters.search.trim().toLowerCase() === cat.name.trim().toLowerCase();
+              const isChecked = selectedIds(filters.categoryIds).includes(cat.id);
               return (
                 <label
                   key={cat.id}
                   onClick={() => {
                     onChange({
                       ...filters,
-                      search: isChecked ? "" : cat.name,
-                      roleId: "",
-                      roleSlug: "",
+                      categoryIds: toggleSelectedId(filters.categoryIds, cat.id),
                     });
                   }}
                   className="flex items-center gap-2.5 cursor-pointer group py-0.5"
@@ -900,7 +917,7 @@ export function JobFiltersSidebar({
             <div className="space-y-1 pr-1 max-h-56 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:rgba(156,163,175,0.4)_transparent]">
               {filteredRoles.map((role) => {
                 const isSelected =
-                  filters.roleId === role.id ||
+                  selectedIds(filters.roleId).includes(role.id) ||
                   filters.roleSlug === role.slug ||
                   filters.roleId === role.slug;
                 return (
@@ -908,11 +925,11 @@ export function JobFiltersSidebar({
                     key={role.id}
                     type="button"
                     onClick={() => {
-                      if (isSelected) {
-                        onChange({ ...filters, roleId: "", roleSlug: "" });
-                      } else {
-                        onChange({ ...filters, roleId: role.id, roleSlug: role.slug });
-                      }
+                      onChange({
+                        ...filters,
+                        roleId: toggleSelectedId(filters.roleId, role.id),
+                        roleSlug: "",
+                      });
                     }}
                     className={cn(
                       "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[0.8125rem] font-medium transition-all cursor-pointer",
@@ -962,16 +979,18 @@ export function JobFiltersSidebar({
         {expandedSections.jobType && (
           <div className="mt-3 space-y-2">
             {availableJobTypes.map((type) => {
-              const current = (filters.jobTypeId || "").toLowerCase();
-              const storeType = jobTypes.find((t) => t.id.toLowerCase() === current);
-              const isChecked =
+              const currentIds = selectedIds(filters.jobTypeId);
+              const current = currentIds.join(",").toLowerCase();
+              const storeType = jobTypes.find((t) => currentIds.includes(t.id));
+              const isChecked = currentIds.includes(type.id) || (currentIds.length <= 1 && (
                 current === type.id.toLowerCase() ||
                 current === type.name.toLowerCase() ||
                 type.aliases.some((a) => current === a.toLowerCase()) ||
                 (storeType && storeType.name.toLowerCase() === type.name.toLowerCase()) ||
                 (type.name === "Full Time" && (current.includes("full") || current === "full-time")) ||
                 (type.name === "Part Time" && (current.includes("part") || current === "part-time")) ||
-                (type.name.includes("Both") && (current.includes("both") || current === "both"));
+                (type.name.includes("Both") && (current.includes("both") || current === "both"))
+              ));
 
               return (
                 <label
@@ -994,10 +1013,7 @@ export function JobFiltersSidebar({
                     checked={isChecked}
                     onChange={() => {
                       if (isChecked) {
-                        onChange({
-                          ...filters,
-                          jobTypeId: "",
-                        });
+                        onChange({ ...filters, jobTypeId: toggleSelectedId(filters.jobTypeId, type.id) });
                       } else {
                         let typeId = type.id;
                         if (type.id === "full-time") {
@@ -1020,7 +1036,7 @@ export function JobFiltersSidebar({
 
                         onChange({
                           ...filters,
-                          jobTypeId: typeId,
+                          jobTypeId: toggleSelectedId(filters.jobTypeId, typeId),
                         });
                       }
                     }}
@@ -1063,16 +1079,18 @@ export function JobFiltersSidebar({
         {expandedSections.workShift && (
           <div className="mt-3 space-y-2">
             {availableWorkShifts.map((shift) => {
-              const current = (filters.workShiftId || "").toLowerCase();
-              const storeShift = workShifts.find((s) => s.id.toLowerCase() === current);
-              const isChecked =
+              const currentIds = selectedIds(filters.workShiftId);
+              const current = currentIds.join(",").toLowerCase();
+              const storeShift = workShifts.find((s) => currentIds.includes(s.id));
+              const isChecked = currentIds.includes(shift.id) || (currentIds.length <= 1 && (
                 current === shift.id.toLowerCase() ||
                 current === shift.name.toLowerCase() ||
                 shift.aliases.some((a) => current === a.toLowerCase()) ||
                 (storeShift && storeShift.name.toLowerCase() === shift.name.toLowerCase()) ||
                 (shift.name === "Day Shift" && current.includes("day")) ||
                 (shift.name === "Night Shift" && current.includes("night")) ||
-                (shift.name === "Hybrid" && (current.includes("hybrid") || filters.workModeId === "8a5eafb2-daef-4246-9e58-5331a2c94dcd" || filters.workModeId?.toLowerCase() === "hybrid"));
+                (shift.name === "Hybrid" && (current.includes("hybrid") || filters.workModeId === "8a5eafb2-daef-4246-9e58-5331a2c94dcd" || filters.workModeId?.toLowerCase() === "hybrid"))
+              ));
 
               return (
                 <label
@@ -1095,10 +1113,7 @@ export function JobFiltersSidebar({
                     checked={isChecked}
                     onChange={() => {
                       if (isChecked) {
-                        onChange({
-                          ...filters,
-                          workShiftId: "",
-                        });
+                        onChange({ ...filters, workShiftId: toggleSelectedId(filters.workShiftId, shift.id) });
                       } else {
                         let shiftId = shift.id;
                         if (shift.id === "day") {
@@ -1127,7 +1142,7 @@ export function JobFiltersSidebar({
 
                         onChange({
                           ...filters,
-                          workShiftId: shiftId,
+                          workShiftId: toggleSelectedId(filters.workShiftId, shiftId),
                         });
                       }
                     }}

@@ -12,7 +12,8 @@ interface FilterState {
   city: string; // UUID or empty
   jobType: string; // UUID or empty
   workMode: string; // UUID or empty
-  experienceLevel: string; // UUID or empty
+  experienceMinYears?: number;
+  experienceMaxYears?: number;
   minSalary?: number;
   maxSalary?: number;
   ordering: JobSearchParams["ordering"];
@@ -48,7 +49,6 @@ const initialFilters: FilterState = {
   city: "",
   jobType: "",
   workMode: "",
-  experienceLevel: "",
   ordering: "-published_at",
   isFreeForCandidates: undefined,
 };
@@ -122,7 +122,8 @@ export const useJobsStore = create<JobsStoreState>((set, get) => ({
         city: filters.city || undefined,
         job_type: filters.jobType || undefined,
         work_mode: filters.workMode || undefined,
-        experience_level: filters.experienceLevel || undefined,
+        experience_min_years: filters.experienceMinYears,
+        experience_max_years: filters.experienceMaxYears,
         min_salary: filters.minSalary,
         max_salary: filters.maxSalary,
         ordering: filters.ordering || undefined,
