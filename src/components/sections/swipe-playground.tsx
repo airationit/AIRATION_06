@@ -1282,7 +1282,7 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                   href="/jobs"
                   className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-blue-600 dark:text-blue-400 underline underline-offset-4 hover:text-blue-700 transition-colors"
                 >
-                  <span>Explore Live Jobs</span>
+                  <span>Apply to real jobs on Hirance</span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
 

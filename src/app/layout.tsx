@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { fontSans, fontMono, fontMontserrat, fontLora } from "@/lib/fonts";
+import { fontSans, fontMono, fontMontserrat, fontLora, fontPoppins } from "@/lib/fonts";
 import { Providers } from "@/providers";
 import { Navbar, GradientBackground } from "@/components/shared";
 import { siteConfig } from "@/config/site";
@@ -71,7 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fontSans.variable} ${fontMono.variable} ${fontMontserrat.variable} ${fontLora.variable}`}
+      className={`${fontSans.variable} ${fontMono.variable} ${fontMontserrat.variable} ${fontLora.variable} ${fontPoppins.variable}`}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >

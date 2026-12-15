@@ -5,9 +5,9 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, ShieldCheck, Zap, Sparkles } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { EmployerHero } from "./employer-hero";
-import { EmployerJobRoles } from "./employer-job-roles";
-import { EmployerFeatures } from "./employer-features";
-import { EmployerCandidatesReview } from "./employer-candidates-review";
+import { EmployerCategoryCarousel } from "./employer-category-carousel";
+import { EmployerRoleFitShowcase } from "./employer-role-fit-showcase";
+import { EmployerDashboardShowcase } from "./employer-dashboard-showcase";
 import { PricingModal } from "@/components/sections/pricing-modal";
 import { Footer } from "@/components/shared";
 
@@ -37,16 +37,14 @@ export function EmployersContent() {
       {/* 1. Hero Section */}
       <EmployerHero />
 
-      {/* 2. Hire across popular Job roles (just above Hire faster banner) */}
-      <EmployerJobRoles />
+      {/* 2. Roles you can hire, by category */}
+      <EmployerCategoryCarousel />
 
-      {/* 4. Review & take action on candidates */}
-      <EmployerCandidatesReview />
+      {/* 3. Hiring for any role? See who fits before you call */}
+      <EmployerRoleFitShowcase />
 
-      {/* 3. Hire faster banner & Core Features */}
-      <EmployerFeatures />
-
-
+      {/* 4. Everything You Need to Hire, in One Dashboard + Ready to hire CTA */}
+      <EmployerDashboardShowcase />
 
       <PricingModal open={pricingOpen} onClose={() => setPricingOpen(false)} />
 

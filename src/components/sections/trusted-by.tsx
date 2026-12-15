@@ -455,42 +455,42 @@ export function TrustedBy({ initialCompanies }: TrustedByProps) {
     };
   }, [initialCompanies]);
 
-const LOCAL_COMPANY_LOGOS: CompanyItem[] = [
-  "3 wheels ai.svg",
-  "agrasheel.svg",
-  "airation sofftech.svg",
-  "akaash digiworld.svg",
-  "akaash.svg",
-  "birla group.svg",
-  "brimo.svg",
-  "click retina.svg",
-  "columbus 2.svg",
-  "creesynch.svg",
-  "dataman.svg",
-  "digicoders.svg",
-  "digital brain.svg",
-  "digital search.svg",
-  "flair up.svg",
-  "Franciscan.svg",
-  "hanumant.svg",
-  "i creative cloud.svg",
-  "iph technology.svg",
-  "marg.svg",
-  "ng technology.svg",
-  "omniventra.svg",
-  "orange solutions.svg",
-  "programming.svg",
-  "sagar informatics.svg",
-  "sigma.svg",
-  "stackdot.svg",
-  "Trienviro 360 Business Solution.svg",
-  "we know technology.svg",
-  "websofy.svg",
-].map((file, idx) => ({
-  id: String(idx + 1),
-  company_name: file.replace(/\.svg$/i, ""),
-  company_logo: `/pics/company-logos/${encodeURIComponent(file)}`,
-}));
+  const LOCAL_COMPANY_LOGOS: CompanyItem[] = [
+    "3 wheels ai.svg",
+    "agrasheel.svg",
+    "airation sofftech.svg",
+    "akaash digiworld.svg",
+    "akaash.svg",
+    "birla group.svg",
+    "brimo.svg",
+    "click retina.svg",
+    "columbus 2.svg",
+    "creesynch.svg",
+    "dataman.svg",
+    "digicoders.svg",
+    "digital brain.svg",
+    "digital search.svg",
+    "flair up.svg",
+    "Franciscan.svg",
+    "hanumant.svg",
+    "i creative cloud.svg",
+    "iph technology.svg",
+    "marg.svg",
+    "ng technology.svg",
+    "omniventra.svg",
+    "orange solutions.svg",
+    "programming.svg",
+    "sagar informatics.svg",
+    "sigma.svg",
+    "stackdot.svg",
+    "Trienviro 360 Business Solution.svg",
+    "we know technology.svg",
+    "websofy.svg",
+  ].map((file, idx) => ({
+    id: String(idx + 1),
+    company_name: file.replace(/\.svg$/i, ""),
+    company_logo: `/pics/company-logos/${encodeURIComponent(file)}`,
+  }));
 
   // Distribute 30 local logos: 15 on upper row, 15 on bottom row
   const { row1, row2 } = useMemo(() => {
@@ -507,52 +507,29 @@ const LOCAL_COMPANY_LOGOS: CompanyItem[] = [
   return (
     <section
       id="partners"
-      className="relative w-full overflow-hidden pt-6 pb-11.25 sm:pt-10 md:pt-12 flex flex-col items-center justify-center bg-transparent"
+      className="relative w-full overflow-hidden border-b border-[#E4E7EE] dark:border-border bg-card dark:bg-card pt-[26px] pb-[28px] flex flex-col items-center justify-center"
       aria-labelledby="trusted-by-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
-        {/* Mobile Header: Badge Pill (Image 2 with light black bg and black text) */}
-        <div className="flex sm:hidden justify-center items-center mb-5">
-          <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 px-4 py-1.5 shadow-xs">
-            <svg className="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"
-                className="fill-slate-900 dark:fill-white"
-              />
-              <path
-                d="M9.5 12.5l2 2 4.5-4.5"
-                fill="none"
-                className="stroke-white dark:stroke-slate-900"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white tracking-tight">
-              Trusted by Top Companies
-            </h2>
-          </div>
-        </div>
-
-        {/* Desktop Header: Horizontal lines on left & right with centered text (Image 1) */}
-        <div className="relative mx-auto hidden sm:flex w-full max-w-5xl items-center justify-center px-4 mb-7 sm:mb-9">
-          <div className="flex-1 border-t border-slate-200 dark:border-slate-800" />
+        {/* Header: Horizontal lines on left & right with centered text */}
+        <div className="relative mx-auto flex w-full max-w-5xl items-center justify-center px-4 mb-6">
+          <div className="flex-1 border-t border-[#E4E7EE] dark:border-slate-800" />
           <h2
             id="trusted-by-heading"
             className="px-6 text-lg sm:text-xl md:text-[22px] font-semibold text-slate-900 dark:text-white tracking-tight text-center whitespace-nowrap"
           >
-            Partnered With <span className="text-blue-600 dark:text-blue-400">Hirance</span>
+            Companies on <span className="text-[#1E63F0] dark:text-blue-400">Hirance</span>
           </h2>
-          <div className="flex-1 border-t border-slate-200 dark:border-slate-800" />
+          <div className="flex-1 border-t border-[#E4E7EE] dark:border-slate-800" />
         </div>
 
-        {/* 2-Row Continuous Logos Stream matching Image 2 */}
+        {/* 2-Row Continuous Logos Stream */}
         <div className="space-y-6 sm:space-y-8 marquee-mask py-3">
           {/* Row 1: Leftward continuous scroll */}
           <ContinuousMarqueeRow
             items={row1}
             direction="normal"
-            speed="110s"
+            speed="46s"
             startIndex={0}
           />
 
@@ -560,7 +537,7 @@ const LOCAL_COMPANY_LOGOS: CompanyItem[] = [
           <ContinuousMarqueeRow
             items={row2}
             direction="reverse"
-            speed="125s"
+            speed="46s"
             startIndex={row1.length}
           />
         </div>
