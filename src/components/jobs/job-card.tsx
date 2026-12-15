@@ -28,14 +28,8 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
     : "HI";
 
   const formatExp = (exp?: string) => {
-    if (!exp) return "Open to All";
-    const clean = exp.replace(/[\uFFFD\u2013\u2014]/g, "-").trim();
-    const lower = clean.toLowerCase();
-    if (lower === "open to all" || lower.includes("open to all") || lower === "open")
-      return "Open to All";
-    if (lower.includes("min") || lower.includes("fresher")) return clean;
-    if (lower.includes("0-1") || lower.includes("entry")) return "Fresher";
-    return `${clean.replace(/years?|yrs?/gi, "").trim()} Yrs`;
+    if (!exp) return "Open to all";
+    return exp.trim();
   };
 
   return (

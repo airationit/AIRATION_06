@@ -101,8 +101,10 @@ export function JobsContent({
   // Stable refs so executeSearch doesn't recreate when masterdata loads
   const skillsRef = useRef(skills);
   const salaryRangesRef = useRef(salaryRanges);
+  const experienceRangesRef = useRef(experienceRanges);
   useEffect(() => { skillsRef.current = skills; }, [skills]);
   useEffect(() => { salaryRangesRef.current = salaryRanges; }, [salaryRanges]);
+  useEffect(() => { experienceRangesRef.current = experienceRanges; }, [experienceRanges]);
 
   useEffect(() => {
     loadMasterdata();
@@ -370,8 +372,41 @@ export function JobsContent({
           limit: pageSize,
         });
 
-        setJobs(res.jobs);
-        setTotalJobs(res.totalJobs);
+        let fetchedJobs = res.jobs;
+        if (activeFilters.experienceId) {
+          const selectedExp = experienceRangesRef.current.find(
+            (e) => e.id === activeFilters.experienceId || e.label === activeFilters.experienceId
+          );
+          if (selectedExp) {
+            const isFresherFilter = selectedExp.label.toLowerCase().includes("fresher");
+            const targetMin = Number(selectedExp.min_experience ?? 0);
+            const targetMax = isFresherFilter
+              ? 0
+              : selectedExp.max_experience != null
+                ? Number(selectedExp.max_experience)
+                : Infinity;
+            fetchedJobs = fetchedJobs.filter((job) => {
+              const expText = (job.experience || "").toLowerCase();
+              if (isFresherFilter) {
+                return expText.includes("fresher") || expText.includes("0–0") || expText.includes("0-0");
+              }
+              if (expText.includes("open to all")) return true;
+              if (expText.includes("fresher")) return targetMin === 0;
+              const nums = expText.match(/\d+/g)?.map(Number) || [];
+              if (nums.length === 0) return true;
+              const jobMin = nums[0];
+              const jobMax = nums.length > 1 ? nums[1] : expText.includes("+") ? Infinity : jobMin;
+              return jobMin <= targetMax && jobMax >= targetMin;
+            });
+          }
+        }
+
+        setJobs(fetchedJobs);
+        setTotalJobs(
+          activeFilters.experienceId && fetchedJobs.length !== res.jobs.length
+            ? fetchedJobs.length
+            : res.totalJobs
+        );
         setTotalPages(Math.max(1, res.totalPages));
       } catch (err) {
         console.error("Failed to fetch server page:", err);
