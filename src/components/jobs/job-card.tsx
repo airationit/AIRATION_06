@@ -37,11 +37,11 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, delay: Math.min(index * 0.02, 0.1) }}
-      className="font-montserrat group relative flex flex-col rounded-[18px] border border-[#d2d2d2cc] bg-card p-4 shadow-[0_4px_2px_rgba(0,0,0,0.03)] transition-all duration-200 hover:border-brand-500/40 hover:shadow-md hover:shadow-brand-500/5 dark:border-border/80 dark:hover:border-brand-400/30 sm:p-6"
+      className="font-montserrat group relative flex flex-col rounded-[18px] border border-[#d2d2d2cc] bg-card p-3 shadow-[0_4px_2px_rgba(0,0,0,0.03)] transition-all duration-200 hover:border-brand-500/40 hover:shadow-md hover:shadow-brand-500/5 dark:border-border/80 dark:hover:border-brand-400/30 sm:p-4"
     >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         {/* Left Content */}
-        <div className="min-w-0 flex-1 space-y-3">
+        <div className="min-w-0 flex-1 space-y-2.5">
           {/* Top Row: Logo + Title + Company */}
           <div className="flex items-start gap-3.5">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-muted/40 font-mono text-sm font-bold text-brand-600 shadow-2xs dark:text-brand-400 sm:h-[3.25rem] sm:w-[3.25rem]">
@@ -191,7 +191,7 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
       </div>
 
       {/* Bottom Footer: Posted time */}
-      <div className="mt-4 border-t border-border/50 pt-3 text-xs text-[#94A3B8]">
+      <div className="mt-3 border-t border-border/50 pt-2 text-xs text-[#94A3B8]">
         {formatRelativeTime(job.postedDate)
           .replace(/^Posted\s+today$/i, "Posted Today")
           .replace(/^Posted\s+(?!Today$)/i, "")}
