@@ -602,7 +602,7 @@ export function JobSwipeShowcase() {
               </div>
               <div
                 ref={stampSkipRef}
-                className="pointer-events-none absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 -rotate-[12deg] rounded-[10px] border-[3px] border-[#DC2626] bg-white/85 px-[16px] py-[5px] text-[22px] font-extrabold tracking-[1.5px] text-[#DC2626] opacity-0 shadow-sm"
+                className="pointer-events-none absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rotate-[12deg] rounded-[10px] border-[3px] border-[#64748B] bg-white/55 px-[16px] py-[5px] text-[22px] font-extrabold tracking-[1.5px] text-[#64748B] opacity-0 shadow-sm"
               >
                 SKIP
               </div>
@@ -794,24 +794,30 @@ export function JobSwipeShowcase() {
                   </span>
                 </div>
                 <div className="grid grid-cols-5 gap-[8px]">
-                  {role.sc.map((v, idx) => (
-                    <div key={BREAKDOWN_NAMES[idx]} className="text-left">
-                      <span className="block text-[10.5px] font-medium text-[#64748B]">
-                        {BREAKDOWN_NAMES[idx]}
-                      </span>
-                      <span className="mt-[1px] block text-[12px] font-bold text-[#0F172A]">
-                        {v}/{BREAKDOWN_MAX[idx]}
-                      </span>
-                      <span className="mt-[4px] block h-[4px] overflow-hidden rounded-full bg-[#E2E8F0]">
-                        <i
-                          className="block h-full rounded-full bg-[#1A8F4C]"
-                          style={{
-                            width: `${Math.round((v / BREAKDOWN_MAX[idx]) * 100)}%`,
-                          }}
-                        />
-                      </span>
-                    </div>
-                  ))}
+                  {role.sc.map((v, idx) => {
+                    const pct = Math.round((v / BREAKDOWN_MAX[idx]) * 100);
+                    return (
+                      <div key={BREAKDOWN_NAMES[idx]} className="text-left">
+                        <span className="block text-[10.5px] font-medium text-[#64748B]">
+                          {BREAKDOWN_NAMES[idx]}
+                        </span>
+                        <span className="mt-[1px] block text-[12px] font-bold text-[#0F172A]">
+                          {v}/{BREAKDOWN_MAX[idx]}
+                        </span>
+                        <span className="mt-[4px] block h-[4px] overflow-hidden rounded-full bg-[#E2E8F0]">
+                          <i
+                            className={cn(
+                              "block h-full min-w-[6px] rounded-full",
+                              pct < 50 ? "bg-[#F43F5E]" : "bg-success-700"
+                            )}
+                            style={{
+                              width: `${pct}%`,
+                            }}
+                          />
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -935,16 +941,34 @@ export function JobSwipeShowcase() {
                     s === 2 && "sk"
                   )}
                 >
-                  <span className="showcase-av block h-[112px] w-[112px] overflow-hidden rounded-full border-[3px] border-white bg-[#1e293b] shadow-[0_14px_30px_rgba(0,0,0,0.45)] transition-[border-color,transform,filter] duration-200 max-[900px]:h-[76px] max-[900px]:w-[76px]">
-                    <img
-                      src={r.img}
-                      alt={r.label}
-                      width={112}
-                      height={112}
-                      className="block h-full w-full object-cover"
-                    />
+                  <span className="relative inline-block">
+                    <span className="showcase-av block h-[112px] w-[112px] overflow-hidden rounded-full border-[3px] border-white bg-[#1e293b] shadow-[0_14px_30px_rgba(0,0,0,0.45)] transition-[border-color,transform,filter] duration-200 max-[900px]:h-[76px] max-[900px]:w-[76px]">
+                      <img
+                        src={r.img}
+                        alt={r.label}
+                        width={112}
+                        height={112}
+                        className="block h-full w-full object-cover"
+                      />
+                    </span>
+                    {s === 1 && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -top-[2px] -right-[2px] z-[2] grid h-[30px] w-[30px] place-items-center rounded-full border-[2.5px] border-white bg-[#1A8F4C] text-[14px] font-bold text-white shadow-[0_4px_12px_rgba(15,23,42,0.22)] max-[900px]:h-[22px] max-[900px]:w-[22px] max-[900px]:text-[11px]"
+                      >
+                        ✓
+                      </span>
+                    )}
+                    {s === 2 && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -top-[2px] -right-[2px] z-[2] grid h-[30px] w-[30px] place-items-center rounded-full border-[2.5px] border-white bg-[#64748B] text-[14px] font-bold text-white shadow-[0_4px_12px_rgba(15,23,42,0.22)] max-[900px]:h-[22px] max-[900px]:w-[22px] max-[900px]:text-[11px]"
+                      >
+                        ✕
+                      </span>
+                    )}
                   </span>
-                  <span className="showcase-lb rounded-full bg-white px-[14px] py-[4px] font-[family-name:var(--font-poppins),sans-serif] text-[12px] font-semibold whitespace-nowrap text-[#0F172A] shadow-[0_4px_12px_rgba(15,23,42,0.12)] max-[900px]:px-[10px] max-[900px]:py-[3px] max-[900px]:text-[11px]">
+                  <span className="showcase-lb rounded-full px-[14px] py-[4px] font-[family-name:var(--font-poppins),sans-serif] text-[12px] font-semibold whitespace-nowrap shadow-[0_4px_12px_rgba(15,23,42,0.12)] max-[900px]:px-[10px] max-[900px]:py-[3px] max-[900px]:text-[11px]">
                     {r.chipLabel}
                   </span>
                 </button>
@@ -972,61 +996,63 @@ export function JobSwipeShowcase() {
           transition:
             transform 0.2s,
             opacity 0.2s,
-            background 0.2s;
-          opacity: 0.72;
+            background 0.2s,
+            color 0.2s;
+          box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+          opacity: 0.95;
         }
         .showcase-hint-l {
           left: 24px;
-          background: rgba(239, 68, 68, 0.45);
-          border: 2px solid rgba(255, 255, 255, 0.55);
+          background: #ffffff;
+          color: #64748b;
         }
         .showcase-hint-r {
           right: 24px;
-          background: rgba(26, 143, 76, 0.5);
-          border: 2px solid rgba(255, 255, 255, 0.55);
+          background: #ffffff;
+          color: #64748b;
         }
         .showcase-hint-l.on {
           opacity: 1;
-          background: #ef4444;
+          background: #64748b;
+          color: #ffffff;
           transform: translateY(-50%) scale(1.16);
         }
         .showcase-hint-r.on {
           opacity: 1;
           background: #1a8f4c;
+          color: #ffffff;
           transform: translateY(-50%) scale(1.16);
         }
-        .showcase-card.rt {
-          box-shadow:
-            0 28px 65px rgba(26, 143, 76, 0.45),
-            0 0 0 3px #1a8f4c;
-        }
-        .showcase-card.lf {
-          box-shadow:
-            0 28px 65px rgba(239, 68, 68, 0.4),
-            0 0 0 3px #ef4444;
+        .showcase-av {
+          border-color: #ffffff;
         }
         .showcase-chip:hover .showcase-av,
         .showcase-chip.on .showcase-av {
-          border-color: #1a8f4c;
+          border-color: #ffffff;
           transform: scale(1.09);
+        }
+        .showcase-lb {
+          background: #ffffff;
+          color: #1a8f4c;
         }
         .showcase-chip.on .showcase-lb {
           background: #1a8f4c;
-          color: #fff;
+          color: #ffffff;
         }
         .showcase-chip.ap .showcase-av {
-          border-color: #1a8f4c;
+          border-color: #ffffff;
         }
         .showcase-chip.sk .showcase-av {
-          border-color: #ef4444;
+          border-color: #ffffff;
           opacity: 0.65;
         }
         .showcase-chip.gray .showcase-av {
           filter: grayscale(1) contrast(1.04);
+          border-color: #ffffff;
         }
         .showcase-chip.gray .showcase-lb {
           background: #ffffff;
-          color: #0f172a;
+          color: #2563eb;
         }
         .showcase-chip.near .showcase-av {
           transform: scale(1.08);

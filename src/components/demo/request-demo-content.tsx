@@ -340,10 +340,10 @@ export function RequestDemoContent() {
         {/* Header */}
         {step !== "confirmed" && (
           <div className="mx-auto max-w-2xl text-center mb-10">
-            <h1 className="font-montserrat text-3xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="font-montserrat text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
               Ready to transform your hiring?
             </h1>
-            <p className="mt-3 text-base font-medium text-slate-600 sm:text-lg">
+            <p className="mt-3 text-base-lg font-medium text-muted-foreground sm:text-lg">
               Let our team show you how Hirance can streamline your hiring process.
             </p>
           </div>

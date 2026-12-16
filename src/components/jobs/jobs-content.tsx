@@ -590,9 +590,12 @@ export function JobsContent({
       <div className="container mx-auto px-4 sm:px-6 max-w-7xl pb-0">
         {/* PAGE HERO / TITLE HEADER */}
         <div className="mt-6 mb-6 sm:mt-8 sm:mb-8 text-center">
-          <h1 className="font-montserrat text-2xl sm:text-[2rem] font-semibold tracking-tight text-foreground">
-            Your Next Job, One Swipe
+          <h1 className="font-montserrat text-3xl sm:text-[40px] font-semibold tracking-tight text-foreground">
+            Swipe Right On Your Next Job
           </h1>
+          <p className="mt-2.5 text-lg font-medium text-muted-foreground">
+            Search jobs here. Get the Hirance app to see your match score and swipe to apply
+          </p>
         </div>
 
         {/* FULL-WIDTH PROFESSIONAL SEARCH SECTION OVER FILTERS & CARDS */}

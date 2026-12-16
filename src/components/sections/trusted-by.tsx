@@ -522,25 +522,25 @@ export function TrustedBy({ initialCompanies }: TrustedByProps) {
           </h2>
           <div className="flex-1 border-t border-[#E4E7EE] dark:border-slate-800" />
         </div>
+      </div>
 
-        {/* 2-Row Continuous Logos Stream */}
-        <div className="space-y-6 sm:space-y-8 marquee-mask py-3">
-          {/* Row 1: Leftward continuous scroll */}
-          <ContinuousMarqueeRow
-            items={row1}
-            direction="normal"
-            speed="46s"
-            startIndex={0}
-          />
+      {/* 2-Row Continuous Logos Stream (full width with subtle left/right edge fade) */}
+      <div className="w-full space-y-6 sm:space-y-8 py-3 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+        {/* Row 1: Leftward continuous scroll */}
+        <ContinuousMarqueeRow
+          items={row1}
+          direction="normal"
+          speed="46s"
+          startIndex={0}
+        />
 
-          {/* Row 2: Rightward continuous scroll */}
-          <ContinuousMarqueeRow
-            items={row2}
-            direction="reverse"
-            speed="46s"
-            startIndex={row1.length}
-          />
-        </div>
+        {/* Row 2: Rightward continuous scroll */}
+        <ContinuousMarqueeRow
+          items={row2}
+          direction="reverse"
+          speed="46s"
+          startIndex={row1.length}
+        />
       </div>
     </section>
   );

@@ -880,10 +880,13 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
                     <span className="text-[10.5px] xs:text-[11.5px] font-bold text-slate-800 dark:text-slate-200 mt-0.5 text-left">
                       {metric.val}
                     </span>
-                    {/* Background track + filled percentage blue bar matching Image 1 */}
+                    {/* Background track + filled percentage bar */}
                     <div className="mt-1 h-1 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                       <div
-                        className="h-full rounded-full transition-all duration-300 bg-[#2563EB]"
+                        className={cn(
+                          "h-full min-w-[6px] rounded-full transition-all duration-300",
+                          percent < 50 ? "bg-[#F43F5E]" : "bg-success-700"
+                        )}
                         style={{
                           width: `${percent}%`,
                         }}
@@ -1144,8 +1147,8 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
         {/* Top Floating Badge Pill (Matching Image 1) */}
         <div className="mb-3.5 sm:mb-8 flex justify-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-card px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-xl font-semibold text-slate-800 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
-            <span>Don&apos;t just look.Try it yourself.</span>
-            <span className="flex h-5 w-5 sm:h-5.5 sm:w-5.5 items-center justify-center rounded-full bg-blue-600 text-white shadow-xs">
+            <span>Try a swipe, See how it works </span>
+            <span className="flex h-5 w-5 sm:h-5.5 sm:w-5.5 items-center justify-center rounded-full bg-success-700 text-white shadow-xs">
               <ArrowDown className="h-3 w-3 stroke-[2.5]" />
             </span>
           </div>
@@ -1314,6 +1317,10 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
               transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
               className="order-3 sm:order-none flex flex-col items-center justify-center lg:col-span-5 w-full pb-2 sm:pb-0"
             >
+              <p className="mb-2.5 text-center font-montserrat text-[14px] leading-[16.5px] font-medium tracking-normal text-[#64748B] dark:text-slate-400">
+                Sample Jobs
+              </p>
+
               {/* Interactive Card Deck Container (Professional Spaced Height & Width) */}
               <div className="relative w-full max-w-[290px] xs:max-w-[315px] sm:max-w-[335px] h-[415px] xs:h-[425px] sm:h-[420px] lg:h-[450px] select-none mx-auto mb-3 sm:mb-2">
                 {/* Physical Stacked Deck Visual Effect (only when cards remain) */}
