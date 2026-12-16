@@ -257,7 +257,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
           <h1 className="font-montserrat text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight">
             Post Jobs for Free. Pay Only to Shortlist.
           </h1>
-          <p className="mt-2.5 text-sm font-medium font-montserrat text-slate-500">
+          <p className="mt-2.5 text-lg font-medium font-montserrat text-muted-foreground">
             Unlimited posts & applicants on every plan · 40 tokens/candidate
           </p>
         </div>

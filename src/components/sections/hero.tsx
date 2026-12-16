@@ -15,15 +15,15 @@ import { cn } from "@/lib/utils";
 import { JobListItem } from "@/types/jobs";
 
 const POPULAR_SEARCHES = [
-  "Software engineer",
-  "Product manager",
-  "Data analyst",
-  "Designer",
-  "Marketing",
-  "Customer success",
-  "Product designer",
+  "IT & Software",
   "Sales",
-  "Remote Jobs",
+  "Marketing",
+  "HR",
+  "Finance & Accounts",
+  "Operations",
+  "Customer Support",
+  "Design",
+  "Work From Home",
 ];
 
 interface HeroProps {
@@ -78,7 +78,7 @@ export function Hero({ initialJobs }: HeroProps = {}) {
       </div>
 
       {/* HERO COPY TEXT SECTION */}
-      <div className="relative z-0 flex min-h-0 lg:min-h-[calc(100svh_-_var(--header-height)_-_var(--hero-top)_-_var(--video-height)*0.2)] items-center justify-center px-4 sm:px-6 lg:px-8 pb-3 sm:pb-8 lg:pb-12">
+      <div className="relative z-0 flex min-h-0 items-center justify-center px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8 lg:pb-10">
         <motion.div
           ref={copyRef}
           style={
@@ -90,17 +90,16 @@ export function Hero({ initialJobs }: HeroProps = {}) {
                 y: copyY,
               }
           }
-          className="mx-auto flex w-full max-w-7xl flex-col items-center justify-center text-center will-change-transform pb-2 sm:pb-4 lg:pb-8"
+          className="mx-auto flex w-full max-w-7xl flex-col items-center justify-center text-center will-change-transform"
         >
           {/* Headline */}
           <motion.h1
             initial={reducedMotion ? false : { opacity: 0, y: 20, filter: "blur(6px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.65, delay: reducedMotion ? 0 : 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-4xl text-balance text-[2.75rem] sm:text-[3.3rem] lg:text-[3.96rem] font-semibold leading-[1.1] tracking-tight"
+            className="max-w-4xl text-balance text-4xl sm:text-[50px] font-semibold leading-[1.1] tracking-tight"
           >
-            <span className="font-montserrat text-slate-900 dark:text-white">Job Hunting in </span>
-            <span className="font-lora text-slate-900 dark:text-white font-medium">Seconds</span>
+            <span className="font-montserrat text-slate-900 dark:text-white">Your next job is just one swipe away </span>
           </motion.h1>
 
           {/* Subheading */}
@@ -108,9 +107,9 @@ export function Hero({ initialJobs }: HeroProps = {}) {
             initial={reducedMotion ? false : { opacity: 0, y: 18, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.7, delay: reducedMotion ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto mt-3 sm:mt-4 max-w-xl text-base sm:text-lg text-slate-900 dark:text-slate-400 leading-relaxed font-normal"
+            className="mx-auto mt-3 sm:mt-4 max-w-3xl lg:whitespace-nowrap text-lg text-muted-foreground leading-relaxed font-medium"
           >
-            Swipe, match, and connect with employers instantly
+            Find white collar jobs across India. Search here, apply on the Hirance app
           </motion.p>
 
           {/* Search Bar */}

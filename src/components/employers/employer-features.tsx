@@ -45,53 +45,8 @@ export function EmployerFeatures() {
   }, []);
 
   return (
-    <section id="features" className="scroll-mt-24 px-4 pt-0 pb-8 sm:px-6 sm:pt-0 sm:pb-12 lg:px-8 lg:pb-16">
+    <section id="features" className="scroll-mt-24 px-4 pt-8 pb-8 sm:px-6 sm:pt-12 sm:pb-12 lg:px-8 lg:pb-16">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:gap-6">
-        {/* Top Banner: "Hire faster on the go" matching Image 3 */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="my-10 rounded-2xl border border-blue-100/80 bg-card px-3 py-3 dark:border-slate-800 dark:bg-slate-900/60 sm:rounded-3xl sm:px-5 sm:py-4 lg:px-6"
-        >
-          <div className="flex flex-row flex-wrap items-center justify-between gap-3 sm:flex-nowrap sm:gap-5">
-            {/* Left: Banner Illustration */}
-            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center sm:h-24 sm:w-auto sm:max-w-[145px]">
-              <Image
-                src="/pics/banner_pic.svg"
-                alt="Employers and candidates connecting on Hirance"
-                width={160}
-                height={96}
-                className="h-full w-full object-contain sm:w-auto"
-              />
-            </div>
-
-            {/* Center: Title & Description */}
-            <div className="min-w-0 flex-1 text-left">
-              <h3 className="font-montserrat text-base sm:text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
-                Hire faster on the go
-              </h3>
-              <p className="mt-0.5 text-xs sm:text-sm text-muted-foreground">
-                Post jobs, review applicants, and shortlist faster on Hirance.
-              </p>
-            </div>
-
-            {/* Right: Post a job Button */}
-            <div className="w-full shrink-0 sm:w-auto">
-              <a
-                href={siteConfig.links.employer}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 text-xs font-semibold text-white shadow-xs transition-all hover:bg-black sm:w-auto sm:text-sm"
-              >
-                <span>Post a job</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
-          </div>
-        </motion.div>
-
         {/* Section Title matching Image 3: "Explore Our Core Features" */}
         <div className="text-center">
           <h2 className="font-montserrat text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.3rem]">

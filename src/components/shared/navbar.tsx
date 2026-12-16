@@ -19,8 +19,14 @@ const isExternalHref = (href: string) =>
 
 const EMPLOYER_NAV = [
   { label: "Pricing", href: "/employers/pricing" },
-  { label: "Blog", href: "/blog" },
   { label: "Get Demo", href: "/employers/demo" },
+  { label: "Blog", href: "/blog" },
+  {
+    label: "For Candidates",
+    href: "https://play.google.com/store/apps/details?id=com.hirance",
+    external: true,
+    withArrow: true,
+  },
 ]
 
 export function Navbar({ className }: NavbarProps) {
@@ -178,7 +184,12 @@ export function Navbar({ className }: NavbarProps) {
                             }}
                           />
                         )}
-                        <span className="relative z-10">{item.label}</span>
+                        <span className="relative z-10 inline-flex items-center gap-1">
+                        {item.label}
+                        {"withArrow" in item && item.withArrow && (
+                          <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
+                        )}
+                      </span>
                       </Link>
                     </div>
                   )
@@ -216,7 +227,12 @@ export function Navbar({ className }: NavbarProps) {
                           }}
                         />
                       )}
-                      <span className="relative z-10">{item.label}</span>
+                      <span className="relative z-10 inline-flex items-center gap-1">
+                        {item.label}
+                        {"withArrow" in item && item.withArrow && (
+                          <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
+                        )}
+                      </span>
                       {isActive && (
                         <span className="absolute bottom-0 left-3 right-3 h-[2.5px] rounded-full bg-blue-600" />
                       )}
@@ -372,9 +388,22 @@ export function Navbar({ className }: NavbarProps) {
         )}
       >
         {isEmployersPage ? (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <a
-              href={siteConfig.links.employer}
+              href={`${siteConfig.links.employer}login`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                "inline-flex h-[44px] px-7 items-center justify-center border border-[#CBD5E1] bg-white text-[15px] font-medium text-[#0F172A] transition-all hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-500/40 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800",
+                scrolled ? "rounded-[26px]" : "rounded-xl"
+              )}
+              aria-label="Login to Hirance Employer"
+              tabIndex={0}
+            >
+              Login
+            </a>
+            <a
+              href={`${siteConfig.links.employer}jobs/new`}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
@@ -386,28 +415,9 @@ export function Navbar({ className }: NavbarProps) {
             >
               Post Jobs
             </a>
-            <a
-              href="https://play.google.com/store/apps/details?id=com.hirance"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-1.5 px-3.5 text-sm font-medium text-slate-700 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40"
-              tabIndex={0}
-            >
-              For Candidates
-              <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
-            </a>
           </div>
         ) : (
           <>
-            <Link
-              href="/employers"
-              className="inline-flex h-10 items-center gap-1.5 px-3.5 text-sm font-medium text-slate-700 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40"
-              aria-label="For Employers – open the Hirance employer platform"
-              tabIndex={0}
-            >
-              For Employers
-              <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
-            </Link>
             {candidate && (
               <a
                 href={candidate.href}
@@ -423,6 +433,15 @@ export function Navbar({ className }: NavbarProps) {
                 {candidate.cta}
               </a>
             )}
+            <Link
+              href="/employers"
+              className="inline-flex h-10 items-center gap-1.5 px-3.5 text-sm font-medium text-slate-700 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40"
+              aria-label="For Employers – open the Hirance employer platform"
+              tabIndex={0}
+            >
+              For Employers
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
+            </Link>
           </>
         )}
       </div>
@@ -634,12 +653,20 @@ export function Navbar({ className }: NavbarProps) {
                 {isEmployersPage ? (
                   <div className="flex flex-col gap-2">
                     <a
-                      href={siteConfig.links.employer}
+                      href={`${siteConfig.links.employer}jobs/new`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-slate-900 text-sm font-semibold text-white hover:bg-slate-800 transition-colors"
                     >
                       Post Jobs
+                    </a>
+                    <a
+                      href={`${siteConfig.links.employer}login`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-card dark:bg-slate-900 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-50 transition-colors"
+                    >
+                      Login
                     </a>
                     <Link
                       href="/employers/demo"

@@ -112,11 +112,15 @@
   --color-success-50: #ECFDF5;
   --color-success-500: #10B981;
   --color-success-600: #059669;
+  --color-success-700: #15803D;
 
   /* Warning */
   --color-warning-50: #FFFBEB;
   --color-warning-500: #F59E0B;
   --color-warning-600: #D97706;
+
+  /* Custom typography scale */
+  --text-heading: 2.5rem;
 }
 
 .font-google-sans {
