@@ -67,11 +67,17 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
                   {job.title}
                 </Link>
                 {(job.internshipDurationMonths != null || job.salaryRange === "Unpaid") && (
-                  <span className="inline-flex shrink-0 rounded-full bg-gradient-to-r from-[#2563EB] to-[#002B91] p-[1px]">
-                    <span className="inline-flex h-5 items-center gap-1.5 rounded-full bg-card px-3 text-xs font-semibold text-[#002B91]">
-                      <GraduationCap className="h-3.5 w-3.5 shrink-0" />
-                      <span>Internship</span>
-                    </span>
+                  <span
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(var(--card), var(--card)), linear-gradient(90deg, #2563EB 0%, #002B91 100%)",
+                      backgroundOrigin: "border-box",
+                      backgroundClip: "padding-box, border-box",
+                    }}
+                    className="inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full border border-transparent px-3 text-xs font-semibold text-[#002B91]"
+                  >
+                    <GraduationCap className="h-3.5 w-3.5 shrink-0" />
+                    <span>Internship</span>
                   </span>
                 )}
               </div>

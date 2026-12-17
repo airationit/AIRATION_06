@@ -295,7 +295,7 @@ export function JobFiltersSidebar({
 
   const desktopHeader = (
     <div className="flex items-center justify-between border-b border-border/70 px-5 py-4 shrink-0 bg-card">
-      <div className="flex items-center gap-2">
+      <div className="flex items-center">
         <h2 className="text-md font-semibold tracking-tight text-foreground">Filters</h2>
         {activeFiltersCount > 0 && (
           <span className="inline-flex h-5 min-w-5 px-1.5 items-center justify-center rounded-full text-[14px] font-semibold">

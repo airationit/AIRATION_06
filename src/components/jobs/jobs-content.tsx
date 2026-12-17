@@ -154,6 +154,69 @@ export function JobsContent({
     ordering: "-published_at",
   });
 
+  const [isSortOpen, setIsSortOpen] = useState(false);
+  const sortDropdownRef = useRef<HTMLDivElement>(null);
+  const [isExperienceOpen, setIsExperienceOpen] = useState(false);
+  const experienceDropdownRef = useRef<HTMLDivElement>(null);
+  const [isLocationOpen, setIsLocationOpen] = useState(false);
+  const locationDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isSortOpen && !isExperienceOpen && !isLocationOpen) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (sortDropdownRef.current && !sortDropdownRef.current.contains(event.target as Node)) {
+        setIsSortOpen(false);
+      }
+      if (
+        experienceDropdownRef.current &&
+        !experienceDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsExperienceOpen(false);
+      }
+      if (
+        locationDropdownRef.current &&
+        !locationDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsLocationOpen(false);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsSortOpen(false);
+        setIsExperienceOpen(false);
+        setIsLocationOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [isSortOpen, isExperienceOpen, isLocationOpen]);
+
+  const experienceOptions = [
+    { value: "", label: "All Experience" },
+    ...EXPERIENCE_FILTERS.map((exp) => ({ value: exp.id, label: exp.label })),
+    ...(filters.experienceId &&
+      !EXPERIENCE_FILTERS.some((exp) => exp.id === filters.experienceId) &&
+      !["exp-0-1", "exp-1-3", "exp-3-5", "exp-5+"].includes(filters.experienceId)
+      ? [{ value: filters.experienceId, label: filters.experienceId.replace(/[-_]/g, " ") }]
+      : []),
+  ];
+  const activeExperienceLabel =
+    experienceOptions.find((opt) => opt.value === filters.experienceId)?.label || "All Experience";
+
+  const sortOptions = [
+    { value: "relevance", label: "Relevance" },
+    { value: "-published_at", label: "Newest First" },
+    { value: "published_at", label: "Oldest First" },
+    { value: "-compatibility_score", label: "Most Relevant" },
+    { value: "-created_at", label: "Recently Created" },
+  ];
+  const activeSortLabel =
+    sortOptions.find((opt) => opt.value === filters.ordering)?.label || "Relevance";
+
   const remoteWorkModeId =
     workModes.find((mode) => isRemoteWorkMode(mode.id, mode.name))?.id ||
     DEFAULT_REMOTE_WORK_MODE_ID;
@@ -604,7 +667,7 @@ export function JobsContent({
         </div>
 
         {/* FULL-WIDTH PROFESSIONAL SEARCH SECTION OVER FILTERS & CARDS */}
-        <div className="relative overflow-hidden mb-8 rounded-2xl border border-border/70 bg-card dark:bg-card/40 p-4 sm:p-5 backdrop-blur-xl">
+        <div className="relative z-20 mb-8 rounded-2xl border border-border/70 bg-card dark:bg-card/40 p-4 sm:p-5 backdrop-blur-xl">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -637,74 +700,162 @@ export function JobsContent({
             </div>
 
             {/* 2. City / Location Select */}
-            <div className="relative w-full md:w-56 lg:w-64">
-              <MapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <select
-                value={filters.citySlug || "all"}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  const cityObj = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === val || c.id === val
-                  );
-                  setFilters((f) => ({
-                    ...f,
-                    citySlug: val,
-                    cityId: cityObj?.id || (val === "all" ? "" : val),
-                  }));
-                  setCurrentPage(1);
-                }}
-                className="h-11 sm:h-12 w-full appearance-none rounded-xl border border-border/80 bg-card pl-10 pr-8 text-xs sm:text-sm font-medium text-foreground focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer"
-              >
-                <option value="all">All Locations</option>
-                {cities && cities.length > 0 ? (
-                  cities.map((c) => {
-                    const slug = c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-                    return (
-                      <option key={c.id} value={slug}>
-                        {c.name}
-                      </option>
-                    );
-                  })
-                ) : (
-                  POPULAR_CITIES.map((c) => (
-                    <option key={c.slug} value={c.slug}>
-                      {c.name}
-                    </option>
-                  ))
-                )}
-                {showSelectedLocationOption && (
-                  <option value={filters.citySlug}>{selectedLocationLabel}</option>
-                )}
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <div ref={locationDropdownRef} className="relative w-full md:w-56 lg:w-64">
+              {(() => {
+                const locationOptions = [
+                  { value: "all", label: "All Locations" },
+                  ...(cities && cities.length > 0
+                    ? cities.map((c) => ({
+                      value: c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+                      label: c.name,
+                      key: c.id,
+                    }))
+                    : POPULAR_CITIES.map((c) => ({
+                      value: c.slug,
+                      label: c.name,
+                      key: c.slug,
+                    }))),
+                  ...(showSelectedLocationOption
+                    ? [
+                      {
+                        value: filters.citySlug,
+                        label: selectedLocationLabel,
+                        key: `selected-${filters.citySlug}`,
+                      },
+                    ]
+                    : []),
+                ];
+                const currentCityValue = filters.citySlug || "all";
+                const activeLocationLabel =
+                  locationOptions.find((opt) => opt.value === currentCityValue)?.label ||
+                  "All Locations";
+
+                return (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setIsLocationOpen((prev) => !prev)}
+                      aria-haspopup="listbox"
+                      aria-expanded={isLocationOpen}
+                      className="flex h-11 sm:h-12 w-full items-center justify-between rounded-xl border border-border/80 bg-card pl-3.5 pr-3 text-xs sm:text-sm font-medium text-foreground focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer"
+                    >
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        <MapPin className="h-4 w-4 shrink-0 text-muted-foreground" />
+                        <span className="truncate">{activeLocationLabel}</span>
+                      </span>
+                      <ChevronDown
+                        className={cn(
+                          "h-4 w-4 shrink-0 text-muted-foreground transition-transform",
+                          isLocationOpen && "rotate-180"
+                        )}
+                      />
+                    </button>
+
+                    {isLocationOpen && (
+                      <div
+                        role="listbox"
+                        aria-label="Filter by location"
+                        className="absolute left-0 top-full z-30 mt-1.5 w-full overflow-hidden rounded-2xl border border-border/80 bg-card shadow-lg"
+                      >
+                        <div
+                          data-lenis-prevent
+                          className="max-h-72 overflow-y-auto overscroll-contain p-1.5"
+                        >
+                          {locationOptions.map((option) => {
+                            const isSelected = currentCityValue === option.value;
+                            return (
+                              <button
+                                key={"key" in option ? option.key : option.value}
+                                type="button"
+                                role="option"
+                                aria-selected={isSelected}
+                                onClick={() => {
+                                  const val = option.value;
+                                  const cityObj = cities.find(
+                                    (c) =>
+                                      c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === val ||
+                                      c.id === val
+                                  );
+                                  setFilters((f) => ({
+                                    ...f,
+                                    citySlug: val,
+                                    cityId: cityObj?.id || (val === "all" ? "" : val),
+                                  }));
+                                  setCurrentPage(1);
+                                  setIsLocationOpen(false);
+                                }}
+                                className={cn(
+                                  "flex w-full items-center rounded-xl px-3 py-2 text-left text-xs sm:text-sm transition-colors cursor-pointer",
+                                  isSelected
+                                    ? "bg-muted font-semibold text-foreground"
+                                    : "font-medium text-foreground/90 hover:bg-muted/60"
+                                )}
+                              >
+                                {option.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
             </div>
 
             {/* 3. Experience Level Select */}
-            <div className="relative w-full md:w-48 lg:w-52">
-              <Briefcase className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <select
-                value={filters.experienceId}
-                onChange={(e) => {
-                  setFilters((f) => ({ ...f, experienceId: e.target.value }));
-                  setCurrentPage(1);
-                }}
-                className="h-11 sm:h-12 w-full appearance-none rounded-xl border border-border/80 bg-card pl-10 pr-8 text-xs sm:text-sm font-medium text-foreground focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer"
+            <div ref={experienceDropdownRef} className="relative w-full md:w-48 lg:w-52">
+              <button
+                type="button"
+                onClick={() => setIsExperienceOpen((prev) => !prev)}
+                aria-haspopup="listbox"
+                aria-expanded={isExperienceOpen}
+                className="flex h-11 sm:h-12 w-full items-center justify-between rounded-xl border border-border/80 bg-card pl-3.5 pr-3 text-xs sm:text-sm font-medium text-foreground focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer"
               >
-                <option value="">All Experience</option>
-                {EXPERIENCE_FILTERS.map((exp) => (
-                  <option key={exp.id} value={exp.id}>
-                    {exp.label}
-                  </option>
-                ))}
-                {filters.experienceId &&
-                  !EXPERIENCE_FILTERS.some((exp) => exp.id === filters.experienceId) &&
-                  !["exp-0-1", "exp-1-3", "exp-3-5", "exp-5+"].includes(filters.experienceId) && (
-                    <option value={filters.experienceId}>
-                      {filters.experienceId.replace(/[-_]/g, " ")}
-                    </option>
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <Briefcase className="h-4 w-4 shrink-0 text-muted-foreground" />
+                  <span className="truncate">{activeExperienceLabel}</span>
+                </span>
+                <ChevronDown
+                  className={cn(
+                    "h-4 w-4 shrink-0 text-muted-foreground transition-transform",
+                    isExperienceOpen && "rotate-180"
                   )}
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                />
+              </button>
+
+              {isExperienceOpen && (
+                <div
+                  role="listbox"
+                  aria-label="Filter by experience"
+                  className="absolute left-0 top-full z-30 mt-1.5 w-full rounded-2xl border border-border/80 bg-card p-1.5 shadow-lg"
+                >
+                  {experienceOptions.map((option) => {
+                    const isSelected = filters.experienceId === option.value;
+                    return (
+                      <button
+                        key={option.value || "all"}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        onClick={() => {
+                          setFilters((f) => ({ ...f, experienceId: option.value }));
+                          setCurrentPage(1);
+                          setIsExperienceOpen(false);
+                        }}
+                        className={cn(
+                          "flex w-full items-center rounded-xl px-3 py-2 text-left text-xs sm:text-sm transition-colors cursor-pointer",
+                          isSelected
+                            ? "bg-muted font-semibold text-foreground"
+                            : "font-medium text-foreground/90 hover:bg-muted/60"
+                        )}
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             {/* 4. Professional Search Button on Right */}
@@ -857,22 +1008,32 @@ export function JobsContent({
                     setCurrentPage(1);
                   }}
                   title={cat.name}
-                  style={{
-                    backgroundImage: isActive
-                      ? undefined
-                      : "linear-gradient(var(--card), var(--card)), linear-gradient(90deg, #205DDA 0%, #227D93 50%, #249756 100%)",
-                    backgroundOrigin: "border-box",
-                    backgroundClip: "padding-box, border-box",
-                  }}
-                  className={cn(
-                    "flex h-[54px] w-full items-center justify-between gap-2 rounded-xl border-[1.5px] border-transparent px-2.5 py-1.5 text-left transition-all cursor-pointer hover:shadow-xs lg:flex-1 lg:min-w-0",
+                  style={
                     isActive
-                      ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                      : "text-foreground"
+                      ? {
+                        backgroundImage:
+                          "linear-gradient(var(--card), var(--card)), linear-gradient(90deg, #205DDA 0%, #227D93 50%, #249756 100%)",
+                        backgroundOrigin: "border-box",
+                        backgroundClip: "padding-box, border-box",
+                      }
+                      : undefined
+                  }
+                  className={cn(
+                    "flex h-[54px] w-full items-center justify-between gap-2 rounded-xl border-[1.5px] px-2.5 py-1.5 text-left transition-all cursor-pointer hover:shadow-xs lg:flex-1 lg:min-w-0",
+                    isActive
+                      ? "border-transparent text-foreground font-semibold"
+                      : "border-border bg-card text-foreground hover:border-brand-300"
                   )}
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#104BAC_0%,#1A9153_100%)] text-white">
+                    <span
+                      className={cn(
+                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
+                        isActive
+                          ? "bg-[linear-gradient(135deg,#104BAC_0%,#1A9153_100%)] text-white"
+                          : "bg-muted text-muted-foreground"
+                      )}
+                    >
                       <Icon className="h-4 w-4" />
                     </span>
                     <span
@@ -910,22 +1071,32 @@ export function JobsContent({
                     setCurrentPage(1);
                   }}
                   title={remoteMode.name}
-                  style={{
-                    backgroundImage: isRemoteActive
-                      ? undefined
-                      : "linear-gradient(var(--card), var(--card)), linear-gradient(90deg, #205DDA 0%, #227D93 50%, #249756 100%)",
-                    backgroundOrigin: "border-box",
-                    backgroundClip: "padding-box, border-box",
-                  }}
-                  className={cn(
-                    "flex h-[54px] w-full items-center justify-between gap-2 rounded-xl border-[1.5px] border-transparent px-2.5 py-1.5 text-left transition-all cursor-pointer hover:shadow-xs lg:flex-1 lg:min-w-0",
+                  style={
                     isRemoteActive
-                      ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                      : "text-foreground"
+                      ? {
+                        backgroundImage:
+                          "linear-gradient(var(--card), var(--card)), linear-gradient(90deg, #205DDA 0%, #227D93 50%, #249756 100%)",
+                        backgroundOrigin: "border-box",
+                        backgroundClip: "padding-box, border-box",
+                      }
+                      : undefined
+                  }
+                  className={cn(
+                    "flex h-[54px] w-full items-center justify-between gap-2 rounded-xl border-[1.5px] px-2.5 py-1.5 text-left transition-all cursor-pointer hover:shadow-xs lg:flex-1 lg:min-w-0",
+                    isRemoteActive
+                      ? "border-transparent text-foreground font-semibold"
+                      : "border-border bg-card text-foreground hover:border-brand-300"
                   )}
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#104BAC_0%,#1A9153_100%)] text-white">
+                    <span
+                      className={cn(
+                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
+                        isRemoteActive
+                          ? "bg-[linear-gradient(135deg,#104BAC_0%,#1A9153_100%)] text-white"
+                          : "bg-muted text-muted-foreground"
+                      )}
+                    >
                       <Home className="h-4 w-4" />
                     </span>
                     <span
@@ -963,24 +1134,58 @@ export function JobsContent({
 
           <div className="flex items-center gap-2.5">
             {/* Sort / Ordering Dropdown */}
-            <div className="relative flex items-center rounded-xl border border-border/80 bg-card px-3 h-9.5">
-              <span className="text-xs text-muted-foreground mr-1.5 whitespace-nowrap">
-                Sort by:
-              </span>
-              <select
-                value={filters.ordering}
-                onChange={(e) => {
-                  setFilters((f) => ({ ...f, ordering: e.target.value }));
-                  setCurrentPage(1);
-                }}
-                className="bg-transparent pr-4 text-xs font-semibold text-foreground focus:outline-none cursor-pointer"
+            <div ref={sortDropdownRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setIsSortOpen((prev) => !prev)}
+                aria-haspopup="listbox"
+                aria-expanded={isSortOpen}
+                className="flex h-9.5 items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3 text-xs transition-colors hover:border-border cursor-pointer"
               >
-                <option value="relevance">Relevance</option>
-                <option value="-published_at">Newest First</option>
-                <option value="published_at">Oldest First</option>
-                <option value="-compatibility_score">Most Relevant</option>
-                <option value="-created_at">Recently Created</option>
-              </select>
+                <span className="text-muted-foreground whitespace-nowrap">Sort by:</span>
+                <span className="font-semibold text-foreground whitespace-nowrap">
+                  {activeSortLabel}
+                </span>
+                <ChevronDown
+                  className={cn(
+                    "h-3.5 w-3.5 text-muted-foreground transition-transform",
+                    isSortOpen && "rotate-180"
+                  )}
+                />
+              </button>
+
+              {isSortOpen && (
+                <div
+                  role="listbox"
+                  aria-label="Sort jobs by"
+                  className="absolute right-0 top-full z-30 mt-1.5 w-48 rounded-2xl border border-border/80 bg-card p-1.5 shadow-lg"
+                >
+                  {sortOptions.map((option) => {
+                    const isSelected = filters.ordering === option.value;
+                    return (
+                      <button
+                        key={option.value}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        onClick={() => {
+                          setFilters((f) => ({ ...f, ordering: option.value }));
+                          setCurrentPage(1);
+                          setIsSortOpen(false);
+                        }}
+                        className={cn(
+                          "flex w-full items-center rounded-xl px-3 py-2 text-left text-xs transition-colors cursor-pointer",
+                          isSelected
+                            ? "bg-muted font-semibold text-foreground"
+                            : "font-medium text-foreground/90 hover:bg-muted/60"
+                        )}
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             {/* Mobile Filters Button Trigger */}
@@ -1189,23 +1394,49 @@ export function JobsContent({
               </>
             ) : (
               /* Authentic clean empty state without dummy jobs */
-              <div className="rounded-3xl border border-dashed border-border/80 p-12 text-center bg-card/60">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.5 6.5C8.5 5.096 8.5 4.393 8.837 3.889C8.98296 3.67053 9.17053 3.48296 9.389 3.337C9.893 3 10.596 3 12 3C13.404 3 14.107 3 14.611 3.337C14.8295 3.48296 15.017 3.67053 15.163 3.889C15.5 4.393 15.5 5.096 15.5 6.5M2 12.5H22M22 13.5V14C22 17.3 22 18.95 20.975 19.975C19.95 21 18.3 21 15 21H9C5.7 21 4.05 21 3.025 19.975C2 18.95 2 17.3 2 14V13.5C2 10.2 2 8.55 3.025 7.525C4.05 6.5 5.7 6.5 9 6.5H15C18.3 6.5 19.95 6.5 20.975 7.525C22 8.55 22 10.2 22 13.5Z" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/><path d="M10 12.5V13.5C10 13.965 10 14.197 10.051 14.388C10.1192 14.6421 10.253 14.8739 10.4391 15.0599C10.6251 15.246 10.8569 15.3798 11.111 15.448C11.302 15.5 11.535 15.5 12 15.5C12.465 15.5 12.697 15.5 12.888 15.449C13.1421 15.3808 13.3739 15.247 13.5599 15.0609C13.746 14.8749 13.8798 14.6431 13.948 14.389C14 14.198 14 13.965 14 13.5V12.5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/></svg>
+              <div className="space-y-6">
+                <div className="rounded-3xl border border-dashed border-border/80 p-5 text-center bg-card">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.5 6.5C8.5 5.096 8.5 4.393 8.837 3.889C8.98296 3.67053 9.17053 3.48296 9.389 3.337C9.893 3 10.596 3 12 3C13.404 3 14.107 3 14.611 3.337C14.8295 3.48296 15.017 3.67053 15.163 3.889C15.5 4.393 15.5 5.096 15.5 6.5M2 12.5H22M22 13.5V14C22 17.3 22 18.95 20.975 19.975C19.95 21 18.3 21 15 21H9C5.7 21 4.05 21 3.025 19.975C2 18.95 2 17.3 2 14V13.5C2 10.2 2 8.55 3.025 7.525C4.05 6.5 5.7 6.5 9 6.5H15C18.3 6.5 19.95 6.5 20.975 7.525C22 8.55 22 10.2 22 13.5Z" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor" /><path d="M10 12.5V13.5C10 13.965 10 14.197 10.051 14.388C10.1192 14.6421 10.253 14.8739 10.4391 15.0599C10.6251 15.246 10.8569 15.3798 11.111 15.448C11.302 15.5 11.535 15.5 12 15.5C12.465 15.5 12.697 15.5 12.888 15.449C13.1421 15.3808 13.3739 15.247 13.5599 15.0609C13.746 14.8749 13.8798 14.6431 13.948 14.389C14 14.198 14 13.965 14 13.5V12.5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor" /></svg>
+                  </div>
+                  <h3 className="mt-4 text-base font-semibold text-foreground">
+                    No matching jobs found
+                  </h3>
+                  <p className="mt-1 max-w-md mx-auto text-xs sm:text-sm text-muted-foreground">
+                    We couldn't find any job openings matching your current filter criteria. Try clearing or expanding your filters.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="mt-5 inline-flex items-center rounded-xl bg-brand-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-brand-500 transition-colors shadow-sm cursor-pointer"
+                  >
+                    Reset All Filters
+                  </button>
                 </div>
-                <h3 className="mt-4 text-base font-bold text-foreground">
-                  No matching jobs found
-                </h3>
-                <p className="mt-1 max-w-md mx-auto text-xs sm:text-sm text-muted-foreground">
-                  We couldn't find any job openings matching your current filter criteria. Try clearing or expanding your filters.
-                </p>
-                <button
-                  type="button"
-                  onClick={handleResetFilters}
-                  className="mt-5 inline-flex items-center rounded-xl bg-brand-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-brand-500 transition-colors shadow-sm cursor-pointer"
-                >
-                  Reset All Filters
-                </button>
+
+                {initialJobs.length > 0 && (
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="text-base font-semibold text-foreground">
+                        Browse Similar Jobs
+                      </h3>
+                      <button
+                        type="button"
+                        onClick={handleResetFilters}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-500 dark:text-brand-400 cursor-pointer"
+                      >
+                        <span>View all</span>
+                        <ChevronRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+
+                    <div className="space-y-4">
+                      {initialJobs.slice(0, 9).map((job) => (
+                        <JobCard key={job.id} job={job} />
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 

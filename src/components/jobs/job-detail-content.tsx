@@ -33,6 +33,7 @@ import { formatRelativeTime } from "@/lib/html-utils";
 import { RichDescription } from "./rich-description";
 import { Footer, InteractiveDots } from "@/components/shared";
 import { HiddenCompanyName } from "./hidden-company-name";
+import { JobSeoLinks } from "./job-seo-links";
 
 interface JobDetailContentProps {
   job: Job;
@@ -260,7 +261,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-24 sm:pt-8 bg-background">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-16 sm:pt-8 bg-background">
         {/* Navigation / Breadcrumb Row */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-border/50">
           <nav
@@ -459,7 +460,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
         {/* Main 2-Column Content Grid */}
         <div className="mt-6 sm:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Main Details (Left Column - Unified Single Card Container) */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-8">
             <div className="rounded-2xl sm:rounded-3xl border border-border/80 bg-card p-4 sm:p-8 shadow-2xs space-y-6 sm:space-y-8">
               {/* About the Role / Description */}
               <section>
@@ -563,11 +564,11 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
           </div>
 
           {/* Sticky Sidebar (Right Column) */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
+          <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
 
             {/* Browse Similar Jobs */}
             {relatedJobs && relatedJobs.length > 0 && (
-              <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs space-y-4">
+              <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-3 shadow-xs space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-base font-semibold tracking-tight text-foreground">
                     Browse Similar Jobs
@@ -590,55 +591,57 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
                       href={`/jobs/view/${relJob.slug}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center gap-3 rounded-xl border border-border/70 bg-card p-3 sm:p-3.5 transition-all hover:border-border hover:shadow-xs"
+                      className="group flex flex-col gap-2.5 rounded-xl border border-border/70 bg-card p-3 sm:p-3.5 transition-all hover:border-border hover:shadow-xs"
                     >
-                      <div className="h-11 w-11 shrink-0 rounded-xl border border-border/60 bg-muted/40 flex items-center justify-center overflow-hidden">
-                        {relJob.companyLogo ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={relJob.companyLogo}
-                            alt={relJob.company}
-                            className="h-full w-full object-contain p-1.5"
-                          />
-                        ) : (
-                          <span className="text-xs font-bold text-foreground/80">
-                            {relJob.company.slice(0, 2).toUpperCase()}
-                          </span>
-                        )}
-                      </div>
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex min-w-0 flex-1 items-center gap-3">
+                          <div className="h-11 w-11 shrink-0 rounded-xl border border-border/60 bg-muted/40 flex items-center justify-center overflow-hidden">
+                            {relJob.companyLogo ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img
+                                src={relJob.companyLogo}
+                                alt={relJob.company}
+                                className="h-full w-full object-contain p-1.5"
+                              />
+                            ) : (
+                              <span className="text-xs font-bold text-foreground/80">
+                                {relJob.company.slice(0, 2).toUpperCase()}
+                              </span>
+                            )}
+                          </div>
 
-                      <div className="min-w-0 flex-1 space-y-2">
-                        <div>
-                          <h4 className="text-sm font-semibold text-foreground group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors truncate">
-                            {relJob.title}
-                          </h4>
-                          <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground truncate">
-                            <HiddenCompanyName name={relJob.company} className="truncate font-medium text-muted-foreground" />
-                            <span aria-hidden="true">·</span>
-                            <span className="truncate">{relJob.cityName || relJob.location}</span>
+                          <div className="min-w-0 flex-1">
+                            <h4 className="text-sm font-semibold text-foreground group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors truncate">
+                              {relJob.title}
+                            </h4>
+                            <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground truncate">
+                              <HiddenCompanyName name={relJob.company} className="truncate font-medium text-muted-foreground" />
+                              <span aria-hidden="true">·</span>
+                              <span className="truncate">{relJob.cityName || relJob.location}</span>
+                            </div>
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          {relJob.salaryRange && (
-                            <span className="inline-flex items-center rounded-md bg-muted/60 px-2 py-1 text-[11.5px] font-medium text-foreground/80 whitespace-nowrap">
-                              ₹ {relJob.salaryRange.replace(/^₹\s*/, "")}
-                            </span>
-                          )}
-                          {relJob.jobType && (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-muted/60 px-2 py-1 text-[11.5px] font-medium text-foreground/80 whitespace-nowrap">
-                              <Briefcase className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
-                              {relJob.jobType}
-                            </span>
-                          )}
-                          <span className="inline-flex items-center gap-1 rounded-md bg-muted/60 px-2 py-1 text-[11.5px] font-medium text-foreground/80 whitespace-nowrap">
-                            <TrendingUp className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
-                            {relJob.experience || "Open to All"}
-                          </span>
-                        </div>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-foreground transition-colors" aria-hidden="true" />
                       </div>
 
-                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {relJob.salaryRange && (
+                          <span className="inline-flex items-center rounded-md bg-muted/60 px-2 py-1 text-[11.5px] font-medium text-foreground/80 whitespace-nowrap">
+                            ₹ {relJob.salaryRange.replace(/^₹\s*/, "")}
+                          </span>
+                        )}
+                        {relJob.jobType && (
+                          <span className="inline-flex items-center gap-1 rounded-md bg-muted/60 px-2 py-1 text-[11.5px] font-medium text-foreground/80 whitespace-nowrap">
+                            <Briefcase className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
+                            {relJob.jobType}
+                          </span>
+                        )}
+                        <span className="inline-flex items-center gap-1 rounded-md bg-muted/60 px-2 py-1 text-[11.5px] font-medium text-foreground/80 whitespace-nowrap">
+                          <TrendingUp className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
+                          {relJob.experience || "Open to All"}
+                        </span>
+                      </div>
                     </Link>
                   ))}
                 </div>
@@ -646,98 +649,50 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
             )}
 
             {/* Premium Hirance App Card */}
-            <div className="rounded-2xl border border-brand-500/20 bg-gradient-to-br from-brand-500/5 via-card to-brand-500/10 p-5 shadow-2xs space-y-3">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600/10 text-brand-600 dark:text-brand-400">
-                  <Smartphone className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-foreground">
-                    Apply in Seconds
-                  </h3>
-                  <p className="text-[11px] text-muted-foreground font-medium">
-                    Direct connect on Hirance App
-                  </p>
-                </div>
+            <div className="rounded-2xl border border-border/80 bg-card p-6 shadow-xs text-center">
+              <div className="mx-auto mb-5 flex justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/mob_img.png"
+                  alt="Hirance mobile app preview"
+                  className="h-80 w-auto rotate-6 object-contain"
+                />
               </div>
 
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Connect directly with <HiddenCompanyName name={job.company} />&apos;s recruitment team. Download the mobile app and swipe to apply instantly.
+              <h3 className="text-xl font-semibold tracking-tight text-foreground">
+                Apply in Seconds
+              </h3>
+              <p className="mx-auto mt-2 max-w-[230px] text-sm text-muted-foreground leading-relaxed">
+                Skip forms, No endless scrolling, Apply in seconds
               </p>
 
               <a
                 href={siteConfig.links.playStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-all hover:bg-brand-500 active:scale-98 cursor-pointer"
+                className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white shadow-xs transition-all hover:bg-brand-500 active:scale-98 cursor-pointer"
               >
-                <span>Download App & Apply</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <svg
+                  className="h-4 w-4 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
+                <span>Download App</span>
               </a>
             </div>
           </div>
         </div>
 
-        {/* Frequently Asked Questions — Full Width */}
-        <section id="job-faq" className="mt-10 space-y-4">
-          <div className="text-center space-y-1 max-w-2xl mx-auto">
-            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground text-center">
-              Frequently Asked{" "}
-              <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">
-                Questions
-              </span>
-            </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground text-center">
-              Common questions about this {job.title} opening at <HiddenCompanyName name={job.company} />.
-            </p>
-          </div>
 
-          <div className="rounded-2xl border border-border/80 bg-card p-6 sm:p-8 shadow-2xs divide-y divide-border/60">
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={idx} className="py-3 sm:py-3.5 first:pt-0 last:pb-0">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    aria-controls={`job-faq-answer-${idx}`}
-                    className="flex w-full items-start justify-between gap-4 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg py-1"
-                  >
-                    <span className="text-sm font-medium text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
-                      {blurCompanyInText(faq.q)}
-                    </span>
-                    <span
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-200 ${isOpen
-                        ? "bg-blue-600 text-white rotate-180"
-                        : "bg-blue-500/10 text-blue-600 dark:text-blue-400"
-                        }`}
-                    >
-                      <ChevronDown className="h-4 w-4" />
-                    </span>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={`job-faq-answer-${idx}`}
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <p className="pt-2 pb-1 text-sm leading-relaxed text-muted-foreground">
-                          {blurCompanyInText(faq.a)}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </section>
       </div>
 
       {/* Mobile Sticky Bottom Floating Apply Bar */}
@@ -764,6 +719,9 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
           </a>
         </div>
       </div>
+
+      {/* SEO Links Section */}
+      <JobSeoLinks />
 
       {/* Footer */}
       <Footer />
