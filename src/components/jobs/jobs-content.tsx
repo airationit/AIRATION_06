@@ -496,10 +496,12 @@ export function JobsContent({
     });
 
     if (filters.experienceId && !filters.experienceMinYears && !filters.experienceMaxYears) {
-      const expObj = EXPERIENCE_FILTERS.find((e) => e.id === filters.experienceId);
+      const expLabels = selectedIds(filters.experienceId).map(
+        (id) => EXPERIENCE_FILTERS.find((e) => e.id === id)?.label || id
+      );
       tags.push({
         id: "exp",
-        label: expObj?.label || filters.experienceId,
+        label: expLabels.join(", "),
         onRemove: () => setFilters((f) => ({ ...f, experienceId: "", experienceMinYears: "", experienceMaxYears: "" })),
       });
     }
@@ -509,13 +511,16 @@ export function JobsContent({
       tags.push({ id: "experience-range", label: `${min} · ${max}`, onRemove: () => setFilters((f) => ({ ...f, experienceId: "", experienceMinYears: "", experienceMaxYears: "" })) });
     }
     if (filters.salaryRangeId || filters.minSalary || filters.maxSalary) {
-      const salObj = salaryRanges.find((s) => s.id === filters.salaryRangeId || s.label === filters.salaryRangeId);
       const fallbackLabels: Record<string, string> = {
         "sal-1": "Up to ₹25,000 / mo",
         "sal-2": "₹25,000 - ₹50,000 / mo",
         "sal-3": "₹50,000 - ₹1,00,000 / mo",
         "sal-4": "₹1,00,000+ / mo",
       };
+      const salLabels = selectedIds(filters.salaryRangeId).map((id) => {
+        const salObj = salaryRanges.find((s) => s.id === id || s.label === id);
+        return salObj?.label || fallbackLabels[id] || id;
+      });
       const salaryBounds = [
         filters.minSalary ? `₹${Number(filters.minSalary).toLocaleString("en-IN")}` : "",
         filters.maxSalary ? `₹${Number(filters.maxSalary).toLocaleString("en-IN")}` : "",
@@ -523,13 +528,13 @@ export function JobsContent({
       tags.push({
         id: "salary",
         label:
-          salObj?.label ||
-          fallbackLabels[filters.salaryRangeId] ||
-          (salaryBounds.length === 2
-            ? `${salaryBounds[0]} – ${salaryBounds[1]}`
-            : salaryBounds[0]
-              ? `From ${salaryBounds[0]}`
-              : `Up to ${salaryBounds[1]}`),
+          salLabels.length > 0
+            ? salLabels.join(", ")
+            : salaryBounds.length === 2
+              ? `${salaryBounds[0]} – ${salaryBounds[1]}`
+              : salaryBounds[0]
+                ? `From ${salaryBounds[0]}`
+                : `Up to ${salaryBounds[1]}`,
         onRemove: () =>
           setFilters((f) => ({ ...f, salaryRangeId: "", minSalary: "", maxSalary: "" })),
       });
@@ -687,10 +692,10 @@ export function JobsContent({
               >
                 <option value="">All Experience</option>
                 {EXPERIENCE_FILTERS.map((exp) => (
-                    <option key={exp.id} value={exp.id}>
-                      {exp.label}
-                    </option>
-                  ))}
+                  <option key={exp.id} value={exp.id}>
+                    {exp.label}
+                  </option>
+                ))}
                 {filters.experienceId &&
                   !EXPERIENCE_FILTERS.some((exp) => exp.id === filters.experienceId) &&
                   !["exp-0-1", "exp-1-3", "exp-3-5", "exp-5+"].includes(filters.experienceId) && (
@@ -821,7 +826,7 @@ export function JobsContent({
 
         {/* Featured Job Categories (6 from API) + Remote Work Mode */}
         {(roleCategories.length > 0 || workModes.length > 0) && (
-          <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          <div className="mb-6 mx-auto grid w-full max-w-[1257px] grid-cols-2 gap-2.5 rounded-[12px] pt-[4px] pr-[7px] pb-[4px] pl-[9px] sm:grid-cols-4 lg:flex lg:min-h-[48px] lg:items-center lg:justify-between lg:gap-2">
             {roleCategories.slice(0, 6).map((cat) => {
               const lower = cat.name.toLowerCase();
               const Icon = lower.includes("ai") || lower.includes("machine")
@@ -852,15 +857,22 @@ export function JobsContent({
                     setCurrentPage(1);
                   }}
                   title={cat.name}
+                  style={{
+                    backgroundImage: isActive
+                      ? undefined
+                      : "linear-gradient(var(--card), var(--card)), linear-gradient(90deg, #205DDA 0%, #227D93 50%, #249756 100%)",
+                    backgroundOrigin: "border-box",
+                    backgroundClip: "padding-box, border-box",
+                  }}
                   className={cn(
-                    "flex items-center justify-between gap-2 rounded-xl border bg-card px-3 py-2.5 text-left transition-colors cursor-pointer",
+                    "flex h-[54px] w-full items-center justify-between gap-2 rounded-xl border-[1.5px] border-transparent px-2.5 py-1.5 text-left transition-all cursor-pointer hover:shadow-xs lg:flex-1 lg:min-w-0",
                     isActive
                       ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                      : "border-border/80 hover:border-brand-500/40"
+                      : "text-foreground"
                   )}
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F1F1F1] text-slate-600 dark:text-slate-300">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#104BAC_0%,#1A9153_100%)] text-white">
                       <Icon className="h-4 w-4" />
                     </span>
                     <span
@@ -898,15 +910,22 @@ export function JobsContent({
                     setCurrentPage(1);
                   }}
                   title={remoteMode.name}
+                  style={{
+                    backgroundImage: isRemoteActive
+                      ? undefined
+                      : "linear-gradient(var(--card), var(--card)), linear-gradient(90deg, #205DDA 0%, #227D93 50%, #249756 100%)",
+                    backgroundOrigin: "border-box",
+                    backgroundClip: "padding-box, border-box",
+                  }}
                   className={cn(
-                    "flex items-center justify-between gap-2 rounded-xl border bg-card px-3 py-2.5 text-left transition-colors cursor-pointer",
+                    "flex h-[54px] w-full items-center justify-between gap-2 rounded-xl border-[1.5px] border-transparent px-2.5 py-1.5 text-left transition-all cursor-pointer hover:shadow-xs lg:flex-1 lg:min-w-0",
                     isRemoteActive
                       ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                      : "border-border/80 hover:border-brand-500/40"
+                      : "text-foreground"
                   )}
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-slate-600 dark:text-slate-300">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#104BAC_0%,#1A9153_100%)] text-white">
                       <Home className="h-4 w-4" />
                     </span>
                     <span
@@ -970,8 +989,15 @@ export function JobsContent({
               onClick={() => setIsMobileDrawerOpen(true)}
               className="lg:hidden inline-flex h-9.5 items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3.5 text-xs font-semibold text-foreground shadow-2xs hover:bg-muted cursor-pointer"
             >
-              <SlidersHorizontal className="h-3.5 w-3.5 text-brand-600" />
+              <SlidersHorizontal className="h-3.5 w-3.5 text-success-700" />
               <span>Filters</span>
+              {activeTags.length > 0 && (
+                <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-foreground/70">
+                  <span>[</span>
+                  <span className="font-mono font-black text-foreground/80 blur-sm">{activeTags.length}</span>
+                  <span>]</span>
+                </span>
+              )}
             </button>
           </div>
         </div>
@@ -1165,12 +1191,12 @@ export function JobsContent({
               /* Authentic clean empty state without dummy jobs */
               <div className="rounded-3xl border border-dashed border-border/80 p-12 text-center bg-card/60">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400">
-                  <Briefcase className="h-6 w-6" />
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.5 6.5C8.5 5.096 8.5 4.393 8.837 3.889C8.98296 3.67053 9.17053 3.48296 9.389 3.337C9.893 3 10.596 3 12 3C13.404 3 14.107 3 14.611 3.337C14.8295 3.48296 15.017 3.67053 15.163 3.889C15.5 4.393 15.5 5.096 15.5 6.5M2 12.5H22M22 13.5V14C22 17.3 22 18.95 20.975 19.975C19.95 21 18.3 21 15 21H9C5.7 21 4.05 21 3.025 19.975C2 18.95 2 17.3 2 14V13.5C2 10.2 2 8.55 3.025 7.525C4.05 6.5 5.7 6.5 9 6.5H15C18.3 6.5 19.95 6.5 20.975 7.525C22 8.55 22 10.2 22 13.5Z" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/><path d="M10 12.5V13.5C10 13.965 10 14.197 10.051 14.388C10.1192 14.6421 10.253 14.8739 10.4391 15.0599C10.6251 15.246 10.8569 15.3798 11.111 15.448C11.302 15.5 11.535 15.5 12 15.5C12.465 15.5 12.697 15.5 12.888 15.449C13.1421 15.3808 13.3739 15.247 13.5599 15.0609C13.746 14.8749 13.8798 14.6431 13.948 14.389C14 14.198 14 13.965 14 13.5V12.5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor"/></svg>
                 </div>
                 <h3 className="mt-4 text-base font-bold text-foreground">
                   No matching jobs found
                 </h3>
-                <p className="mt-1 max-w-sm mx-auto text-xs sm:text-sm text-muted-foreground">
+                <p className="mt-1 max-w-md mx-auto text-xs sm:text-sm text-muted-foreground">
                   We couldn't find any job openings matching your current filter criteria. Try clearing or expanding your filters.
                 </p>
                 <button

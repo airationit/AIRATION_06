@@ -62,7 +62,7 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
               <div className="flex min-w-0 flex-nowrap items-center gap-2">
                 <Link
                   href={`/jobs/view/${job.slug}`}
-                  className="min-w-0 truncate text-lg font-bold leading-[1.59375rem] text-foreground transition-colors group-hover:text-brand-600 dark:group-hover:text-brand-400"
+                  className="min-w-0 truncate text-[1.0625rem] font-semibold leading-[1.59375rem] text-foreground transition-colors group-hover:text-brand-600 dark:group-hover:text-brand-400"
                 >
                   {job.title}
                 </Link>
