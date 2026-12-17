@@ -49,7 +49,7 @@ export function RichDescription({
 
   if (renderedContent.type === "plain") {
     return (
-      <div className={`space-y-3 text-sm leading-relaxed text-foreground/90 ${className}`}>
+      <div className={`space-y-3 text-sm font-medium leading-relaxed text-muted-foreground ${className}`}>
         {renderedContent.paragraphs.map((para, idx) => {
           // If paragraph looks like bullet list
           if (para.includes("\n- ") || para.includes("\n• ") || para.startsWith("- ") || para.startsWith("• ")) {
@@ -61,7 +61,7 @@ export function RichDescription({
             return (
               <ul key={idx} className="my-2 space-y-1.5 pl-4 list-disc marker:text-brand-600 dark:marker:text-brand-400">
                 {items.map((item, i) => (
-                  <li key={i} className="text-foreground/90 pl-1">
+                  <li key={i} className="font-medium text-muted-foreground pl-1">
                     {item}
                   </li>
                 ))}
@@ -70,7 +70,7 @@ export function RichDescription({
           }
 
           return (
-            <p key={idx} className="text-foreground/90">
+            <p key={idx} className="font-medium text-muted-foreground">
               {para}
             </p>
           );
@@ -81,7 +81,7 @@ export function RichDescription({
 
   return (
     <div
-      className={`prose-job text-sm leading-relaxed text-foreground/90 [&_p]:text-sm [&_li]:text-sm [&_h1]:text-base [&_h1]:font-medium [&_h2]:text-base [&_h2]:font-medium [&_h3]:text-base [&_h3]:font-medium [&_h4]:text-base [&_h4]:font-medium [&_h5]:text-base [&_h5]:font-medium [&_h6]:text-base [&_h6]:font-medium ${className}`}
+      className={`prose-job text-sm font-medium leading-relaxed text-muted-foreground [&_p]:text-sm [&_p]:font-medium [&_p]:text-muted-foreground [&_li]:text-sm [&_li]:font-medium [&_li]:text-muted-foreground [&_h1]:text-base [&_h1]:font-semibold [&_h2]:text-base [&_h2]:font-semibold [&_h3]:text-base [&_h3]:font-semibold [&_h4]:text-base [&_h4]:font-semibold [&_h5]:text-base [&_h5]:font-semibold [&_h6]:text-base [&_h6]:font-semibold ${className}`}
       dangerouslySetInnerHTML={{ __html: renderedContent.html }}
     />
   );

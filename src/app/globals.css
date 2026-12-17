@@ -738,11 +738,11 @@
 
   /* ── Job Description Typography ───────────────────────── */
   .prose-job {
-    @apply leading-relaxed text-foreground/90;
+    @apply leading-relaxed font-medium text-muted-foreground;
   }
 
   .prose-job p {
-    @apply my-3 text-[15px] sm:text-base leading-relaxed text-foreground/90;
+    @apply my-3 text-[15px] sm:text-base leading-relaxed font-medium text-muted-foreground;
   }
 
   .prose-job p:first-child {
@@ -757,7 +757,7 @@
   .prose-job h4,
   .prose-job h5,
   .prose-job h6 {
-    @apply mt-6 mb-2.5 font-bold tracking-tight text-foreground text-base sm:text-lg;
+    @apply mt-6 mb-2.5 font-semibold tracking-tight text-foreground text-base sm:text-lg;
   }
 
   .prose-job ul {
@@ -769,7 +769,7 @@
   }
 
   .prose-job li {
-    @apply pl-1 text-[15px] sm:text-base leading-relaxed text-foreground/90;
+    @apply pl-1 text-[15px] sm:text-base leading-relaxed font-medium text-muted-foreground;
   }
 
   .prose-job strong,

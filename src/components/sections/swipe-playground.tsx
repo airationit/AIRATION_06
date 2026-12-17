@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   motion,
   AnimatePresence,
@@ -985,6 +986,7 @@ function findNextUnreviewedIndex(
 }
 
 export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygroundProps = {}) {
+  const pathname = usePathname();
   const reducedMotion = useReducedMotion();
   const [jobs, setJobs] = useState<PlaygroundJob[]>(PLAYGROUND_JOBS);
 
@@ -1278,16 +1280,40 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                 </div>
               </div>
 
-              {/* Google Play Button + Undo Last Swipe Button Container (Always single row; full-width CTA when no undo on < lg) */}
-              <div className="order-5 sm:order-none sm:mt-7 flex flex-nowrap items-center justify-between gap-2 xs:gap-3 sm:gap-6 w-full max-w-lg">
-                {/* 1. Explore Live Jobs Link */}
-                <Link
-                  href="/jobs"
-                  className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-blue-600 dark:text-blue-400 underline underline-offset-4 hover:text-blue-700 transition-colors"
-                >
-                  <span>Apply to real jobs on Hirance</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" />
-                </Link>
+              {/* Google Play Button + Explore Live Jobs Link + Undo Last Swipe Button Container */}
+              <div className="order-5 sm:order-none sm:mt-7 flex flex-wrap items-center justify-between gap-3 sm:gap-6 w-full max-w-lg">
+                <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+                  {/* 1. Google Play Store Button (shown only on /jobs) */}
+                  {pathname === "/jobs" && (
+                    <a
+                      href={siteConfig.links.playStore}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Download Hirance on Google Play"
+                      className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-xl bg-black px-4 py-2.5 text-white shadow-sm transition-all hover:scale-[1.02] hover:bg-slate-900 active:scale-95 sm:w-auto sm:px-5"
+                    >
+                      <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M3.18 23.76a2.23 2.23 0 0 1-1.18-.34V.58A2.23 2.23 0 0 1 3.18.24L13.7 12 3.18 23.76z" />
+                        <path fill="#34A853" d="m14.9 13.2 2.5 2.5-9.8 5.56 7.3-8.06z" />
+                        <path fill="#FBBC05" d="m17.4 8.3-2.5 2.5-7.3-8.06 9.8 5.56z" />
+                        <path fill="#EA4335" d="m19.06 9.8 2.87 1.63a1.4 1.4 0 0 1 0 2.44l-2.87 1.63-2.7-2.7 2.7-3z" />
+                      </svg>
+                      <span className="flex flex-col text-left leading-tight">
+                        <span className="text-[9px] font-medium uppercase tracking-wider text-slate-300">GET HIRANCE APP ON</span>
+                        <span className="text-sm font-semibold tracking-tight text-white sm:text-base">Google Play</span>
+                      </span>
+                    </a>
+                  )}
+
+                  {/* 2. Explore Live Jobs Link */}
+                  <Link
+                    href="/jobs"
+                    className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-blue-600 dark:text-blue-400 underline underline-offset-4 hover:text-blue-700 transition-colors"
+                  >
+                    <span>Apply to real jobs on Hirance</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </Link>
+                </div>
 
                 {/* 2. Undo Last Swipe Button (Hidden till cards start being swiped) */}
                 <AnimatePresence>
