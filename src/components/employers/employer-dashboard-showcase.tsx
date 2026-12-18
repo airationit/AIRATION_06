@@ -3,6 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
+import {
+  EmployerDashboardSlide,
+  EmployerDashboardSlideHeading,
+} from "./employer-dashboard-slide";
 
 const TAB_NAMES = [
   "Job Management",
@@ -584,13 +588,17 @@ export function EmployerDashboardShowcase() {
     if (w) w.style.transform = "";
   }, []);
 
+  const setCardRef = useCallback((idx: number, element: HTMLElement | null) => {
+    cardRefs.current[idx] = element;
+  }, []);
+
   return (
     <section
       ref={sectionRef}
       aria-label="Hirance employer dashboard features"
       className="dsh-root js relative mx-auto w-full max-w-7xl overflow-x-clip border-t border-[#E5E9F0] px-4 sm:px-6 lg:px-8 pt-[44px] pb-[80px] text-[#0F172A] max-[900px]:pt-[32px] max-[900px]:pb-[52px]"
     >
-      <h2 className="mb-[18px] text-center font-semibold text-4xl">
+      <h2 className="mb-[18px] text-center heading-4xl-semibold">
            Everything You Need to Hire, In One Dashboard
       </h2>
 
@@ -728,37 +736,25 @@ export function EmployerDashboardShowcase() {
             className="flex items-stretch transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)]"
           >
             {/* Card 01: Job Management */}
-            <article
-              ref={(el) => {
-                cardRefs.current[0] = el;
-              }}
-              inert={cur !== 0}
-              onPointerMove={(e) => handleCardPointerMove(0, e)}
-              onPointerLeave={() => handleCardPointerLeave(0)}
-              style={
-                {
-                  "--ac": "#1A8F4C",
-                  "--tint": "#E6F6EC",
-                } as React.CSSProperties
-              }
-              className={cn(
-                "dsh-c mx-[16px] mt-[10px] mb-[46px] grid flex-[0_0_calc(100%-32px)] grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center gap-[48px] rounded-[28px] border border-[#E5E9F0] bg-white px-[44px] py-[40px] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_18px_40px_-22px_rgba(15,23,42,0.18)] transition-[opacity,box-shadow] duration-700 max-[900px]:mx-[8px] max-[900px]:my-[8px] max-[900px]:mb-[34px] max-[900px]:flex-[0_0_calc(100%-16px)] max-[900px]:grid-cols-[minmax(0,1fr)] max-[900px]:content-start max-[900px]:gap-[26px] max-[900px]:rounded-[22px] max-[900px]:p-[22px_18px_26px_22px]",
-                cur === 0 && seen ? "on opacity-100" : "opacity-25"
-              )}
+            <EmployerDashboardSlide
+              index={0}
+              activeIndex={cur}
+              seen={seen}
+              setCardRef={setCardRef}
+              onCardPointerMove={handleCardPointerMove}
+              onCardPointerLeave={handleCardPointerLeave}
             >
               <div className="flex min-w-0 flex-col gap-[20px]">
-                <span className="inline-flex items-center gap-[10px] self-start rounded-full bg-[#E6F6EC] py-[6px] pr-[14px] pl-[6px] text-[12px] font-bold tracking-[0.04em] text-[#1A8F4C] uppercase">
-                  <b className="grid h-[30px] w-[30px] place-items-center rounded-full bg-[#1A8F4C] text-white">
-                    <svg className="h-[16px] w-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <EmployerDashboardSlideHeading
+                  label="Job Management"
+                  title="Post jobs fast"
+                  icon={
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <rect x="3" y="7" width="18" height="13" rx="2" />
                       <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
                     </svg>
-                  </b>
-                  Job Management
-                </span>
-                <h3 className="heading-4xl-semibold text-3xl ">
-                  Post jobs fast
-                </h3>
+                  }
+                />
                 <ul className="dsh-l m-0 mt-[2px] grid list-none gap-[10px] p-0">
                   <li>Post a role in minutes</li>
                   <li>Pause or edit in one click</li>
@@ -874,40 +870,28 @@ export function EmployerDashboardShowcase() {
                   </div>
                 </div>
               </div>
-            </article>
+            </EmployerDashboardSlide>
 
             {/* Card 02: Matches */}
-            <article
-              ref={(el) => {
-                cardRefs.current[1] = el;
-              }}
-              inert={cur !== 1}
-              onPointerMove={(e) => handleCardPointerMove(1, e)}
-              onPointerLeave={() => handleCardPointerLeave(1)}
-              style={
-                {
-                  "--ac": "#1A8F4C",
-                  "--tint": "#E6F6EC",
-                } as React.CSSProperties
-              }
-              className={cn(
-                "dsh-c mx-[16px] mt-[10px] mb-[46px] grid flex-[0_0_calc(100%-32px)] grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center gap-[48px] rounded-[28px] border border-[#E5E9F0] bg-white px-[44px] py-[40px] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_18px_40px_-22px_rgba(15,23,42,0.18)] transition-[opacity,box-shadow] duration-700 max-[900px]:mx-[8px] max-[900px]:my-[8px] max-[900px]:mb-[34px] max-[900px]:flex-[0_0_calc(100%-16px)] max-[900px]:grid-cols-[minmax(0,1fr)] max-[900px]:content-start max-[900px]:gap-[26px] max-[900px]:rounded-[22px] max-[900px]:p-[22px_18px_26px_22px]",
-                cur === 1 && seen ? "on opacity-100" : "opacity-25"
-              )}
+            <EmployerDashboardSlide
+              index={1}
+              activeIndex={cur}
+              seen={seen}
+              setCardRef={setCardRef}
+              onCardPointerMove={handleCardPointerMove}
+              onCardPointerLeave={handleCardPointerLeave}
             >
               <div className="flex min-w-0 flex-col gap-[20px]">
-                <span className="inline-flex items-center gap-[10px] self-start rounded-full bg-[#E6F6EC] py-[6px] pr-[14px] pl-[6px] text-[12px] font-bold tracking-[0.04em] text-[#1A8F4C] uppercase">
-                  <b className="grid h-[30px] w-[30px] place-items-center rounded-full bg-[#1A8F4C] text-white">
-                    <svg className="h-[16px] w-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <EmployerDashboardSlideHeading
+                  label="Matches"
+                  title="See the best fits first"
+                  icon={
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <circle cx="9" cy="8" r="3.5" />
                       <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 11l2 2 4-4" />
                     </svg>
-                  </b>
-                  Matches
-                </span>
-                <h3 className="m-0 text-[clamp(30px,3.4vw,46px)] leading-[1.08] font-bold tracking-[-1.2px] text-[#0F172A] max-[900px]:text-[28px]">
-                  See the best fits first
-                </h3>
+                  }
+                />
                 <ul className="dsh-l m-0 mt-[2px] grid list-none gap-[10px] p-0">
                   <li>Match score for everyone</li>
                   <li>Shortlist in one tap</li>
@@ -1006,39 +990,27 @@ export function EmployerDashboardShowcase() {
                   </div>
                 </div>
               </div>
-            </article>
+            </EmployerDashboardSlide>
 
             {/* Card 03: Messaging */}
-            <article
-              ref={(el) => {
-                cardRefs.current[2] = el;
-              }}
-              inert={cur !== 2}
-              onPointerMove={(e) => handleCardPointerMove(2, e)}
-              onPointerLeave={() => handleCardPointerLeave(2)}
-              style={
-                {
-                  "--ac": "#1A8F4C",
-                  "--tint": "#E6F6EC",
-                } as React.CSSProperties
-              }
-              className={cn(
-                "dsh-c mx-[16px] mt-[10px] mb-[46px] grid flex-[0_0_calc(100%-32px)] grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center gap-[48px] rounded-[28px] border border-[#E5E9F0] bg-white px-[44px] py-[40px] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_18px_40px_-22px_rgba(15,23,42,0.18)] transition-[opacity,box-shadow] duration-700 max-[900px]:mx-[8px] max-[900px]:my-[8px] max-[900px]:mb-[34px] max-[900px]:flex-[0_0_calc(100%-16px)] max-[900px]:grid-cols-[minmax(0,1fr)] max-[900px]:content-start max-[900px]:gap-[26px] max-[900px]:rounded-[22px] max-[900px]:p-[22px_18px_26px_22px]",
-                cur === 2 && seen ? "on opacity-100" : "opacity-25"
-              )}
+            <EmployerDashboardSlide
+              index={2}
+              activeIndex={cur}
+              seen={seen}
+              setCardRef={setCardRef}
+              onCardPointerMove={handleCardPointerMove}
+              onCardPointerLeave={handleCardPointerLeave}
             >
               <div className="flex min-w-0 flex-col gap-[20px]">
-                <span className="inline-flex items-center gap-[10px] self-start rounded-full bg-[#E6F6EC] py-[6px] pr-[14px] pl-[6px] text-[12px] font-bold tracking-[0.04em] text-[#1A8F4C] uppercase">
-                  <b className="grid h-[30px] w-[30px] place-items-center rounded-full bg-[#1A8F4C] text-white">
-                    <svg className="h-[16px] w-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <EmployerDashboardSlideHeading
+                  label="Messaging"
+                  title="Chat and book interviews"
+                  icon={
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z" />
                     </svg>
-                  </b>
-                  Messaging
-                </span>
-                <h3 className="m-0 text-[clamp(30px,3.4vw,46px)] leading-[1.08] font-bold tracking-[-1.2px] text-[#0F172A] max-[900px]:text-[28px]">
-                  Chat and book interviews
-                </h3>
+                  }
+                />
                 <ul className="dsh-l m-0 mt-[2px] grid list-none gap-[10px] p-0">
                   <li>Chat with shortlisted people</li>
                   <li>Book many interviews at once</li>
@@ -1133,39 +1105,27 @@ export function EmployerDashboardShowcase() {
                   </div>
                 </div>
               </div>
-            </article>
+            </EmployerDashboardSlide>
 
             {/* Card 04: Analytics */}
-            <article
-              ref={(el) => {
-                cardRefs.current[3] = el;
-              }}
-              inert={cur !== 3}
-              onPointerMove={(e) => handleCardPointerMove(3, e)}
-              onPointerLeave={() => handleCardPointerLeave(3)}
-              style={
-                {
-                  "--ac": "#1A8F4C",
-                  "--tint": "#E6F6EC",
-                } as React.CSSProperties
-              }
-              className={cn(
-                "dsh-c mx-[16px] mt-[10px] mb-[46px] grid flex-[0_0_calc(100%-32px)] grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center gap-[48px] rounded-[28px] border border-[#E5E9F0] bg-white px-[44px] py-[40px] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_18px_40px_-22px_rgba(15,23,42,0.18)] transition-[opacity,box-shadow] duration-700 max-[900px]:mx-[8px] max-[900px]:my-[8px] max-[900px]:mb-[34px] max-[900px]:flex-[0_0_calc(100%-16px)] max-[900px]:grid-cols-[minmax(0,1fr)] max-[900px]:content-start max-[900px]:gap-[26px] max-[900px]:rounded-[22px] max-[900px]:p-[22px_18px_26px_22px]",
-                cur === 3 && seen ? "on opacity-100" : "opacity-25"
-              )}
+            <EmployerDashboardSlide
+              index={3}
+              activeIndex={cur}
+              seen={seen}
+              setCardRef={setCardRef}
+              onCardPointerMove={handleCardPointerMove}
+              onCardPointerLeave={handleCardPointerLeave}
             >
               <div className="flex min-w-0 flex-col gap-[20px]">
-                <span className="inline-flex items-center gap-[10px] self-start rounded-full bg-[#E6F6EC] py-[6px] pr-[14px] pl-[6px] text-[12px] font-bold tracking-[0.04em] text-[#1A8F4C] uppercase">
-                  <b className="grid h-[30px] w-[30px] place-items-center rounded-full bg-[#1A8F4C] text-white">
-                    <svg className="h-[16px] w-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <EmployerDashboardSlideHeading
+                  label="Analytics"
+                  title="Track your hiring"
+                  icon={
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
                     </svg>
-                  </b>
-                  Analytics
-                </span>
-                <h3 className="m-0 text-[clamp(30px,3.4vw,46px)] leading-[1.08] font-bold tracking-[-1.2px] text-[#0F172A] max-[900px]:text-[28px]">
-                  Track your hiring
-                </h3>
+                  }
+                />
                 <ul className="dsh-l m-0 mt-[2px] grid list-none gap-[10px] p-0">
                   <li>Daily tasks in one place</li>
                   <li>Applicants for every role</li>
@@ -1277,7 +1237,7 @@ export function EmployerDashboardShowcase() {
                   </div>
                 </div>
               </div>
-            </article>
+            </EmployerDashboardSlide>
           </div>
         </div>
       </div>

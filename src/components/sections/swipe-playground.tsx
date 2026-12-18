@@ -32,6 +32,7 @@ import {
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 import { JobListItem } from "@/types/jobs";
+import Image from "next/image";
 
 // Categories arranged in the order shown in the playground filter.
 const CATEGORIES = [
@@ -1299,12 +1300,13 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                       aria-label="Download Hirance on Google Play"
                       className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-xl bg-black px-4 py-2.5 text-white shadow-sm transition-all hover:scale-[1.02] hover:bg-slate-900 active:scale-95 sm:w-auto sm:px-5"
                     >
-                      <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill="#4285F4" d="M3.18 23.76a2.23 2.23 0 0 1-1.18-.34V.58A2.23 2.23 0 0 1 3.18.24L13.7 12 3.18 23.76z" />
-                        <path fill="#34A853" d="m14.9 13.2 2.5 2.5-9.8 5.56 7.3-8.06z" />
-                        <path fill="#FBBC05" d="m17.4 8.3-2.5 2.5-7.3-8.06 9.8 5.56z" />
-                        <path fill="#EA4335" d="m19.06 9.8 2.87 1.63a1.4 1.4 0 0 1 0 2.44l-2.87 1.63-2.7-2.7 2.7-3z" />
-                      </svg>
+                      <Image
+                        src="\icons\playstore.svg"
+                        alt="Google Play Store Badge"
+                        width={24}
+                        height={24}
+                        className="h-6 w-6 sm:h-7 sm:w-7 shrink-0"
+                      />
                       <span className="flex flex-col text-left leading-tight">
                         <span className="text-[9px] font-medium uppercase tracking-wider text-slate-300">GET HIRANCE APP ON</span>
                         <span className="text-sm font-semibold tracking-tight text-white sm:text-base">Google Play</span>
@@ -1313,13 +1315,13 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                   )}
 
                   {/* 2. Explore Live Jobs Link */}
-                  <Link
+                  {pathname !== "/jobs" && <Link
                     href="/jobs"
                     className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-blue-600 dark:text-blue-400 underline underline-offset-4 hover:text-blue-700 transition-colors"
                   >
                     <span>Apply to real jobs on Hirance</span>
                     <ArrowRight className="h-4 w-4 shrink-0" />
-                  </Link>
+                  </Link>}
                 </div>
 
                 {/* 2. Undo Last Swipe Button (Hidden till cards start being swiped) */}

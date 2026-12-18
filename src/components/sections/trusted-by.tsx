@@ -507,7 +507,7 @@ export function TrustedBy({ initialCompanies }: TrustedByProps) {
   return (
     <section
       id="partners"
-      className="relative max-w-7x overflow-hidden border-b border-[#E4E7EE] dark:border-border pt-[26px] pb-[28px] flex flex-col items-center justify-center"
+      className="relative mx-auto max-w-7xl overflow-hidden  border-[#E4E7EE] dark:border-border pt-[26px] pb-[28px] flex flex-col items-center justify-center"
       aria-labelledby="trusted-by-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
