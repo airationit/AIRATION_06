@@ -308,9 +308,9 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                 <span>TAILORED TO YOU</span>
               </div>
 
-              <h2 className="font-montserrat mt-4 text-lg sm:text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              <h2 className="font-montserrat mt-4 text-lg sm:text-2xl sm:text-3xl font-semibold tracking-tight text-white">
                 Build your{" "}
-                <span className="italic font-normal text-gradient-n">
+                <span className="italic font-normal text-gradient-nd">
                   custom plan
                 </span>
               </h2>
@@ -353,7 +353,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
             </div>
             <h2 className="font-montserrat mt-3 text-[1.875rem] font-semibold tracking-tight text-slate-900">
               Earn{" "}
-              <span className="font-lora font-normal text-[#15803D]">
+              <span className="font-lora font-normal text-gradient-n">
                 free tokens
               </span>
             </h2>
