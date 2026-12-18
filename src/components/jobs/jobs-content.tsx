@@ -1287,12 +1287,12 @@ export function JobsContent({
                   {[...jobs]
                     .sort((a, b) => {
                       if (filters.ordering === "-salary_max") {
-                        const aSal = a.salary_max ?? a.salary_min ?? -1;
-                        const bSal = b.salary_max ?? b.salary_min ?? -1;
+                        const aSal = a.salaryMax ?? a.salaryMin ?? -1;
+                        const bSal = b.salaryMax ?? b.salaryMin ?? -1;
                         return bSal - aSal;
                       }
-                      const aDate = new Date(a.postedDate || a.published_at || 0).getTime();
-                      const bDate = new Date(b.postedDate || b.published_at || 0).getTime();
+                      const aDate = new Date(a.postedDate || 0).getTime();
+                      const bDate = new Date(b.postedDate || 0).getTime();
                       if (filters.ordering === "published_at") {
                         return aDate - bDate;
                       }
