@@ -596,13 +596,13 @@ export function JobSwipeShowcase() {
               {/* APPLY / SKIP Stamps */}
               <div
                 ref={stampApplyRef}
-                className="pointer-events-none absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rotate-[12deg] rounded-[10px] border-[3px] border-[#1A8F4C] bg-white/85 px-[16px] py-[5px] text-[22px] font-extrabold tracking-[1.5px] text-[#1A8F4C] opacity-0 shadow-sm"
+                className="pointer-events-none absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rotate-[12deg] rounded-[10px] border-[3px] border-[#1A8F4C] bg-white/85 px-[16px] py-[5px] text-base sm:text-xl font-extrabold tracking-[1.5px] text-[#1A8F4C] opacity-0 shadow-sm"
               >
                 APPLY
               </div>
               <div
                 ref={stampSkipRef}
-                className="pointer-events-none absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rotate-[12deg] rounded-[10px] border-[3px] border-[#64748B] bg-white/55 px-[16px] py-[5px] text-[22px] font-extrabold tracking-[1.5px] text-[#64748B] opacity-0 shadow-sm"
+                className="pointer-events-none absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rotate-[12deg] rounded-[10px] border-[3px] border-[#64748B] bg-white/55 px-[16px] py-[5px] text-base sm:text-xl font-extrabold tracking-[1.5px] text-[#64748B] opacity-0 shadow-sm"
               >
                 SKIP
               </div>
@@ -626,10 +626,10 @@ export function JobSwipeShowcase() {
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-[13.5px] font-semibold text-[#0F172A]">
+                  <div className="truncate text-sm font-semibold text-[#0F172A]">
                     {role.co}
                   </div>
-                  <div className="mt-[2px] flex items-center gap-[4px] truncate text-[12px] font-medium text-[#475569]">
+                  <div className="mt-[2px] flex items-center gap-[4px] truncate text-xs font-medium text-[#475569]">
                     <svg
                       width="12"
                       height="12"
@@ -669,10 +669,10 @@ export function JobSwipeShowcase() {
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-                    <strong className="text-[12.5px] font-extrabold text-[#1A8F4C]">
+                    <strong className="text-xs font-extrabold text-[#1A8F4C]">
                       {role.m}%
                     </strong>
-                    <span className="mt-[2px] text-[7.5px] font-bold tracking-[0.4px] text-[#6B7280] uppercase">
+                    <span className="mt-[2px] text-xs font-bold tracking-[0.4px] text-[#6B7280] uppercase">
                       Match
                     </span>
                   </div>
@@ -680,10 +680,10 @@ export function JobSwipeShowcase() {
               </div>
 
               {/* Title + Subtitle */}
-              <h3 className="mt-[10px] truncate text-[19px] font-bold tracking-[-0.4px] text-[#0F172A]">
+              <h3 className="mt-[10px] truncate text-sm sm:text-lg font-bold tracking-[-0.4px] text-[#0F172A]">
                 {role.label}
               </h3>
-              <p className="mt-[2px] truncate text-[12px] font-medium text-[#475569]">
+              <p className="mt-[2px] truncate text-xs font-medium text-[#475569]">
                 {role.cat} · {role.ago} ago
                 {state === 1 && " · ✓ Applied"}
                 {state === 2 && " · ✕ Skipped"}
@@ -692,7 +692,7 @@ export function JobSwipeShowcase() {
               {/* Match Banner */}
               <div
                 className={cn(
-                  "mt-[10px] flex items-center gap-[8px] rounded-[11px] px-[11px] py-[8px] text-[12.5px]",
+                  "mt-[10px] flex items-center gap-[8px] rounded-[11px] px-[11px] py-[8px] text-xs",
                   bannerTier.mid
                     ? "bg-[#FFF7E6] text-[#B45309]"
                     : "bg-[#E9F8F0] text-[#0F7A41]"
@@ -717,7 +717,7 @@ export function JobSwipeShowcase() {
 
               {/* 2x2 Info Grid */}
               <div className="mt-[10px] grid grid-cols-2 gap-[6px]">
-                <div className="flex items-center gap-[6px] rounded-[10px] border border-[#E2E8F0] bg-white px-[9px] py-[8px] text-[12px] font-semibold text-[#1E293B]">
+                <div className="flex items-center gap-[6px] rounded-[10px] border border-[#E2E8F0] bg-white px-[9px] py-[8px] text-xs font-semibold text-[#1E293B]">
                   <svg
                     width="14"
                     height="14"
@@ -732,11 +732,11 @@ export function JobSwipeShowcase() {
                   </svg>
                   <span className="truncate">{role.mode}</span>
                 </div>
-                <div className="flex items-center gap-[6px] rounded-[10px] border border-[#E2E8F0] bg-white px-[9px] py-[8px] text-[12px] font-semibold text-[#1E293B]">
+                <div className="flex items-center gap-[6px] rounded-[10px] border border-[#E2E8F0] bg-white px-[9px] py-[8px] text-xs font-semibold text-[#1E293B]">
                   <span className="shrink-0 font-bold text-[#64748B]">₹</span>
                   <span className="truncate">{role.pay}</span>
                 </div>
-                <div className="flex items-center gap-[6px] rounded-[10px] border border-[#E2E8F0] bg-white px-[9px] py-[8px] text-[12px] font-semibold text-[#1E293B]">
+                <div className="flex items-center gap-[6px] rounded-[10px] border border-[#E2E8F0] bg-white px-[9px] py-[8px] text-xs font-semibold text-[#1E293B]">
                   <svg
                     width="14"
                     height="14"
@@ -751,7 +751,7 @@ export function JobSwipeShowcase() {
                   </svg>
                   <span className="truncate">{role.exp}</span>
                 </div>
-                <div className="flex items-center gap-[6px] rounded-[10px] border border-[#E2E8F0] bg-white px-[9px] py-[8px] text-[12px] font-semibold text-[#1E293B]">
+                <div className="flex items-center gap-[6px] rounded-[10px] border border-[#E2E8F0] bg-white px-[9px] py-[8px] text-xs font-semibold text-[#1E293B]">
                   <svg
                     width="14"
                     height="14"
@@ -773,19 +773,19 @@ export function JobSwipeShowcase() {
                 {role.tags.map((t) => (
                   <span
                     key={t}
-                    className="rounded-full bg-[#F1F5F9] px-[9px] py-[3px] text-[11px] font-semibold text-[#334155]"
+                    className="rounded-full bg-[#F1F5F9] px-[9px] py-[3px] text-xs font-semibold text-[#334155]"
                   >
                     {t}
                   </span>
                 ))}
-                <span className="rounded-full bg-[#F1F5F9] px-[9px] py-[3px] text-[11px] font-semibold text-[#334155]">
+                <span className="rounded-full bg-[#F1F5F9] px-[9px] py-[3px] text-xs font-semibold text-[#334155]">
                   +2 more
                 </span>
               </div>
 
               {/* Why it matches */}
               <div className="mt-[12px] border-t border-[#E5E9F2] pt-[10px]">
-                <div className="mb-[8px] flex items-center justify-between text-[12px]">
+                <div className="mb-[8px] flex items-center justify-between text-xs">
                   <span className="font-bold text-[#0F172A]">
                     Why {role.m}% match
                   </span>
@@ -798,10 +798,10 @@ export function JobSwipeShowcase() {
                     const pct = Math.round((v / BREAKDOWN_MAX[idx]) * 100);
                     return (
                       <div key={BREAKDOWN_NAMES[idx]} className="text-left">
-                        <span className="block text-[10.5px] font-medium text-[#64748B]">
+                        <span className="block text-xs font-medium text-[#64748B]">
                           {BREAKDOWN_NAMES[idx]}
                         </span>
-                        <span className="mt-[1px] block text-[12px] font-bold text-[#0F172A]">
+                        <span className="mt-[1px] block text-xs font-bold text-[#0F172A]">
                           {v}/{BREAKDOWN_MAX[idx]}
                         </span>
                         <span className="mt-[4px] block h-[4px] overflow-hidden rounded-full bg-[#E2E8F0]">
@@ -827,7 +827,7 @@ export function JobSwipeShowcase() {
                   type="button"
                   onClick={() => commit(-1)}
                   aria-label="Skip job"
-                  className="flex h-[40px] flex-1 cursor-pointer items-center justify-center gap-[6px] rounded-[11px] border border-[#FECACA] bg-[#FEF2F2] text-[13px] font-semibold text-[#B91C1C] transition-transform hover:scale-[1.02]"
+                  className="flex h-[40px] flex-1 cursor-pointer items-center justify-center gap-[6px] rounded-[11px] border border-[#FECACA] bg-[#FEF2F2] text-sm font-semibold text-[#B91C1C] transition-transform hover:scale-[1.02]"
                 >
                   <svg
                     width="14"
@@ -874,7 +874,7 @@ export function JobSwipeShowcase() {
                       <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
                     </svg>
                   </button>
-                  <span className="text-[10px] font-medium text-[#F87171]">
+                  <span className="text-xs font-medium text-[#F87171]">
                     Sample job
                   </span>
                 </div>
@@ -883,7 +883,7 @@ export function JobSwipeShowcase() {
                   type="button"
                   onClick={() => commit(1)}
                   aria-label="Apply to job"
-                  className="flex h-[40px] flex-1 cursor-pointer items-center justify-center gap-[6px] rounded-[11px] border-0 bg-[#15803D] text-[13px] font-semibold text-white transition-transform hover:scale-[1.02]"
+                  className="flex h-[40px] flex-1 cursor-pointer items-center justify-center gap-[6px] rounded-[11px] border-0 bg-[#15803D] text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
                 >
                   <svg
                     width="15"
@@ -910,7 +910,7 @@ export function JobSwipeShowcase() {
           <div
             ref={knobRef}
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 z-[16] grid h-[38px] w-[38px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[14px] font-bold text-[#0F172A] shadow-[0_6px_20px_rgba(0,0,0,0.3)]"
+            className="pointer-events-none absolute top-1/2 left-1/2 z-[16] grid h-[38px] w-[38px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-sm font-bold text-[#0F172A] shadow-[0_6px_20px_rgba(0,0,0,0.3)]"
           >
             ↔
           </div>
@@ -954,7 +954,7 @@ export function JobSwipeShowcase() {
                     {s === 1 && (
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute -top-[2px] -right-[2px] z-[2] grid h-[30px] w-[30px] place-items-center rounded-full border-[2.5px] border-white bg-[#1A8F4C] text-[14px] font-bold text-white shadow-[0_4px_12px_rgba(15,23,42,0.22)] max-[900px]:h-[22px] max-[900px]:w-[22px] max-[900px]:text-[11px]"
+                        className="pointer-events-none absolute -top-[2px] -right-[2px] z-[2] grid h-[30px] w-[30px] place-items-center rounded-full border-[2.5px] border-white bg-[#1A8F4C] text-sm font-bold text-white shadow-[0_4px_12px_rgba(15,23,42,0.22)] max-[900px]:h-[22px] max-[900px]:w-[22px] max-[900px]:text-xs"
                       >
                         ✓
                       </span>
@@ -962,13 +962,13 @@ export function JobSwipeShowcase() {
                     {s === 2 && (
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute -top-[2px] -right-[2px] z-[2] grid h-[30px] w-[30px] place-items-center rounded-full border-[2.5px] border-white bg-[#64748B] text-[14px] font-bold text-white shadow-[0_4px_12px_rgba(15,23,42,0.22)] max-[900px]:h-[22px] max-[900px]:w-[22px] max-[900px]:text-[11px]"
+                        className="pointer-events-none absolute -top-[2px] -right-[2px] z-[2] grid h-[30px] w-[30px] place-items-center rounded-full border-[2.5px] border-white bg-[#64748B] text-sm font-bold text-white shadow-[0_4px_12px_rgba(15,23,42,0.22)] max-[900px]:h-[22px] max-[900px]:w-[22px] max-[900px]:text-xs"
                       >
                         ✕
                       </span>
                     )}
                   </span>
-                  <span className="showcase-lb rounded-full px-[14px] py-[4px] font-[family-name:var(--font-poppins),sans-serif] text-[12px] font-semibold whitespace-nowrap shadow-[0_4px_12px_rgba(15,23,42,0.12)] max-[900px]:px-[10px] max-[900px]:py-[3px] max-[900px]:text-[11px]">
+                  <span className="showcase-lb rounded-full px-[14px] py-[4px] font-[family-name:var(--font-poppins),sans-serif] text-xs font-semibold whitespace-nowrap shadow-[0_4px_12px_rgba(15,23,42,0.12)] max-[900px]:px-[10px] max-[900px]:py-[3px] max-[900px]:text-xs">
                     {r.chipLabel}
                   </span>
                 </button>

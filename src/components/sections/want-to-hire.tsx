@@ -97,11 +97,11 @@ const MiniProfile = () => (
         <p className="text-xs sm:text-sm font-bold text-foreground leading-tight">
           TechNova Solutions
         </p>
-        <p className="text-[10px] sm:text-[10.5px] text-muted-foreground truncate">
+        <p className="text-xs sm:text-xs text-muted-foreground truncate">
           SaaS · Software · Bengaluru
         </p>
       </div>
-      <span className="flex items-center gap-1 text-[9.5px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-400 rounded-full px-2.5 py-0.5">
+      <span className="flex items-center gap-1 text-xs font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-400 rounded-full px-2.5 py-0.5">
         <Check size={10} strokeWidth={3} /> Verified
       </span>
     </motion.div>
@@ -113,7 +113,7 @@ const MiniProfile = () => (
       ].map((r, i) => (
         <div
           key={r.l}
-          className="rounded-lg border border-border/60 bg-muted/40 px-2.5 py-1.5 flex items-center justify-between text-[10px] sm:text-[10.5px]"
+          className="rounded-lg border border-border/60 bg-muted/40 px-2.5 py-1.5 flex items-center justify-between text-xs sm:text-xs"
         >
           <span className="text-muted-foreground">{r.l}</span>
           <motion.span
@@ -140,9 +140,9 @@ const MiniPostFilter = () => {
 
   return (
     <div className="space-y-1.5 w-full pt-1">
-      <div className="rounded-lg border border-border/60 bg-muted/40 px-3 py-1.5 flex items-center justify-between text-[10.5px] sm:text-[11px]">
+      <div className="rounded-lg border border-border/60 bg-muted/40 px-3 py-1.5 flex items-center justify-between text-xs sm:text-xs">
         <span className="text-muted-foreground">Job title</span>
-        <span className="font-bold text-foreground text-xs sm:text-[13px]">
+        <span className="font-bold text-foreground text-xs sm:text-sm">
           Software Developer
         </span>
       </div>
@@ -163,13 +163,13 @@ const MiniPostFilter = () => {
               <div>
                 <p
                   className={cn(
-                    "text-[11px] sm:text-xs font-bold leading-tight",
+                    "text-xs sm:text-xs font-bold leading-tight",
                     on ? "text-blue-600 dark:text-blue-400" : "text-foreground"
                   )}
                 >
                   {f.k}
                 </p>
-                <p className="text-[9px] sm:text-[9.5px] text-muted-foreground">
+                <p className="text-xs sm:text-xs text-muted-foreground">
                   {f.d}
                 </p>
               </div>
@@ -203,7 +203,7 @@ const MiniShortlist = () => (
       >
         <div
           className={cn(
-            "w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-white text-[10px] sm:text-xs font-semibold shrink-0",
+            "w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-white text-xs sm:text-xs font-semibold shrink-0",
             c.color
           )}
         >
@@ -213,7 +213,7 @@ const MiniShortlist = () => (
           <p className="text-xs font-bold text-foreground leading-tight truncate">
             {c.name}
           </p>
-          <p className="text-[10px] text-muted-foreground flex flex-wrap items-center gap-1">
+          <p className="text-xs text-muted-foreground flex flex-wrap items-center gap-1">
             {c.role} · {c.exp}{" "}
             <span className="inline-flex items-center gap-0.5 text-muted-foreground">
               <MapPin size={8} />
@@ -238,7 +238,7 @@ const MiniHire = () => (
       <CalendarCheck size={16} className="text-blue-600 dark:text-blue-400 shrink-0" />
       <div className="flex-1 min-w-0">
         <p className="text-xs font-bold text-foreground">Interview Scheduled</p>
-        <p className="text-[10px] text-muted-foreground truncate">
+        <p className="text-xs text-muted-foreground truncate">
           Ananya Sharma · Tomorrow, 4:00 PM · Video Call
         </p>
       </div>
@@ -252,9 +252,9 @@ const MiniHire = () => (
     >
       <div className="flex items-center justify-center gap-1.5">
         <Handshake size={15} />
-        <p className="text-xs sm:text-[13px] font-semibold">Offer sent. Your next hire is ready.</p>
+        <p className="text-xs sm:text-sm font-semibold">Offer sent. Your next hire is ready.</p>
       </div>
-      <p className="text-[10px] text-emerald-700 dark:text-emerald-400 mt-0.5">
+      <p className="text-xs text-emerald-700 dark:text-emerald-400 mt-0.5">
         Ananya joins in 30 days · Match confirmed
       </p>
     </motion.div>
@@ -279,8 +279,8 @@ function RecruiterDashboardMockup({ active, onStepClick }: {
           <span className="h-2.5 w-2.5 rounded-full border border-black/10 bg-[#FEBC2E] sm:h-3 sm:w-3" />
           <span className="h-2.5 w-2.5 rounded-full border border-black/10 bg-[#28C840] sm:h-3 sm:w-3" />
         </div>
-        <span className="ml-2 text-[11px] text-muted-foreground sm:text-xs">employer.hirance.com</span>
-        <span className="ml-auto text-[11px] font-medium text-blue-600 dark:text-blue-400">{Math.min(active + 1, 4)} / 4</span>
+        <span className="ml-2 text-xs text-muted-foreground sm:text-xs">employer.hirance.com</span>
+        <span className="ml-auto text-xs font-medium text-blue-600 dark:text-blue-400">{Math.min(active + 1, 4)} / 4</span>
       </div>
       <div className="h-1 bg-slate-100 dark:bg-slate-800" aria-hidden="true">
         <motion.div className="h-full bg-blue-600" animate={{ width: active >= 4 ? "100%" : ((active + 1) / STEPS.length) * 100 + "%" }} transition={{ duration: reducedMotion ? 0 : 0.3 }} />
@@ -297,10 +297,10 @@ function RecruiterDashboardMockup({ active, onStepClick }: {
                   {done ? <Check className="h-4 w-4" aria-hidden="true" /> : <step.icon className="h-4 w-4" aria-hidden="true" />}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="mb-0.5 block text-[10px] font-medium text-muted-foreground">Step {step.n}</span>
+                  <span className="mb-0.5 block text-xs font-medium text-muted-foreground">Step {step.n}</span>
                   <span className="block text-xs font-semibold leading-snug text-foreground sm:text-sm">{step.title}</span>
                 </span>
-                <span className={cn("text-[10px] font-medium", done ? "text-emerald-600 dark:text-emerald-400" : selected ? "text-blue-600 dark:text-blue-400" : "text-muted-foreground")}>
+                <span className={cn("text-xs font-medium", done ? "text-emerald-600 dark:text-emerald-400" : selected ? "text-blue-600 dark:text-blue-400" : "text-muted-foreground")}>
                   {done ? "Done" : selected ? "In progress" : "Pending"}
                 </span>
               </button>
@@ -404,13 +404,13 @@ export function WantToHire() {
             className="flex flex-col justify-start items-center text-center lg:items-start lg:text-left lg:col-span-6 order-1 lg:order-2 w-full lg:h-full"
           >
             {/* Section Eyebrow (clean typography, no chip/badge) */}
-            <p className="mb-3 text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase text-brand-600 dark:text-brand-400">
+            <p className="mb-3 text-xs sm:text-xs font-semibold tracking-wider uppercase text-brand-600 dark:text-brand-400">
               For Employers &amp; Hiring Teams
             </p>
 
             <h2
               id="want-to-hire-heading"
-              className="text-balance text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl md:text-4xl xl:text-[2.75rem] leading-[1.12]"
+              className="text-balance text-lg sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl md:text-4xl xl:text-[2.75rem] leading-[1.12]"
             >
               Post a Job. Let{" "}
               <span className="block italic font-medium">
@@ -457,11 +457,11 @@ export function WantToHire() {
               <div className="relative z-10">
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
-                    <h3 className="text-lg font-semibold tracking-tight text-slate-900 leading-snug dark:text-white sm:text-xl">
+                    <h3 className="text-sm sm:text-lg font-semibold tracking-tight text-slate-900 leading-snug dark:text-white sm:text-xl">
                       Post Any Job in{" "}
                       <span className="whitespace-nowrap text-blue-600 dark:text-blue-400">1 Minute.</span>
                     </h3>
-                    <p className="mt-2 max-w-sm text-[13px] text-muted-foreground leading-relaxed">
+                    <p className="mt-2 max-w-sm text-sm text-muted-foreground leading-relaxed">
                       Your next hire starts with one simple post.
                     </p>
                   </div>

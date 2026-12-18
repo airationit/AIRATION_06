@@ -181,7 +181,7 @@ function PlanCard({ plan }: { plan: SubscriptionPlan }) {
 
       {/* Price + Validity on same line */}
       <div className="mt-4 flex items-baseline gap-1.5">
-        <span className="text-2xl font-semibold text-slate-900 leading-none">
+        <span className="text-lg sm:text-2xl font-semibold text-slate-900 leading-none">
           {formatPrice(plan.display_price)}
         </span>
         <span className="text-xs text-slate-500">/ {validityLabel}</span>
@@ -193,15 +193,15 @@ function PlanCard({ plan }: { plan: SubscriptionPlan }) {
           <div className="text-xs font-bold text-slate-900">
             {totalTokens.toLocaleString("en-IN")}
           </div>
-          <div className="text-[11px] text-slate-500">Tokens</div>
+          <div className="text-xs text-slate-500">Tokens</div>
         </div>
         <div className="px-2.5">
           <div className="text-xs font-bold text-slate-900">{shortlists}</div>
-          <div className="text-[11px] text-slate-500">Shortlists</div>
+          <div className="text-xs text-slate-500">Shortlists</div>
         </div>
         <div className="pl-2.5">
           <div className="text-xs font-bold text-slate-900">{activeJobs}</div>
-          <div className="text-[11px] text-slate-500">Active Jobs</div>
+          <div className="text-xs text-slate-500">Active Jobs</div>
         </div>
       </div>
 
@@ -254,10 +254,10 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pt-8 sm:pb-10">
         {/* Heading */}
         <div className="text-center mb-10">
-          <h1 className="font-montserrat text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight">
+          <h1 className="font-montserrat text-xl sm:text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight">
             Post Jobs for Free. Pay Only to Shortlist.
           </h1>
-          <p className="mt-2.5 text-lg font-medium font-montserrat text-muted-foreground">
+          <p className="mt-2.5 text-sm sm:text-lg font-medium font-montserrat text-muted-foreground">
             Unlimited posts & applicants on every plan · 40 tokens/candidate
           </p>
         </div>
@@ -301,12 +301,12 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
         >
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-950/60 px-3 py-1 text-[10px] font-semibold tracking-wider text-emerald-400 uppercase">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-950/60 px-3 py-1 text-xs font-semibold tracking-wider text-emerald-400 uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 <span>TAILORED TO YOU</span>
               </div>
 
-              <h2 className="font-montserrat mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              <h2 className="font-montserrat mt-4 text-lg sm:text-2xl sm:text-3xl font-bold tracking-tight text-white">
                 Build your{" "}
                 <span className="italic font-normal text-emerald-400">
                   custom plan
@@ -327,7 +327,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                 ].map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg border border-white/10 bg-[#1D2831] px-3 py-1 text-[11px] font-medium text-slate-200"
+                    className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg border border-white/10 bg-[#1D2831] px-3 py-1 text-xs font-medium text-slate-200"
                   >
                     <Check className="h-3 w-3 text-emerald-400" />
                     <span>{tag}</span>
@@ -345,7 +345,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
       <section className="pt-10 pb-11.5 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[10px] font-bold tracking-wider text-amber-700 uppercase">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold tracking-wider text-amber-700 uppercase">
               <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
               <span>BONUS TOKENS</span>
             </div>
@@ -355,7 +355,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                 free tokens
               </span>
             </h2>
-            <p className="mt-2 text-xs sm:text-sm text-slate-500">
+            <p className="mt-2 text-base font-medium text-muted-foreground">
               Help us grow and unlock bonus tokens for candidate shortlisting.
             </p>
           </div>
@@ -371,7 +371,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                     </span>
                     <h3 className="text-base font-bold text-slate-900">Follow us</h3>
                   </div>
-                  <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700">
+                  <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
                     Up to +200
                   </span>
                 </div>
@@ -421,7 +421,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                     </span>
                     <h3 className="text-base font-bold text-slate-900">Refer a company</h3>
                   </div>
-                  <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700">
+                  <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
                     +400
                   </span>
                 </div>
@@ -437,10 +437,10 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                       <Check className="h-3 w-3 stroke-[2.5]" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[12.5px] font-semibold text-[#15803D] leading-tight">
+                      <p className="text-xs font-semibold text-[#15803D] leading-tight">
                         400 tokens credited instantly
                       </p>
-                      <p className="text-[11px] text-slate-600 leading-tight truncate">
+                      <p className="text-xs text-slate-600 leading-tight truncate">
                         When they sign up and post their first job
                       </p>
                     </div>
@@ -466,10 +466,10 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
       <section className="pt-11.25 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="text-center mb-10">
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">
+            <h2 className="text-xl sm:text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">
               Frequently asked questions
             </h2>
-            <p className="mt-2 text-xs sm:text-sm text-slate-500">
+            <p className="mt-2 text-base font-medium text-muted-foreground">
               Everything you need to know about hiring on Hirance
             </p>
           </div>
@@ -500,7 +500,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                     </span>
                     <span
                       className={cn(
-                        "text-[11px]",
+                        "text-xs",
                         isActive ? "text-blue-100" : "text-slate-400"
                       )}
                     >
@@ -531,7 +531,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                       className="flex w-full items-center justify-between px-4 py-3.5 text-left"
                       aria-expanded={isOpen}
                     >
-                      <span className="text-[16px] font-semibold text-slate-900 pr-4">
+                      <span className="text-base font-semibold text-slate-900 pr-4">
                         {faq.question}
                       </span>
                       <ChevronDown
@@ -543,7 +543,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
                     </button>
                     {isOpen && (
                       <div className="px-4 pb-3.5 pr-8">
-                        <p className="whitespace-pre-line text-[14px] font-medium text-[#4c4c4c] leading-relaxed">
+                        <p className="whitespace-pre-line text-sm font-medium text-[#4c4c4c] leading-relaxed">
                           {faq.answer}
                         </p>
                       </div>

@@ -112,7 +112,7 @@ export function Stats() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-balance text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-5xl leading-tight"
+            className="text-balance text-lg sm:text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-5xl leading-tight"
           >
             Our User Presentation{" "}
             <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-brand-600 dark:from-brand-400 dark:via-indigo-300 dark:to-sky-300 bg-clip-text text-transparent">
@@ -165,7 +165,7 @@ export function Stats() {
 
                   {/* Main Metric Value */}
                   <div className="mt-8 flex items-baseline">
-                    <span className="font-heading text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+                    <span className="font-heading text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
                       <Counter
                         from={0}
                         to={stat.value}
@@ -177,7 +177,7 @@ export function Stats() {
                   </div>
 
                   {/* Label */}
-                  <h3 className="mt-2 text-lg font-bold tracking-tight text-foreground sm:text-xl">
+                  <h3 className="mt-2 text-sm sm:text-lg font-bold tracking-tight text-foreground sm:text-xl">
                     {stat.label}
                   </h3>
 
@@ -188,7 +188,7 @@ export function Stats() {
                 </div>
 
                 {/* Sub-card details representing a "database node" style */}
-                <div className="mt-8 border-t border-border/60 pt-4 flex items-center justify-between text-[11px] font-mono tracking-wider text-muted-foreground/80 uppercase">
+                <div className="mt-8 border-t border-border/60 pt-4 flex items-center justify-between text-xs font-mono tracking-wider text-muted-foreground/80 uppercase">
                   <span>NODE: {stat.id}_DB</span>
                   <span className="text-success-600 dark:text-success-400 font-semibold">
                     ONLINE

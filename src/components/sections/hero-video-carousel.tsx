@@ -198,7 +198,7 @@ export function HeroVideoCarousel() {
 
           {/* Slide 1 Center Text & Messaging */}
           <div className="relative z-20 mx-auto flex w-full max-w-5xl flex-col items-center justify-center text-center px-6 my-auto">
-            <h1 className="max-w-4xl text-balance text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.5rem]">
+            <h1 className="max-w-4xl text-balance text-2xl sm:text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.5rem]">
               {headlineWords.map((word, i) => (
                 <span
                   key={word}
@@ -300,7 +300,7 @@ export function HeroVideoCarousel() {
           <div className="relative z-20 w-full p-6 sm:p-10 flex flex-col gap-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
               <div className="max-w-xl">
-                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                <h2 className="text-lg sm:text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
                   Next-Gen <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-sky-300 to-indigo-300">Talent Dynamics</span>
                 </h2>
                 <p className="mt-2 text-xs sm:text-sm text-slate-300 font-medium max-w-md">
@@ -331,7 +331,7 @@ export function HeroVideoCarousel() {
 
         {/* Floating Carousel Navigation Pill (Bottom Center) */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-full border border-white/20 bg-slate-900/80 px-4 py-2 backdrop-blur-xl shadow-2xl">
-          <span className="text-[11px] font-extrabold tracking-wider text-slate-300">
+          <span className="text-xs font-extrabold tracking-wider text-slate-300">
             VIDEO SHOWCASE
           </span>
           <div className="flex items-center gap-1.5">
@@ -350,7 +350,7 @@ export function HeroVideoCarousel() {
               }`}
             />
           </div>
-          <span className="text-[11px] font-bold text-slate-400">
+          <span className="text-xs font-bold text-slate-400">
             0{activeSlide + 1} / 02
           </span>
         </div>

@@ -150,7 +150,7 @@ export function EmployerJobRoles() {
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white bg-[#F8F9FA] text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
                     <Icon className="h-4 w-4" />
                   </span>
-                  <span className="text-[13px] font-semibold text-slate-900 dark:text-white truncate">
+                  <span className="text-sm font-semibold text-slate-900 dark:text-white truncate">
                     {role.title}
                   </span>
                 </div>

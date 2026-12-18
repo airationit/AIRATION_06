@@ -25,6 +25,7 @@ import { JobListItem } from "@/types/jobs";
 import { formatBlogReadTime } from "@/lib/api/blogs";
 import { Footer, InteractiveDots } from "@/components/shared";
 import { BlogHiringCta } from "./blog-hiring-cta";
+import { BlogAppPromoPhone } from "./blog-app-promo-phone";
 import { getRteHeadings, RTEViewer, type RTEHeading } from "@/components/blog/rte-viewer";
 import { siteConfig } from "@/config/site";
 
@@ -75,7 +76,7 @@ function FAQItem({ item, isOpen, onToggle }: { item: { question: string; answer:
   return (
     <div className="border border-border/60 rounded-2xl mb-4 overflow-hidden bg-card/40 dark:bg-card/40 transition-all hover:border-blue-500/30 shadow-sm">
       <button onClick={onToggle} className="w-full flex items-center justify-between p-5 sm:px-6 text-left">
-        <span className="font-semibold text-[15px] sm:text-[16px] text-slate-900 dark:text-white pr-4">{item.question}</span>
+        <span className="font-semibold text-base sm:text-base text-slate-900 dark:text-white pr-4">{item.question}</span>
         <ChevronDown className={`h-5 w-5 shrink-0 text-slate-500 transition-transform ${isOpen ? "rotate-180" : ""}`} />
       </button>
       <AnimatePresence>
@@ -260,15 +261,15 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
               window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
             }
           }}
-          className={`group flex min-w-0 items-start gap-2.5 rounded-xl px-3 py-2 text-[13px] transition-colors ${isSelected
+          className={`group flex min-w-0 items-start gap-2.5 rounded-xl px-3 py-2 text-sm transition-colors ${isSelected
             ? "bg-blue-50/90 font-semibold text-blue-700 dark:bg-blue-950/40 dark:text-blue-400"
             : "font-medium text-slate-600 hover:bg-slate-50 hover:text-blue-600 dark:text-slate-400 dark:hover:bg-card/70"
-          }`}
+            }`}
         >
-          <span className={`mt-0.5 inline-flex min-h-5 min-w-5 shrink-0 items-center justify-center rounded-md px-1 text-[10px] font-bold ${isSelected
+          <span className={`mt-0.5 inline-flex min-h-5 min-w-5 shrink-0 items-center justify-center rounded-md px-1 text-xs font-bold ${isSelected
             ? "bg-blue-600 text-white shadow-xs ring-2 ring-blue-600/20"
             : "bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 dark:bg-muted dark:text-slate-300 dark:group-hover:bg-blue-950/40"
-          }`}>
+            }`}>
             {number}
           </span>
           <span className="min-w-0 truncate leading-relaxed">{title}</span>
@@ -291,14 +292,14 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
         <InteractiveDots />
       </div>
 
-      <div className="mx-auto w-full max-w-[1280px] px-4 pb-16 pt-7 sm:px-6 sm:pt-8 lg:flex lg:items-start lg:gap-10 xl:gap-12">
+      <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-7 sm:px-6 sm:pt-8 lg:flex lg:items-start lg:gap-10 xl:gap-12">
 
         {/* Left Column (Main Content) */}
         <div className="flex-1 min-w-0">
 
           {/* Breadcrumbs Navigation */}
           <nav aria-label="Breadcrumb" className="mb-6 min-w-0 overflow-x-auto">
-            <ol className="flex w-max items-center gap-2 whitespace-nowrap text-[13px] font-medium text-slate-500">
+            <ol className="flex w-max items-center gap-2 whitespace-nowrap text-sm font-medium text-slate-500">
               <li>
                 <Link href="/" className="hover:text-blue-600 transition-colors">Home</Link>
               </li>
@@ -320,7 +321,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
           </nav>
 
           {/* Meta Information Row */}
-          <div className="mb-5 flex flex-wrap items-center gap-3 text-[12px] font-medium text-slate-500 dark:text-slate-400 sm:mb-6">
+          <div className="mb-5 flex flex-wrap items-center gap-3 text-xs font-medium text-slate-500 dark:text-slate-400 sm:mb-6">
             <span className="font-bold text-blue-600 tracking-wide uppercase">
               {post.category?.name || "NEWS"}
             </span>
@@ -345,12 +346,12 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-3 text-2xl font-semibold leading-[1.2] tracking-tight text-slate-900 dark:text-white sm:text-3xl lg:text-[32px]"
+            className="mb-3 text-lg sm:text-2xl font-semibold leading-[1.2] tracking-tight text-slate-900 dark:text-white lg:text-3xl"
           >
             {post.title}
           </motion.h1>
 
-          <p className="mb-5 mt-2 max-w-3xl text-[14px] leading-relaxed text-slate-600 dark:text-slate-300 sm:text-[15px]">
+          <p className="mb-5 mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
             {post.excerpt}
           </p>
 
@@ -370,12 +371,12 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
               )}
               <div className="flex flex-col">
                 {post.author?.name && (
-                  <span className="text-[15px] font-bold text-slate-900 dark:text-white leading-tight">
+                  <span className="text-base font-bold text-slate-900 dark:text-white leading-tight">
                     {post.author.name}
                   </span>
                 )}
                 {post.author?.role && (
-                  <span className="text-[13px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                  <span className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-0.5">
                     {post.author.role}
                   </span>
                 )}
@@ -387,7 +388,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
               <button
                 type="button"
                 onClick={handleShare}
-                className="group flex items-center gap-2 pl-3 pr-2 py-1 text-[13px] font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-600 transition-colors cursor-pointer select-none rounded-full"
+                className="group flex items-center gap-2 pl-3 pr-2 py-1 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-600 transition-colors cursor-pointer select-none rounded-full"
                 title="Click to copy article link"
               >
                 {copied ? (
@@ -416,7 +417,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
                 </a>
                 {/* Instagram (Copy link) */}
-                <button onClick={handleShare} className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] text-white hover:opacity-90 transition-opacity" title="Share via Instagram">
+                <button onClick={handleShare} className="flex h-8 w-8 items-center justify-center rounded-full bg-linear-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] text-white hover:opacity-90 transition-opacity" title="Share via Instagram">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
                 </button>
               </div>
@@ -427,7 +428,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
 
           {/* Cover Image */}
           {post.cover_image?.url && (
-            <div className="mb-6 aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm sm:mb-7 sm:aspect-[3.2/1.5]">
+            <div className="mb-6 aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm sm:mb-7 sm:aspect-[3.2/1.5]">
               <img
                 src={post.cover_image.url}
                 alt={post.cover_image.alt || post.title}
@@ -468,15 +469,15 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
 
           {/* Executive Summary / Key Takeaways Box */}
           {post.key_takeaways && post.key_takeaways.length > 0 && (
-            <div className="mb-8 rounded-2xl bg-[#f4f8ff]/80 dark:bg-card p-5 sm:p-7 border border-blue-200/80 dark:border-border shadow-xs">
-              <div className="flex items-center gap-2 mb-4 text-[12px] font-bold tracking-wider text-blue-600 dark:text-blue-400 uppercase select-none">
-                <span className="text-blue-600 dark:text-blue-400 text-sm leading-none">•</span>
+            <div className="mb-8 rounded-2xl bg-blog-takeaway-bg/80 dark:bg-card p-5 sm:p-7 border border-blue-200/80 dark:border-border shadow-xs">
+              <div className="flex items-center gap-2 mb-4 text-sm font-bold tracking-wider text-blog-takeaway-accent dark:text-blue-400 uppercase select-none">
+                <span className="text-blog-takeaway-accent dark:text-blue-400 text-sm leading-none">•</span>
                 <span>EXECUTIVE SUMMARY & KEY TAKEAWAYS</span>
               </div>
               <ul className="space-y-3 sm:space-y-3.5">
                 {post.key_takeaways.map((takeaway, i) => (
-                  <li key={i} className="flex items-start gap-3 text-[13.5px] sm:text-[14px] text-slate-700 dark:text-slate-300 leading-relaxed font-normal">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-500 dark:text-blue-400 mt-1 stroke-[2.2]" />
+                  <li key={i} className="flex items-start gap-3 text-sm sm:text-sm text-blog-takeaway-text dark:text-slate-300 leading-relaxed font-normal">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-blog-takeaway-accent dark:text-blue-400 mt-1 stroke-[2.2]" />
                     <span className="flex-1">{takeaway}</span>
                   </li>
                 ))}
@@ -486,60 +487,8 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
 
           {/* Structured Section Content */}
           <article className="prose prose-slate dark:prose-invert max-w-none">
-              <RTEViewer content={post.content} className="my-5 text-base text-muted-foreground sm:text-lg" />
+            <RTEViewer content={post.content} className="my-5 text-base text-muted-foreground sm:text-lg" />
           </article>
-
-          {/* Dynamic Real-Time CTA Card from API */}
-          {(() => {
-            const cta = post.cta;
-            const title = cta?.title || "Hire Smarter and Fill Roles Faster";
-            const description =
-              cta?.description ||
-              "Find the right candidates and connect with them directly through Hirance.";
-            const buttonText = cta?.button_text || "Start Hiring";
-            const buttonUrl = cta?.button_url || siteConfig.links.employer;
-            const isExternal =
-              buttonUrl.startsWith("http://") || buttonUrl.startsWith("https://");
-
-            return (
-              <div className="my-8 flex flex-col items-start gap-4 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-4">
-                <div className="flex min-w-0 items-center gap-3">
-                  {post.cover_image?.url ? (
-                    <img src={post.cover_image.url} alt="" className="h-20 shrink-0 rounded-md object-cover object-top" loading="lazy" />
-                  ) : (
-                    <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-md bg-blue-50 text-blue-600" aria-hidden="true">
-                      {cta?.type === "employer" ? <Building2 className="h-5 w-5" /> : <Briefcase className="h-5 w-5" />}
-                    </div>
-                  )}
-                  <div className="min-w-0">
-                    <h3 className="text-sm font-semibold leading-tight text-slate-900">
-                      {title}
-                    </h3>
-                    <p className="mt-1 line-clamp-2 max-w-[440px] text-xs leading-relaxed text-slate-500">
-                      {description}
-                    </p>
-                  </div>
-                </div>
-                {isExternal ? (
-                  <a
-                    href={buttonUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-[#15803d] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
-                  >
-                    {buttonText} <ArrowRight className="ml-2 h-4 w-4 stroke-[2.5]" />
-                  </a>
-                ) : (
-                  <Link
-                    href={buttonUrl}
-                    className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-[#15803d] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
-                  >
-                    {buttonText} <ArrowRight className="ml-2 h-4 w-4 stroke-[2.5]" />
-                  </Link>
-                )}
-              </div>
-            );
-          })()}
 
           {/* Post Pagination Block */}
           {(() => {
@@ -555,12 +504,12 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                 {/* Previous / First Article Block */}
                 {!prev ? (
                   <div className="flex items-center gap-4 rounded-[20px] border border-slate-200/60 bg-[#f8fbff] p-5 w-full sm:w-1/2">
-                    <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl bg-[#eaf2ff] text-blue-600">
+                    <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-[#eaf2ff] text-blue-600">
                       <FileText className="h-6 w-6" />
                     </div>
                     <div>
-                      <p className="text-[13px] font-medium text-slate-500 mb-0.5">You're at the first article</p>
-                      <Link href="/blog" className="text-[15px] font-bold text-blue-600 hover:underline flex items-center group">
+                      <p className="text-sm font-medium text-slate-500 mb-0.5">You're at the first article</p>
+                      <Link href="/blog" className="text-base font-bold text-blue-600 hover:underline flex items-center group">
                         Browse all articles <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
                       </Link>
                     </div>
@@ -571,15 +520,15 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                       <ArrowLeft className="h-4 w-4" />
                     </div>
                     <div className="flex-1 min-w-0 px-2 text-right">
-                      <p className="text-[13px] font-medium text-slate-500 mb-0.5">Previous Article</p>
-                      <h4 className="text-[14.5px] font-semibold text-slate-900 truncate leading-snug">{prev.title}</h4>
+                      <p className="text-sm font-medium text-slate-500 mb-0.5">Previous Article</p>
+                      <h4 className="text-sm font-semibold text-slate-900 truncate leading-snug">{prev.title}</h4>
                     </div>
                     {prev.cover_image?.url ? (
-                      <div className="h-[68px] w-[88px] shrink-0 overflow-hidden rounded-[14px]">
+                      <div className="h-17 w-17 shrink-0 overflow-hidden rounded-[14px]">
                         <img src={prev.cover_image.url} alt={prev.title} className="h-full w-full object-cover object-top" />
                       </div>
                     ) : (
-                      <div className="h-[68px] w-[88px] shrink-0 rounded-[14px] bg-slate-100 flex items-center justify-center">
+                      <div className="h-17 w-22 shrink-0 rounded-[14px] bg-slate-100 flex items-center justify-center">
                         <FileText className="h-6 w-6 text-slate-300" />
                       </div>
                     )}
@@ -590,17 +539,17 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                 {next ? (
                   <Link href={`/blog/${next.slug}`} className="flex items-center gap-4 rounded-[20px] border border-slate-200/60 bg-card p-4 w-full sm:w-1/2 group hover:shadow-md transition-shadow">
                     {next.cover_image?.url ? (
-                      <div className="h-[68px] w-[88px] shrink-0 overflow-hidden rounded-[14px]">
+                      <div className="h-17 w-17 shrink-0 overflow-hidden rounded-[14px]">
                         <img src={next.cover_image.url} alt={next.title} className="h-full w-full object-cover object-top" />
                       </div>
                     ) : (
-                      <div className="h-[68px] w-[88px] shrink-0 rounded-[14px] bg-slate-100 flex items-center justify-center">
+                      <div className="h-17 w-17 shrink-0 rounded-[14px] bg-slate-100 flex items-center justify-center">
                         <FileText className="h-6 w-6 text-slate-300" />
                       </div>
                     )}
                     <div className="flex-1 min-w-0 pr-2">
-                      <p className="text-[13px] font-medium text-slate-500 mb-0.5">Next Article</p>
-                      <h4 className="text-[14.5px] font-semibold text-slate-900 truncate leading-snug">{next.title}</h4>
+                      <p className="text-sm font-medium text-slate-500 mb-0.5">Next Article</p>
+                      <h4 className="text-sm font-semibold text-slate-900 truncate leading-snug">{next.title}</h4>
                     </div>
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 text-blue-600 group-hover:bg-blue-50 transition-colors mr-1">
                       <ArrowRight className="h-4 w-4" />
@@ -609,12 +558,12 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                 ) : (
                   <div className="flex items-center gap-4 rounded-[20px] border border-slate-200/60 bg-[#f8fbff] p-5 w-full sm:w-1/2">
                     <div className="flex-1 min-w-0 pr-2 text-right">
-                      <p className="text-[13px] font-medium text-slate-500 mb-0.5">You're at the last article</p>
-                      <Link href="/blog" className="text-[15px] font-bold text-blue-600 hover:underline flex items-center justify-end group">
+                      <p className="text-sm font-medium text-slate-500 mb-0.5">You're at the last article</p>
+                      <Link href="/blog" className="text-base font-bold text-blue-600 hover:underline flex items-center justify-end group">
                         Browse all articles <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
                       </Link>
                     </div>
-                    <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl bg-[#eaf2ff] text-blue-600">
+                    <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-[#eaf2ff] text-blue-600">
                       <FileText className="h-6 w-6" />
                     </div>
                   </div>
@@ -625,7 +574,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
         </div>
 
         {/* Right Sidebar */}
-        <aside className="mt-8 w-full shrink-0 space-y-5 lg:sticky lg:top-24 lg:mt-0 lg:w-[320px] xl:w-[340px]">
+        <aside className="mt-8 w-full shrink-0 space-y-5 lg:sticky lg:top-24 lg:mt-0 lg:w-[320px] xl:w-85">
 
           {/* On This Page (TOC) */}
           {headings.length > 0 && (
@@ -634,14 +583,14 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">
                   On This Page
                 </h3>
-                <span className="text-[11px] font-medium text-slate-400">
+                <span className="text-xs font-medium text-slate-400">
                   {headings.length} sections
                 </span>
               </div>
               <ol
                 ref={tocListRef}
                 aria-label="Article heading outline"
-                className="m-0 list-none space-y-1 overflow-y-auto p-1 scroll-smooth overscroll-contain [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+                className="m-0 list-none space-y-1 overflow-y-auto p-1 scroll-smooth overscroll-contain [scrollbar:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
               >
                 {renderHeadingNodes(headingTree)}
               </ol>
@@ -666,8 +615,11 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
 
               <div className="space-y-3">
                 {featuredJobs.slice(0, 3).map((job) => {
-                  const formatCompact = (val: number) =>
-                    val >= 1000 ? `${Math.round(val / 1000)}k` : `${val}`;
+                  const formatCompact = (val: string | number) => {
+                    const num = Number(val);
+                    if (!Number.isFinite(num)) return `${val}`;
+                    return num >= 1000 ? `${Math.round(num / 1000)}k` : `${num}`;
+                  };
                   const salary =
                     job.salary_min !== null && job.salary_max !== null
                       ? `${job.currency?.symbol || "₹"} ${formatCompact(job.salary_min)} - ${job.currency?.symbol || "₹"}${formatCompact(job.salary_max)} / mo`
@@ -714,14 +666,14 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                       </div>
 
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="inline-flex items-center rounded-md bg-muted/60 px-2 py-1 text-[11.5px] font-medium text-foreground/80 whitespace-nowrap">
+                        <span className="inline-flex items-center rounded-md bg-muted/60 px-2 py-1 text-xs font-medium text-foreground/80 whitespace-nowrap">
                           {salary}
                         </span>
-                        <span className="inline-flex items-center gap-1 rounded-md bg-muted/60 px-2 py-1 text-[11.5px] font-medium text-foreground/80 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-muted/60 px-2 py-1 text-xs font-medium text-foreground/80 whitespace-nowrap">
                           <Briefcase className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
                           {workMode}
                         </span>
-                        <span className="inline-flex items-center gap-1 rounded-md bg-muted/60 px-2 py-1 text-[11.5px] font-medium text-foreground/80 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-muted/60 px-2 py-1 text-xs font-medium text-foreground/80 whitespace-nowrap">
                           <TrendingUp className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
                           Open to all
                         </span>
@@ -735,11 +687,9 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
 
           {/* App Promo Card */}
           <div className="rounded-xl border border-slate-200 bg-white p-5 text-center shadow-sm">
-            <div className="mx-auto mb-4 flex w-48 justify-center">
-              <img src="/images/mockup.png" alt="Hirance App" className="w-full max-w-[170px] h-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.12)]" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-            </div>
+            <BlogAppPromoPhone />
             <h3 className="mb-2 text-base font-semibold text-slate-900 dark:text-white">Get Hired Faster</h3>
-            <p className="mx-auto mb-4 max-w-[240px] text-xs leading-relaxed text-slate-600 dark:text-slate-400">Find a role that fits your skills and career goals with Hirance.</p>
+            <p className="mx-auto mb-4 max-w-60 text-xs leading-relaxed text-slate-600 dark:text-slate-400">Find a role that fits your skills and career goals with Hirance.</p>
             <a href={siteConfig.links.playStore} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 w-full items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-700 focus-visible:ring-offset-2">
               Download App <ArrowRight className="ml-2 h-4 w-4" />
             </a>
@@ -752,9 +702,9 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
       {/* Related Posts Section */}
       {relatedPosts.length > 0 && (
         <section className="relative border-t border-slate-200 py-10 sm:py-12">
-          <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
+              <h2 className="text-base sm:text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 Related Insights
               </h2>
               <Link
@@ -787,7 +737,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                           loading="lazy"
                         />
                       ) : (
-                        <div className="h-full w-full bg-gradient-to-br from-blue-600/10 via-indigo-600/5 to-sky-500/5" />
+                        <div className="h-full w-full bg-linear-to-br from-blue-600/10 via-indigo-600/5 to-sky-500/5" />
                       )}
                     </div>
 
@@ -797,7 +747,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                           <span className="font-semibold uppercase tracking-wider text-blue-600">
                             {categoryName}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium">
+                          <span className="inline-flex items-center gap-1 text-xs font-medium">
                             <Clock className="h-3 w-3 text-blue-600" />
                             <span>{formatBlogReadTime(relPost.read_time)}</span>
                           </span>
@@ -812,7 +762,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                         </p>
                       </div>
                       <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs text-slate-500">
-                        <span className="text-[11px] font-medium">
+                        <span className="text-xs font-medium">
                           {formatDate(relPost.published_at)}
                         </span>
                         <Link

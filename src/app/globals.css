@@ -119,6 +119,14 @@
   --color-warning-500: #F59E0B;
   --color-warning-600: #D97706;
 
+  /* Blog takeaway tokens */
+  --color-blog-takeaway-accent: #002577;
+  --color-blog-takeaway-text: #334155;
+  --color-blog-takeaway-bg: #F4F8FF;
+
+  /* Job card border */
+  --color-job-card-border: #C8C8C8;
+
   /* Custom typography scale */
   --text-heading: 2.5rem;
 }

@@ -36,20 +36,20 @@ export function AppPromoBanner() {
           </div>
 
           {/* Right: QR Code + Google Play Button */}
-          <div className="flex items-center gap-4 sm:gap-5 shrink-0 sm:pb-3.5 md:py-3.5 md:self-center">
+          <div className="flex w-full md:w-auto items-center justify-center gap-3 sm:gap-5 shrink-0 sm:pb-3.5 md:py-3.5 md:self-center">
             <div
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
               }}
-              className="hidden sm:block bg-card p-1.5 border border-slate-200/10 shrink-0 cursor-default"
+              className="block bg-card p-1.5 border border-slate-200/10 shrink-0 cursor-default"
             >
               <Image
                 src="/images/qr.png"
                 alt="Scan to download the Hirance app"
                 width={64}
                 height={64}
-                className="h-14 w-14 sm:h-16 sm:w-16 object-contain block"
+                className="h-12 w-12 sm:h-16 sm:w-16 object-contain block"
               />
             </div>
 
@@ -77,7 +77,7 @@ export function AppPromoBanner() {
                 />
               </svg>
               <div className="flex flex-col text-left leading-tight">
-                <span className="text-[9px] font-medium uppercase tracking-wider text-slate-300">
+                <span className="text-xs font-medium uppercase tracking-wider text-slate-300">
                   GET IT ON
                 </span>
                 <span className="text-sm sm:text-base font-semibold text-white tracking-tight">

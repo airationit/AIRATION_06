@@ -132,7 +132,7 @@ export function Hero2() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="max-w-xl"
           >
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            <h2 className="text-lg sm:text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
               Next-Gen <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-sky-300 to-indigo-300">Talent Dynamics</span>
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-slate-300 font-medium max-w-md">

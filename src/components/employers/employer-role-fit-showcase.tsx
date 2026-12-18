@@ -379,10 +379,10 @@ export function EmployerRoleFitShowcase() {
       className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-[64px] pb-[48px] max-[900px]:pt-[40px] max-[900px]:pb-[36px]"
     >
       <h2 className="m-0 mb-[30px] text-center leading-[1.2] tracking-[-0.6px] text-[#0F172A]">
-        <span className="mb-[8px] block text-2xl font-medium tracking-[-0.3px] text-[#64748B]">
+        <span className="mb-[8px] block text-lg sm:text-2xl font-medium tracking-[-0.3px] text-[#64748B]">
           Hiring for any role?
         </span>
-        <span className="block text-[30px] font-semibold">
+        <span className="block text-xl sm:text-3xl font-semibold">
           See who <span className="text-[#1A8F4C]">fits</span> before you call.
         </span>
       </h2>
@@ -461,7 +461,7 @@ export function EmployerRoleFitShowcase() {
                 ))}
               </g>
             </svg>
-            <span className="absolute bottom-[16px] left-[18px] z-[1] rounded-full bg-white/88 px-[13px] py-[7px] text-[12px] font-bold text-[#475569] max-[900px]:bottom-[10px] max-[900px]:left-[10px] max-[900px]:max-w-[calc(50%-26px)] max-[900px]:rounded-[12px] max-[900px]:px-[9px] max-[900px]:py-[5px] max-[900px]:text-left max-[900px]:text-[10px] max-[900px]:leading-[1.3] max-[900px]:whitespace-normal max-[640px]:text-[9.5px]">
+            <span className="absolute bottom-[16px] left-[18px] z-[1] rounded-full bg-white/88 px-[13px] py-[7px] text-xs font-bold text-[#475569] max-[900px]:bottom-[10px] max-[900px]:left-[10px] max-[900px]:max-w-[calc(50%-26px)] max-[900px]:rounded-[12px] max-[900px]:px-[9px] max-[900px]:py-[5px] max-[900px]:text-left max-[900px]:text-xs max-[900px]:leading-[1.3] max-[900px]:whitespace-normal max-[640px]:text-xs">
               Without Hirance: a pile of resumes to scan
             </span>
           </div>
@@ -497,7 +497,7 @@ export function EmployerRoleFitShowcase() {
               <rect width="1300" height="610" fill="url(#empGT)" />
               <rect width="1300" height="610" fill="url(#empGB)" />
             </svg>
-            <span className="absolute right-[18px] bottom-[16px] z-[1] rounded-full bg-white px-[13px] py-[7px] text-[12px] font-bold text-[#0F172A] max-[900px]:right-[10px] max-[900px]:bottom-[10px] max-[900px]:max-w-[calc(50%-26px)] max-[900px]:rounded-[12px] max-[900px]:px-[9px] max-[900px]:py-[5px] max-[900px]:text-left max-[900px]:text-[10px] max-[900px]:leading-[1.3] max-[900px]:whitespace-normal max-[640px]:text-[9.5px]">
+            <span className="absolute right-[18px] bottom-[16px] z-[1] rounded-full bg-white px-[13px] py-[7px] text-xs font-bold text-[#0F172A] max-[900px]:right-[10px] max-[900px]:bottom-[10px] max-[900px]:max-w-[calc(50%-26px)] max-[900px]:rounded-[12px] max-[900px]:px-[9px] max-[900px]:py-[5px] max-[900px]:text-left max-[900px]:text-xs max-[900px]:leading-[1.3] max-[900px]:whitespace-normal max-[640px]:text-xs">
               With Hirance: best fits first, ranked
             </span>
           </div>
@@ -510,7 +510,7 @@ export function EmployerRoleFitShowcase() {
           <div
             ref={knobRef}
             aria-hidden="true"
-            className="pointer-events-none absolute top-[calc(50%-19px)] left-1/2 z-[5] -ml-[19px] grid h-[38px] w-[38px] place-items-center rounded-full bg-white text-[15px] font-bold text-[#0F172A] shadow-[0_4px_14px_rgba(11,15,26,0.3)]"
+            className="pointer-events-none absolute top-[calc(50%-19px)] left-1/2 z-[5] -ml-[19px] grid h-[38px] w-[38px] place-items-center rounded-full bg-white text-sm font-bold text-[#0F172A] shadow-[0_4px_14px_rgba(11,15,26,0.3)]"
           >
             ↔
           </div>
@@ -548,7 +548,7 @@ export function EmployerRoleFitShowcase() {
                   className="block h-full w-full object-cover"
                 />
               </span>
-              <span className="emp-demo-lb rounded-full bg-white px-[15px] py-[7px] font-[family-name:var(--font-poppins),sans-serif] text-[13px] font-semibold whitespace-nowrap text-[#1A8F4C] backdrop-blur-[3px] transition-[background,color] duration-200 max-[900px]:px-[11px] max-[900px]:py-[5px] max-[900px]:text-[12px]">
+              <span className="emp-demo-lb rounded-full bg-white px-[15px] py-[7px] font-[family-name:var(--font-poppins),sans-serif] text-sm font-semibold whitespace-nowrap text-[#1A8F4C] backdrop-blur-[3px] transition-[background,color] duration-200 max-[900px]:px-[11px] max-[900px]:py-[5px] max-[900px]:text-xs">
                 {r.label}
               </span>
             </button>
@@ -570,10 +570,10 @@ export function EmployerRoleFitShowcase() {
           )}
         >
           <div className="mb-[8px] flex items-center justify-between gap-[10px]">
-            <div className="font-[family-name:var(--font-poppins),sans-serif] text-[13px] font-semibold text-[#1A8F4C]">
+            <div className="font-[family-name:var(--font-poppins),sans-serif] text-sm font-semibold text-[#1A8F4C]">
               {role.label}
             </div>
-            <div className="rounded-full bg-[#22A55B] px-[10px] py-[4px] text-[11px] font-bold whitespace-nowrap text-white">
+            <div className="rounded-full bg-[#22A55B] px-[10px] py-[4px] text-xs font-bold whitespace-nowrap text-white">
               {role.m}% match
             </div>
           </div>
@@ -585,7 +585,7 @@ export function EmployerRoleFitShowcase() {
             />
           </div>
 
-          <div className="flex justify-between border-b border-[#0F172A]/12 pb-[6px] text-[10px] font-bold tracking-[0.04em] text-[#475569] uppercase">
+          <div className="flex justify-between border-b border-[#0F172A]/12 pb-[6px] text-xs font-bold tracking-[0.04em] text-[#475569] uppercase">
             <span>Your requirement</span>
             <span>Candidate has</span>
           </div>
@@ -596,11 +596,11 @@ export function EmployerRoleFitShowcase() {
               return (
                 <div
                   key={q[0]}
-                  className="grid grid-cols-[16px_1fr_auto] items-center gap-[8px] border-b border-[#0F172A]/7 py-[7px] text-[12px] last:border-b-0"
+                  className="grid grid-cols-[16px_1fr_auto] items-center gap-[8px] border-b border-[#0F172A]/7 py-[7px] text-xs last:border-b-0"
                 >
                   <span
                     className={cn(
-                      "grid h-[16px] w-[16px] place-items-center rounded-full text-[10px] font-bold",
+                      "grid h-[16px] w-[16px] place-items-center rounded-full text-xs font-bold",
                       ok
                         ? "bg-[#22A55B] text-white"
                         : "border-[1.5px] border-[#94A3B8] bg-transparent text-[#64748B]"
@@ -624,10 +624,10 @@ export function EmployerRoleFitShowcase() {
             })}
           </div>
 
-          <div className="mt-[4px] text-[11px] font-semibold text-[#475569]">
+          <div className="mt-[4px] text-xs font-semibold text-[#475569]">
             {metCount} of {role.req.length} requirements met
           </div>
-          <div className="mt-[8px] text-left text-[11px] font-semibold text-[#475569]">
+          <div className="mt-[8px] text-left text-xs font-semibold text-[#475569]">
             Sample profile and match score
           </div>
         </div>

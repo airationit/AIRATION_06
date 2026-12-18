@@ -180,7 +180,7 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
         <div className="flex shrink-0 items-center gap-2.5">
           <Link
             href={`/jobs/view/${job.slug}`}
-            className="inline-flex h-11 w-[7.8125rem] items-center justify-center rounded-lg border border-border/80 bg-card text-[13px] font-semibold text-foreground transition-colors hover:bg-muted/60"
+            className="inline-flex h-11 w-[7.8125rem] items-center justify-center rounded-lg border border-job-card-border bg-card text-[13px] font-semibold text-foreground transition-colors hover:bg-muted/60"
           >
             View Job
           </Link>

@@ -75,7 +75,7 @@ export function CandidateCTA({ className }: CandidateCTAProps) {
                   <path fill="#EA4335" d="m19.06 9.8 2.87 1.63a1.4 1.4 0 0 1 0 2.44l-2.87 1.63-2.7-2.7 2.7-3z" />
                 </svg>
                 <span className="flex flex-col text-left leading-tight">
-                  <span className="text-[9px] font-medium uppercase tracking-wider text-slate-300">GET IT ON</span>
+                  <span className="text-xs font-medium uppercase tracking-wider text-slate-300">GET IT ON</span>
                   <span className="text-sm font-semibold tracking-tight text-white sm:text-base">Google Play</span>
                 </span>
               </a>

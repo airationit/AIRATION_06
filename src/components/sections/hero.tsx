@@ -97,7 +97,7 @@ export function Hero({ initialJobs }: HeroProps = {}) {
             initial={reducedMotion ? false : { opacity: 0, y: 20, filter: "blur(6px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.65, delay: reducedMotion ? 0 : 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-4xl text-balance text-4xl sm:text-[50px] font-semibold leading-[1.1] tracking-tight"
+            className="max-w-4xl text-balance text-2xl sm:text-4xl sm:text-5xl font-semibold leading-[1.1] tracking-tight"
           >
             <span className="font-montserrat text-slate-900 dark:text-white">Your next job is just one swipe away </span>
           </motion.h1>
@@ -107,7 +107,7 @@ export function Hero({ initialJobs }: HeroProps = {}) {
             initial={reducedMotion ? false : { opacity: 0, y: 18, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.7, delay: reducedMotion ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto mt-3 sm:mt-4 max-w-3xl lg:whitespace-nowrap text-lg text-muted-foreground leading-relaxed font-medium"
+            className="mx-auto mt-3 sm:mt-4 max-w-3xl lg:whitespace-nowrap text-sm sm:text-lg text-muted-foreground leading-relaxed font-medium"
           >
             Find white collar jobs across India. Search here, apply on the Hirance app
           </motion.p>
@@ -121,7 +121,7 @@ export function Hero({ initialJobs }: HeroProps = {}) {
           >
             <form
               onSubmit={handleSearch}
-              className="flex flex-col sm:flex-row items-stretch gap-0 sm:h-[74px] rounded-xl sm:rounded-2xl border border-[#C7C7C7] bg-card dark:bg-slate-900 p-2"
+              className="flex flex-col sm:flex-row items-stretch gap-0 sm:h-[62px] rounded-xl sm:rounded-2xl border border-[#C7C7C7] bg-card dark:bg-slate-900 p-2"
             >
               {/* Job title input */}
               <div className="flex flex-1 items-center gap-2.5 px-4 py-3 sm:py-2">
@@ -175,7 +175,7 @@ export function Hero({ initialJobs }: HeroProps = {}) {
                   key={term}
                   type="button"
                   onClick={() => handlePopularSearch(term)}
-                  className="rounded-[16px] border border-border/70 bg-card dark:bg-slate-900 px-2.5 xs:px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] xs:text-[11.5px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 transition-colors hover:border-slate-400 hover:text-slate-900 dark:hover:text-white active:scale-95 shrink-0 shadow-xs"
+                  className="rounded-[16px] border border-border/70 bg-card dark:bg-slate-900 px-2.5 xs:px-3 sm:px-4 py-1 sm:py-1.5 text-xs xs:text-xs sm:text-xs font-medium text-slate-600 dark:text-slate-300 transition-colors hover:border-slate-400 hover:text-slate-900 dark:hover:text-white active:scale-95 shrink-0 shadow-xs"
                 >
                   {term}
                 </button>

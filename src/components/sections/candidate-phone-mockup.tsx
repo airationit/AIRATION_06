@@ -303,10 +303,10 @@ function CircularMatchGauge({ score }: { score: number }) {
 
       {/* Center score & label */}
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center select-none">
-        <span className="text-[11px] font-black text-slate-900 dark:text-white leading-none">
+        <span className="text-xs font-black text-slate-900 dark:text-white leading-none">
           {score}%
         </span>
-        <span className="text-[7.5px] font-medium text-slate-400 dark:text-slate-500 leading-none mt-0.5">
+        <span className="text-xs font-medium text-slate-400 dark:text-slate-500 leading-none mt-0.5">
           Match
         </span>
       </div>
@@ -318,7 +318,7 @@ function RupeeCircleIcon({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "h-3.5 w-3.5 xs:h-4 xs:w-4 shrink-0 rounded-full border border-emerald-500 flex items-center justify-center text-emerald-600 dark:text-emerald-400 font-bold text-[8.5px] xs:text-[9.5px] leading-none",
+        "h-3.5 w-3.5 xs:h-4 xs:w-4 shrink-0 rounded-full border border-emerald-500 flex items-center justify-center text-emerald-600 dark:text-emerald-400 font-bold text-xs xs:text-xs leading-none",
         className
       )}
     >
@@ -449,7 +449,7 @@ function SwipeCard({
             {/* APPLY Stamp */}
             <motion.div
               style={{ opacity: applyStampOpacity }}
-              className="pointer-events-none absolute left-3.5 top-3.5 z-40 rounded-lg border-2 border-emerald-500 bg-emerald-500/15 px-2.5 py-0.5 text-[9.5px] xs:text-[10.5px] font-black uppercase tracking-wider text-emerald-600 shadow-md backdrop-blur-sm -rotate-12 dark:bg-emerald-500/25 dark:text-emerald-400"
+              className="pointer-events-none absolute left-3.5 top-3.5 z-40 rounded-lg border-2 border-emerald-500 bg-emerald-500/15 px-2.5 py-0.5 text-xs xs:text-xs font-black uppercase tracking-wider text-emerald-600 shadow-md backdrop-blur-sm -rotate-12 dark:bg-emerald-500/25 dark:text-emerald-400"
             >
               ✓ APPLY
             </motion.div>
@@ -457,7 +457,7 @@ function SwipeCard({
             {/* SKIP Stamp */}
             <motion.div
               style={{ opacity: skipStampOpacity }}
-              className="pointer-events-none absolute right-3.5 top-3.5 z-40 rounded-lg border-2 border-rose-500 bg-rose-500/15 px-2.5 py-0.5 text-[9.5px] xs:text-[10.5px] font-black uppercase tracking-wider text-rose-600 shadow-md backdrop-blur-sm rotate-12 dark:bg-rose-500/25 dark:text-rose-400"
+              className="pointer-events-none absolute right-3.5 top-3.5 z-40 rounded-lg border-2 border-rose-500 bg-rose-500/15 px-2.5 py-0.5 text-xs xs:text-xs font-black uppercase tracking-wider text-rose-600 shadow-md backdrop-blur-sm rotate-12 dark:bg-rose-500/25 dark:text-rose-400"
             >
               ✕ SKIP
             </motion.div>
@@ -505,10 +505,10 @@ function SwipeCard({
               )}
 
               <div className="min-w-0">
-                <p className="truncate text-xs xs:text-[13px] font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                <p className="truncate text-xs xs:text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug">
                   {job.company}
                 </p>
-                <p className="truncate text-[9.5px] xs:text-[10px] text-slate-500 dark:text-slate-400 font-normal leading-tight">
+                <p className="truncate text-xs xs:text-xs text-slate-500 dark:text-slate-400 font-normal leading-tight">
                   {job.companyLocation || job.verifiedText}
                 </p>
               </div>
@@ -524,7 +524,7 @@ function SwipeCard({
               {job.title}
             </h3>
             {job.department && (
-              <p className="text-[9.5px] xs:text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 truncate">
+              <p className="text-xs xs:text-xs text-slate-400 dark:text-slate-500 mt-0.5 truncate">
                 {job.department} {job.postedTime ? `• ${job.postedTime}` : ""}
               </p>
             )}
@@ -534,7 +534,7 @@ function SwipeCard({
           <div className="mt-2 rounded-xl xs:rounded-2xl border border-purple-200/60 bg-purple-50/50 p-2 xs:p-2.5 dark:border-purple-950 dark:bg-purple-950/20">
             <div className="flex items-start gap-1.5">
               <Sparkles className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5" />
-              <p className="text-[9.5px] xs:text-[10px] leading-snug text-slate-700 dark:text-slate-300 font-medium line-clamp-2">
+              <p className="text-xs xs:text-xs leading-snug text-slate-700 dark:text-slate-300 font-medium line-clamp-2">
                 {job.aiNote}
               </p>
             </div>
@@ -545,7 +545,7 @@ function SwipeCard({
             {/* Location */}
             <div className="flex items-center gap-2 rounded-xl border border-slate-100 bg-card p-1.5 xs:p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-slate-800 dark:bg-slate-900 min-w-0">
               <MapPin className="h-3.5 w-3.5 text-purple-500 stroke-[2] shrink-0" />
-              <span className="truncate text-[10px] xs:text-[10.5px] font-bold text-slate-800 dark:text-slate-200">
+              <span className="truncate text-xs xs:text-xs font-bold text-slate-800 dark:text-slate-200">
                 {job.location}
               </span>
             </div>
@@ -553,7 +553,7 @@ function SwipeCard({
             {/* Salary */}
             <div className="flex items-center gap-2 rounded-xl border border-slate-100 bg-card p-1.5 xs:p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-slate-800 dark:bg-slate-900 min-w-0">
               <RupeeCircleIcon />
-              <span className="truncate text-[10px] xs:text-[10.5px] font-bold text-slate-800 dark:text-slate-200">
+              <span className="truncate text-xs xs:text-xs font-bold text-slate-800 dark:text-slate-200">
                 {job.salary}
               </span>
             </div>
@@ -561,7 +561,7 @@ function SwipeCard({
             {/* Experience */}
             <div className="flex items-center gap-2 rounded-xl border border-slate-100 bg-card p-1.5 xs:p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-slate-800 dark:bg-slate-900 min-w-0">
               <Briefcase className="h-3.5 w-3.5 text-blue-500 stroke-[2] shrink-0" />
-              <span className="truncate text-[10px] xs:text-[10.5px] font-bold text-slate-800 dark:text-slate-200">
+              <span className="truncate text-xs xs:text-xs font-bold text-slate-800 dark:text-slate-200">
                 {job.experience}
               </span>
             </div>
@@ -569,7 +569,7 @@ function SwipeCard({
             {/* Type */}
             <div className="flex items-center gap-2 rounded-xl border border-slate-100 bg-card p-1.5 xs:p-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-slate-800 dark:bg-slate-900 min-w-0">
               <Clock className="h-3.5 w-3.5 text-orange-500 stroke-[2] shrink-0" />
-              <span className="truncate text-[10px] xs:text-[10.5px] font-bold text-slate-800 dark:text-slate-200">
+              <span className="truncate text-xs xs:text-xs font-bold text-slate-800 dark:text-slate-200">
                 {job.type}
               </span>
             </div>
@@ -580,7 +580,7 @@ function SwipeCard({
             {job.tags.slice(0, 3).map((tag, tagIdx) => (
               <span
                 key={`${tag}-${tagIdx}`}
-                className="max-w-[85px] xs:max-w-[95px] truncate rounded-lg bg-blue-50/80 border border-blue-100/50 px-2 xs:px-2.5 py-0.5 xs:py-1 text-[8.5px] xs:text-[9px] font-medium text-slate-700 dark:bg-blue-950/40 dark:border-blue-900/40 dark:text-blue-200"
+                className="max-w-[85px] xs:max-w-[95px] truncate rounded-lg bg-blue-50/80 border border-blue-100/50 px-2 xs:px-2.5 py-0.5 xs:py-1 text-xs xs:text-xs font-medium text-slate-700 dark:bg-blue-950/40 dark:border-blue-900/40 dark:text-blue-200"
               >
                 {tag}
               </span>
@@ -591,10 +591,10 @@ function SwipeCard({
         {/* Why Match Section matching Figma */}
         <div className="mt-2 rounded-2xl bg-emerald-50/40 border border-emerald-100/60 p-2 xs:p-2.5 dark:bg-emerald-950/20 dark:border-emerald-900/40">
           <div className="flex items-center justify-between mb-1.5">
-            <p className="text-[10.5px] xs:text-[11px] font-bold text-emerald-800 dark:text-emerald-400">
+            <p className="text-xs xs:text-xs font-bold text-emerald-800 dark:text-emerald-400">
               Why {job.matchScore}% Match?
             </p>
-            <span className="rounded-full bg-emerald-100/80 dark:bg-emerald-900/40 border border-emerald-200/80 dark:border-emerald-800 px-1.5 py-0.2 text-[7px] xs:text-[7.5px] font-bold text-emerald-700 dark:text-emerald-300">
+            <span className="rounded-full bg-emerald-100/80 dark:bg-emerald-900/40 border border-emerald-200/80 dark:border-emerald-800 px-1.5 py-0.2 text-xs xs:text-xs font-bold text-emerald-700 dark:text-emerald-300">
               {job.matchLabel || "MODERATE MATCH"} ⓘ
             </span>
           </div>
@@ -608,10 +608,10 @@ function SwipeCard({
                 <div className="mb-0.5">
                   <MetricIcon type={item.icon} />
                 </div>
-                <span className="text-[7.5px] xs:text-[8px] text-slate-500 dark:text-slate-400 font-medium truncate">
+                <span className="text-xs xs:text-xs text-slate-500 dark:text-slate-400 font-medium truncate">
                   {item.label}
                 </span>
-                <span className="text-[8.5px] xs:text-[9.5px] font-bold text-slate-800 dark:text-slate-200 leading-tight truncate">
+                <span className="text-xs xs:text-xs font-bold text-slate-800 dark:text-slate-200 leading-tight truncate">
                   {item.score}
                 </span>
               </div>
@@ -629,7 +629,7 @@ function SwipeCard({
               performSwipe("left");
             }}
             aria-label="Skip Job"
-            className="flex-1 flex items-center justify-center gap-1 rounded-full bg-rose-50 border border-rose-200/80 py-2 text-[11px] xs:text-xs font-bold text-rose-600 transition-all hover:bg-rose-100 active:scale-95 dark:bg-rose-950/40 dark:border-rose-900/60 dark:text-rose-300 cursor-pointer shadow-xs"
+            className="flex-1 flex items-center justify-center gap-1 rounded-full bg-rose-50 border border-rose-200/80 py-2 text-xs xs:text-xs font-bold text-rose-600 transition-all hover:bg-rose-100 active:scale-95 dark:bg-rose-950/40 dark:border-rose-900/60 dark:text-rose-300 cursor-pointer shadow-xs"
           >
             <X className="h-3.5 w-3.5 stroke-[2.5]" />
             <span>Skip</span>
@@ -658,7 +658,7 @@ function SwipeCard({
               performSwipe("right");
             }}
             aria-label="Apply to Job"
-            className="flex-1 flex items-center justify-center gap-1 rounded-full bg-[#00a86b] hover:bg-[#00925d] py-2 text-[11px] xs:text-xs font-bold text-white shadow-md shadow-[#00a86b]/25 transition-all active:scale-95 cursor-pointer"
+            className="flex-1 flex items-center justify-center gap-1 rounded-full bg-[#00a86b] hover:bg-[#00925d] py-2 text-xs xs:text-xs font-bold text-white shadow-md shadow-[#00a86b]/25 transition-all active:scale-95 cursor-pointer"
           >
             <Check className="h-4 w-4 stroke-[3]" />
             <span>Apply</span>
@@ -788,12 +788,12 @@ export function CandidatePhoneMockup({ initialJobs }: CandidatePhoneMockupProps 
           }}
         >
           {/* Status Bar (11:06 matching Figma) */}
-          <div className="px-4 flex items-center justify-between text-[10px] font-bold text-slate-800 dark:text-slate-200 select-none">
+          <div className="px-4 flex items-center justify-between text-xs font-bold text-slate-800 dark:text-slate-200 select-none">
             <span>11:06</span>
             <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
               <Signal className="h-3 w-3" />
               <Wifi className="h-3 w-3" />
-              <div className="flex items-center rounded-2xs border border-slate-700 dark:border-slate-300 px-1 py-0.2 text-[8px] font-mono leading-none">
+              <div className="flex items-center rounded-2xs border border-slate-700 dark:border-slate-300 px-1 py-0.2 text-xs font-mono leading-none">
                 <span>90</span>
               </div>
             </div>
@@ -821,7 +821,7 @@ export function CandidatePhoneMockup({ initialJobs }: CandidatePhoneMockupProps 
               >
                 <Bell className="h-4 w-4 stroke-[2]" />
               </button>
-              <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-blue-600 text-[7.5px] font-black text-white shadow-xs">
+              <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-blue-600 text-xs font-black text-white shadow-xs">
                 10
               </span>
             </div>
@@ -829,7 +829,7 @@ export function CandidatePhoneMockup({ initialJobs }: CandidatePhoneMockupProps 
 
           {/* Persistent Green Toast Banner matching Figma */}
           <div className="mx-2 xs:mx-2.5 mb-1 flex items-center justify-between rounded-lg bg-[#00a86b] px-3 py-1.5 text-white shadow-xs select-none">
-            <div className="flex items-center gap-1.5 text-[9.5px] xs:text-[10px] font-semibold">
+            <div className="flex items-center gap-1.5 text-xs xs:text-xs font-semibold">
               <Check className="h-3.5 w-3.5 stroke-[3]" />
               <span>Application #74 Sent! Recruiter notified.</span>
             </div>
@@ -872,7 +872,7 @@ export function CandidatePhoneMockup({ initialJobs }: CandidatePhoneMockupProps 
               <div className="rounded-2xl bg-blue-100/70 px-3.5 py-0.5 flex items-center justify-center">
                 <Layers className="h-3.5 w-3.5 stroke-[2.5]" />
               </div>
-              <span className="text-[8.5px] font-extrabold">Swipe</span>
+              <span className="text-xs font-extrabold">Swipe</span>
             </button>
 
             {/* My Jobs */}
@@ -881,7 +881,7 @@ export function CandidatePhoneMockup({ initialJobs }: CandidatePhoneMockupProps 
               className="flex flex-col items-center gap-0.5 text-slate-400 hover:text-slate-600 dark:text-slate-500"
             >
               <Briefcase className="h-4 w-4 stroke-[2]" />
-              <span className="text-[8.5px] font-medium">My Jobs</span>
+              <span className="text-xs font-medium">My Jobs</span>
             </button>
 
             {/* Messages */}
@@ -891,7 +891,7 @@ export function CandidatePhoneMockup({ initialJobs }: CandidatePhoneMockupProps 
                 className="flex flex-col items-center gap-0.5 text-slate-400 hover:text-slate-600 dark:text-slate-500"
               >
                 <MessageSquare className="h-4 w-4 stroke-[2]" />
-                <span className="text-[8.5px] font-medium">Messages</span>
+                <span className="text-xs font-medium">Messages</span>
               </button>
             </div>
 
@@ -901,7 +901,7 @@ export function CandidatePhoneMockup({ initialJobs }: CandidatePhoneMockupProps 
               className="flex flex-col items-center gap-0.5 text-slate-400 hover:text-slate-600 dark:text-slate-500"
             >
               <User className="h-4 w-4 stroke-[2]" />
-              <span className="text-[8.5px] font-medium">Profile</span>
+              <span className="text-xs font-medium">Profile</span>
             </button>
           </div>
         </div>

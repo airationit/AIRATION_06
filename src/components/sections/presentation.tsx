@@ -108,7 +108,7 @@ function CompanyLogoItem({ name, logoUrl }: { name: string; logoUrl: string }) {
         {failed ? (
           <span
             aria-hidden
-            className="grid h-full w-full place-items-center text-[10px] font-bold text-white"
+            className="grid h-full w-full place-items-center text-xs font-bold text-white"
             style={{
               backgroundImage: `linear-gradient(135deg, hsl(${hue} 75% 50%), hsl(${
                 (hue + 40) % 360

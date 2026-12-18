@@ -59,18 +59,22 @@ export function EmployerHero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="mx-auto max-w-4xl text-balance text-3xl sm:text-[50px] font-semibold leading-[1.12] tracking-tight text-slate-900 dark:text-white"
+            className="mx-auto max-w-4xl text-balance text-lg sm:text-2xl sm:text-4xl lg:text-5xl font-semibold leading-[1.12] tracking-tight text-slate-900 dark:text-white"
           >
-            Post Jobs Free.
+            Post Jobs{" "}
+            <span className="font-lora bg-gradient-to-r from-brand-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent">
+              Free.
+            </span>{" "}
+            Pay Only
             <br />
-            Pay Only When You Shortlist
+            When You Shortlist
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
-            className="mx-auto mt-3 sm:mt-4 max-w-3xl lg:whitespace-nowrap text-lg text-muted-foreground leading-relaxed font-medium"
+            className="mx-auto mt-3 sm:mt-4 max-w-3xl lg:whitespace-nowrap text-sm sm:text-base lg:text-lg text-muted-foreground leading-relaxed font-medium"
           >
             AI job descriptions, filters and bulk interviews in one dashboard
           </motion.p>
