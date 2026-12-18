@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: "Hirance",
     images: [
       {
-        url: "/images/hirance-social.png",
+        url: `${siteConfig.url}/images/hirance-social.png`,
         width: 1200,
         height: 630,
         alt: "Download Hirance App",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
       "Find verified jobs, apply with a swipe, and connect with employers on the Hirance app.",
     images: [
       {
-        url: "/images/hirance-social.png",
+        url: `${siteConfig.url}/images/hirance-social.png`,
         alt: "Find jobs and apply with Hirance",
       },
     ],
