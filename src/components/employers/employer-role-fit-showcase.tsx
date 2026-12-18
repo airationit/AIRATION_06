@@ -376,10 +376,10 @@ export function EmployerRoleFitShowcase() {
   return (
     <section
       aria-label="Hover over a role to see what that candidate brings"
-      className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-[64px] pb-[48px] max-[900px]:pt-[40px] max-[900px]:pb-[36px]"
+      className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-12 max-[900px]:pt-10 max-[900px]:pb-9"
     >
-      <h2 className="m-0 mb-[30px] text-center leading-[1.2] tracking-[-0.6px] text-[#0F172A]">
-        <span className="mb-[8px] block text-lg sm:text-2xl font-medium tracking-[-0.3px] text-[#64748B]">
+      <h2 className="m-0 mb-7.5 text-center leading-[1.2] tracking-[-0.6px] text-[#0F172A]">
+        <span className="mb-2 block text-lg sm:text-2xl font-medium tracking-[-0.3px] text-[#64748B]">
           Hiring for any role?
         </span>
         <span className="block text-xl sm:text-3xl font-semibold">
@@ -409,7 +409,7 @@ export function EmployerRoleFitShowcase() {
             }
           }}
           onTouchEnd={rest}
-          className="relative isolate h-[610px] overflow-hidden rounded-[18px] bg-[#d9d6cb] shadow-[0_20px_50px_rgba(15,23,42,0.14)] select-none touch-pan-y max-[1150px]:h-[540px] max-[900px]:h-[170px] max-[640px]:h-[140px]"
+          className="relative isolate h-152.5 overflow-hidden rounded-[18px] bg-[#d9d6cb] shadow-[0_20px_50px_rgba(15,23,42,0.14)] select-none touch-pan-y lg:h-135 lg max-[900px]:h-44 max-[640px]:h-35"
         >
           {/* Left Layer (Old / Pile of Resumes) */}
           <div
@@ -461,7 +461,7 @@ export function EmployerRoleFitShowcase() {
                 ))}
               </g>
             </svg>
-            <span className="absolute bottom-[16px] left-[18px] z-[1] rounded-full bg-white/88 px-[13px] py-[7px] text-xs font-bold text-[#475569] max-[900px]:bottom-[10px] max-[900px]:left-[10px] max-[900px]:max-w-[calc(50%-26px)] max-[900px]:rounded-[12px] max-[900px]:px-[9px] max-[900px]:py-[5px] max-[900px]:text-left max-[900px]:text-xs max-[900px]:leading-[1.3] max-[900px]:whitespace-normal max-[640px]:text-xs">
+            <span className="absolute bottom-4 left-4 z-1 rounded-full bg-white/88 px-4 py-2 text-xs font-bold text-[#475569] max-[900px]:bottom-2.5 max-[900px]:left-2.5 max-[900px]:max-w-[calc(50%-26px)] max-[900px]:rounded-[12px] max-[900px]:px-3 max-[900px]:py-2 max-[900px]:text-left max-[900px]:text-xs max-[900px]:leading-[1.3] max-[900px]:whitespace-normal max-[640px]:text-xs">
               Without Hirance: a pile of resumes to scan
             </span>
           </div>
@@ -497,7 +497,7 @@ export function EmployerRoleFitShowcase() {
               <rect width="1300" height="610" fill="url(#empGT)" />
               <rect width="1300" height="610" fill="url(#empGB)" />
             </svg>
-            <span className="absolute right-[18px] bottom-[16px] z-[1] rounded-full bg-white px-[13px] py-[7px] text-xs font-bold text-[#0F172A] max-[900px]:right-[10px] max-[900px]:bottom-[10px] max-[900px]:max-w-[calc(50%-26px)] max-[900px]:rounded-[12px] max-[900px]:px-[9px] max-[900px]:py-[5px] max-[900px]:text-left max-[900px]:text-xs max-[900px]:leading-[1.3] max-[900px]:whitespace-normal max-[640px]:text-xs">
+            <span className="absolute right-4.5 bottom-4 z-1 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#0F172A] max-[900px]:right-3 max-[900px]:bottom-3 max-[900px]:max-w-[calc(50%-26px)] max-[900px]:rounded-[12px] max-[900px]:px-3 max-[900px]:py-2 max-[900px]:text-left max-[900px]:text-xs max-[900px]:leading-[1.3] max-[900px]:whitespace-normal max-[640px]:text-xs">
               With Hirance: best fits first, ranked
             </span>
           </div>
@@ -505,12 +505,12 @@ export function EmployerRoleFitShowcase() {
           <div
             ref={lineRef}
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 bottom-0 left-1/2 z-[4] -ml-[1px] w-[2px] bg-white"
+            className="pointer-events-none absolute top-0 bottom-0 left-1/2 z-4 -ml-px w-0.5 bg-white"
           />
           <div
             ref={knobRef}
             aria-hidden="true"
-            className="pointer-events-none absolute top-[calc(50%-19px)] left-1/2 z-[5] -ml-[19px] grid h-[38px] w-[38px] place-items-center rounded-full bg-white text-sm font-bold text-[#0F172A] shadow-[0_4px_14px_rgba(11,15,26,0.3)]"
+            className="pointer-events-none absolute top-[calc(50%-19px)] left-1/2 z-5 -ml-5 grid h-10 w-10 place-items-center rounded-full bg-white text-sm font-bold text-[#0F172A] shadow-[0_4px_14px_rgba(11,15,26,0.3)]"
           >
             ↔
           </div>
@@ -520,7 +520,7 @@ export function EmployerRoleFitShowcase() {
         <div
           role="group"
           aria-label="Job roles"
-          className="pointer-events-none absolute inset-0 z-[6] max-[900px]:pointer-events-auto max-[900px]:static max-[900px]:flex max-[900px]:snap-x max-[900px]:snap-mandatory max-[900px]:gap-[14px] max-[900px]:overflow-x-auto max-[900px]:px-[4px] max-[900px]:pt-[16px] max-[900px]:pb-[6px] max-[900px]:[scrollbar-width:none] max-[900px]:[&::-webkit-scrollbar]:hidden"
+          className="pointer-events-none absolute inset-0 z-6 max-[900px]:pointer-events-auto max-[900px]:static max-[900px]:flex max-[900px]:snap-x max-[900px]:snap-mandatory max-[900px]:gap-4 max-[900px]:overflow-x-auto max-[900px]:px-1 max-[900px]:pt-4 max-[900px]:pb-2 max-[900px]:[scrollbar-none] max-[900px]:[&::-webkit-scrollbar]:hidden"
         >
           {ROLES.map((r, i) => (
             <button
@@ -534,11 +534,11 @@ export function EmployerRoleFitShowcase() {
               onClick={() => selectRole(i)}
               style={isMobile ? undefined : { left: r.x, top: r.y }}
               className={cn(
-                "emp-demo-chip pointer-events-auto absolute flex -translate-x-1/2 -translate-y-1/2 cursor-default flex-col items-center gap-[8px] border-0 bg-transparent p-0 font-inherit text-inherit focus-visible:rounded-[16px] focus-visible:outline-3 focus-visible:outline-offset-[6px] focus-visible:outline-[#1E63F0] max-[900px]:static max-[900px]:shrink-0 max-[900px]:translate-x-0 max-[900px]:translate-y-0 max-[900px]:snap-center",
+                "emp-demo-chip pointer-events-auto absolute flex -translate-x-1/2 -translate-y-1/2 cursor-default flex-col items-center gap-2 border-0 bg-transparent p-0 font-inherit text-inherit focus-visible:rounded-[16px] focus-visible:outline-3 focus-visible:outline-offset-[6px] focus-visible:outline-[#1E63F0] max-[900px]:static max-[900px]:shrink-0 max-[900px]:translate-x-0 max-[900px]:translate-y-0 max-[900px]:snap-center",
                 i === cur && "on"
               )}
             >
-              <span className="emp-demo-av block h-[112px] w-[112px] overflow-hidden rounded-full bg-[#ccc] shadow-[0_0_0_2px_rgba(255,255,255,0.9),0_8px_20px_rgba(11,15,26,0.22)] transition-[transform,box-shadow,filter] duration-250 max-[1150px]:h-[92px] max-[1150px]:w-[92px] max-[900px]:h-[76px] max-[900px]:w-[76px] max-[640px]:h-[68px] max-[640px]:w-[68px]">
+              <span className="emp-demo-av block h-28 w-28 overflow-hidden rounded-full bg-[#ccc] shadow-[0_0_0_2px_rgba(255,255,255,0.9),0_8px_20px_rgba(11,15,26,0.22)] transition-[transform,box-shadow,filter] duration-250 max-[1150px]:h-23 max-[1150px]:w-23 max-[900px]:h-19 max-[900px]:w-19 max-[640px]:h-17 max-[640px]:w-17">
                 <img
                   src={r.img}
                   alt={`Sample candidate, ${r.label}`}
@@ -548,7 +548,7 @@ export function EmployerRoleFitShowcase() {
                   className="block h-full w-full object-cover"
                 />
               </span>
-              <span className="emp-demo-lb rounded-full bg-white px-[15px] py-[7px] font-[family-name:var(--font-poppins),sans-serif] text-sm font-semibold whitespace-nowrap text-[#1A8F4C] backdrop-blur-[3px] transition-[background,color] duration-200 max-[900px]:px-[11px] max-[900px]:py-[5px] max-[900px]:text-xs">
+              <span className="emp-demo-lb rounded-full bg-white px-4 py-4 font-[family-name:var(--font-poppins),sans-serif] text-sm font-semibold whitespace-nowrap text-[#1A8F4C] backdrop-blur-[3px] transition-[background,color] duration-200 max-[900px]:px-3 max-[900px]:py-2 max-[900px]:text-xs">
                 {r.label}
               </span>
             </button>
@@ -565,27 +565,27 @@ export function EmployerRoleFitShowcase() {
               : { left: `${bubblePos.left}px`, top: `${bubblePos.top}px` }
           }
           className={cn(
-            "pointer-events-none absolute z-[7] w-[340px] rounded-[16px] bg-gradient-to-b from-white to-[#EEF3FF] px-[18px] py-[16px] text-left text-[#0F172A] shadow-[0_18px_44px_rgba(0,0,0,0.45)] transition-[opacity,left,top] duration-200 max-[900px]:pointer-events-auto max-[900px]:static max-[900px]:mt-[12px] max-[900px]:w-full max-[640px]:px-[14px] max-[640px]:py-[14px]",
+            "pointer-events-none absolute z-7 w-85 rounded-[16px] bg-linear-to-b from-white to-[#EEF3FF] px-5 py-4 text-left text-[#0F172A] shadow-[0_18px_44px_rgba(0,0,0,0.45)] transition-[opacity,left,top] duration-200 max-[900px]:pointer-events-auto max-[900px]:static max-[900px]:mt-3 max-[900px]:w-full max-[640px]:px-4 max-[640px]:py-4",
             swap && "opacity-0"
           )}
         >
-          <div className="mb-[8px] flex items-center justify-between gap-[10px]">
+          <div className="mb-2 flex items-center justify-between gap-3">
             <div className="font-[family-name:var(--font-poppins),sans-serif] text-sm font-semibold text-[#1A8F4C]">
               {role.label}
             </div>
-            <div className="rounded-full bg-[#22A55B] px-[10px] py-[4px] text-xs font-bold whitespace-nowrap text-white">
+            <div className="rounded-full bg-[#22A55B] px-3 py-1 text-xs font-bold whitespace-nowrap text-white">
               {role.m}% match
             </div>
           </div>
 
-          <div className="mb-[6px] h-[7px] overflow-hidden rounded-[4px] bg-[#0F172A]/10">
+          <div className="mb-2 h-2 overflow-hidden rounded-lg bg-[#0F172A]/10">
             <i
-              className="block h-full rounded-[4px] bg-[#22A55B] transition-[width] duration-600 ease-out"
+              className="block h-full rounded-lg bg-[#22A55B] transition-[width] duration-600 ease-out"
               style={{ width: `${barWidth}%` }}
             />
           </div>
 
-          <div className="flex justify-between border-b border-[#0F172A]/12 pb-[6px] text-xs font-bold tracking-[0.04em] text-[#475569] uppercase">
+          <div className="flex justify-between border-b border-[#0F172A]/12 pb-2 text-xs font-bold tracking-[0.04em] text-[#475569] uppercase">
             <span>Your requirement</span>
             <span>Candidate has</span>
           </div>
@@ -596,11 +596,11 @@ export function EmployerRoleFitShowcase() {
               return (
                 <div
                   key={q[0]}
-                  className="grid grid-cols-[16px_1fr_auto] items-center gap-[8px] border-b border-[#0F172A]/7 py-[7px] text-xs last:border-b-0"
+                  className="grid grid-cols-[16px_1fr_auto] items-center gap-2 border-b border-[#0F172A]/7 py-2 text-xs last:border-b-0"
                 >
                   <span
                     className={cn(
-                      "grid h-[16px] w-[16px] place-items-center rounded-full text-xs font-bold",
+                      "grid h-4 w-4 place-items-center rounded-full text-xs font-bold",
                       ok
                         ? "bg-[#22A55B] text-white"
                         : "border-[1.5px] border-[#94A3B8] bg-transparent text-[#64748B]"
@@ -608,7 +608,7 @@ export function EmployerRoleFitShowcase() {
                   >
                     {ok ? "✓" : "~"}
                   </span>
-                  <span className="min-w-0 font-semibold text-[#334155]">{q[0]}</span>
+                  <span className="min-w-0 font-semibold text-blog-takeaway-text">{q[0]}</span>
                   <span
                     className={cn(
                       "text-right",
@@ -624,10 +624,10 @@ export function EmployerRoleFitShowcase() {
             })}
           </div>
 
-          <div className="mt-[4px] text-xs font-semibold text-[#475569]">
+          <div className="m-1 text-xs font-semibold text-[#475569]">
             {metCount} of {role.req.length} requirements met
           </div>
-          <div className="mt-[8px] text-left text-xs font-semibold text-[#475569]">
+          <div className="mt-2 text-left text-xs font-semibold text-[#475569]">
             Sample profile and match score
           </div>
         </div>

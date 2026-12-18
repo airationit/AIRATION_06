@@ -28,10 +28,22 @@ export const metadata: Metadata = {
     siteName: "Hirance",
     images: [
       {
-        url: siteConfig.ogImage,
+        url: `${siteConfig.url}/images/hirance-social.png`,
         width: 1200,
         height: 630,
         alt: "Download Hirance App",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Download Hirance Mobile App | Swipe. Match. Get Hired.",
+    description:
+      "Find verified jobs, apply with a swipe, and connect with employers on the Hirance app.",
+    images: [
+      {
+        url: `${siteConfig.url}/images/hirance-social.png`,
+        alt: "Find jobs and apply with Hirance",
       },
     ],
   },

@@ -11,18 +11,33 @@ export const metadata: Metadata = {
     canonical: `${siteConfig.url}/employers/pricing`,
   },
   openGraph: {
+    locale: "en_IN",
     title: "Hirance Employer Pricing | Begin Hiring Efficiently",
     description:
       "Simple, flexible plans for your hiring needs. Post jobs free and pay only for the candidates you shortlist.",
     url: `${siteConfig.url}/employers/pricing`,
     siteName: siteConfig.name,
     type: "website",
+    images: [
+      {
+        url: `${siteConfig.url}/employers/opengraph-image.png`,
+        width: 1731,
+        height: 909,
+        alt: "Flexible hiring plans for employers on Hirance",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Hirance Employer Pricing | Begin Hiring Efficiently",
     description:
       "Confidence, Lite, Pro, and Max plans — simple pricing for every hiring need.",
+    images: [
+      {
+        url: `${siteConfig.url}/employers/opengraph-image.png`,
+        alt: "Flexible hiring plans for employers on Hirance",
+      },
+    ],
   },
 };
 

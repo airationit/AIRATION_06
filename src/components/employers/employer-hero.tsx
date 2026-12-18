@@ -41,7 +41,7 @@ export function EmployerHero() {
   };
 
   return (
-    <section className="relative overflow-x-clip pt-12 pb-[45px] sm:pt-11 md:pt-13 lg:pt-18 px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-x-clip pt-12 pb-11 sm:pt-11 md:pt-13 lg:pt-18 px-4 sm:px-6 lg:px-8">
       {/* Background radial glow */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 opacity-60 dark:opacity-20 blur-3xl"
@@ -59,10 +59,10 @@ export function EmployerHero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="mx-auto max-w-4xl text-balance text-lg sm:text-2xl sm:text-4xl lg:text-5xl font-semibold leading-[1.12] tracking-tight text-slate-900 dark:text-white"
+            className="mx-auto max-w-4xl text-balance text-lg sm:text-2xl  lg:text-5xl font-semibold leading-[1.12] tracking-tight text-slate-900 dark:text-white"
           >
             Post Jobs{" "}
-            <span className="font-lora bg-gradient-to-r from-brand-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent">
+            <span className="font-lora bg-linear-to-r from-brand-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent">
               Free.
             </span>{" "}
             Pay Only

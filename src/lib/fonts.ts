@@ -1,25 +1,10 @@
 import localFont from "next/font/local";
-import { Geist_Mono, Lora, Montserrat, Poppins } from "next/font/google";
 
-export const fontMontserrat = Montserrat({
+export const fontMontserrat = localFont({
+  src: "../app/fonts/GoogleSansFlex-latin.woff2",
   variable: "--font-montserrat",
-  subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-export const fontPoppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["500", "600", "700"],
-});
-
-export const fontLora = Lora({
-  variable: "--font-lora",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: "400 800",
 });
 
 export const fontSans = localFont({
@@ -38,8 +23,9 @@ export const fontSans = localFont({
   weight: "100 900",
 });
 
-export const fontMono = Geist_Mono({
+export const fontMono = localFont({
+  src: "../app/fonts/GeistMono-latin.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
   display: "swap",
+  weight: "100 900",
 });

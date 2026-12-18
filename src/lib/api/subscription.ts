@@ -172,18 +172,25 @@ function normalizePlan(raw: RawPlanResponseItem, index: number): SubscriptionPla
       raw.features ??
       (raw.limits
         ? {
-            max_active_jobs: raw.limits.active_jobs,
-            max_team_members: 0,
-            max_shortlists_per_job: raw.limits.shortlist_candidates,
-            featured_jobs_included: 0,
-            ai_candidate_matching: true,
-            ai_jd_generation: true,
-            bulk_actions: true,
-            custom_branding: false,
-            dedicated_support: false,
-            analytics_dashboard: true,
+            features: [],
+            valued_features: [
+              {
+                key: "job_posts_active",
+                value: raw.limits.active_jobs,
+                description: "Active job postings",
+                included: raw.limits.active_jobs > 0,
+                is_unlimited: false,
+              },
+              {
+                key: "shortlist_candidates",
+                value: raw.limits.shortlist_candidates,
+                description: "Candidate shortlists per job",
+                included: raw.limits.shortlist_candidates > 0,
+                is_unlimited: false,
+              },
+            ],
           }
-        : ({} as EmployerPlanFeatures)),
+        : { features: [], valued_features: [] }),
     is_active: raw.is_active ?? true,
     is_public: raw.is_public ?? true,
   };

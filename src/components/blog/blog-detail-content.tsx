@@ -622,7 +622,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                   };
                   const salary =
                     job.salary_min !== null && job.salary_max !== null
-                      ? `${job.currency?.symbol || "₹"} ${formatCompact(job.salary_min)} - ${job.currency?.symbol || "₹"}${formatCompact(job.salary_max)} / mo`
+                      ? `${job.currency?.symbol || "₹"} ${formatCompact(Number(job.salary_min))} - ${job.currency?.symbol || "₹"}${formatCompact(Number(job.salary_max))} / mo`
                       : "Salary not listed";
                   const workMode = job.work_mode?.name || "Full Time";
                   const location = job.location || "India";
@@ -725,7 +725,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                 return (
                   <div
                     key={relPost.id}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md lg:min-h-[406px]"
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md lg:min-h-101.5"
                   >
                     {/* Banner Header with Image or Gradient */}
                     <div className="relative aspect-[2.2/1] w-full overflow-hidden bg-slate-100">

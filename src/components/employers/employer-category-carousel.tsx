@@ -409,7 +409,7 @@ export function EmployerCategoryCarousel() {
         <div>
           <h2 className="m-0 font-[family-name:var(--font-montserrat),sans-serif] text-xl sm:text-3xl leading-[1.1] font-semibold tracking-[-1.2px] text-[#0F172A]">
             Roles you can hire,{" "}by
-            <span className="text-[#1A8F4C]"> category</span>
+            <span className="text-gradient-n"> category</span>
           </h2>
 
         </div>

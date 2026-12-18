@@ -50,7 +50,19 @@ export const metadata: Metadata = {
     description:
       "Explore verified job vacancies across top tech companies & startups in India. Swipe to apply directly on Hirance.",
     siteName: "Hirance",
-    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "Find your next job on Hirance" }],
+    images: [{ url: `${siteConfig.url}/images/hirance-social.png`, width: 1200, height: 630, alt: "Find your next job on Hirance" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Search Jobs & Career Opportunities | Hirance",
+    description:
+      "Explore verified job openings in tech, sales, design, and operations on Hirance. Swipe right to apply and connect with employers.",
+    images: [
+      {
+        url: `${siteConfig.url}/images/hirance-social.png`,
+        alt: "Find your next job on Hirance",
+      },
+    ],
   },
 };
 
