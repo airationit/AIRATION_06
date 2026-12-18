@@ -28,9 +28,9 @@ export const metadata: Metadata = {
     siteName: "Hirance",
     images: [
       {
-        url: `${siteConfig.url}/employers/opengraph-image`,
-        width: 1200,
-        height: 630,
+        url: "/employers/opengraph-image.png",
+        width: 1731,
+        height: 909,
         alt: "Request an Employer Demo - Hirance",
       },
     ],
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     description: demoDescription,
     images: [
       {
-        url: `${siteConfig.url}/employers/opengraph-image`,
+        url: "/employers/opengraph-image.png",
         alt: "Request an employer demo from Hirance",
       },
     ],
