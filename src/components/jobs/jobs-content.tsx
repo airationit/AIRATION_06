@@ -50,6 +50,7 @@ interface JobsContentProps {
   jobTypeSlug?: string;
   workShiftSlug?: string;
   initialSearch?: string;
+  initialCategoryId?: string;
 }
 
 const DEFAULT_REMOTE_WORK_MODE_ID = "bf5f80ba-b651-47c0-be52-9978569789d7";
@@ -91,6 +92,7 @@ export function JobsContent({
   jobTypeSlug,
   workShiftSlug,
   initialSearch = "",
+  initialCategoryId = "",
 }: JobsContentProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeCategory, setActiveCategory] = useState<string>("All Questions");
@@ -138,7 +140,7 @@ export function JobsContent({
     search: initialSearch || "",
     roleId: "",
     roleSlug: roleSlug,
-    categoryIds: "",
+    categoryIds: initialCategoryId,
     workModeId: workModeSlug || "",
     jobTypeId: jobTypeSlug || "",
     workShiftId: workShiftSlug || "",
@@ -243,7 +245,7 @@ export function JobsContent({
     (selectedCitySlugs.length === 1 &&
       !locationOptions.some((city) => city.slug === selectedCitySlugs[0]));
 
-  const prevPropsRef = useRef({ roleSlug, citySlug, experienceSlug, workModeSlug, jobTypeSlug, workShiftSlug, initialSearch });
+  const prevPropsRef = useRef({ roleSlug, citySlug, experienceSlug, workModeSlug, jobTypeSlug, workShiftSlug, initialSearch, initialCategoryId });
 
   // Sync props on route changes only when props actually change
   useEffect(() => {
@@ -255,13 +257,15 @@ export function JobsContent({
       prev.workModeSlug !== workModeSlug ||
       prev.jobTypeSlug !== jobTypeSlug ||
       prev.workShiftSlug !== workShiftSlug ||
-      prev.initialSearch !== initialSearch
+      prev.initialSearch !== initialSearch ||
+      prev.initialCategoryId !== initialCategoryId
     ) {
-      prevPropsRef.current = { roleSlug, citySlug, experienceSlug, workModeSlug, jobTypeSlug, workShiftSlug, initialSearch };
+      prevPropsRef.current = { roleSlug, citySlug, experienceSlug, workModeSlug, jobTypeSlug, workShiftSlug, initialSearch, initialCategoryId };
       setFilters((f) => ({
         ...f,
         citySlug: citySlug || "all",
         roleSlug: roleSlug || "",
+        categoryIds: initialCategoryId,
         experienceId: experienceSlug || "",
         workModeId: workModeSlug || "",
         jobTypeId: jobTypeSlug || "",
@@ -270,7 +274,7 @@ export function JobsContent({
       }));
       setCurrentPage(1);
     }
-  }, [citySlug, roleSlug, experienceSlug, workModeSlug, jobTypeSlug, workShiftSlug, initialSearch]);
+  }, [citySlug, roleSlug, experienceSlug, workModeSlug, jobTypeSlug, workShiftSlug, initialSearch, initialCategoryId]);
 
   // Synchronize slug-based filters with masterdata store once loaded
   useEffect(() => {
@@ -453,7 +457,7 @@ export function JobsContent({
   // Snapshot of initial server-rendered state — skip API if nothing has changed
   // (Strict Mode safe: comparing values, not a flag that mutates on first run)
   const initialStateKey = useRef(
-    JSON.stringify({ page: 1, search: initialSearch || "", roleSlug, citySlug: citySlug || "all", experienceSlug: experienceSlug || "", workModeSlug: workModeSlug || "", jobTypeSlug: jobTypeSlug || "", workShiftSlug: workShiftSlug || "", minSalary: "", maxSalary: "" })
+    JSON.stringify({ page: 1, search: initialSearch || "", roleSlug, categoryIds: initialCategoryId, citySlug: citySlug || "all", experienceSlug: experienceSlug || "", workModeSlug: workModeSlug || "", jobTypeSlug: jobTypeSlug || "", workShiftSlug: workShiftSlug || "", minSalary: "", maxSalary: "" })
   );
 
   // Trigger server-side fetch on page or filter changes (debounced for search text)
@@ -462,6 +466,7 @@ export function JobsContent({
       page: currentPage,
       search: filters.search,
       roleSlug: filters.roleSlug,
+      categoryIds: filters.categoryIds,
       citySlug: filters.citySlug,
       experienceSlug: filters.experienceId,
       workModeSlug: filters.workModeId,

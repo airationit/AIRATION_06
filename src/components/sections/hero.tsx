@@ -66,7 +66,17 @@ export function Hero({ initialJobs }: HeroProps = {}) {
   };
 
   const handlePopularSearch = (term: string) => {
-    router.push(`/jobs?keyword=${encodeURIComponent(term)}`);
+    if (term === "Other") {
+      router.push("/jobs");
+      return;
+    }
+
+    if (term === "Work from Home") {
+      router.push("/jobs?workMode=bf5f80ba-b651-47c0-be52-9978569789d7");
+      return;
+    }
+
+    router.push(`/jobs?category=${encodeURIComponent(term)}`);
   };
 
   return (
