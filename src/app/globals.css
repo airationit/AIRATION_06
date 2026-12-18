@@ -137,6 +137,7 @@
 
 :root {
   --font-lora: Georgia, serif;
+  --font-poppins: var(--font-montserrat), sans-serif;
 
   /* ─── Core palette ─── */
   --background: #F8F9FA;
