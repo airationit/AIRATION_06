@@ -51,7 +51,7 @@ export function HeroVideoCard({ className }: HeroVideoCardProps) {
     <figure
       ref={containerRef}
       className={cn(
-        "relative mx-auto flex aspect-16/9 w-full max-w-6xl items-center justify-center overflow-hidden rounded-[11px] border border-slate-200/80 dark:border-white/15 bg-slate-950 text-white shadow-[0_20px_60px_-15px_rgba(15,23,42,0.35),0_0_1px_1px_rgba(15,23,42,0.1)] ring-1 ring-slate-900/5 dark:ring-white/10 select-none",
+        "relative mx-auto flex aspect-16/9 w-full max-w-7xl items-center justify-center overflow-hidden rounded-[11px] border border-slate-200/80 dark:border-white/15 bg-slate-950 text-white shadow-[0_20px_60px_-15px_rgba(15,23,42,0.35),0_0_1px_1px_rgba(15,23,42,0.1)] ring-1 ring-slate-900/5 dark:ring-white/10 select-none",
         className
       )}
       aria-label="Hirance swipe-based job hiring platform showcase"
@@ -114,7 +114,7 @@ export function HeroVideoCard({ className }: HeroVideoCardProps) {
             {/* Main Headline */}
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-[1.12] sm:leading-[1.1] drop-shadow-md">
               Apply in Seconds.
-              <span className="block bg-gradient-to-r from-[#74CDFF] to-[#25A8FF] bg-clip-text text-transparent">
+              <span className="block text-gradient-nd">
                 Match Instantly.
               </span>
             </h2>

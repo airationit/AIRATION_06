@@ -407,9 +407,9 @@ export function EmployerCategoryCarousel() {
     >
       <div className="mb-[22px] flex items-end justify-between gap-[18px]">
         <div>
-          <h2 className="m-0 font-[family-name:var(--font-montserrat),sans-serif] text-xl sm:text-3xl leading-[1.1] font-semibold tracking-[-1.2px] text-[#0F172A]">
-            Roles you can hire,{" "}by
-            <span className="text-gradient-n"> category</span>
+          <h2 className="heading-4xl-semibold">
+            Roles you can hire,{" "}by {" "}
+            <span className="text-gradient-n">category</span>
           </h2>
 
         </div>

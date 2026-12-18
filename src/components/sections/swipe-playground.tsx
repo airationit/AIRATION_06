@@ -32,19 +32,20 @@ import {
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 import { JobListItem } from "@/types/jobs";
+import Image from "next/image";
 
-// Categories arranged in the exact sequential order that job cards appear in PLAYGROUND_JOBS
+// Categories arranged in the order shown in the playground filter.
 const CATEGORIES = [
-  "Sales",
   "IT",
-  "Content",
   "Marketing",
   "HR",
+  "Sales",
   "Finance",
   "Design",
   "Video",
   "Data",
   "Support",
+  "Content",
 ];
 
 const SWIPES_PER_ROUND = 10;
@@ -975,10 +976,13 @@ function findNextUnreviewedIndex(
   jobsList: PlaygroundJob[],
   decisions: Record<string, "applied" | "skipped">
 ): number | null {
-  for (let offset = 1; offset <= jobsList.length; offset++) {
-    const candidateIdx = (fromIndex + offset) % jobsList.length;
-    const cat = jobsList[candidateIdx].category;
-    if (cat && !decisions[cat]) {
+  const currentCategory = jobsList[fromIndex]?.category;
+  const currentCategoryIndex = CATEGORIES.indexOf(currentCategory ?? "");
+
+  for (let offset = 1; offset <= CATEGORIES.length; offset++) {
+    const category = CATEGORIES[(currentCategoryIndex + offset) % CATEGORIES.length];
+    const candidateIdx = jobsList.findIndex((job) => job.category === category);
+    if (candidateIdx !== -1 && !decisions[category]) {
       return candidateIdx;
     }
   }
@@ -990,7 +994,9 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
   const reducedMotion = useReducedMotion();
   const [jobs, setJobs] = useState<PlaygroundJob[]>(PLAYGROUND_JOBS);
 
-  const [currentJobIndex, setCurrentJobIndex] = useState(0);
+  const [currentJobIndex, setCurrentJobIndex] = useState(() =>
+    Math.max(0, PLAYGROUND_JOBS.findIndex((job) => job.category === CATEGORIES[0]))
+  );
   const [swipeDecisions, setSwipeDecisions] = useState<Record<string, "applied" | "skipped">>({});
   const [history, setHistory] = useState<SwipeAction[]>([]);
   const pillsRef = useRef<HTMLDivElement>(null);
@@ -1098,10 +1104,12 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
   }, [history]);
 
   const handleReset = useCallback(() => {
-    setCurrentJobIndex(0);
+    setCurrentJobIndex(
+      Math.max(0, jobs.findIndex((job) => job.category === CATEGORIES[0]))
+    );
     setSwipeDecisions({});
     setHistory([]);
-  }, []);
+  }, [jobs]);
 
   // Switch category and jump to relevant job
   const handleSelectCategory = (category: string) => {
@@ -1175,7 +1183,7 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                 id="playground-heading"
                 className="order-1 sm:order-none font-montserrat text-base sm:text-xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900 dark:text-white leading-[1.15] text-center sm:text-left"
               >
-                One <span className="font-lora font-medium text-gradient-n">Swipe,</span>
+                One  {" "}<span className="font-lora font-medium text-gradient-n">Swipe,{" "}</span>
                 <br />
                 Every Kind of Job
               </h2>
@@ -1210,7 +1218,7 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                           handleSelectCategory(cat);
                         }}
                         className={cn(
-                          "inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-sm font-medium transition-all active:scale-95 cursor-pointer border shadow-2xs",
+                          "inline-flex w-24 shrink-0 items-center justify-center gap-2 rounded-full px-3.5 py-1 sm:py-1.5 text-xs font-medium transition-all active:scale-95 cursor-pointer border shadow-2xs",
                           isCurrent
                             ? "bg-[#2563EB] text-white border-[#2563EB] shadow-xs"
                             : decision === "applied"
@@ -1292,12 +1300,13 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                       aria-label="Download Hirance on Google Play"
                       className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-xl bg-black px-4 py-2.5 text-white shadow-sm transition-all hover:scale-[1.02] hover:bg-slate-900 active:scale-95 sm:w-auto sm:px-5"
                     >
-                      <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill="#4285F4" d="M3.18 23.76a2.23 2.23 0 0 1-1.18-.34V.58A2.23 2.23 0 0 1 3.18.24L13.7 12 3.18 23.76z" />
-                        <path fill="#34A853" d="m14.9 13.2 2.5 2.5-9.8 5.56 7.3-8.06z" />
-                        <path fill="#FBBC05" d="m17.4 8.3-2.5 2.5-7.3-8.06 9.8 5.56z" />
-                        <path fill="#EA4335" d="m19.06 9.8 2.87 1.63a1.4 1.4 0 0 1 0 2.44l-2.87 1.63-2.7-2.7 2.7-3z" />
-                      </svg>
+                      <Image
+                        src="\icons\playstore.svg"
+                        alt="Google Play Store Badge"
+                        width={24}
+                        height={24}
+                        className="h-6 w-6 sm:h-7 sm:w-7 shrink-0"
+                      />
                       <span className="flex flex-col text-left leading-tight">
                         <span className="text-xs font-medium uppercase tracking-wider text-slate-300">GET HIRANCE APP ON</span>
                         <span className="text-sm font-semibold tracking-tight text-white sm:text-base">Google Play</span>
@@ -1305,6 +1314,14 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                     </a>
                   )}
 
+                  {/* 2. Explore Live Jobs Link */}
+                  {pathname !== "/jobs" && <Link
+                    href="/jobs"
+                    className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-blue-600 dark:text-blue-400 underline underline-offset-4 hover:text-blue-700 transition-colors"
+                  >
+                    <span>Apply to real jobs on Hirance</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </Link>}
                 </div>
 
                 {/* 2. Undo Last Swipe Button (Hidden till cards start being swiped) */}

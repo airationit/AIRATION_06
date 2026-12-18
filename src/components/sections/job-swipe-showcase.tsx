@@ -490,7 +490,7 @@ export function JobSwipeShowcase() {
       >
         <h2
           id="job-swipe-heading"
-          className="mb-[30px] text-center text-[clamp(24px,3.2vw,30px)] leading-[1.2] font-semibold tracking-[-0.6px] text-[#0F172A] max-[900px]:mb-[22px]"
+          className="mb-8 text-4xl font-semibold text-center"
         >
           Like a job? Swipe right to{" "}
           <span className="text-gradient-n">apply</span>.

@@ -61,13 +61,9 @@ export function EmployerHero() {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="mx-auto max-w-4xl text-balance text-lg sm:text-2xl  lg:text-5xl font-semibold leading-[1.12] tracking-tight text-slate-900 dark:text-white"
           >
-            Post Jobs{" "}
-            <span className="font-lora bg-linear-to-r from-brand-600 via-teal-600 to-emerald-600 bg-clip-text text-transparent">
-              Free.
-            </span>{" "}
-            Pay Only
-            <br />
-            When You Shortlist
+            Post Jobs  {" "}<span className="text-gradient-n">Free{" "}</span>.
+            
+            Pay Only <br /> When You Shortlist
           </motion.h1>
 
           <motion.p
@@ -87,7 +83,7 @@ export function EmployerHero() {
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
           className="mt-8 sm:mt-12"
         >
-          <div className="relative mx-auto w-full max-w-6xl overflow-hidden">
+          <div className="relative mx-auto w-full max-w-[82rem] overflow-hidden">
             <img
               src="/pics/tabpng.png"
               alt=""
