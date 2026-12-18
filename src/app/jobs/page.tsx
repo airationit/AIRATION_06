@@ -52,6 +52,18 @@ export const metadata: Metadata = {
     siteName: "Hirance",
     images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "Find your next job on Hirance" }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Search Jobs & Career Opportunities | Hirance",
+    description:
+      "Explore verified job openings in tech, sales, design, and operations on Hirance. Swipe right to apply and connect with employers.",
+    images: [
+      {
+        url: siteConfig.ogImage,
+        alt: "Find your next job on Hirance",
+      },
+    ],
+  },
 };
 
 interface JobsPageProps {

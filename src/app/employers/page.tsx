@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: "Hirance",
     images: [
       {
-        url: siteConfig.ogImage,
+        url: `${siteConfig.url}/employers/opengraph-image`,
         width: 1200,
         height: 630,
         alt: "Hirance for Employers - Job Posting in Minutes",
@@ -39,7 +39,12 @@ export const metadata: Metadata = {
     title: "Job Posting in Minutes | Hirance for Employers",
     description:
       "Effortless bulk applicant tracking, AI-powered matching, and deep analytics.",
-    images: [{ url: siteConfig.ogImage, alt: "Hirance for Employers" }],
+    images: [
+      {
+        url: `${siteConfig.url}/employers/opengraph-image`,
+        alt: "Hirance for Employers",
+      },
+    ],
   },
 };
 

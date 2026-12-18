@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: "Hirance",
     images: [
       {
-        url: siteConfig.ogImage,
+        url: `${siteConfig.url}/employers/opengraph-image`,
         width: 1200,
         height: 630,
         alt: "Request an Employer Demo - Hirance",
@@ -39,7 +39,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: demoTitle,
     description: demoDescription,
-    images: [{ url: siteConfig.ogImage, alt: "Hirance employer demo" }],
+    images: [
+      {
+        url: `${siteConfig.url}/employers/opengraph-image`,
+        alt: "Request an employer demo from Hirance",
+      },
+    ],
   },
 };
 

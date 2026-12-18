@@ -35,6 +35,18 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Download Hirance Mobile App | Swipe. Match. Get Hired.",
+    description:
+      "Find verified jobs, apply with a swipe, and connect with employers on the Hirance app.",
+    images: [
+      {
+        url: siteConfig.ogImage,
+        alt: "Find jobs and apply with Hirance",
+      },
+    ],
+  },
 };
 
 export default function DownloadAppPage() {
