@@ -670,7 +670,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                     val >= 1000 ? `${Math.round(val / 1000)}k` : `${val}`;
                   const salary =
                     job.salary_min !== null && job.salary_max !== null
-                      ? `${job.currency?.symbol || "₹"} ${formatCompact(job.salary_min)} - ${job.currency?.symbol || "₹"}${formatCompact(job.salary_max)} / mo`
+                      ? `${job.currency?.symbol || "₹"} ${formatCompact(Number(job.salary_min))} - ${job.currency?.symbol || "₹"}${formatCompact(Number(job.salary_max))} / mo`
                       : "Salary not listed";
                   const workMode = job.work_mode?.name || "Full Time";
                   const location = job.location || "India";
