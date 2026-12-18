@@ -590,13 +590,8 @@ export function EmployerDashboardShowcase() {
       aria-label="Hirance employer dashboard features"
       className="dsh-root js relative mx-auto w-full max-w-7xl overflow-x-clip border-t border-[#E5E9F0] px-4 sm:px-6 lg:px-8 pt-[44px] pb-[80px] text-[#0F172A] max-[900px]:pt-[32px] max-[900px]:pb-[52px]"
     >
-      <h2 className="m-0 mb-[18px] text-center text-[clamp(30px,4.6vw,56px)] leading-[1.12] font-bold tracking-[-1.2px] text-[#0F172A]">
-        <span className="mb-[10px] block text-2xl font-medium tracking-[-0.3px] text-[#64748B]">
-          Everything You Need to Hire,
-        </span>
-        <span className="block text-3xl font-semibold">
-          In One Dashboard
-        </span>
+      <h2 className="mb-[18px] text-center font-semibold text-4xl">
+           Everything You Need to Hire, In One Dashboard
       </h2>
 
       {/* Horizontal 4-Tab Bar */}
@@ -761,7 +756,7 @@ export function EmployerDashboardShowcase() {
                   </b>
                   Job Management
                 </span>
-                <h3 className="m-0 text-[clamp(30px,3.4vw,46px)] leading-[1.08] font-bold tracking-[-1.2px] text-[#0F172A] max-[900px]:text-[28px]">
+                <h3 className="heading-4xl-semibold text-3xl ">
                   Post jobs fast
                 </h3>
                 <ul className="dsh-l m-0 mt-[2px] grid list-none gap-[10px] p-0">

@@ -255,7 +255,9 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
         {/* Heading */}
         <div className="text-center mb-10">
           <h1 className="font-montserrat text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight">
-            Post Jobs for Free. Pay Only to Shortlist.
+            Post Jobs for  {" "}
+           <span className="text-gradient-n">Free{" "}</span>.
+            Pay Only to Shortlist
           </h1>
           <p className="mt-2.5 text-lg font-medium font-montserrat text-muted-foreground">
             Unlimited posts & applicants on every plan · 40 tokens/candidate
@@ -308,7 +310,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
 
               <h2 className="font-montserrat mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-white">
                 Build your{" "}
-                <span className="italic font-normal text-emerald-400">
+                <span className="italic font-normal text-gradient-n">
                   custom plan
                 </span>
               </h2>

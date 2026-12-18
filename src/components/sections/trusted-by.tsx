@@ -507,7 +507,7 @@ export function TrustedBy({ initialCompanies }: TrustedByProps) {
   return (
     <section
       id="partners"
-      className="relative w-full overflow-hidden border-b border-[#E4E7EE] dark:border-border bg-card dark:bg-card pt-[26px] pb-[28px] flex flex-col items-center justify-center"
+      className="relative max-w-7x overflow-hidden border-b border-[#E4E7EE] dark:border-border pt-[26px] pb-[28px] flex flex-col items-center justify-center"
       aria-labelledby="trusted-by-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
@@ -518,14 +518,14 @@ export function TrustedBy({ initialCompanies }: TrustedByProps) {
             id="trusted-by-heading"
             className="px-6 text-lg sm:text-xl md:text-[22px] font-semibold text-slate-900 dark:text-white tracking-tight text-center whitespace-nowrap"
           >
-            Companies on <span className="text-gradient-n">Hirance</span>
+            Companies on <span className="text-[#1E63F0] dark:text-blue-400">Hirance</span>
           </h2>
           <div className="flex-1 border-t border-[#E4E7EE] dark:border-slate-800" />
         </div>
       </div>
 
       {/* 2-Row Continuous Logos Stream (full width with subtle left/right edge fade) */}
-      <div className="w-full space-y-6 sm:space-y-8 py-3 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+      <div className="max-w-7xl space-y-6 sm:space-y-8 py-3 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
         {/* Row 1: Leftward continuous scroll */}
         <ContinuousMarqueeRow
           items={row1}

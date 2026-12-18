@@ -382,8 +382,8 @@ export function EmployerRoleFitShowcase() {
         <span className="mb-[8px] block text-2xl font-medium tracking-[-0.3px] text-[#64748B]">
           Hiring for any role?
         </span>
-        <span className="block text-[30px] font-semibold">
-          See who <span className="text-gradient-n">fits</span> before you call.
+        <span className="block text-4xl font-semibold">
+          See who  {" "}<span className="text-gradient-n">fits{" "}</span> before you call.
         </span>
       </h2>
 

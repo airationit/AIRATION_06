@@ -33,18 +33,18 @@ import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 import { JobListItem } from "@/types/jobs";
 
-// Categories arranged in the exact sequential order that job cards appear in PLAYGROUND_JOBS
+// Categories arranged in the order shown in the playground filter.
 const CATEGORIES = [
-  "Sales",
   "IT",
-  "Content",
   "Marketing",
   "HR",
+  "Sales",
   "Finance",
   "Design",
   "Video",
   "Data",
   "Support",
+  "Content",
 ];
 
 const SWIPES_PER_ROUND = 10;
@@ -975,10 +975,13 @@ function findNextUnreviewedIndex(
   jobsList: PlaygroundJob[],
   decisions: Record<string, "applied" | "skipped">
 ): number | null {
-  for (let offset = 1; offset <= jobsList.length; offset++) {
-    const candidateIdx = (fromIndex + offset) % jobsList.length;
-    const cat = jobsList[candidateIdx].category;
-    if (cat && !decisions[cat]) {
+  const currentCategory = jobsList[fromIndex]?.category;
+  const currentCategoryIndex = CATEGORIES.indexOf(currentCategory ?? "");
+
+  for (let offset = 1; offset <= CATEGORIES.length; offset++) {
+    const category = CATEGORIES[(currentCategoryIndex + offset) % CATEGORIES.length];
+    const candidateIdx = jobsList.findIndex((job) => job.category === category);
+    if (candidateIdx !== -1 && !decisions[category]) {
       return candidateIdx;
     }
   }
@@ -990,7 +993,9 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
   const reducedMotion = useReducedMotion();
   const [jobs, setJobs] = useState<PlaygroundJob[]>(PLAYGROUND_JOBS);
 
-  const [currentJobIndex, setCurrentJobIndex] = useState(0);
+  const [currentJobIndex, setCurrentJobIndex] = useState(() =>
+    Math.max(0, PLAYGROUND_JOBS.findIndex((job) => job.category === CATEGORIES[0]))
+  );
   const [swipeDecisions, setSwipeDecisions] = useState<Record<string, "applied" | "skipped">>({});
   const [history, setHistory] = useState<SwipeAction[]>([]);
   const pillsRef = useRef<HTMLDivElement>(null);
@@ -1098,10 +1103,12 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
   }, [history]);
 
   const handleReset = useCallback(() => {
-    setCurrentJobIndex(0);
+    setCurrentJobIndex(
+      Math.max(0, jobs.findIndex((job) => job.category === CATEGORIES[0]))
+    );
     setSwipeDecisions({});
     setHistory([]);
-  }, []);
+  }, [jobs]);
 
   // Switch category and jump to relevant job
   const handleSelectCategory = (category: string) => {
@@ -1175,7 +1182,7 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                 id="playground-heading"
                 className="order-1 sm:order-none font-montserrat text-xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight text-slate-900 dark:text-white leading-[1.15] text-center sm:text-left"
               >
-                One <span className="font-lora font-medium text-gradient-n">Swipe,</span>
+                One  {" "}<span className="font-lora font-medium text-gradient-n">Swipe,{" "}</span>
                 <br />
                 Every Kind of Job
               </h2>
@@ -1210,7 +1217,7 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                           handleSelectCategory(cat);
                         }}
                         className={cn(
-                          "inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-[13px] font-medium transition-all active:scale-95 cursor-pointer border shadow-2xs",
+                          "inline-flex w-24 shrink-0 items-center justify-center gap-2 rounded-full px-3.5 py-1 sm:py-1.5 text-xs font-medium transition-all active:scale-95 cursor-pointer border shadow-2xs",
                           isCurrent
                             ? "bg-[#2563EB] text-white border-[#2563EB] shadow-xs"
                             : decision === "applied"
