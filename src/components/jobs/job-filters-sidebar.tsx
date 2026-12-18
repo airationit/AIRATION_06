@@ -348,7 +348,7 @@ export function JobFiltersSidebar({
               />
             </div>
 
-            <div className="space-y-1.5 pr-1 max-h-52 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:rgba(156,163,175,0.4)_transparent]">
+            <div className="space-y-1.5 pr-1 max-h-52 overflow-y-auto overscroll-contain scrollbar-thin [scrollbar-color:rgba(156,163,175,0.4)_transparent]">
               {filteredCities.map((city) => {
                 const isChecked =
                   selectedIds(filters.cityId).includes(city.id) ||
@@ -360,13 +360,13 @@ export function JobFiltersSidebar({
                   >
                     <div
                       className={cn(
-                        "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] border transition-all",
+                        "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-lg border transition-all",
                         isChecked
                           ? "border-success-700 bg-success-700 text-white"
                           : "border-[#6B7280] group-hover/opt:border-success-700"
                       )}
                     >
-                      {isChecked && <Check className="h-2.5 w-2.5 stroke-[3] text-white" />}
+                      {isChecked && <Check className="h-2.5 w-2.5 stroke-3 text-white" />}
                     </div>
                     <input
                       type="checkbox"
@@ -459,13 +459,13 @@ export function JobFiltersSidebar({
                 >
                   <div
                     className={cn(
-                      "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] border transition-all",
+                      "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-lg border transition-all",
                       isChecked
                         ? "border-success-700 bg-success-700 text-white"
                         : "border-[#6B7280] group-hover/opt:border-brand-500"
                     )}
                   >
-                    {isChecked && <Check className="h-2.5 w-2.5 stroke-[3] text-white" />}
+                    {isChecked && <Check className="h-2.5 w-2.5 stroke-3 text-white" />}
                   </div>
                   <input
                     type="checkbox"
@@ -532,13 +532,13 @@ export function JobFiltersSidebar({
                 >
                   <div
                     className={cn(
-                      "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] border transition-all",
+                      "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-lg border transition-all",
                       isChecked
                         ? "border-success-700 bg-success-700 text-white"
                         : "border-[#6B7280] bg-card group-hover:border-success-700"
                     )}
                   >
-                    {isChecked && <Check className="h-2.5 w-2.5 stroke-[3] text-white" />}
+                    {isChecked && <Check className="h-2.5 w-2.5 stroke-3 text-white" />}
                   </div>
                   <input
                     type="checkbox"
@@ -745,13 +745,13 @@ export function JobFiltersSidebar({
                     >
                       <div
                         className={cn(
-                          "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] border transition-all",
+                          "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-lg border transition-all",
                           isChecked
                             ? "border-success-700 bg-success-700 text-white"
                             : "border-[#6B7280] bg-card group-hover/opt:border-success-700"
                         )}
                       >
-                        {isChecked && <Check className="h-2.5 w-2.5 stroke-[3] text-white" />}
+                        {isChecked && <Check className="h-2.5 w-2.5 stroke-3 text-white" />}
                       </div>
                       <input
                         type="checkbox"
@@ -877,13 +877,13 @@ export function JobFiltersSidebar({
                 >
                   <div
                     className={cn(
-                      "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] border transition-all",
+                      "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-lg border transition-all",
                       isChecked
                         ? "border-success-700 bg-success-700 text-white"
                         : "border-[#6B7280] bg-card group-hover:border-success-700"
                     )}
                   >
-                    {isChecked && <Check className="h-2.5 w-2.5 stroke-[3] text-white" />}
+                    {isChecked && <Check className="h-2.5 w-2.5 stroke-lg text-white" />}
                   </div>
                   <span
                     className={cn(
@@ -942,7 +942,7 @@ export function JobFiltersSidebar({
               />
             </div>
 
-            <div className="space-y-1 pr-1 max-h-56 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:rgba(156,163,175,0.4)_transparent]">
+            <div className="space-y-1 pr-1 max-h-56 overflow-y-auto overscroll-contain scrollbar-thin] [scrollbar-color:rgba(156,163,175,0.4)_transparent]">
               {filteredRoles.map((role) => {
                 const isSelected =
                   selectedIds(filters.roleId).includes(role.id) ||
@@ -1027,13 +1027,13 @@ export function JobFiltersSidebar({
                 >
                   <div
                     className={cn(
-                      "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] border transition-all",
+                      "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-lg border transition-all",
                       isChecked
                         ? "border-success-700 bg-success-700 text-white"
                         : "border-[#6B7280] group-hover/opt:border-brand-500"
                     )}
                   >
-                    {isChecked && <Check className="h-2.5 w-2.5 stroke-[3] text-white" />}
+                    {isChecked && <Check className="h-2.5 w-2.5 stroke-3 text-white" />}
                   </div>
                   <input
                     type="checkbox"
@@ -1127,13 +1127,13 @@ export function JobFiltersSidebar({
                 >
                   <div
                     className={cn(
-                      "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] border transition-all",
+                      "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-lg border transition-all",
                       isChecked
                         ? "border-success-700 bg-success-700 text-white"
                         : "border-[#6B7280] group-hover/opt:border-brand-500"
                     )}
                   >
-                    {isChecked && <Check className="h-2.5 w-2.5 stroke-[3] text-white" />}
+                    {isChecked && <Check className="h-2.5 w-2.5 stroke-lg text-white" />}
                   </div>
                   <input
                     type="checkbox"
@@ -1195,6 +1195,18 @@ export function JobFiltersSidebar({
     </div>
   );
 
+  useEffect(() => {
+    if (!isMobileDrawerOpen) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
+  }, [isMobileDrawerOpen]);
+
   return (
     <>
       {/* Desktop Sidebar */}
@@ -1211,7 +1223,7 @@ export function JobFiltersSidebar({
 
       {/* Mobile Slide-Over Drawer */}
       {isMobileDrawerOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div data-lenis-prevent className="fixed inset-0 z-50 flex lg:hidden">
           {/* Backdrop overlay */}
           <div
             className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
@@ -1219,9 +1231,9 @@ export function JobFiltersSidebar({
           />
 
           {/* Drawer sheet */}
-          <div className="relative ml-auto flex h-full w-full max-w-xs flex-col bg-card shadow-2xl">
+          <div className="relative ml-auto flex h-full max-h-dvh w-full max-w-xs flex-col bg-card shadow-2xl">
             <div className="flex items-center justify-between border-b border-border px-5 py-4 shrink-0">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-4">
                 <span className="text-base font-bold text-foreground">Filter Jobs</span>
                 {activeFiltersCount > 0 && (
                   <span className="inline-flex h-5 min-w-5 px-1.5 items-center justify-center rounded-full bg-success-700 text-[11px] font-bold text-white">
@@ -1229,17 +1241,15 @@ export function JobFiltersSidebar({
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-2">
-                {activeFiltersCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={onReset}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 transition-colors cursor-pointer"
-                  >
-                    <RotateCcw className="h-3 w-3" />
-                    <span>Reset</span>
-                  </button>
-                )}
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={onReset}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>Reset</span>
+                </button>
                 <button
                   type="button"
                   onClick={onCloseMobileDrawer}
@@ -1250,7 +1260,10 @@ export function JobFiltersSidebar({
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4 pb-8">
+            <div
+              data-lenis-prevent
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y px-5 py-4 space-y-4 pb-8"
+            >
               {filterSections}
             </div>
 

@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { Job } from "@/lib/jobs-data";
 import { siteConfig } from "@/config/site";
+import { BlogAppPromoPhone } from "@/components/blog/blog-app-promo-phone";
 import { formatRelativeTime } from "@/lib/html-utils";
 import { RichDescription } from "./rich-description";
 import { Footer, InteractiveDots } from "@/components/shared";
@@ -199,7 +200,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -80, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed top-0 inset-x-0 z-[100] border-b border-border/80 bg-background/98 backdrop-blur-md px-4 sm:px-8 py-2.5 shadow-md"
+            className="fixed top-0 inset-x-0 z-100 border-b border-border/80 bg-background/98 backdrop-blur-md px-4 sm:px-8 py-2.5 shadow-md"
           >
             <div className="container mx-auto max-w-7xl flex items-center justify-between gap-4">
               <div className="flex items-center gap-3 sm:gap-4 min-w-0">
@@ -258,7 +259,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
         aria-hidden="true"
       >
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(37,99,235,0.12),transparent_65%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-border to-transparent" />
       </div>
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-16 sm:pt-8 bg-background">
@@ -287,7 +288,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
               </>
             )}
             <ChevronRight className="h-3 w-3 text-muted-foreground" />
-            <span className="font-medium text-foreground truncate max-w-[180px] sm:max-w-[280px]">
+            <span className="font-medium text-foreground truncate max-w-45 sm:max-w-70">
               {job.title}
             </span>
           </nav>
@@ -336,7 +337,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
 
                 </div>
 
-                <h1 className="mt-1 text-xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-2xl leading-tight break-words [overflow-wrap:anywhere]">
+                <h1 className="mt-1 text-xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-2xl leading-tight wrap-break-word ">
                   {job.title}
                 </h1>
 
@@ -354,7 +355,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
                 href={siteConfig.links.playStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-[56px] w-full sm:w-auto items-center justify-center gap-[15px] rounded-[12px] bg-success-700 px-[24px] py-[14px] text-xs sm:text-sm font-semibold text-white shadow-xs transition-all hover:bg-success-700/90 hover:shadow-sm active:scale-95 shrink-0 cursor-pointer"
+                className="inline-flex h-14 w-full sm:w-auto items-center justify-center gap-3.75 rounded-[12px] bg-success-700 px-6 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-all hover:bg-success-700/90 hover:shadow-sm active:scale-95 shrink-0 cursor-pointer"
               >
                 <SwipeCardsIcon className="h-5 w-5 shrink-0" />
                 <span>Swipe to Apply</span>
@@ -364,7 +365,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
           </div>
 
           {/* Quick Meta Ribbon — Above the horizontal line */}
-          <div className="mt-[30px] flex flex-wrap items-center gap-x-3.5 sm:gap-x-4 gap-y-2 text-xs sm:text-sm text-muted-foreground">
+          <div className="mt-7.5 flex flex-wrap items-center gap-x-3.5 sm:gap-x-4 gap-y-2 text-xs sm:text-sm text-muted-foreground">
             <span className="flex items-center gap-1.5 font-medium text-muted-foreground">
               <Briefcase className="h-4 w-4 text-muted-foreground shrink-0" />
               {job.experience || "Open to All"}
@@ -649,20 +650,16 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
             )}
 
             {/* Premium Hirance App Card */}
-            <div className="rounded-2xl border border-border/80 bg-card p-6 shadow-xs text-center">
-              <div className="mx-auto mb-5 flex justify-center">
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-xs text-center">
+              <div className="mx-auto flex justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/mob_img.png"
-                  alt="Hirance mobile app preview"
-                  className="h-80 w-auto rotate-6 object-contain"
-                />
+                <BlogAppPromoPhone />
               </div>
 
-              <h3 className="text-xl font-semibold tracking-tight text-foreground">
+              <h3 className="text-base font-semibold tracking-tight text-foreground">
                 Apply in Seconds
               </h3>
-              <p className="mx-auto mt-2 max-w-[230px] text-sm text-muted-foreground leading-relaxed">
+              <p className="mx-auto mt-2 max-w-57.5 text-xs text-muted-foreground leading-relaxed">
                 Skip forms, No endless scrolling, Apply in seconds
               </p>
 
@@ -670,7 +667,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
                 href={siteConfig.links.playStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white shadow-xs transition-all hover:bg-brand-500 active:scale-98 cursor-pointer"
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white shadow-xs transition-all hover:bg-brand-500 active:scale-98 cursor-pointer"
               >
                 <svg
                   className="h-4 w-4 shrink-0"

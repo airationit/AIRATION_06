@@ -44,7 +44,7 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
         <div className="min-w-0 flex-1 space-y-2.5">
           {/* Top Row: Logo + Title + Company */}
           <div className="flex items-start gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-muted/40 font-mono text-sm font-bold text-brand-600 shadow-2xs dark:text-brand-400 sm:h-[3.25rem] sm:w-[3.25rem]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-muted/40 font-mono text-sm font-bold text-brand-600 shadow-2xs dark:text-brand-400 sm:h-13 sm:w-13">
               {job.companyLogo && !imgError ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -59,10 +59,10 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="flex min-w-0 flex-nowrap items-center gap-2">
+              <div className="flex min-w-0 flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2">
                 <Link
                   href={`/jobs/view/${job.slug}`}
-                  className="min-w-0 truncate text-[1.0625rem] font-semibold leading-[1.59375rem] text-foreground transition-colors group-hover:text-brand-600 dark:group-hover:text-brand-400"
+                  className="min-w-0 wrap-break-word sm:truncate text-base sm:text-[1.0625rem] font-semibold leading-snug sm:leading-[1.59375rem] text-foreground transition-colors group-hover:text-brand-600 dark:group-hover:text-brand-400"
                 >
                   {job.title}
                 </Link>
@@ -142,7 +142,7 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
                         {cityList.slice(0, 2).join(", ")}{" "}
                         <span
                           title={remainingCities}
-                          className="relative inline-block group/loc cursor-default font-medium text-[#2563EB]"
+                          className="relative inline-block group/loc cursor-default font-medium text-brand-600"
                         >
                           +{cityList.length - 2} more
                           <span className="pointer-events-none invisible absolute bottom-full left-1/2 z-20 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded-lg border border-border/80 bg-popover px-2.5 py-1 text-xs font-medium text-popover-foreground opacity-0 shadow-md transition-opacity duration-150 group-hover/loc:visible group-hover/loc:opacity-100">
@@ -180,7 +180,7 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
         <div className="flex shrink-0 items-center gap-2.5">
           <Link
             href={`/jobs/view/${job.slug}`}
-            className="inline-flex h-11 w-[7.8125rem] items-center justify-center rounded-lg border border-job-card-border bg-card text-[13px] font-semibold text-foreground transition-colors hover:bg-muted/60"
+            className="inline-flex h-11 w-31.25 items-center justify-center rounded-lg border border-job-card-border bg-card text-[13px] font-semibold text-foreground transition-colors hover:bg-muted/60"
           >
             View Job
           </Link>
@@ -188,7 +188,7 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
             href={siteConfig.links.playStore}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 w-[7.8125rem] items-center justify-center gap-1.5 rounded-lg border border-[#15803D] bg-[#15803D] text-xs sm:text-sm font-semibold text-white shadow-2xs transition-colors hover:border-[#166534] hover:bg-[#166534]"
+            className="inline-flex h-11 w-31.25 items-center justify-center gap-1.5 rounded-lg border border-success-700 bg-success-700 text-xs sm:text-sm font-semibold text-white shadow-2xs transition-colors hover:border-[#166534] hover:bg-[#166534]"
           >
             <span>Apply Job</span>
             <ArrowRight className="h-3.5 w-3.5" />

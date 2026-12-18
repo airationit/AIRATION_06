@@ -649,14 +649,14 @@ export function JobsContent({
         className="pointer-events-none absolute inset-0 -z-10"
         aria-hidden="true"
       >
-        <div className="absolute left-1/2 top-[10%] h-[24rem] w-[38rem] -translate-x-1/2 rounded-full bg-brand-400/10 blur-[130px]" />
-        <div className="absolute right-[-8%] top-[30%] h-[20rem] w-[24rem] rounded-full bg-sky-300/10 blur-[120px]" />
+        <div className="absolute left-1/2 top-[10%] h-96 w-152 -translate-x-1/2 rounded-full bg-brand-400/10 blur-[130px]" />
+        <div className="absolute right-[-8%] top-[30%] h-80 w-[24rem] rounded-full bg-sky-300/10 blur-[120px]" />
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 max-w-7xl pb-0">
         {/* PAGE HERO / TITLE HEADER */}
         <div className="mt-6 mb-6 sm:mt-8 sm:mb-8 text-center">
-          <h1 className="font-montserrat text-3xl sm:text-[40px] font-semibold tracking-tight text-foreground">
+          <h1 className="font-montserrat text-3xl sm:text-heading font-semibold tracking-tight text-foreground">
             Swipe Right On Your Next Job
           </h1>
           <p className="mt-2.5 text-lg font-medium text-muted-foreground">
@@ -674,7 +674,7 @@ export function JobsContent({
             className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5"
           >
             {/* 1. Keyword / Title / Skill Search Input */}
-            <div className="relative flex-1 min-w-[220px]">
+            <div className="relative flex-1 min-w-55">
               <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="text"
@@ -975,7 +975,7 @@ export function JobsContent({
 
         {/* Featured Job Categories (6 from API) + Remote Work Mode */}
         {(roleCategories.length > 0 || workModes.length > 0) && (
-          <div className="mb-6 mx-auto grid w-full max-w-[1257px] grid-cols-2 gap-2.5 rounded-[12px] pt-[4px] pr-[7px] pb-[4px] pl-[9px] sm:grid-cols-4 lg:flex lg:min-h-[48px] lg:items-center lg:justify-between lg:gap-2">
+          <div className="mb-6 mx-auto grid w-full max-w-314.25 grid-cols-2 gap-2.5 rounded-[12px] pt-1 pr-1.75 pb-1 pl-2.25 sm:grid-cols-4 lg:flex lg:min-h-12 lg:items-center lg:justify-between lg:gap-2">
             {roleCategories.slice(0, 6).map((cat) => {
               const lower = cat.name.toLowerCase();
               const Icon = lower.includes("ai") || lower.includes("machine")
@@ -1017,7 +1017,7 @@ export function JobsContent({
                       : undefined
                   }
                   className={cn(
-                    "flex h-[54px] w-full items-center justify-between gap-2 rounded-xl border-[1.5px] px-2.5 py-1.5 text-left transition-all cursor-pointer hover:shadow-xs lg:flex-1 lg:min-w-0",
+                    "flex h-13.5 w-full items-center justify-between gap-2 rounded-xl border-[1.5px] px-2.5 py-1.5 text-left transition-all cursor-pointer hover:shadow-xs lg:flex-1 lg:min-w-0",
                     isActive
                       ? "border-transparent text-foreground font-semibold"
                       : "border-border bg-card text-foreground hover:border-brand-300"
@@ -1075,7 +1075,7 @@ export function JobsContent({
                       : undefined
                   }
                   className={cn(
-                    "flex h-[54px] w-full items-center justify-between gap-2 rounded-xl border-[1.5px] px-2.5 py-1.5 text-left transition-all cursor-pointer hover:shadow-xs lg:flex-1 lg:min-w-0",
+                    "flex h-13.5 w-full items-center justify-between gap-2 rounded-xl border-[1.5px] px-2.5 py-1.5 text-left transition-all cursor-pointer hover:shadow-xs lg:flex-1 lg:min-w-0",
                     isRemoteActive
                       ? "border-transparent text-foreground font-semibold"
                       : "border-border bg-card text-foreground hover:border-brand-300"
@@ -1109,7 +1109,7 @@ export function JobsContent({
         )}
 
         {/* Top Bar: Jobs Count + Sort + Mobile Filter Trigger */}
-        <div className="mb-4 flex items-center justify-between px-1">
+        <div className="mb-2 flex flex-col-reverse items-start gap-4 sm:mb-4 sm:flex-row sm:items-center sm:justify-between px-1">
           <div className="flex items-center gap-3">
             <p className="text-[0.9375rem] font-medium text-[#475569] dark:text-slate-400">
               <strong className="font-bold text-slate-900 dark:text-white">
@@ -1287,12 +1287,12 @@ export function JobsContent({
                   {[...jobs]
                     .sort((a, b) => {
                       if (filters.ordering === "-salary_max") {
-                        const aSal = a.salary_max ?? a.salary_min ?? -1;
-                        const bSal = b.salary_max ?? b.salary_min ?? -1;
+                        const aSal = a.salaryMax ?? a.salaryMin ?? -1;
+                        const bSal = b.salaryMax ?? b.salaryMin ?? -1;
                         return bSal - aSal;
                       }
-                      const aDate = new Date(a.postedDate || a.published_at || 0).getTime();
-                      const bDate = new Date(b.postedDate || b.published_at || 0).getTime();
+                      const aDate = new Date(a.postedDate || 0).getTime();
+                      const bDate = new Date(b.postedDate || 0).getTime();
                       if (filters.ordering === "published_at") {
                         return aDate - bDate;
                       }
@@ -1361,7 +1361,7 @@ export function JobsContent({
                                 onClick={() => handlePageChange(p)}
                                 aria-current={currentPage === p ? "page" : undefined}
                                 className={cn(
-                                  "h-9 min-w-[36px] px-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer",
+                                  "h-9 min-w-9 px-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer",
                                   currentPage === p
                                     ? "bg-brand-600 text-white shadow-xs font-bold ring-2 ring-brand-500/20"
                                     : "border border-border/70 bg-card text-muted-foreground hover:text-foreground hover:border-brand-500/40 hover:bg-muted"

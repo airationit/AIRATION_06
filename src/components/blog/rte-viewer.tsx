@@ -190,7 +190,7 @@ export function RTEViewer({ content, className = "" }: RTEViewerProps) {
 
   const normalized = normalizeContent(value);
   const hasHtml = /<\/?[a-z][\w-]*(?:\s[^>]*)?\s*\/?>/i.test(normalized);
-  const baseClassName = `text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-sm sm:leading-7 ${className}`;
+  const baseClassName = `text-base leading-relaxed text-slate-700 dark:text-slate-300 sm:text-base sm:leading-7 ${className}`;
 
   if (!hasHtml) {
     const paragraphs = value.split(/\n{2,}/).map((paragraph) => paragraph.trim()).filter(Boolean);
