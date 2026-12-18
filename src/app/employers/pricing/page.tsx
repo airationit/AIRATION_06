@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/employers/opengraph-image.png",
+        url: `${siteConfig.url}/employers/opengraph-image.png`,
         width: 1731,
         height: 909,
         alt: "Flexible hiring plans for employers on Hirance",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
       "Confidence, Lite, Pro, and Max plans — simple pricing for every hiring need.",
     images: [
       {
-        url: "/employers/opengraph-image.png",
+        url: `${siteConfig.url}/employers/opengraph-image.png`,
         alt: "Flexible hiring plans for employers on Hirance",
       },
     ],
