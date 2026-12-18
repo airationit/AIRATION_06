@@ -18,11 +18,13 @@ import {
   ChevronRight,
   FileText,
   Building2,
+  TrendingUp,
 } from "lucide-react";
 import { BlogDetail } from "@/types/blogs";
 import { JobListItem } from "@/types/jobs";
 import { formatBlogReadTime } from "@/lib/api/blogs";
 import { Footer, InteractiveDots } from "@/components/shared";
+import { BlogHiringCta } from "./blog-hiring-cta";
 import { getRteHeadings, RTEViewer, type RTEHeading } from "@/components/blog/rte-viewer";
 import { siteConfig } from "@/config/site";
 
@@ -646,30 +648,30 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
             </div>
           )}
 
-          {/* Card: "Explore Jobs" */}
+          {/* Browse Similar Jobs */}
           {featuredJobs && featuredJobs.length > 0 && (
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-                  <h3 className="text-[16px] font-semibold text-slate-900 dark:text-white">
-                    Explore Jobs
-                  </h3>
-                </div>
+            <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-3 shadow-xs space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-base font-semibold tracking-tight text-foreground">
+                  Browse Similar Jobs
+                </h3>
                 <Link
                   href="/jobs"
-                  className="text-xs font-semibold text-blue-600 hover:underline flex items-center gap-1 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 dark:text-brand-400 hover:underline shrink-0"
                 >
                   <span>View all</span>
-                  <ArrowRight className="h-3 w-3" />
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
 
               <div className="space-y-3">
-                {featuredJobs.slice(0, 2).map((job) => {
-                  const salary = job.salary_min !== null && job.salary_max !== null
-                    ? `${job.currency?.symbol || "₹"} ${job.salary_min} - ${job.salary_max}`
-                    : "Salary not listed";
+                {featuredJobs.slice(0, 3).map((job) => {
+                  const formatCompact = (val: number) =>
+                    val >= 1000 ? `${Math.round(val / 1000)}k` : `${val}`;
+                  const salary =
+                    job.salary_min !== null && job.salary_max !== null
+                      ? `${job.currency?.symbol || "₹"} ${formatCompact(job.salary_min)} - ${job.currency?.symbol || "₹"}${formatCompact(job.salary_max)} / mo`
+                      : "Salary not listed";
                   const workMode = job.work_mode?.name || "Full Time";
                   const location = job.location || "India";
 
@@ -677,50 +679,57 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                     <Link
                       key={job.id}
                       href={`/jobs/${job.id}`}
-                      className="group flex items-start gap-3 p-3 rounded-2xl border border-slate-100 dark:border-border/40 bg-slate-50/60 dark:bg-muted/20 hover:border-blue-500/40 hover:bg-card dark:hover:bg-card hover:shadow-xs transition-all duration-200"
+                      className="group flex flex-col gap-2.5 rounded-xl border border-border/70 bg-card p-3 sm:p-3.5 transition-all hover:border-border hover:shadow-xs"
                     >
-                      <div className="h-10 w-10 rounded-xl overflow-hidden bg-card dark:bg-card border border-slate-200/70 dark:border-border/60 p-1 flex items-center justify-center shrink-0">
-                        {job.company_logo ? (
-                          <img
-                            src={job.company_logo}
-                            alt={job.company_name}
-                            className="h-full w-full object-contain"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <span className="text-xs font-extrabold text-blue-600">
-                            {job.company_name?.charAt(0) || "H"}
-                          </span>
-                        )}
-                      </div>
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex min-w-0 flex-1 items-center gap-3">
+                          <div className="h-11 w-11 shrink-0 rounded-xl border border-border/60 bg-muted/40 flex items-center justify-center overflow-hidden">
+                            {job.company_logo ? (
+                              <img
+                                src={job.company_logo}
+                                alt={job.company_name}
+                                className="h-full w-full object-contain p-1.5"
+                                loading="lazy"
+                              />
+                            ) : (
+                              <span className="text-xs font-bold text-foreground/80">
+                                {(job.company_name || "HI").slice(0, 2).toUpperCase()}
+                              </span>
+                            )}
+                          </div>
 
-                      <div className="min-w-0 flex-1">
-                        <h4 className="text-[13px] font-bold text-slate-900 dark:text-white line-clamp-1 group-hover:text-blue-600 transition-colors">
-                          {job.title}
-                        </h4>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
-                          {job.company_name} • {location}
-                        </p>
-                        <div className="flex items-center gap-1.5 mt-1.5 text-[10px] font-medium text-slate-500 dark:text-slate-400">
-                          <span className="text-blue-600 dark:text-blue-400 font-semibold">{salary}</span>
-                          <span>•</span>
-                          <span>{workMode}</span>
+                          <div className="min-w-0 flex-1">
+                            <h4 className="text-sm font-semibold text-foreground group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors truncate">
+                              {job.title}
+                            </h4>
+                            <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground truncate">
+                              <span className="truncate font-medium text-muted-foreground">{job.company_name}</span>
+                              <span aria-hidden="true">·</span>
+                              <span className="truncate">{location}</span>
+                            </div>
+                          </div>
                         </div>
+
+                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-foreground transition-colors" aria-hidden="true" />
                       </div>
 
-                      <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-blue-600 transition-colors shrink-0 self-center" />
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="inline-flex items-center rounded-md bg-muted/60 px-2 py-1 text-[11.5px] font-medium text-foreground/80 whitespace-nowrap">
+                          {salary}
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-md bg-muted/60 px-2 py-1 text-[11.5px] font-medium text-foreground/80 whitespace-nowrap">
+                          <Briefcase className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
+                          {workMode}
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-md bg-muted/60 px-2 py-1 text-[11.5px] font-medium text-foreground/80 whitespace-nowrap">
+                          <TrendingUp className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
+                          Open to all
+                        </span>
+                      </div>
                     </Link>
                   );
                 })}
               </div>
-
-              <Link
-                href="/jobs"
-                className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/40 dark:hover:bg-blue-900/50 text-blue-600 dark:text-blue-400 py-2.5 text-xs font-bold transition-colors cursor-pointer"
-              >
-                <span>Explore All Openings</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
             </div>
           )}
 
@@ -738,30 +747,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
         </aside>
       </div>
 
-      {/* Dynamic CTA Section Removed as requested */}
-      {/* Dynamic Frequently Asked Questions from Backend */}
-      {post.faq && post.faq.length > 0 && (
-        <section className="relative border-t border-slate-200 py-12 sm:py-14">
-          <div className="mx-auto max-w-3xl px-6">
-            <div className="text-center mb-10">
-              <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-2 block">Quick Answers</span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-                Frequently Asked <span className="text-blue-600">Questions</span>
-              </h2>
-            </div>
-            <div className="mx-auto mt-8">
-              {post.faq.map((item, idx) => (
-                <FAQItem
-                  key={idx}
-                  item={item}
-                  isOpen={openFaqIndex === idx}
-                  onToggle={() => setOpenFaqIndex(openFaqIndex === idx ? null : idx)}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      <BlogHiringCta className="py-8" />
 
       {/* Related Posts Section */}
       {relatedPosts.length > 0 && (
