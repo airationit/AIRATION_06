@@ -127,7 +127,7 @@ export function PlanCard({ plan, onStartHiring, index }: PlanCardProps) {
   const isPrimaryButton = plan.ctaType === "primary";
 
   const buttonClasses = cn(
-    "group w-full flex items-center justify-center gap-1.5 font-semibold py-2 sm:py-2.5 rounded-xl text-xs sm:text-[13px] transition-all duration-200 cursor-pointer shadow-xs active:scale-[0.98]",
+    "group w-full flex items-center justify-center gap-1.5 font-semibold py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm transition-all duration-200 cursor-pointer shadow-xs active:scale-[0.98]",
     isPrimaryButton
       ? "bg-[#155dfc] hover:bg-blue-600 text-white shadow-sm shadow-blue-500/25"
       : "border border-slate-200 dark:border-slate-800 bg-card dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 shadow-2xs"
@@ -148,7 +148,7 @@ export function PlanCard({ plan, onStartHiring, index }: PlanCardProps) {
     >
       {/* Most Popular Top Pill Badge */}
       {popular && (
-        <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full bg-[#0a192f] border border-blue-900/60 px-3 py-0.5 text-[9.5px] font-bold text-white shadow-sm tracking-wider uppercase whitespace-nowrap z-10">
+        <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full bg-[#0a192f] border border-blue-900/60 px-3 py-0.5 text-xs font-bold text-white shadow-sm tracking-wider uppercase whitespace-nowrap z-10">
           Most Popular
         </div>
       )}
@@ -158,10 +158,10 @@ export function PlanCard({ plan, onStartHiring, index }: PlanCardProps) {
         {/* Top Header Row */}
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <h3 className="text-base sm:text-[17px] font-bold text-foreground tracking-tight">
+            <h3 className="text-base sm:text-base font-bold text-foreground tracking-tight">
               {plan.name}
             </h3>
-            <p className="text-[11px] sm:text-xs text-muted-foreground mt-0.5 leading-snug">
+            <p className="text-xs sm:text-xs text-muted-foreground mt-0.5 leading-snug">
               {plan.tagline}
             </p>
           </div>
@@ -172,10 +172,10 @@ export function PlanCard({ plan, onStartHiring, index }: PlanCardProps) {
 
         {/* Pricing Block */}
         <div className="mt-3 flex items-baseline gap-1">
-          <span className="text-2xl sm:text-[26px] font-extrabold tracking-tight text-foreground">
+          <span className="text-lg sm:text-2xl sm:text-2xl font-extrabold tracking-tight text-foreground">
             {plan.price}
           </span>
-          <span className="text-[11px] text-muted-foreground font-normal">
+          <span className="text-xs text-muted-foreground font-normal">
             {plan.unit}
           </span>
         </div>
@@ -187,16 +187,16 @@ export function PlanCard({ plan, onStartHiring, index }: PlanCardProps) {
               <TokenCoinsIcon className="w-5 h-5" />
             </div>
             <div className="flex flex-col text-left">
-              <span className="text-[9.5px] font-bold uppercase tracking-wider text-muted-foreground leading-none">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground leading-none">
                 Tokens
               </span>
-              <span className="text-lg sm:text-xl font-extrabold text-foreground leading-tight mt-0.5">
+              <span className="text-sm sm:text-lg sm:text-xl font-extrabold text-foreground leading-tight mt-0.5">
                 {plan.tokens}
               </span>
             </div>
           </div>
 
-          <div className="bg-[#fef3c7] dark:bg-amber-950/50 border-t border-amber-200/60 dark:border-amber-900/40 py-1 px-2 text-center flex items-center justify-center gap-1.5 text-[10.5px] font-semibold text-amber-900 dark:text-amber-200">
+          <div className="bg-[#fef3c7] dark:bg-amber-950/50 border-t border-amber-200/60 dark:border-amber-900/40 py-1 px-2 text-center flex items-center justify-center gap-1.5 text-xs font-semibold text-amber-900 dark:text-amber-200">
             <Gift size={11} className="shrink-0 text-amber-700 dark:text-amber-300" />
             <span>{plan.bonus}</span>
           </div>
@@ -208,7 +208,7 @@ export function PlanCard({ plan, onStartHiring, index }: PlanCardProps) {
             {plan.features.map((feature) => (
               <li
                 key={feature}
-                className="flex items-start gap-1.5 text-[11px] sm:text-xs leading-snug"
+                className="flex items-start gap-1.5 text-xs sm:text-xs leading-snug"
               >
                 <Check
                   size={13}
@@ -330,12 +330,12 @@ export function PricingModal({ open, onClose, onStartHiring }: PricingModalProps
               <div className="text-center max-w-2xl mx-auto mb-3.5 sm:mb-5 px-6 sm:px-0">
                 <h2
                   id="pricing-modal-title"
-                  className="text-xl sm:text-2xl lg:text-[28px] font-extrabold tracking-tight text-foreground leading-tight"
+                  className="text-base sm:text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-foreground leading-tight"
                 >
                   Post jobs <span className="italic">free.</span> Pay for{" "}
                   <span className="italic">matches.</span>
                 </h2>
-                <p className="mt-1 text-xs sm:text-[13px] text-muted-foreground text-pretty max-w-lg mx-auto">
+                <p className="mt-1 text-xs sm:text-sm text-muted-foreground text-pretty max-w-lg mx-auto">
                   Use tokens to access candidate contact details and management features.
                 </p>
               </div>
@@ -353,7 +353,7 @@ export function PricingModal({ open, onClose, onStartHiring }: PricingModalProps
               </div>
 
               {/* Bottom Tax Disclaimer Note */}
-              <p className="mt-3.5 sm:mt-4 text-center text-[10.5px] sm:text-xs text-muted-foreground/80 leading-normal">
+              <p className="mt-3.5 sm:mt-4 text-center text-xs sm:text-xs text-muted-foreground/80 leading-normal">
                 Prices are exclusive of 18% GST · GST calculated at checkout. All plans include the same core hiring platform & features.
               </p>
             </motion.div>

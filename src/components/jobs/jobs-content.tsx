@@ -208,14 +208,12 @@ export function JobsContent({
     experienceOptions.find((opt) => opt.value === filters.experienceId)?.label || "All Experience";
 
   const sortOptions = [
-    { value: "relevance", label: "Relevance" },
     { value: "-published_at", label: "Newest First" },
     { value: "published_at", label: "Oldest First" },
-    { value: "-compatibility_score", label: "Most Relevant" },
-    { value: "-created_at", label: "Recently Created" },
+    { value: "-salary_max", label: "Highest Salary" },
   ];
   const activeSortLabel =
-    sortOptions.find((opt) => opt.value === filters.ordering)?.label || "Relevance";
+    sortOptions.find((opt) => opt.value === filters.ordering)?.label || "Newest First";
 
   const remoteWorkModeId =
     workModes.find((mode) => isRemoteWorkMode(mode.id, mode.name))?.id ||
@@ -659,7 +657,7 @@ export function JobsContent({
         {/* PAGE HERO / TITLE HEADER */}
         <div className="mt-6 mb-6 sm:mt-8 sm:mb-8 text-center">
           <h1 className="font-montserrat text-3xl sm:text-[40px] font-semibold tracking-tight text-foreground">
-            Swipe Right On Your Next Job
+            <span className="text-gradient-n">Swipe</span>{" "} Right On Your Next Job
           </h1>
           <p className="mt-2.5 text-lg font-medium text-muted-foreground">
             Search jobs here. Get the Hirance app to see your match score and swipe to apply
@@ -917,14 +915,14 @@ export function JobsContent({
               Freshers
             </button>
             {[
-              { label: "Bangalore", slug: "bangalore" },
+              { label: "Bengaluru", slug: "bengaluru" },
               { label: "Lucknow", slug: "lucknow" },
-              { label: "Delhi NCR", slug: "delhi-ncr" },
+              { label: "Delhi", slug: "delhi" },
               { label: "Mumbai", slug: "mumbai" },
               { label: "Pune", slug: "pune" },
               { label: "Hyderabad", slug: "hyderabad" },
               { label: "Noida", slug: "noida" },
-              { label: "Gurgaon", slug: "gurgaon" },
+              { label: "Gurugram", slug: "gurugram" },
             ].map(({ label, slug }) => {
               const selectedSlugs =
                 filters.citySlug && filters.citySlug !== "all"
@@ -1036,12 +1034,7 @@ export function JobsContent({
                     >
                       <Icon className="h-4 w-4" />
                     </span>
-                    <span
-                      className={cn(
-                        "truncate text-xs font-semibold",
-                        isActive ? "text-brand-700 dark:text-brand-300" : "text-foreground"
-                      )}
-                    >
+                    <span className="truncate text-xs font-semibold text-foreground">
                       {cat.name}
                     </span>
                   </div>
@@ -1291,9 +1284,23 @@ export function JobsContent({
             ) : jobs.length > 0 ? (
               <>
                 <div className="grid grid-cols-1 gap-4">
-                  {jobs.map((job, idx) => (
-                    <JobCard key={job.id} job={job} index={idx} />
-                  ))}
+                  {[...jobs]
+                    .sort((a, b) => {
+                      if (filters.ordering === "-salary_max") {
+                        const aSal = a.salaryMax ?? a.salaryMin ?? -1;
+                        const bSal = b.salaryMax ?? b.salaryMin ?? -1;
+                        return bSal - aSal;
+                      }
+                      const aDate = new Date(a.postedDate || 0).getTime();
+                      const bDate = new Date(b.postedDate || 0).getTime();
+                      if (filters.ordering === "published_at") {
+                        return aDate - bDate;
+                      }
+                      return bDate - aDate;
+                    })
+                    .map((job, idx) => (
+                      <JobCard key={job.id} job={job} index={idx} />
+                    ))}
                 </div>
 
                 {/* Enhanced Server-Side Pagination Controls */}

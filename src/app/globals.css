@@ -4,6 +4,40 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@utility text-gradient-n {
+  display: inline-block;
+  background: linear-gradient(
+    90.17deg,
+    #205dda 44.81%,
+    #227d93 61.55%,
+    #249756 65.12%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding-inline-end: 0.07em;
+}
+
+@utility text-gradient-nd {
+  display: inline-block;
+  background: linear-gradient(
+    90.31deg,
+    #4980F1 46.04%,
+    #2DAECD 53.75%,
+    #26B564 72.6%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding-inline-end: 0.07em;
+}
+
+@utility heading-4xl-semibold {
+  @apply text-4xl font-semibold tracking-tighter leading-[1.2];
+}
+
 /* Shared center glow: adjust these values for all three homepage sections.
    For one section only, override variables on #want-to-hire,
    #playground, or #candidate-experience below this block. */
@@ -118,6 +152,14 @@
   --color-warning-50: #FFFBEB;
   --color-warning-500: #F59E0B;
   --color-warning-600: #D97706;
+
+  /* Blog takeaway tokens */
+  --color-blog-takeaway-accent: #002577;
+  --color-blog-takeaway-text: #334155;
+  --color-blog-takeaway-bg: #F4F8FF;
+
+  /* Job card border */
+  --color-job-card-border: #C8C8C8;
 
   /* Custom typography scale */
   --text-heading: 2.5rem;

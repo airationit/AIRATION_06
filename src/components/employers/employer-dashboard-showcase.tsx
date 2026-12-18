@@ -3,6 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
+import {
+  EmployerDashboardSlide,
+  EmployerDashboardSlideHeading,
+} from "./employer-dashboard-slide";
 
 const TAB_NAMES = [
   "Job Management",
@@ -584,19 +588,18 @@ export function EmployerDashboardShowcase() {
     if (w) w.style.transform = "";
   }, []);
 
+  const setCardRef = useCallback((idx: number, element: HTMLElement | null) => {
+    cardRefs.current[idx] = element;
+  }, []);
+
   return (
     <section
       ref={sectionRef}
       aria-label="Hirance employer dashboard features"
       className="dsh-root js relative mx-auto w-full max-w-7xl overflow-x-clip border-t border-[#E5E9F0] px-4 sm:px-6 lg:px-8 pt-[44px] pb-[80px] text-[#0F172A] max-[900px]:pt-[32px] max-[900px]:pb-[52px]"
     >
-      <h2 className="m-0 mb-[18px] text-center text-[clamp(30px,4.6vw,56px)] leading-[1.12] font-bold tracking-[-1.2px] text-[#0F172A]">
-        <span className="mb-[10px] block text-2xl font-medium tracking-[-0.3px] text-[#64748B]">
-          Everything You Need to Hire,
-        </span>
-        <span className="block text-3xl font-semibold">
-          In One Dashboard
-        </span>
+      <h2 className="mb-[18px] text-center heading-4xl-semibold">
+           Everything You Need to Hire, In One Dashboard
       </h2>
 
       {/* Horizontal 4-Tab Bar */}
@@ -638,7 +641,7 @@ export function EmployerDashboardShowcase() {
                 stateRef.current.hold = false;
               }}
               className={cn(
-                "dsh-tab relative cursor-pointer border-0 bg-transparent px-[2px] py-[6px] font-[family-name:var(--font-montserrat),sans-serif] text-[clamp(17px,2vw,27px)] font-bold tracking-[-0.02em] transition-[transform,color] duration-300 hover:-translate-y-[3px] hover:text-[#0F172A] max-[900px]:text-[17px]",
+                "dsh-tab relative cursor-pointer border-0 bg-transparent px-[2px] py-[6px] font-[family-name:var(--font-montserrat),sans-serif] text-[clamp(17px,2vw,27px)] font-bold tracking-[-0.02em] transition-[transform,color] duration-300 hover:-translate-y-[3px] hover:text-[#0F172A] max-[900px]:text-base",
                 active
                   ? "scale-[1.18] text-[#C3CCDB] max-[900px]:scale-[1.1]"
                   : "text-[#A3AFC2]"
@@ -692,7 +695,7 @@ export function EmployerDashboardShowcase() {
           disabled={cur === 0}
           onClick={() => go(cur - 1)}
           aria-label="Previous feature"
-          className="absolute top-[calc(50%-40px)] -left-[23px] z-[5] h-[46px] w-[46px] cursor-pointer rounded-full border border-[#E1E7F0] bg-white text-[20px] text-[#0F172A] shadow-[0_10px_24px_-8px_rgba(15,23,42,0.28)] transition-[background,color,opacity] duration-200 hover:bg-[#0F172A] hover:text-white disabled:pointer-events-none disabled:opacity-0 max-[1400px]:-left-[18px] max-[900px]:hidden"
+          className="absolute top-[calc(50%-40px)] -left-[23px] z-[5] h-[46px] w-[46px] cursor-pointer rounded-full border border-[#E1E7F0] bg-white text-base sm:text-xl text-[#0F172A] shadow-[0_10px_24px_-8px_rgba(15,23,42,0.28)] transition-[background,color,opacity] duration-200 hover:bg-[#0F172A] hover:text-white disabled:pointer-events-none disabled:opacity-0 max-[1400px]:-left-[18px] max-[900px]:hidden"
         >
           ←
         </button>
@@ -701,7 +704,7 @@ export function EmployerDashboardShowcase() {
           disabled={cur === TAB_NAMES.length - 1}
           onClick={() => go(cur + 1)}
           aria-label="Next feature"
-          className="absolute top-[calc(50%-40px)] -right-[23px] z-[5] h-[46px] w-[46px] cursor-pointer rounded-full border border-[#E1E7F0] bg-white text-[20px] text-[#0F172A] shadow-[0_10px_24px_-8px_rgba(15,23,42,0.28)] transition-[background,color,opacity] duration-200 hover:bg-[#0F172A] hover:text-white disabled:pointer-events-none disabled:opacity-0 max-[1400px]:-right-[18px] max-[900px]:hidden"
+          className="absolute top-[calc(50%-40px)] -right-[23px] z-[5] h-[46px] w-[46px] cursor-pointer rounded-full border border-[#E1E7F0] bg-white text-base sm:text-xl text-[#0F172A] shadow-[0_10px_24px_-8px_rgba(15,23,42,0.28)] transition-[background,color,opacity] duration-200 hover:bg-[#0F172A] hover:text-white disabled:pointer-events-none disabled:opacity-0 max-[1400px]:-right-[18px] max-[900px]:hidden"
         >
           →
         </button>
@@ -733,37 +736,25 @@ export function EmployerDashboardShowcase() {
             className="flex items-stretch transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)]"
           >
             {/* Card 01: Job Management */}
-            <article
-              ref={(el) => {
-                cardRefs.current[0] = el;
-              }}
-              inert={cur !== 0}
-              onPointerMove={(e) => handleCardPointerMove(0, e)}
-              onPointerLeave={() => handleCardPointerLeave(0)}
-              style={
-                {
-                  "--ac": "#1A8F4C",
-                  "--tint": "#E6F6EC",
-                } as React.CSSProperties
-              }
-              className={cn(
-                "dsh-c mx-[16px] mt-[10px] mb-[46px] grid flex-[0_0_calc(100%-32px)] grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center gap-[48px] rounded-[28px] border border-[#E5E9F0] bg-white px-[44px] py-[40px] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_18px_40px_-22px_rgba(15,23,42,0.18)] transition-[opacity,box-shadow] duration-700 max-[900px]:mx-[8px] max-[900px]:my-[8px] max-[900px]:mb-[34px] max-[900px]:flex-[0_0_calc(100%-16px)] max-[900px]:grid-cols-[minmax(0,1fr)] max-[900px]:content-start max-[900px]:gap-[26px] max-[900px]:rounded-[22px] max-[900px]:p-[22px_18px_26px_22px]",
-                cur === 0 && seen ? "on opacity-100" : "opacity-25"
-              )}
+            <EmployerDashboardSlide
+              index={0}
+              activeIndex={cur}
+              seen={seen}
+              setCardRef={setCardRef}
+              onCardPointerMove={handleCardPointerMove}
+              onCardPointerLeave={handleCardPointerLeave}
             >
               <div className="flex min-w-0 flex-col gap-[20px]">
-                <span className="inline-flex items-center gap-[10px] self-start rounded-full bg-[#E6F6EC] py-[6px] pr-[14px] pl-[6px] text-[12px] font-bold tracking-[0.04em] text-[#1A8F4C] uppercase">
-                  <b className="grid h-[30px] w-[30px] place-items-center rounded-full bg-[#1A8F4C] text-white">
-                    <svg className="h-[16px] w-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <EmployerDashboardSlideHeading
+                  label="Job Management"
+                  title="Post jobs fast"
+                  icon={
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <rect x="3" y="7" width="18" height="13" rx="2" />
                       <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
                     </svg>
-                  </b>
-                  Job Management
-                </span>
-                <h3 className="m-0 text-[clamp(30px,3.4vw,46px)] leading-[1.08] font-bold tracking-[-1.2px] text-[#0F172A] max-[900px]:text-[28px]">
-                  Post jobs fast
-                </h3>
+                  }
+                />
                 <ul className="dsh-l m-0 mt-[2px] grid list-none gap-[10px] p-0">
                   <li>Post a role in minutes</li>
                   <li>Pause or edit in one click</li>
@@ -788,19 +779,19 @@ export function EmployerDashboardShowcase() {
                     <i className="h-[9px] w-[9px] rounded-full bg-[#E2E8F0]" />
                     <i className="h-[9px] w-[9px] rounded-full bg-[#E2E8F0]" />
                     <i className="h-[9px] w-[9px] rounded-full bg-[#E2E8F0]" />
-                    <span className="ml-[8px] text-[11px] font-semibold text-[#6C93F2]">
+                    <span className="ml-[8px] text-xs font-semibold text-[#6C93F2]">
                       Hirance Dashboard
                     </span>
-                    <em className="ml-auto rounded-full bg-[#E8F0FE] px-[8px] py-[2px] text-[9.5px] font-bold tracking-[0.06em] text-[#6C93F2] not-italic uppercase">
+                    <em className="ml-auto rounded-full bg-[#E8F0FE] px-[8px] py-[2px] text-xs font-bold tracking-[0.06em] text-[#6C93F2] not-italic uppercase">
                       Sample
                     </em>
                   </div>
                   <div className="grid grid-cols-[54px_minmax(0,1fr)] max-[900px]:grid-cols-[44px_minmax(0,1fr)]">
                     <SidebarSvg active={2} />
                     <div className="m-0 grid min-w-0 gap-[10px] bg-[#F8FAFD] p-[18px] max-[900px]:p-[12px]">
-                      <div className="flex items-center justify-between text-[14px] font-bold text-[#0F172A] max-[900px]:gap-[6px]">
+                      <div className="flex items-center justify-between text-sm font-bold text-[#0F172A] max-[900px]:gap-[6px]">
                         <span>Active Jobs</span>
-                        <span className="rounded-full bg-[#0F172A] px-[13px] py-[6px] text-[11px] font-semibold text-white">
+                        <span className="rounded-full bg-[#0F172A] px-[13px] py-[6px] text-xs font-semibold text-white">
                           + Post Job
                         </span>
                       </div>
@@ -812,16 +803,16 @@ export function EmployerDashboardShowcase() {
                           <div
                             key={job.id}
                             className={cn(
-                              "u-r flex items-center justify-between gap-[10px] rounded-[13px] border border-[#E8ECF3] bg-white px-[13px] py-[11px] text-[12.5px] shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all duration-400",
+                              "u-r flex items-center justify-between gap-[10px] rounded-[13px] border border-[#E8ECF3] bg-white px-[13px] py-[11px] text-xs shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all duration-400",
                               job.isNew && "dsh-row-new",
                               job.exiting && "opacity-0"
                             )}
                           >
                             <div className="min-w-0">
-                              <b className="block font-semibold text-[#0F172A] max-[900px]:text-[12px]">
+                              <b className="block font-semibold text-[#0F172A] max-[900px]:text-xs">
                                 {job.title}
                               </b>
-                              <small className="mt-[1px] flex items-center text-[11px] text-[#6C93F2] max-[900px]:whitespace-nowrap">
+                              <small className="mt-[1px] flex items-center text-xs text-[#6C93F2] max-[900px]:whitespace-nowrap">
                                 {job.avatars && (
                                   <span className="mr-[8px] inline-flex">
                                     {job.avatars.map((av, idx) => (
@@ -839,12 +830,12 @@ export function EmployerDashboardShowcase() {
                               </small>
                             </div>
                             <span className="flex shrink-0 items-center gap-[8px]">
-                              <em className="text-[10.5px] font-medium text-[#94A3B8] not-italic max-[900px]:hidden">
+                              <em className="text-xs font-medium text-[#94A3B8] not-italic max-[900px]:hidden">
                                 Edit · Pause
                               </em>
                               <span
                                 className={cn(
-                                  "rounded-full px-[10px] py-[4px] text-[10.5px] font-semibold whitespace-nowrap",
+                                  "rounded-full px-[10px] py-[4px] text-xs font-semibold whitespace-nowrap",
                                   job.status === "Paused" &&
                                   "bg-[#FFF3DC] text-[#B26A00]",
                                   job.status === "Active" &&
@@ -859,7 +850,7 @@ export function EmployerDashboardShowcase() {
                           </div>
                         ))}
                       </div>
-                      <div className="flex items-center gap-[10px] rounded-[11px] border border-dashed border-[#DCE3EE] bg-white px-[12px] py-[8px] text-[11px] font-semibold text-[#6C93F2]">
+                      <div className="flex items-center gap-[10px] rounded-[11px] border border-dashed border-[#DCE3EE] bg-white px-[12px] py-[8px] text-xs font-semibold text-[#6C93F2]">
                         <span className="whitespace-nowrap max-[900px]:whitespace-normal">
                           Creating: {creatingName}
                         </span>
@@ -879,40 +870,28 @@ export function EmployerDashboardShowcase() {
                   </div>
                 </div>
               </div>
-            </article>
+            </EmployerDashboardSlide>
 
             {/* Card 02: Matches */}
-            <article
-              ref={(el) => {
-                cardRefs.current[1] = el;
-              }}
-              inert={cur !== 1}
-              onPointerMove={(e) => handleCardPointerMove(1, e)}
-              onPointerLeave={() => handleCardPointerLeave(1)}
-              style={
-                {
-                  "--ac": "#1A8F4C",
-                  "--tint": "#E6F6EC",
-                } as React.CSSProperties
-              }
-              className={cn(
-                "dsh-c mx-[16px] mt-[10px] mb-[46px] grid flex-[0_0_calc(100%-32px)] grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center gap-[48px] rounded-[28px] border border-[#E5E9F0] bg-white px-[44px] py-[40px] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_18px_40px_-22px_rgba(15,23,42,0.18)] transition-[opacity,box-shadow] duration-700 max-[900px]:mx-[8px] max-[900px]:my-[8px] max-[900px]:mb-[34px] max-[900px]:flex-[0_0_calc(100%-16px)] max-[900px]:grid-cols-[minmax(0,1fr)] max-[900px]:content-start max-[900px]:gap-[26px] max-[900px]:rounded-[22px] max-[900px]:p-[22px_18px_26px_22px]",
-                cur === 1 && seen ? "on opacity-100" : "opacity-25"
-              )}
+            <EmployerDashboardSlide
+              index={1}
+              activeIndex={cur}
+              seen={seen}
+              setCardRef={setCardRef}
+              onCardPointerMove={handleCardPointerMove}
+              onCardPointerLeave={handleCardPointerLeave}
             >
               <div className="flex min-w-0 flex-col gap-[20px]">
-                <span className="inline-flex items-center gap-[10px] self-start rounded-full bg-[#E6F6EC] py-[6px] pr-[14px] pl-[6px] text-[12px] font-bold tracking-[0.04em] text-[#1A8F4C] uppercase">
-                  <b className="grid h-[30px] w-[30px] place-items-center rounded-full bg-[#1A8F4C] text-white">
-                    <svg className="h-[16px] w-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <EmployerDashboardSlideHeading
+                  label="Matches"
+                  title="See the best fits first"
+                  icon={
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <circle cx="9" cy="8" r="3.5" />
                       <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 11l2 2 4-4" />
                     </svg>
-                  </b>
-                  Matches
-                </span>
-                <h3 className="m-0 text-[clamp(30px,3.4vw,46px)] leading-[1.08] font-bold tracking-[-1.2px] text-[#0F172A] max-[900px]:text-[28px]">
-                  See the best fits first
-                </h3>
+                  }
+                />
                 <ul className="dsh-l m-0 mt-[2px] grid list-none gap-[10px] p-0">
                   <li>Match score for everyone</li>
                   <li>Shortlist in one tap</li>
@@ -937,19 +916,19 @@ export function EmployerDashboardShowcase() {
                     <i className="h-[9px] w-[9px] rounded-full bg-[#E2E8F0]" />
                     <i className="h-[9px] w-[9px] rounded-full bg-[#E2E8F0]" />
                     <i className="h-[9px] w-[9px] rounded-full bg-[#E2E8F0]" />
-                    <span className="ml-[8px] text-[11px] font-semibold text-[#6C93F2]">
+                    <span className="ml-[8px] text-xs font-semibold text-[#6C93F2]">
                       Hirance Dashboard
                     </span>
-                    <em className="ml-auto rounded-full bg-[#E8F0FE] px-[8px] py-[2px] text-[9.5px] font-bold tracking-[0.06em] text-[#6C93F2] not-italic uppercase">
+                    <em className="ml-auto rounded-full bg-[#E8F0FE] px-[8px] py-[2px] text-xs font-bold tracking-[0.06em] text-[#6C93F2] not-italic uppercase">
                       Sample
                     </em>
                   </div>
                   <div className="grid grid-cols-[54px_minmax(0,1fr)] max-[900px]:grid-cols-[44px_minmax(0,1fr)]">
                     <SidebarSvg active={3} />
                     <div className="m-0 grid min-w-0 gap-[10px] bg-[#F8FAFD] p-[18px] max-[900px]:p-[12px]">
-                      <div className="flex items-center justify-between text-[14px] font-bold text-[#0F172A]">
+                      <div className="flex items-center justify-between text-sm font-bold text-[#0F172A]">
                         <span>Top matches</span>
-                        <span className="rounded-full bg-[#0F172A] px-[13px] py-[6px] text-[11px] font-semibold text-white">
+                        <span className="rounded-full bg-[#0F172A] px-[13px] py-[6px] text-xs font-semibold text-white">
                           Shortlist
                         </span>
                       </div>
@@ -966,7 +945,7 @@ export function EmployerDashboardShowcase() {
                               matchHoldRef.current = false;
                             }}
                             className={cn(
-                              "u-r grid grid-cols-[40px_1fr_100px] items-center gap-[10px] rounded-[13px] border px-[13px] py-[11px] text-[12.5px] shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-[border-color,background,transform] duration-350 max-[900px]:grid-cols-[32px_minmax(0,1fr)_66px] max-[900px]:gap-[7px] max-[900px]:p-[9px]",
+                              "u-r grid grid-cols-[40px_1fr_100px] items-center gap-[10px] rounded-[13px] border px-[13px] py-[11px] text-xs shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-[border-color,background,transform] duration-350 max-[900px]:grid-cols-[32px_minmax(0,1fr)_66px] max-[900px]:gap-[7px] max-[900px]:p-[9px]",
                               hl
                                 ? "-translate-x-[2px] border-[#86EFAC] bg-gradient-to-r from-[#ECFDF3] to-white"
                                 : "border-[#E8ECF3] bg-white"
@@ -977,14 +956,14 @@ export function EmployerDashboardShowcase() {
                               style={{ backgroundImage: `url(${m.avatar})` }}
                             />
                             <div className="min-w-0">
-                              <b className="block truncate font-semibold text-[#0F172A] max-[900px]:text-[11.5px]">
+                              <b className="block truncate font-semibold text-[#0F172A] max-[900px]:text-xs">
                                 {m.name}
                               </b>
-                              <small className="block text-[11px] whitespace-nowrap text-[#6C93F2]">
+                              <small className="block text-xs whitespace-nowrap text-[#6C93F2]">
                                 {m.city}
                               </small>
                             </div>
-                            <div className="grid justify-items-end gap-[4px] text-[11px] font-bold text-[#1A8F4C] max-[900px]:text-[9.5px]">
+                            <div className="grid justify-items-end gap-[4px] text-xs font-bold text-[#1A8F4C] max-[900px]:text-xs">
                               <span className="whitespace-nowrap">
                                 {matchCounts[k]}% match
                               </span>
@@ -998,7 +977,7 @@ export function EmployerDashboardShowcase() {
                               </i>
                             </div>
                             {hl && (
-                              <div className="col-span-full flex flex-wrap gap-[10px] pt-[4px] text-[10.5px] font-semibold text-[#1A8F4C]">
+                              <div className="col-span-full flex flex-wrap gap-[10px] pt-[4px] text-xs font-semibold text-[#1A8F4C]">
                                 {m.tags.map((tag) => (
                                   <span key={tag}>{tag}</span>
                                 ))}
@@ -1011,39 +990,27 @@ export function EmployerDashboardShowcase() {
                   </div>
                 </div>
               </div>
-            </article>
+            </EmployerDashboardSlide>
 
             {/* Card 03: Messaging */}
-            <article
-              ref={(el) => {
-                cardRefs.current[2] = el;
-              }}
-              inert={cur !== 2}
-              onPointerMove={(e) => handleCardPointerMove(2, e)}
-              onPointerLeave={() => handleCardPointerLeave(2)}
-              style={
-                {
-                  "--ac": "#1A8F4C",
-                  "--tint": "#E6F6EC",
-                } as React.CSSProperties
-              }
-              className={cn(
-                "dsh-c mx-[16px] mt-[10px] mb-[46px] grid flex-[0_0_calc(100%-32px)] grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center gap-[48px] rounded-[28px] border border-[#E5E9F0] bg-white px-[44px] py-[40px] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_18px_40px_-22px_rgba(15,23,42,0.18)] transition-[opacity,box-shadow] duration-700 max-[900px]:mx-[8px] max-[900px]:my-[8px] max-[900px]:mb-[34px] max-[900px]:flex-[0_0_calc(100%-16px)] max-[900px]:grid-cols-[minmax(0,1fr)] max-[900px]:content-start max-[900px]:gap-[26px] max-[900px]:rounded-[22px] max-[900px]:p-[22px_18px_26px_22px]",
-                cur === 2 && seen ? "on opacity-100" : "opacity-25"
-              )}
+            <EmployerDashboardSlide
+              index={2}
+              activeIndex={cur}
+              seen={seen}
+              setCardRef={setCardRef}
+              onCardPointerMove={handleCardPointerMove}
+              onCardPointerLeave={handleCardPointerLeave}
             >
               <div className="flex min-w-0 flex-col gap-[20px]">
-                <span className="inline-flex items-center gap-[10px] self-start rounded-full bg-[#E6F6EC] py-[6px] pr-[14px] pl-[6px] text-[12px] font-bold tracking-[0.04em] text-[#1A8F4C] uppercase">
-                  <b className="grid h-[30px] w-[30px] place-items-center rounded-full bg-[#1A8F4C] text-white">
-                    <svg className="h-[16px] w-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <EmployerDashboardSlideHeading
+                  label="Messaging"
+                  title="Chat and book interviews"
+                  icon={
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z" />
                     </svg>
-                  </b>
-                  Messaging
-                </span>
-                <h3 className="m-0 text-[clamp(30px,3.4vw,46px)] leading-[1.08] font-bold tracking-[-1.2px] text-[#0F172A] max-[900px]:text-[28px]">
-                  Chat and book interviews
-                </h3>
+                  }
+                />
                 <ul className="dsh-l m-0 mt-[2px] grid list-none gap-[10px] p-0">
                   <li>Chat with shortlisted people</li>
                   <li>Book many interviews at once</li>
@@ -1068,18 +1035,18 @@ export function EmployerDashboardShowcase() {
                     <i className="h-[9px] w-[9px] rounded-full bg-[#E2E8F0]" />
                     <i className="h-[9px] w-[9px] rounded-full bg-[#E2E8F0]" />
                     <i className="h-[9px] w-[9px] rounded-full bg-[#E2E8F0]" />
-                    <span className="ml-[8px] text-[11px] font-semibold text-[#6C93F2]">
+                    <span className="ml-[8px] text-xs font-semibold text-[#6C93F2]">
                       Hirance Dashboard
                     </span>
-                    <em className="ml-auto rounded-full bg-[#E8F0FE] px-[8px] py-[2px] text-[9.5px] font-bold tracking-[0.06em] text-[#6C93F2] not-italic uppercase">
+                    <em className="ml-auto rounded-full bg-[#E8F0FE] px-[8px] py-[2px] text-xs font-bold tracking-[0.06em] text-[#6C93F2] not-italic uppercase">
                       Sample
                     </em>
                   </div>
                   <div className="grid grid-cols-[54px_minmax(0,1fr)] max-[900px]:grid-cols-[44px_minmax(0,1fr)]">
                     <SidebarSvg active={4} />
                     <div className="m-0 grid min-w-0 gap-[10px] bg-[#F8FAFD] p-[18px] max-[900px]:p-[12px]">
-                      <div className="flex items-center justify-between text-[14px] font-bold text-[#0F172A]">
-                        <span className="flex items-center gap-[9px] max-[900px]:gap-[7px] max-[900px]:text-[12.5px] max-[900px]:whitespace-nowrap">
+                      <div className="flex items-center justify-between text-sm font-bold text-[#0F172A]">
+                        <span className="flex items-center gap-[9px] max-[900px]:gap-[7px] max-[900px]:text-xs max-[900px]:whitespace-nowrap">
                           <i
                             className="block h-[30px] w-[30px] rounded-full bg-cover bg-[center_18%] shadow-[0_0_0_2px_#fff,0_0_0_3px_#DDE5F3] not-italic max-[900px]:h-[26px] max-[900px]:w-[26px]"
                             style={{
@@ -1089,7 +1056,7 @@ export function EmployerDashboardShowcase() {
                           />
                           Riya Sharma
                         </span>
-                        <span className="rounded-full bg-[#E6F6EC] px-[10px] py-[4px] text-[10.5px] font-semibold whitespace-nowrap text-[#1A8F4C]">
+                        <span className="rounded-full bg-[#E6F6EC] px-[10px] py-[4px] text-xs font-semibold whitespace-nowrap text-[#1A8F4C]">
                           Shortlisted
                         </span>
                       </div>
@@ -1103,7 +1070,7 @@ export function EmployerDashboardShowcase() {
                           </div>
                         )}
                         {chatStep.m1 && (
-                          <div className="dsh-pop max-w-[80%] justify-self-end rounded-[15px] rounded-br-[4px] bg-[#0F172A] px-[13px] py-[10px] text-[12px] leading-[1.5] text-white">
+                          <div className="dsh-pop max-w-[80%] justify-self-end rounded-[15px] rounded-br-[4px] bg-[#0F172A] px-[13px] py-[10px] text-xs leading-[1.5] text-white">
                             Interview tomorrow, 11 AM?
                           </div>
                         )}
@@ -1123,13 +1090,13 @@ export function EmployerDashboardShowcase() {
                                   "url(/images/employers/p-1.jpg)",
                               }}
                             />
-                            <div className="max-w-[78%] rounded-[15px] rounded-bl-[4px] border border-[#E8ECF3] bg-white px-[13px] py-[10px] text-[12px] leading-[1.5] text-[#334155]">
+                            <div className="max-w-[78%] rounded-[15px] rounded-bl-[4px] border border-[#E8ECF3] bg-white px-[13px] py-[10px] text-xs leading-[1.5] text-[#334155]">
                               Yes, I&apos;ll be there!
                             </div>
                           </div>
                         )}
                         {chatStep.m3 && (
-                          <div className="dsh-pop justify-self-start rounded-full bg-[#E6F6EC] px-[13px] py-[7px] text-[11.5px] font-semibold text-[#1A8F4C]">
+                          <div className="dsh-pop justify-self-start rounded-full bg-[#E6F6EC] px-[13px] py-[7px] text-xs font-semibold text-[#1A8F4C]">
                             ✓ Interview booked
                           </div>
                         )}
@@ -1138,39 +1105,27 @@ export function EmployerDashboardShowcase() {
                   </div>
                 </div>
               </div>
-            </article>
+            </EmployerDashboardSlide>
 
             {/* Card 04: Analytics */}
-            <article
-              ref={(el) => {
-                cardRefs.current[3] = el;
-              }}
-              inert={cur !== 3}
-              onPointerMove={(e) => handleCardPointerMove(3, e)}
-              onPointerLeave={() => handleCardPointerLeave(3)}
-              style={
-                {
-                  "--ac": "#1A8F4C",
-                  "--tint": "#E6F6EC",
-                } as React.CSSProperties
-              }
-              className={cn(
-                "dsh-c mx-[16px] mt-[10px] mb-[46px] grid flex-[0_0_calc(100%-32px)] grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center gap-[48px] rounded-[28px] border border-[#E5E9F0] bg-white px-[44px] py-[40px] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_18px_40px_-22px_rgba(15,23,42,0.18)] transition-[opacity,box-shadow] duration-700 max-[900px]:mx-[8px] max-[900px]:my-[8px] max-[900px]:mb-[34px] max-[900px]:flex-[0_0_calc(100%-16px)] max-[900px]:grid-cols-[minmax(0,1fr)] max-[900px]:content-start max-[900px]:gap-[26px] max-[900px]:rounded-[22px] max-[900px]:p-[22px_18px_26px_22px]",
-                cur === 3 && seen ? "on opacity-100" : "opacity-25"
-              )}
+            <EmployerDashboardSlide
+              index={3}
+              activeIndex={cur}
+              seen={seen}
+              setCardRef={setCardRef}
+              onCardPointerMove={handleCardPointerMove}
+              onCardPointerLeave={handleCardPointerLeave}
             >
               <div className="flex min-w-0 flex-col gap-[20px]">
-                <span className="inline-flex items-center gap-[10px] self-start rounded-full bg-[#E6F6EC] py-[6px] pr-[14px] pl-[6px] text-[12px] font-bold tracking-[0.04em] text-[#1A8F4C] uppercase">
-                  <b className="grid h-[30px] w-[30px] place-items-center rounded-full bg-[#1A8F4C] text-white">
-                    <svg className="h-[16px] w-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <EmployerDashboardSlideHeading
+                  label="Analytics"
+                  title="Track your hiring"
+                  icon={
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
                     </svg>
-                  </b>
-                  Analytics
-                </span>
-                <h3 className="m-0 text-[clamp(30px,3.4vw,46px)] leading-[1.08] font-bold tracking-[-1.2px] text-[#0F172A] max-[900px]:text-[28px]">
-                  Track your hiring
-                </h3>
+                  }
+                />
                 <ul className="dsh-l m-0 mt-[2px] grid list-none gap-[10px] p-0">
                   <li>Daily tasks in one place</li>
                   <li>Applicants for every role</li>
@@ -1195,10 +1150,10 @@ export function EmployerDashboardShowcase() {
                     <i className="h-[9px] w-[9px] rounded-full bg-[#E2E8F0]" />
                     <i className="h-[9px] w-[9px] rounded-full bg-[#E2E8F0]" />
                     <i className="h-[9px] w-[9px] rounded-full bg-[#E2E8F0]" />
-                    <span className="ml-[8px] text-[11px] font-semibold text-[#6C93F2]">
+                    <span className="ml-[8px] text-xs font-semibold text-[#6C93F2]">
                       Hirance Dashboard
                     </span>
-                    <em className="ml-auto rounded-full bg-[#E8F0FE] px-[8px] py-[2px] text-[9.5px] font-bold tracking-[0.06em] text-[#6C93F2] not-italic uppercase">
+                    <em className="ml-auto rounded-full bg-[#E8F0FE] px-[8px] py-[2px] text-xs font-bold tracking-[0.06em] text-[#6C93F2] not-italic uppercase">
                       Sample
                     </em>
                   </div>
@@ -1212,10 +1167,10 @@ export function EmployerDashboardShowcase() {
                               key={lbl}
                               className="min-w-0 rounded-[13px] border border-[#E8ECF3] bg-white px-[13px] py-[11px] max-[900px]:px-[10px] max-[900px]:py-[9px]"
                             >
-                              <b className="block text-[26px] font-bold tracking-[-0.5px] text-[#0F172A] max-[900px]:text-[18px]">
+                              <b className="block text-lg sm:text-2xl font-bold tracking-[-0.5px] text-[#0F172A] max-[900px]:text-lg">
                                 {kpiCounts[idx]}
                               </b>
-                              <span className="text-[10.5px] font-semibold text-[#6C93F2] max-[900px]:text-[9.5px]">
+                              <span className="text-xs font-semibold text-[#6C93F2] max-[900px]:text-xs">
                                 {lbl}
                               </span>
                             </div>
@@ -1259,7 +1214,7 @@ export function EmployerDashboardShowcase() {
                           {STATS_BARS.map((bar, k) => (
                             <span
                               key={k}
-                              className="flex-1 text-center text-[9.5px] font-semibold text-[#6C93F2]"
+                              className="flex-1 text-center text-xs font-semibold text-[#6C93F2]"
                             >
                               {bar.label}
                             </span>
@@ -1271,7 +1226,7 @@ export function EmployerDashboardShowcase() {
                             top: `${tipPos.top}px`,
                           }}
                           className={cn(
-                            "tp pointer-events-none absolute z-[3] -translate-x-1/2 rounded-[8px] bg-[#0F172A] px-[9px] py-[5px] text-[10.5px] font-semibold whitespace-nowrap text-white transition-[opacity,left,top] duration-200",
+                            "tp pointer-events-none absolute z-[3] -translate-x-1/2 rounded-[8px] bg-[#0F172A] px-[9px] py-[5px] text-xs font-semibold whitespace-nowrap text-white transition-[opacity,left,top] duration-200",
                             tipVisible ? "opacity-100" : "opacity-0"
                           )}
                         >
@@ -1282,7 +1237,7 @@ export function EmployerDashboardShowcase() {
                   </div>
                 </div>
               </div>
-            </article>
+            </EmployerDashboardSlide>
           </div>
         </div>
       </div>
@@ -1298,13 +1253,13 @@ export function EmployerDashboardShowcase() {
         )}
       >
         <div className="relative">
-          <span className="mb-[14px] inline-block rounded-full border border-[#4ADE80]/35 bg-[#22A55B]/18 px-[14px] py-[6px] font-[family-name:var(--font-poppins),sans-serif] text-[11.5px] font-bold tracking-[0.06em] text-[#4ADE80] uppercase">
+          <span className="mb-[14px] inline-block rounded-full border border-[#4ADE80]/35 bg-[#22A55B]/18 px-[14px] py-[6px] font-[family-name:var(--font-poppins),sans-serif] text-xs font-bold tracking-[0.06em] text-[#4ADE80] uppercase">
             Every job post is free
           </span>
-          <h3 className="m-0 mb-[8px] text-4xl font-semibold tracking-[-0.8px]">
+          <h3 className="m-0 mb-[8px] text-xl sm:text-4xl font-semibold tracking-[-0.8px]">
             Ready to hire?
           </h3>
-          <p className="m-0 max-w-[460px] text-[15px] leading-[1.55] text-[#A8B6CE]">
+          <p className="m-0 max-w-[460px] text-xs sm:text-sm leading-[1.55] text-[#A8B6CE]">
             Post jobs for free. Pay only when you shortlist.
           </p>
         </div>
@@ -1312,7 +1267,7 @@ export function EmployerDashboardShowcase() {
           href={siteConfig.links.employer}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative inline-flex min-h-[54px] min-w-[208px] items-center justify-center gap-[12px] rounded-[14px] bg-[#22A55B] px-[26px] py-[16px] text-[16px] font-bold whitespace-nowrap text-white no-underline shadow-[0_14px_30px_-10px_rgba(34,165,91,0.7)] transition-[transform,background] duration-250 hover:-translate-y-[2px] hover:bg-[#1A8F4C] max-[900px]:w-full"
+          className="group relative inline-flex min-h-[54px] min-w-[208px] items-center justify-center gap-[12px] rounded-[14px] bg-[#22A55B] px-[26px] py-[16px] text-sm sm:text-base font-bold whitespace-nowrap text-white no-underline shadow-[0_14px_30px_-10px_rgba(34,165,91,0.7)] transition-[transform,background] duration-250 hover:-translate-y-[2px] hover:bg-[#1A8F4C] max-[900px]:w-full"
         >
           Post a Job Free{" "}
           <span className="transition-transform duration-250 group-hover:translate-x-[5px]">

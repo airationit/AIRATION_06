@@ -64,7 +64,7 @@ function CompanyCard({ company }: { company: Company }) {
           />
         )}
       </span>
-      <span className="whitespace-nowrap text-lg font-semibold text-foreground/90 transition-colors group-hover/card:text-foreground">
+      <span className="whitespace-nowrap text-sm sm:text-lg font-semibold text-foreground/90 transition-colors group-hover/card:text-foreground">
         {company.name}
       </span>
     </div>
@@ -154,7 +154,7 @@ export function Partners() {
       >
         <h2
           id="partners-heading"
-          className="text-balance text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-5xl leading-tight"
+          className="text-balance text-lg sm:text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-5xl leading-tight"
         >
           Trusted by{" "}
           <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-brand-600 dark:from-brand-400 dark:via-indigo-300 dark:to-sky-300 bg-clip-text text-transparent">

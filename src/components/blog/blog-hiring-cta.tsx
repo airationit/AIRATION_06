@@ -20,7 +20,7 @@ export function BlogHiringCta({ className = "" }: BlogHiringCtaProps) {
             <div className="flex flex-col justify-center">
               <h2
                 id="blog-cta-heading"
-                className="font-montserrat text-xl font-semibold leading-tight tracking-tight text-white sm:text-[1.625rem]"
+                className="font-montserrat text-base sm:text-xl font-semibold leading-tight tracking-tight text-white sm:text-[1.625rem]"
               >
                 Swipe, Match, Get Hired
               </h2>

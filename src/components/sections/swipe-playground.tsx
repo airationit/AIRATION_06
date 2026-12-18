@@ -32,19 +32,20 @@ import {
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 import { JobListItem } from "@/types/jobs";
+import Image from "next/image";
 
-// Categories arranged in the exact sequential order that job cards appear in PLAYGROUND_JOBS
+// Categories arranged in the order shown in the playground filter.
 const CATEGORIES = [
-  "Sales",
   "IT",
-  "Content",
   "Marketing",
   "HR",
+  "Sales",
   "Finance",
   "Design",
   "Video",
   "Data",
   "Support",
+  "Content",
 ];
 
 const SWIPES_PER_ROUND = 10;
@@ -230,7 +231,7 @@ function CircularMatchGauge({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center select-none">
-        <span className="text-[13px] font-black text-slate-900 dark:text-white leading-none">
+        <span className="text-xs font-black text-slate-900 dark:text-white leading-none">
           {score}%
         </span>
         <span className="text-[7.5px] font-bold text-slate-400 uppercase tracking-wider mt-0.5 leading-none">
@@ -721,7 +722,7 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
             {/* APPLY Stamp (Matching Image 3: Bold Green Rounded Stamp on top-left) */}
             <motion.div
               style={{ opacity: applyStampOpacity }}
-              className="pointer-events-none absolute left-3.5 top-3.5 z-40 rounded-2xl border-[2.5px] sm:border-[3px] border-[#16A34A] dark:border-emerald-500 bg-card/95 dark:bg-slate-900/95 px-4 sm:px-5 py-1 sm:py-1.5 text-lg sm:text-xl font-black uppercase tracking-wider text-[#15803D] dark:text-emerald-400 shadow-md shadow-emerald-950/10 -rotate-12 select-none"
+              className="pointer-events-none absolute left-3.5 top-3.5 z-40 rounded-2xl border-[2.5px] sm:border-[3px] border-[#16A34A] dark:border-emerald-500 bg-card/95 dark:bg-slate-900/95 px-4 sm:px-5 py-1 sm:py-1.5 text-sm sm:text-lg sm:text-xl font-black uppercase tracking-wider text-[#15803D] dark:text-emerald-400 shadow-md shadow-emerald-950/10 -rotate-12 select-none"
             >
               APPLY
             </motion.div>
@@ -729,7 +730,7 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
             {/* SKIP Stamp (Matching Image 2: Bold Red Rounded Stamp on top-right) */}
             <motion.div
               style={{ opacity: skipStampOpacity }}
-              className="pointer-events-none absolute right-3.5 top-3.5 z-40 rounded-2xl border-[2.5px] sm:border-[3px] border-[#DC2626] dark:border-rose-500 bg-card/95 dark:bg-slate-900/95 px-4 sm:px-5 py-1 sm:py-1.5 text-lg sm:text-xl font-black uppercase tracking-wider text-[#DC2626] dark:text-rose-400 shadow-md shadow-rose-950/10 rotate-12 select-none"
+              className="pointer-events-none absolute right-3.5 top-3.5 z-40 rounded-2xl border-[2.5px] sm:border-[3px] border-[#DC2626] dark:border-rose-500 bg-card/95 dark:bg-slate-900/95 px-4 sm:px-5 py-1 sm:py-1.5 text-sm sm:text-lg sm:text-xl font-black uppercase tracking-wider text-[#DC2626] dark:text-rose-400 shadow-md shadow-rose-950/10 rotate-12 select-none"
             >
               SKIP
             </motion.div>
@@ -758,10 +759,10 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
                 letter={job.logoLetter}
               />
               <div className="min-w-0">
-                <h4 className="text-[13px] xs:text-[14px] font-bold text-slate-900 dark:text-slate-100 truncate leading-snug">
+                <h4 className="text-sm xs:text-sm font-bold text-slate-900 dark:text-slate-100 truncate leading-snug">
                   {job.company}
                 </h4>
-                <p className="flex items-center gap-1 text-[10.5px] xs:text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5 font-normal">
+                <p className="flex items-center gap-1 text-xs xs:text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5 font-normal">
                   <MapPin className="h-3 w-3 shrink-0 text-slate-600 dark:text-slate-400 stroke-[2.2]" />
                   <span className="truncate">{job.companyLocation || job.location}</span>
                 </p>
@@ -774,10 +775,10 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
 
           {/* Job Title & Subtitle (Matching Image 1) */}
           <div className="mt-2 xs:mt-2.5">
-            <h3 className="text-[14.5px] xs:text-[15.5px] sm:text-base font-bold text-slate-900 dark:text-white tracking-tight leading-tight truncate">
+            <h3 className="text-sm xs:text-base sm:text-base font-bold text-slate-900 dark:text-white tracking-tight leading-tight truncate">
               {job.title}
             </h3>
-            <p className="text-[10.5px] xs:text-[11px] sm:text-[11.5px] text-slate-400 dark:text-slate-500 mt-1 truncate">
+            <p className="text-xs xs:text-xs sm:text-xs text-slate-400 dark:text-slate-500 mt-1 truncate">
               {job.department} {job.postedTime ? `· ${job.postedTime}` : ""}
             </p>
           </div>
@@ -785,7 +786,7 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
           {/* Match Insight Banner (Matching Image 1) */}
           <div
             className={cn(
-              "mt-3 xs:mt-3.5 rounded-lg px-2.5 xs:px-3 py-2 sm:py-2.5 flex items-center gap-1.5 text-[10.5px] sm:text-[11px] leading-snug border",
+              "mt-3 xs:mt-3.5 rounded-lg px-2.5 xs:px-3 py-2 sm:py-2.5 flex items-center gap-1.5 text-xs sm:text-xs leading-snug border",
               matchBanner.type === "good" &&
               "bg-[#EEF3FF] text-[#1E40AF] border-[#DCE7FE] dark:bg-blue-950/30 dark:border-blue-900/40 dark:text-blue-300",
               matchBanner.type === "great" &&
@@ -799,7 +800,7 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
             ) : (
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0 stroke-[2.2]" />
             )}
-            <span className="truncate text-[10.5px] xs:text-[11px]">
+            <span className="truncate text-xs xs:text-xs">
               <strong className="font-semibold">{matchBanner.highlight}</strong>{" "}
               <span className="font-normal opacity-90">{matchBanner.text}</span>
             </span>
@@ -814,24 +815,24 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
               ) : (
                 <Building2 className="h-3.5 w-3.5 shrink-0 text-slate-700 dark:text-slate-300 stroke-[2]" />
               )}
-              <span className="truncate text-[11px] xs:text-[11.5px] font-semibold">{chips.workMode}</span>
+              <span className="truncate text-xs xs:text-xs font-semibold">{chips.workMode}</span>
             </div>
 
             {/* Salary */}
             <div className="flex items-center gap-1.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-card dark:bg-slate-900 px-2.5 xs:px-3 py-2 text-slate-800 dark:text-slate-200 font-medium truncate shadow-2xs">
-              <span className="truncate text-[11px] xs:text-[11.5px] font-semibold">{chips.salary}</span>
+              <span className="truncate text-xs xs:text-xs font-semibold">{chips.salary}</span>
             </div>
 
             {/* Experience */}
             <div className="flex items-center gap-1.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-card dark:bg-slate-900 px-2.5 xs:px-3 py-2 text-slate-800 dark:text-slate-200 font-medium truncate shadow-2xs">
               <Briefcase className="h-3.5 w-3.5 shrink-0 text-slate-700 dark:text-slate-300 stroke-[2]" />
-              <span className="truncate text-[11px] xs:text-[11.5px] font-semibold">{chips.experience}</span>
+              <span className="truncate text-xs xs:text-xs font-semibold">{chips.experience}</span>
             </div>
 
             {/* Job Type */}
             <div className="flex items-center gap-1.5 rounded-lg border border-slate-100 dark:border-slate-800 bg-card dark:bg-slate-900 px-2.5 xs:px-3 py-2 text-slate-800 dark:text-slate-200 font-medium truncate shadow-2xs">
               <Clock className="h-3.5 w-3.5 shrink-0 text-slate-700 dark:text-slate-300 stroke-[2]" />
-              <span className="truncate text-[11px] xs:text-[11.5px] font-semibold">{chips.jobType}</span>
+              <span className="truncate text-xs xs:text-xs font-semibold">{chips.jobType}</span>
             </div>
           </div>
 
@@ -841,13 +842,13 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
               <span
                 key={skill}
                 title={skill}
-                className="inline-flex items-center min-w-0 shrink max-w-[85px] xs:max-w-[100px] sm:max-w-[110px] rounded-lg bg-slate-100/70 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700/60 px-2 py-0.5 xs:px-2.5 xs:py-1 text-[10px] xs:text-[11px] text-slate-700 dark:text-slate-300 font-medium"
+                className="inline-flex items-center min-w-0 shrink max-w-[85px] xs:max-w-[100px] sm:max-w-[110px] rounded-lg bg-slate-100/70 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700/60 px-2 py-0.5 xs:px-2.5 xs:py-1 text-xs xs:text-xs text-slate-700 dark:text-slate-300 font-medium"
               >
                 <span className="truncate">{skill}</span>
               </span>
             ))}
             {extraCount > 0 && (
-              <span className="shrink-0 text-[10px] xs:text-[11px] text-slate-400 font-medium whitespace-nowrap px-0.5">
+              <span className="shrink-0 text-xs xs:text-xs text-slate-400 font-medium whitespace-nowrap px-0.5">
                 +{extraCount} more
               </span>
             )}
@@ -856,10 +857,10 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
           {/* "Why X% match" Breakdown Section with Progress Bars (Directly connected to eliminate empty gap 1) */}
           <div className="mt-3.5 xs:mt-4 pt-3 xs:pt-3.5 border-t border-slate-100 dark:border-slate-800">
             <div className="flex items-center justify-between text-xs mb-2">
-              <span className="font-bold text-slate-800 dark:text-slate-200 text-[11.5px] xs:text-xs">
+              <span className="font-bold text-slate-800 dark:text-slate-200 text-xs xs:text-xs">
                 Why {job.matchScore}% match
               </span>
-              <span className="text-slate-400 text-[10.5px] xs:text-[11px] font-medium">
+              <span className="text-slate-400 text-xs xs:text-xs font-medium">
                 {scoreBreakdown.total} / 100 pts
               </span>
             </div>
@@ -875,10 +876,10 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
                 const percent = getScorePercentage(metric.val);
                 return (
                   <div key={metric.label} className="flex flex-col items-start text-left">
-                    <span className="text-[9px] xs:text-[10px] text-slate-400 font-medium text-left">
+                    <span className="text-xs xs:text-xs text-slate-400 font-medium text-left">
                       {metric.label}
                     </span>
-                    <span className="text-[10.5px] xs:text-[11.5px] font-bold text-slate-800 dark:text-slate-200 mt-0.5 text-left">
+                    <span className="text-xs xs:text-xs font-bold text-slate-800 dark:text-slate-200 mt-0.5 text-left">
                       {metric.val}
                     </span>
                     {/* Background track + filled percentage bar */}
@@ -901,7 +902,7 @@ function DragCard({ job, onDecide, isTop }: DragCardProps) {
         </div>
 
         {/* Action Buttons: Skip, Bookmark, Apply (Tight margin eliminates gap 2) */}
-        <div className="mt-2.5 lg:mt-4 flex items-center gap-2 pt-0 lg:pt-1">
+        <div className="mt-2.5 lg:mt-4 flex items-center gap-2 pt-0 pb-1.5 sm:pb-0 lg:pt-1">
           {/* Skip Button */}
           <button
             type="button"
@@ -975,10 +976,13 @@ function findNextUnreviewedIndex(
   jobsList: PlaygroundJob[],
   decisions: Record<string, "applied" | "skipped">
 ): number | null {
-  for (let offset = 1; offset <= jobsList.length; offset++) {
-    const candidateIdx = (fromIndex + offset) % jobsList.length;
-    const cat = jobsList[candidateIdx].category;
-    if (cat && !decisions[cat]) {
+  const currentCategory = jobsList[fromIndex]?.category;
+  const currentCategoryIndex = CATEGORIES.indexOf(currentCategory ?? "");
+
+  for (let offset = 1; offset <= CATEGORIES.length; offset++) {
+    const category = CATEGORIES[(currentCategoryIndex + offset) % CATEGORIES.length];
+    const candidateIdx = jobsList.findIndex((job) => job.category === category);
+    if (candidateIdx !== -1 && !decisions[category]) {
       return candidateIdx;
     }
   }
@@ -990,7 +994,9 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
   const reducedMotion = useReducedMotion();
   const [jobs, setJobs] = useState<PlaygroundJob[]>(PLAYGROUND_JOBS);
 
-  const [currentJobIndex, setCurrentJobIndex] = useState(0);
+  const [currentJobIndex, setCurrentJobIndex] = useState(() =>
+    Math.max(0, PLAYGROUND_JOBS.findIndex((job) => job.category === CATEGORIES[0]))
+  );
   const [swipeDecisions, setSwipeDecisions] = useState<Record<string, "applied" | "skipped">>({});
   const [history, setHistory] = useState<SwipeAction[]>([]);
   const pillsRef = useRef<HTMLDivElement>(null);
@@ -1098,10 +1104,12 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
   }, [history]);
 
   const handleReset = useCallback(() => {
-    setCurrentJobIndex(0);
+    setCurrentJobIndex(
+      Math.max(0, jobs.findIndex((job) => job.category === CATEGORIES[0]))
+    );
     setSwipeDecisions({});
     setHistory([]);
-  }, []);
+  }, [jobs]);
 
   // Switch category and jump to relevant job
   const handleSelectCategory = (category: string) => {
@@ -1173,9 +1181,9 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
               {/* Heading (Matching Image 1) */}
               <h2
                 id="playground-heading"
-                className="order-1 sm:order-none font-montserrat text-xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight text-slate-900 dark:text-white leading-[1.15] text-center sm:text-left"
+                className="order-1 sm:order-none font-montserrat text-base sm:text-xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900 dark:text-white leading-[1.15] text-center sm:text-left"
               >
-                One <span className="font-lora font-medium text-[#16A34A] dark:text-[#22C55E]">Swipe,</span>
+                One  {" "}<span className="font-lora font-medium text-gradient-n">Swipe,{" "}</span>
                 <br />
                 Every Kind of Job
               </h2>
@@ -1210,7 +1218,7 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                           handleSelectCategory(cat);
                         }}
                         className={cn(
-                          "inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-[13px] font-medium transition-all active:scale-95 cursor-pointer border shadow-2xs",
+                          "inline-flex w-24 shrink-0 items-center justify-center gap-2 rounded-full px-3.5 py-1 sm:py-1.5 text-xs font-medium transition-all active:scale-95 cursor-pointer border shadow-2xs",
                           isCurrent
                             ? "bg-[#2563EB] text-white border-[#2563EB] shadow-xs"
                             : decision === "applied"
@@ -1251,30 +1259,30 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
               <div className="order-4 sm:order-none sm:mt-7 grid grid-cols-3 gap-2 sm:gap-3.5 w-full max-w-lg">
                 {/* Applied */}
                 <div className="rounded-2xl border border-slate-200/90 bg-card p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900 shadow-xs text-center sm:text-left transition-all hover:border-slate-300">
-                  <p className="text-2xl xs:text-3xl sm:text-4xl font-semibold text-[#16A34A] dark:text-[#22C55E] leading-none tracking-tight">
+                  <p className="text-lg sm:text-2xl xs:text-3xl sm:text-4xl font-semibold text-[#16A34A] dark:text-[#22C55E] leading-none tracking-tight">
                     {appliedCount}
                   </p>
-                  <p className="mt-1.5 text-xs sm:text-[13px] font-medium text-muted-foreground truncate">
+                  <p className="mt-1.5 text-xs sm:text-sm font-medium text-muted-foreground truncate">
                     Applied
                   </p>
                 </div>
 
                 {/* Skipped */}
                 <div className="rounded-2xl border border-slate-200/90 bg-card p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900 shadow-xs text-center sm:text-left transition-all hover:border-slate-300">
-                  <p className="text-2xl xs:text-3xl sm:text-4xl font-semibold text-[#DC2626] dark:text-[#EF4444] leading-none tracking-tight">
+                  <p className="text-lg sm:text-2xl xs:text-3xl sm:text-4xl font-semibold text-[#DC2626] dark:text-[#EF4444] leading-none tracking-tight">
                     {skippedCount}
                   </p>
-                  <p className="mt-1.5 text-xs sm:text-[13px] font-medium text-muted-foreground truncate">
+                  <p className="mt-1.5 text-xs sm:text-sm font-medium text-muted-foreground truncate">
                     Skipped
                   </p>
                 </div>
 
                 {/* Reviewed */}
                 <div className="rounded-2xl border border-slate-200/90 bg-card p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900 shadow-xs text-center sm:text-left transition-all hover:border-slate-300">
-                  <p className="text-2xl xs:text-3xl sm:text-4xl font-semibold text-slate-800 dark:text-white leading-none tracking-wide">
+                  <p className="text-lg sm:text-2xl xs:text-3xl sm:text-4xl font-semibold text-slate-800 dark:text-white leading-none tracking-wide">
                     {reviewedCount}/{SWIPES_PER_ROUND}
                   </p>
-                  <p className="mt-1.5 text-xs sm:text-[13px] font-medium text-muted-foreground truncate">
+                  <p className="mt-1.5 text-xs sm:text-sm font-medium text-muted-foreground truncate">
                     Reviewed
                   </p>
                 </div>
@@ -1292,27 +1300,28 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                       aria-label="Download Hirance on Google Play"
                       className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-xl bg-black px-4 py-2.5 text-white shadow-sm transition-all hover:scale-[1.02] hover:bg-slate-900 active:scale-95 sm:w-auto sm:px-5"
                     >
-                      <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill="#4285F4" d="M3.18 23.76a2.23 2.23 0 0 1-1.18-.34V.58A2.23 2.23 0 0 1 3.18.24L13.7 12 3.18 23.76z" />
-                        <path fill="#34A853" d="m14.9 13.2 2.5 2.5-9.8 5.56 7.3-8.06z" />
-                        <path fill="#FBBC05" d="m17.4 8.3-2.5 2.5-7.3-8.06 9.8 5.56z" />
-                        <path fill="#EA4335" d="m19.06 9.8 2.87 1.63a1.4 1.4 0 0 1 0 2.44l-2.87 1.63-2.7-2.7 2.7-3z" />
-                      </svg>
+                      <Image
+                        src="\icons\playstore.svg"
+                        alt="Google Play Store Badge"
+                        width={24}
+                        height={24}
+                        className="h-6 w-6 sm:h-7 sm:w-7 shrink-0"
+                      />
                       <span className="flex flex-col text-left leading-tight">
-                        <span className="text-[9px] font-medium uppercase tracking-wider text-slate-300">GET HIRANCE APP ON</span>
+                        <span className="text-xs font-medium uppercase tracking-wider text-slate-300">GET HIRANCE APP ON</span>
                         <span className="text-sm font-semibold tracking-tight text-white sm:text-base">Google Play</span>
                       </span>
                     </a>
                   )}
 
                   {/* 2. Explore Live Jobs Link */}
-                  <Link
+                  {pathname !== "/jobs" && <Link
                     href="/jobs"
                     className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-blue-600 dark:text-blue-400 underline underline-offset-4 hover:text-blue-700 transition-colors"
                   >
                     <span>Apply to real jobs on Hirance</span>
                     <ArrowRight className="h-4 w-4 shrink-0" />
-                  </Link>
+                  </Link>}
                 </div>
 
                 {/* 2. Undo Last Swipe Button (Hidden till cards start being swiped) */}
@@ -1325,7 +1334,7 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                       transition={{ duration: 0.2 }}
                       type="button"
                       onClick={handleUndo}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl border border-slate-200/90 bg-card hover:bg-slate-50 text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 px-2.5 xs:px-3 sm:px-5 py-2.5 sm:py-3 text-[11px] xs:text-xs sm:text-sm font-medium transition-all shadow-2xs select-none shrink-0 whitespace-nowrap cursor-pointer active:scale-95"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl border border-slate-200/90 bg-card hover:bg-slate-50 text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 px-2.5 xs:px-3 sm:px-5 py-2.5 sm:py-3 text-xs xs:text-xs sm:text-sm font-medium transition-all shadow-2xs select-none shrink-0 whitespace-nowrap cursor-pointer active:scale-95"
                     >
                       <RotateCcw className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
                       <span>Undo last swipe</span>
@@ -1343,12 +1352,12 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
               transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
               className="order-3 sm:order-none flex flex-col items-center justify-center lg:col-span-5 w-full pb-2 sm:pb-0"
             >
-              <p className="mb-2.5 text-center font-montserrat text-[14px] leading-[16.5px] font-medium tracking-normal text-[#64748B] dark:text-slate-400">
+              <p className="mb-2.5 text-center font-montserrat text-sm leading-[16.5px] font-medium tracking-normal text-[#64748B] dark:text-slate-400">
                 Sample Jobs
               </p>
 
               {/* Interactive Card Deck Container (Professional Spaced Height & Width) */}
-              <div className="relative w-full max-w-[290px] xs:max-w-[315px] sm:max-w-[335px] h-[415px] xs:h-[425px] sm:h-[420px] lg:h-[450px] select-none mx-auto mb-3 sm:mb-2">
+              <div className="relative w-full max-w-[290px] xs:max-w-[315px] sm:max-w-[335px] h-[445px] xs:h-[450px] sm:h-[420px] lg:h-[450px] select-none mx-auto mb-3 sm:mb-2">
                 {/* Physical Stacked Deck Visual Effect (only when cards remain) */}
                 {!isCompleted && nextJob && (
                   <>
@@ -1390,7 +1399,7 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                       </div>
 
                       {/* Headline (Matching Image 1) */}
-                      <h3 className="text-2xl sm:text-[28px] font-medium text-slate-900 dark:text-white tracking-tight mb-2">
+                      <h3 className="text-lg sm:text-2xl sm:text-3xl font-medium text-slate-900 dark:text-white tracking-tight mb-2">
                         That was fast.
                       </h3>
 
@@ -1420,7 +1429,7 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                           <path d="M3.18 23.76a2.23 2.23 0 0 1-1.18-.34V.58A2.23 2.23 0 0 1 3.18.24L13.7 12 3.18 23.76zM14.9 13.2l2.5 2.5-9.8 5.56 7.3-8.06zm2.5-4.9L14.9 10.8 7.6 2.74l9.8 5.56zM19.06 9.8l2.87 1.63a1.4 1.4 0 0 1 0 2.44l-2.87 1.63-2.7-2.7 2.7-3z" />
                         </svg>
                         <div className="flex flex-col text-left leading-tight">
-                          <span className="text-[9.5px] font-medium uppercase tracking-wider text-emerald-100">
+                          <span className="text-xs font-medium uppercase tracking-wider text-emerald-100">
                             GET IT ON GOOGLE PLAY
                           </span>
                           <span className="text-sm sm:text-base font-bold text-white tracking-tight">

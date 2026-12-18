@@ -80,7 +80,7 @@ function BrandIcon({ name }: { name: string }) {
   // 3. IBM
   if (lower === "ibm") {
     return (
-      <span className="font-mono font-black text-2xl sm:text-3xl md:text-4xl text-[#006699] tracking-widest border-y-2 border-[#006699] py-0.5 leading-none select-none">
+      <span className="font-mono font-black text-lg sm:text-2xl sm:text-3xl md:text-4xl text-[#006699] tracking-widest border-y-2 border-[#006699] py-0.5 leading-none select-none">
         IBM
       </span>
     );
@@ -90,7 +90,7 @@ function BrandIcon({ name }: { name: string }) {
   if (lower.includes("phonepe") || lower.includes("phone pe")) {
     return (
       <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#5F259F] flex items-center justify-center text-white shadow-xs">
-        <span className="font-bold text-lg sm:text-xl select-none leading-none -mt-0.5">
+        <span className="font-bold text-sm sm:text-lg sm:text-xl select-none leading-none -mt-0.5">
           पे
         </span>
       </div>
@@ -100,7 +100,7 @@ function BrandIcon({ name }: { name: string }) {
   // 5. Zomato
   if (lower.includes("zomato")) {
     return (
-      <span className="font-black italic text-xl sm:text-2xl md:text-3xl text-[#E23744] tracking-tight select-none">
+      <span className="font-black italic text-base sm:text-xl sm:text-2xl md:text-3xl text-[#E23744] tracking-tight select-none">
         zomato
       </span>
     );
@@ -109,7 +109,7 @@ function BrandIcon({ name }: { name: string }) {
   // 6. OYO
   if (lower.includes("oyo")) {
     return (
-      <span className="font-black text-2xl sm:text-3xl md:text-4xl text-[#EE2E24] tracking-tighter select-none">
+      <span className="font-black text-lg sm:text-2xl sm:text-3xl md:text-4xl text-[#EE2E24] tracking-tighter select-none">
         OYO
       </span>
     );
@@ -118,7 +118,7 @@ function BrandIcon({ name }: { name: string }) {
   // 7. Zepto
   if (lower.includes("zepto")) {
     return (
-      <span className="font-black text-2xl sm:text-3xl md:text-4xl text-[#FFDE00] tracking-tight select-none">
+      <span className="font-black text-lg sm:text-2xl sm:text-3xl md:text-4xl text-[#FFDE00] tracking-tight select-none">
         zepto
       </span>
     );
@@ -128,7 +128,7 @@ function BrandIcon({ name }: { name: string }) {
   if (lower.includes("linkedin")) {
     return (
       <div className="w-9 h-9 sm:w-11 sm:h-11 rounded bg-[#0A66C2] flex items-center justify-center text-white shadow-xs">
-        <span className="font-bold text-lg sm:text-xl select-none">in</span>
+        <span className="font-bold text-sm sm:text-lg sm:text-xl select-none">in</span>
       </div>
     );
   }
@@ -137,7 +137,7 @@ function BrandIcon({ name }: { name: string }) {
   if (lower.includes("deloitte")) {
     return (
       <div className="flex items-center justify-center font-bold text-slate-900 dark:text-white select-none">
-        <span className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight">Deloitte</span>
+        <span className="text-base sm:text-xl sm:text-2xl md:text-3xl font-black tracking-tight">Deloitte</span>
         <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#86BC25] ml-0.5 mt-2 sm:mt-2.5" />
       </div>
     );
@@ -146,7 +146,7 @@ function BrandIcon({ name }: { name: string }) {
   // 10. Paytm
   if (lower.includes("paytm")) {
     return (
-      <div className="flex items-center justify-center select-none font-bold text-xl sm:text-2xl md:text-3xl">
+      <div className="flex items-center justify-center select-none font-bold text-base sm:text-xl sm:text-2xl md:text-3xl">
         <span className="text-[#002970]">pay</span>
         <span className="text-[#00BAF2]">tm</span>
       </div>
@@ -156,7 +156,7 @@ function BrandIcon({ name }: { name: string }) {
   // 11. Infosys
   if (lower.includes("infosys")) {
     return (
-      <span className="font-bold text-xl sm:text-2xl md:text-3xl text-[#007CC3] tracking-tight select-none">
+      <span className="font-bold text-base sm:text-xl sm:text-2xl md:text-3xl text-[#007CC3] tracking-tight select-none">
         Infosys
       </span>
     );
@@ -165,7 +165,7 @@ function BrandIcon({ name }: { name: string }) {
   // 12. TCS (Tata Consultancy Services)
   if (lower.includes("tcs") || lower.includes("tata consultancy")) {
     return (
-      <span className="font-black text-2xl sm:text-3xl md:text-4xl text-[#D90429] tracking-tight select-none">
+      <span className="font-black text-lg sm:text-2xl sm:text-3xl md:text-4xl text-[#D90429] tracking-tight select-none">
         tcs
       </span>
     );
@@ -183,7 +183,7 @@ function BrandIcon({ name }: { name: string }) {
   // 14. Intel
   if (lower.includes("intel")) {
     return (
-      <span className="font-bold text-xl sm:text-2xl md:text-3xl text-[#0071C5] select-none lowercase">
+      <span className="font-bold text-base sm:text-xl sm:text-2xl md:text-3xl text-[#0071C5] select-none lowercase">
         intel
       </span>
     );
@@ -216,7 +216,7 @@ function BrandIcon({ name }: { name: string }) {
   if (lower === "amazon") {
     return (
       <div className="flex flex-col items-center justify-center select-none">
-        <span className="font-bold text-xl sm:text-2xl md:text-3xl text-slate-900 dark:text-white tracking-tight lowercase">
+        <span className="font-bold text-base sm:text-xl sm:text-2xl md:text-3xl text-slate-900 dark:text-white tracking-tight lowercase">
           amazon
         </span>
         <svg className="w-16 h-3 text-[#FF9900] -mt-1" viewBox="0 0 100 20" fill="currentColor">
@@ -230,7 +230,7 @@ function BrandIcon({ name }: { name: string }) {
   if (lower === "flipkart") {
     return (
       <div className="flex items-center gap-1 select-none">
-        <span className="font-black italic text-xl sm:text-2xl md:text-3xl text-[#2874F0] tracking-tight">
+        <span className="font-black italic text-base sm:text-xl sm:text-2xl md:text-3xl text-[#2874F0] tracking-tight">
           Flipkart
         </span>
       </div>
@@ -240,7 +240,7 @@ function BrandIcon({ name }: { name: string }) {
   // 19. Uber
   if (lower === "uber") {
     return (
-      <span className="font-bold text-xl sm:text-2xl md:text-3xl text-slate-900 dark:text-white tracking-widest select-none uppercase">
+      <span className="font-bold text-base sm:text-xl sm:text-2xl md:text-3xl text-slate-900 dark:text-white tracking-widest select-none uppercase">
         Uber
       </span>
     );
@@ -249,7 +249,7 @@ function BrandIcon({ name }: { name: string }) {
   // 20. Netflix
   if (lower === "netflix") {
     return (
-      <span className="font-black text-xl sm:text-2xl md:text-3xl text-[#E50914] tracking-wider select-none uppercase">
+      <span className="font-black text-base sm:text-xl sm:text-2xl md:text-3xl text-[#E50914] tracking-wider select-none uppercase">
         Netflix
       </span>
     );
@@ -262,7 +262,7 @@ function BrandIcon({ name }: { name: string }) {
         <svg className="w-6 h-6 text-[#0C2340] dark:text-[#3395FF]" viewBox="0 0 24 24" fill="currentColor">
           <path d="M14 2L4 14h7v8l10-12h-7z" />
         </svg>
-        <span className="font-black text-xl sm:text-2xl text-[#0C2340] dark:text-[#3395FF] tracking-tight">
+        <span className="font-black text-base sm:text-xl sm:text-2xl text-[#0C2340] dark:text-[#3395FF] tracking-tight">
           Razorpay
         </span>
       </div>
@@ -283,7 +283,7 @@ function BrandIcon({ name }: { name: string }) {
           <span className="font-bold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight">
             Websprit
           </span>
-          <span className="text-[8.5px] uppercase tracking-wider text-slate-500 font-semibold mt-0.5">
+          <span className="text-xs uppercase tracking-wider text-slate-500 font-semibold mt-0.5">
             Technology
           </span>
         </div>
@@ -507,7 +507,7 @@ export function TrustedBy({ initialCompanies }: TrustedByProps) {
   return (
     <section
       id="partners"
-      className="relative w-full overflow-hidden border-b border-[#E4E7EE] dark:border-border bg-card dark:bg-card pt-[26px] pb-[28px] flex flex-col items-center justify-center"
+      className="relative mx-auto max-w-7xl overflow-hidden  border-[#E4E7EE] dark:border-border pt-[26px] pb-[28px] flex flex-col items-center justify-center"
       aria-labelledby="trusted-by-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
@@ -516,7 +516,7 @@ export function TrustedBy({ initialCompanies }: TrustedByProps) {
           <div className="flex-1 border-t border-[#E4E7EE] dark:border-slate-800" />
           <h2
             id="trusted-by-heading"
-            className="px-6 text-lg sm:text-xl md:text-[22px] font-semibold text-slate-900 dark:text-white tracking-tight text-center whitespace-nowrap"
+            className="px-6 text-sm sm:text-lg sm:text-xl md:text-xl font-semibold text-slate-900 dark:text-white tracking-tight text-center whitespace-nowrap"
           >
             Companies on <span className="text-[#1E63F0] dark:text-blue-400">Hirance</span>
           </h2>
@@ -525,7 +525,7 @@ export function TrustedBy({ initialCompanies }: TrustedByProps) {
       </div>
 
       {/* 2-Row Continuous Logos Stream (full width with subtle left/right edge fade) */}
-      <div className="w-full space-y-6 sm:space-y-8 py-3 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+      <div className="max-w-7xl space-y-6 sm:space-y-8 py-3 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
         {/* Row 1: Leftward continuous scroll */}
         <ContinuousMarqueeRow
           items={row1}

@@ -49,7 +49,7 @@ export function EmployerFeatures() {
       <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:gap-6">
         {/* Section Title matching Image 3: "Explore Our Core Features" */}
         <div className="text-center">
-          <h2 className="font-montserrat text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.3rem]">
+          <h2 className="font-montserrat text-lg sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.3rem]">
             Explore Our Core{" "}
             <span className="font-lora font-medium text-[#15803D] dark:text-emerald-400">
               Features
@@ -103,7 +103,7 @@ export function EmployerFeatures() {
               </div>
 
               <div>
-                <h3 className="font-montserrat text-xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
+                <h3 className="font-montserrat text-base sm:text-xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
                   {activeTab === "jobs"
                     ? "Job Management"
                     : activeTab === "matches"
@@ -222,7 +222,7 @@ export function EmployerFeatures() {
                           <h4 className="font-montserrat text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                             Active Jobs
                           </h4>
-                          <span className="rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-semibold text-white">
+                          <span className="rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-semibold text-white">
                             + Post Job
                           </span>
                         </div>
@@ -240,9 +240,9 @@ export function EmployerFeatures() {
                                 <div className="text-xs font-bold text-slate-900 dark:text-white">
                                   {job.title}
                                 </div>
-                                <div className="text-[11px] text-slate-500">{job.applicants}</div>
+                                <div className="text-xs text-slate-500">{job.applicants}</div>
                               </div>
-                              <span className={cn("rounded-full px-2.5 py-0.5 text-[10px] font-semibold", job.tone)}>
+                              <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-semibold", job.tone)}>
                                 {job.status}
                               </span>
                             </div>
@@ -255,7 +255,7 @@ export function EmployerFeatures() {
                           <h4 className="font-montserrat text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                             Top AI Matches
                           </h4>
-                          <span className="text-[11px] font-medium text-blue-600">3 New Matches</span>
+                          <span className="text-xs font-medium text-blue-600">3 New Matches</span>
                         </div>
                         <div className="flex flex-col gap-2">
                           {[
@@ -271,9 +271,9 @@ export function EmployerFeatures() {
                                 <div className="text-xs font-bold text-slate-900 dark:text-white">
                                   {m.name}
                                 </div>
-                                <div className="text-[11px] text-slate-500">{m.role}</div>
+                                <div className="text-xs text-slate-500">{m.role}</div>
                               </div>
-                              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
                                 {m.score}
                               </span>
                             </div>
@@ -287,21 +287,21 @@ export function EmployerFeatures() {
                             <h4 className="font-montserrat text-sm font-bold text-slate-900 dark:text-white">
                               Rohan Kulkarni
                             </h4>
-                            <p className="text-[10px] text-emerald-600 font-medium">Online · Backend Engineer</p>
+                            <p className="text-xs text-emerald-600 font-medium">Online · Backend Engineer</p>
                           </div>
-                          <span className="rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1 text-[10px] font-semibold text-slate-700 dark:text-slate-300">
+                          <span className="rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300">
                             Schedule Call
                           </span>
                         </div>
                         <div className="flex flex-col gap-2 py-1">
-                          <div className="self-end max-w-[80%] rounded-xl bg-blue-600 px-3 py-2 text-[11px] text-white">
+                          <div className="self-end max-w-[80%] rounded-xl bg-blue-600 px-3 py-2 text-xs text-white">
                             Hi Rohan, we&apos;d love to schedule your interview tomorrow at 3 PM.
                           </div>
-                          <div className="self-start max-w-[80%] rounded-xl bg-slate-100 dark:bg-slate-800 px-3 py-2 text-[11px] text-slate-800 dark:text-slate-200">
+                          <div className="self-start max-w-[80%] rounded-xl bg-slate-100 dark:bg-slate-800 px-3 py-2 text-xs text-slate-800 dark:text-slate-200">
                             Sounds great! Looking forward to speaking with the team.
                           </div>
                         </div>
-                        <div className="mt-auto rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 px-3 py-2 text-[11px] text-slate-400">
+                        <div className="mt-auto rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 px-3 py-2 text-xs text-slate-400">
                           Type a message to candidate...
                         </div>
                       </>
@@ -312,7 +312,7 @@ export function EmployerFeatures() {
                           <h4 className="font-montserrat text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                             Analytics
                           </h4>
-                          <div className="flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                          <div className="flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 px-2.5 py-1 text-xs font-medium text-slate-600 dark:text-slate-300">
                             <span>Last 30 days</span>
                             <ChevronDown className="h-3 w-3 text-slate-400" />
                           </div>
@@ -329,7 +329,7 @@ export function EmployerFeatures() {
                               <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-none">
                                 124
                               </div>
-                              <div className="text-[10px] text-slate-500 font-medium mt-0.5">
+                              <div className="text-xs text-slate-500 font-medium mt-0.5">
                                 Total Applications
                               </div>
                             </div>
@@ -344,7 +344,7 @@ export function EmployerFeatures() {
                               <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-none">
                                 28
                               </div>
-                              <div className="text-[10px] text-slate-500 font-medium mt-0.5">
+                              <div className="text-xs text-slate-500 font-medium mt-0.5">
                                 Shortlisted
                               </div>
                             </div>
@@ -359,7 +359,7 @@ export function EmployerFeatures() {
                               <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-none">
                                 12
                               </div>
-                              <div className="text-[10px] text-slate-500 font-medium mt-0.5">
+                              <div className="text-xs text-slate-500 font-medium mt-0.5">
                                 Interviews
                               </div>
                             </div>
@@ -374,7 +374,7 @@ export function EmployerFeatures() {
                               <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-none">
                                 5
                               </div>
-                              <div className="text-[10px] text-slate-500 font-medium mt-0.5">
+                              <div className="text-xs text-slate-500 font-medium mt-0.5">
                                 Hired
                               </div>
                             </div>
@@ -390,7 +390,7 @@ export function EmployerFeatures() {
                           <div className="relative pt-6 pb-1">
                             {/* Tooltip Badge matching Image 3: "32 Applications" */}
                             <div className="absolute top-0 left-[68%] -translate-x-1/2 flex flex-col items-center">
-                              <span className="rounded-md bg-slate-900 dark:bg-card px-2 py-0.5 text-[10px] font-bold text-white dark:text-slate-900 shadow-sm whitespace-nowrap">
+                              <span className="rounded-md bg-slate-900 dark:bg-card px-2 py-0.5 text-xs font-bold text-white dark:text-slate-900 shadow-sm whitespace-nowrap">
                                 32 Applications
                               </span>
                               <span className="h-1.5 w-1.5 rounded-full bg-blue-600 mt-1 ring-2 ring-white dark:ring-slate-900" />
