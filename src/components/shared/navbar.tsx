@@ -186,7 +186,7 @@ export function Navbar({ className }: NavbarProps) {
                         )}
                         <span className="relative z-10 inline-flex items-center gap-1">
                         {item.label}
-                        {"withArrow" in item && item.withArrow && (
+                        {"withArrow" in item && item.withArrow === true && (
                           <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
                         )}
                       </span>
@@ -229,7 +229,7 @@ export function Navbar({ className }: NavbarProps) {
                       )}
                       <span className="relative z-10 inline-flex items-center gap-1">
                         {item.label}
-                        {"withArrow" in item && item.withArrow && (
+                        {"withArrow" in item && item.withArrow === true && (
                           <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
                         )}
                       </span>
