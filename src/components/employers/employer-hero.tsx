@@ -61,7 +61,7 @@ export function EmployerHero() {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="mx-auto max-w-4xl text-balance text-3xl sm:text-[50px] font-semibold leading-[1.12] tracking-tight text-slate-900 dark:text-white"
           >
-            Post Jobs Free.
+            Post Jobs <span className="text-gradient-n">Free</span>.
             <br />
             Pay Only When You Shortlist
           </motion.h1>

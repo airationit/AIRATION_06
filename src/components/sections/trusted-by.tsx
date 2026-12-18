@@ -518,7 +518,7 @@ export function TrustedBy({ initialCompanies }: TrustedByProps) {
             id="trusted-by-heading"
             className="px-6 text-lg sm:text-xl md:text-[22px] font-semibold text-slate-900 dark:text-white tracking-tight text-center whitespace-nowrap"
           >
-            Companies on <span className="text-[#1E63F0] dark:text-blue-400">Hirance</span>
+            Companies on <span className="text-gradient-n">Hirance</span>
           </h2>
           <div className="flex-1 border-t border-[#E4E7EE] dark:border-slate-800" />
         </div>

@@ -383,7 +383,7 @@ export function EmployerRoleFitShowcase() {
           Hiring for any role?
         </span>
         <span className="block text-[30px] font-semibold">
-          See who <span className="text-[#1A8F4C]">fits</span> before you call.
+          See who <span className="text-gradient-n">fits</span> before you call.
         </span>
       </h2>
 

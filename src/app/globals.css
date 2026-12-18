@@ -4,6 +4,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@utility text-gradient-n {
+  background: linear-gradient(
+    90.17deg,
+    #205dda 44.81%,
+    #227d93 61.55%,
+    #249756 65.12%
+  );
+  background-clip: text;
+  color: transparent;
+}
+
 /* Shared center glow: adjust these values for all three homepage sections.
    For one section only, override variables on #want-to-hire,
    #playground, or #candidate-experience below this block. */
