@@ -112,7 +112,7 @@ export function HeroVideoCard({ className }: HeroVideoCardProps) {
             className="flex flex-col items-center text-center lg:items-start lg:text-left justify-center space-y-2.5 xs:space-y-3 sm:space-y-4 lg:space-y-5 max-w-sm xs:max-w-md md:max-w-lg lg:max-w-md xl:max-w-lg 2xl:max-w-xl"
           >
             {/* Main Headline */}
-            <h2 className="text-4xl font-bold tracking-tight text-white leading-[1.12] sm:leading-[1.1] drop-shadow-md">
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-[1.12] sm:leading-[1.1] drop-shadow-md">
               Apply in Seconds.
               <span className="block text-gradient-nd">
                 Match Instantly.

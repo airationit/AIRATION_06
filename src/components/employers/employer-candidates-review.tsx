@@ -228,10 +228,10 @@ function MatchRing({ percent, tone }: { percent: number; tone: MatchTone }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-        <span className="text-[11.5px] font-bold text-slate-900 dark:text-white">
+        <span className="text-xs font-bold text-slate-900 dark:text-white">
           {percent}%
         </span>
-        <span className="mt-0.5 text-[7px] font-semibold tracking-wider text-slate-500 uppercase">
+        <span className="mt-0.5 text-xs font-semibold tracking-wider text-slate-500 uppercase">
           MATCH
         </span>
       </div>
@@ -277,7 +277,7 @@ function CandidateCard({ c }: { c: CandidateCardData }) {
               <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
                 {c.name}
               </p>
-              <p className="flex items-center gap-1 text-[12px] text-slate-500 dark:text-slate-400 truncate">
+              <p className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 truncate">
                 <MapPin className="h-3 w-3 shrink-0" />
                 <span className="truncate">{c.location}</span>
               </p>
@@ -289,7 +289,7 @@ function CandidateCard({ c }: { c: CandidateCardData }) {
 
         {/* Role & Applied time */}
         <div className="mt-3">
-          <h3 className="text-[14px] font-semibold text-slate-900 dark:text-white truncate">
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-white truncate">
             {c.role}
           </h3>
           <p className="mt-0.5 text-[0.71875rem] text-slate-400 truncate">
@@ -314,12 +314,12 @@ function CandidateCard({ c }: { c: CandidateCardData }) {
           {c.skills.map((skill) => (
             <span
               key={skill}
-              className="inline-flex h-[25px] shrink-0 items-center whitespace-nowrap rounded-[6px] bg-slate-100 dark:bg-slate-800 pt-[3px] pr-2 pb-[4px] pl-2 text-[9.5px] font-medium text-slate-600 dark:text-slate-300"
+              className="inline-flex h-[25px] shrink-0 items-center whitespace-nowrap rounded-[6px] bg-slate-100 dark:bg-slate-800 pt-[3px] pr-2 pb-[4px] pl-2 text-xs font-medium text-slate-600 dark:text-slate-300"
             >
               {skill}
             </span>
           ))}
-          <span className="shrink-0 whitespace-nowrap text-[9.5px] font-medium text-slate-400">
+          <span className="shrink-0 whitespace-nowrap text-xs font-medium text-slate-400">
             +{c.extraSkills} more
           </span>
         </div>
@@ -327,7 +327,7 @@ function CandidateCard({ c }: { c: CandidateCardData }) {
 
       {/* Bottom Action Row */}
       <div className="mt-3.5 flex items-center gap-1.5 pt-3">
-        <span className="inline-flex h-8 items-center justify-center gap-1 rounded-lg border border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/40 px-2.5 text-[11px] font-semibold text-rose-600 dark:text-rose-400 shrink-0">
+        <span className="inline-flex h-8 items-center justify-center gap-1 rounded-lg border border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/40 px-2.5 text-xs font-semibold text-rose-600 dark:text-rose-400 shrink-0">
           <X className="h-3 w-3" />
           <span>Skip</span>
         </span>
@@ -338,7 +338,7 @@ function CandidateCard({ c }: { c: CandidateCardData }) {
 
         <span
           className={cn(
-            "inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold whitespace-nowrap",
+            "inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg px-2.5 text-xs font-semibold whitespace-nowrap",
             actionKind === "hire" &&
             "bg-[#15803D] text-white",
             actionKind === "shortlist" &&
@@ -405,9 +405,9 @@ export function EmployerCandidatesReview() {
     <section className="py-[45px] px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="text-center mb-8 sm:mb-10">
-          <h2 className="font-montserrat text-4xl sm:text-[30px] font-semibold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="font-montserrat text-2xl sm:text-4xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
             Review &amp; take action on{" "}
-            <span className="font-lora text-3xl font-medium text-[#15803D] dark:text-emerald-400">
+            <span className="font-lora text-xl sm:text-3xl font-medium text-[#15803D] dark:text-emerald-400">
               Candidates
             </span>
           </h2>

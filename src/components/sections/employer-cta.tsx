@@ -56,7 +56,7 @@ export function EmployerCTA({
           </div>
 
           {/* Heading */}
-          <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.1] text-balance text-white">
+          <h3 className="text-xl sm:text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.1] text-balance text-white">
             Ready to Hire <span className="text-gradient-blue">Smarter?</span>
           </h3>
 

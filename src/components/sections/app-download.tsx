@@ -69,7 +69,7 @@ export function AppDownload({ initialJobs }: AppDownloadProps = {}) {
             {/* Main Headline matching Figma */}
             <h2
               id="candidate-experience-heading"
-              className="text-balance text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900 dark:text-white leading-[1.15]"
+              className="text-balance text-xl sm:text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900 dark:text-white leading-[1.15]"
             >
               Stop Applying,{" "}
               <span className="italic font-medium">

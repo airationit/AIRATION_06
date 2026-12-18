@@ -414,7 +414,7 @@ export function EmployerCategoryCarousel() {
 
         </div>
 
-        <div className="flex shrink-0 gap-[10px] max-[900px]:hidden">
+        <div className="flex shrink-0 gap-[10px]">
           <button
             type="button"
             disabled={!canPrev}
@@ -529,7 +529,7 @@ export function EmployerCategoryCarousel() {
                   <CategorySvg index={idx} />
                 </div>
               )}
-              <div className="pointer-events-none absolute right-0 bottom-0 left-0 translate-y-[10px] bg-gradient-to-b from-transparent to-[#0A1020]/82 px-[14px] pt-[30px] pb-[12px] text-center text-[12.5px] leading-[1.45] font-semibold text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+              <div className="pointer-events-none absolute right-0 bottom-0 left-0 translate-y-[10px] bg-gradient-to-b from-transparent to-[#0A1020]/82 px-[14px] pt-[30px] pb-[12px] text-center text-xs leading-[1.45] font-semibold text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                 {cat.overlay}
               </div>
             </div>
@@ -542,7 +542,7 @@ export function EmployerCategoryCarousel() {
                   : "bg-gradient-to-b from-[#E6FAEF] to-[#DAF4E6]"
               )}
             >
-              <div className="emp-cat-t flex items-center text-center text-[18px] leading-[1.2] font-medium tracking-[0px] max-[900px]:text-[16px]">
+              <div className="emp-cat-t flex items-center text-center text-sm sm:text-lg leading-[1.2] font-medium tracking-[0px] max-[900px]:text-base">
                 {cat.title}
               </div>
             </div>
