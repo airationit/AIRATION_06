@@ -403,24 +403,17 @@ export function EmployerCategoryCarousel() {
     <section
       id="cat"
       aria-label="Hire by category"
-      className="emp-cat relative mx-auto w-full max-w-7xl overflow-x-clip px-4 sm:px-6 lg:px-8 pt-[44px] pb-[8px] font-[family-name:var(--font-poppins),sans-serif] max-[900px]:pt-[28px] max-[900px]:pb-0"
+      className="emp-cat relative mx-auto w-full max-w-7xl overflow-x-clip px-4 sm:px-6 lg:px-8 pt-11 pb-2 font-[family-name:var(--font-poppins),sans-serif] max-[900px]:pt-7 max-[900px]:pb-0"
     >
-      <div className="mb-[22px] flex items-end justify-between gap-[18px]">
-        <div>
-          <h2 className="heading-4xl-semibold">
-            Roles you can hire,{" "}by {" "}
-            <span className="text-gradient-n">category</span>
-          </h2>
+      <div className="mb-5.5 flex items-end justify-end gap-4.5">
 
-        </div>
-
-        <div className="flex shrink-0 gap-[10px]">
+        <div className="flex shrink-0 gap-2.5">
           <button
             type="button"
             disabled={!canPrev}
             onClick={() => scrollByCards(-1)}
             aria-label="Previous"
-            className="grid h-[46px] w-[46px] cursor-pointer place-items-center rounded-full border border-[#DDE3EE] bg-white text-[#0F172A] transition-all hover:enabled:-translate-y-[2px] hover:enabled:bg-[#0F172A] hover:enabled:text-white hover:enabled:shadow-[0_10px_20px_-10px_rgba(15,23,42,0.5)] disabled:cursor-default disabled:opacity-35"
+            className="grid h-11.5 w-11.5 cursor-pointer place-items-center rounded-full border border-[#DDE3EE] bg-white text-[#0F172A] transition-all hover:enabled:-translate-y-0.5 hover:enabled:bg-[#0F172A] hover:enabled:text-white hover:enabled:shadow-[0_10px_20px_-10px_rgba(15,23,42,0.5)] disabled:cursor-default disabled:opacity-35"
           >
             <svg
               width="18"
@@ -440,7 +433,7 @@ export function EmployerCategoryCarousel() {
             disabled={!canNext}
             onClick={() => scrollByCards(1)}
             aria-label="Next"
-            className="grid h-[46px] w-[46px] cursor-pointer place-items-center rounded-full border border-[#DDE3EE] bg-white text-[#0F172A] transition-all hover:enabled:-translate-y-[2px] hover:enabled:bg-[#0F172A] hover:enabled:text-white hover:enabled:shadow-[0_10px_20px_-10px_rgba(15,23,42,0.5)] disabled:cursor-default disabled:opacity-35"
+            className="grid h-11.5 w-11.5 cursor-pointer place-items-center rounded-full border border-[#DDE3EE] bg-white text-[#0F172A] transition-all hover:enabled:-translate-y-0.5 hover:enabled:bg-[#0F172A] hover:enabled:text-white hover:enabled:shadow-[0_10px_20px_-10px_rgba(15,23,42,0.5)] disabled:cursor-default disabled:opacity-35"
           >
             <svg
               width="18"
@@ -495,7 +488,7 @@ export function EmployerCategoryCarousel() {
             dragRef.current.moved = 0;
           }
         }}
-        className="-mx-[6px] flex snap-x snap-mandatory gap-[20px] overflow-x-auto px-[6px] pt-[12px] pb-[22px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-1.5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-1.5 pt-3 pb-5.5 scrollbar-none [&::-webkit-scrollbar]:hidden"
       >
         {CATEGORIES.map((cat, idx) => (
           <a
@@ -511,11 +504,11 @@ export function EmployerCategoryCarousel() {
                 ? "hover:border-[#9DB8FF]"
                 : "hover:border-[#7FD6A7]",
               inView
-                ? "translate-y-0 opacity-100 hover:-translate-y-[8px] hover:shadow-[0_30px_44px_-22px_rgba(15,23,42,0.5)]"
-                : "translate-y-[20px] opacity-0"
+                ? "translate-y-0 opacity-100 hover:-translate-y-2 hover:shadow-[0_30px_44px_-22px_rgba(15,23,42,0.5)]"
+                : "translate-y-5 opacity-0"
             )}
           >
-            <div className="relative h-[170px] overflow-hidden bg-[#D6E6FB] after:pointer-events-none after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[34px] after:bg-gradient-to-b after:from-transparent after:to-white/20 after:content-[''] max-[900px]:h-[130px]">
+            <div className="relative h-42.5 overflow-hidden bg-[#D6E6FB] after:pointer-events-none after:absolute after:right-0 after:bottom-0 after:left-0 after:h-8.5 after:bg-linear-to-b after:from-transparent after:to-white/20 after:content-[''] max-[900px]:h-32.5">
               {cat.img ? (
                 <img
                   src={cat.img}
@@ -529,20 +522,20 @@ export function EmployerCategoryCarousel() {
                   <CategorySvg index={idx} />
                 </div>
               )}
-              <div className="pointer-events-none absolute right-0 bottom-0 left-0 translate-y-[10px] bg-gradient-to-b from-transparent to-[#0A1020]/82 px-[14px] pt-[30px] pb-[12px] text-center text-xs leading-[1.45] font-semibold text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+              <div className="pointer-events-none absolute right-0 bottom-0 left-0 translate-y-2.5 bg-linear-to-b from-transparent to-[#0A1020]/82 px-3.5 pt-7.5 pb-3 text-center text-xs leading-[1.45] font-semibold text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                 {cat.overlay}
               </div>
             </div>
 
             <div
               className={cn(
-                "flex h-[78px] shrink-0 items-center justify-center px-[16px] max-[900px]:h-[68px]",
+                "flex h-19.5 shrink-0 items-center justify-center px-4 max-[900px]:h-17",
                 cat.tone === "b"
-                  ? "bg-gradient-to-b from-[#EAF2FF] to-[#E2ECFD]"
-                  : "bg-gradient-to-b from-[#E6FAEF] to-[#DAF4E6]"
+                  ? "bg-linear-to-b from-[#EAF2FF] to-[#E2ECFD]"
+                  : "bg-linear-to-b from-[#E6FAEF] to-[#DAF4E6]"
               )}
             >
-              <div className="emp-cat-t flex items-center text-center text-sm sm:text-lg leading-[1.2] font-medium tracking-[0px] max-[900px]:text-base">
+              <div className="emp-cat-t flex items-center text-center text-sm sm:text-lg leading-[1.2] font-medium tracking-normal max-[900px]:text-base">
                 {cat.title}
               </div>
             </div>
@@ -551,11 +544,11 @@ export function EmployerCategoryCarousel() {
       </div>
 
       <div
-        className="relative mx-auto h-[4px] max-w-[220px] rounded-[2px] bg-[#E3EAF6]"
+        className="relative mx-auto h-1 max-w-55 rounded-xs bg-[#E3EAF6]"
         aria-hidden="true"
       >
         <i
-          className="absolute top-0 bottom-0 block rounded-[2px] bg-[#22A55B] transition-[left,width] duration-150"
+          className="absolute top-0 bottom-0 block rounded-xs bg-[#22A55B] transition-[left,width] duration-150"
           style={barStyle}
         />
       </div>
