@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useMasterdataStore } from "@/store/masterdata-store";
 import {
-  POPULAR_JOB_ROLES,
   POPULAR_CITIES,
 } from "@/config/jobs-taxonomy";
 import { cn } from "@/lib/utils";
@@ -21,7 +20,7 @@ export function JobSeoLinks({ currentRoleSlug, currentCitySlug }: JobSeoLinksPro
   // Expand / collapse states for each section
   const [showAllCities, setShowAllCities] = useState(false);
   const [showAllPopular, setShowAllPopular] = useState(false);
-  const [showAllHubs, setShowAllHubs] = useState(false);
+  const [showAllDepartments, setShowAllDepartments] = useState(false);
 
   // 1. All Cities List (Tier 1 & Tier 2)
   const allCities = useMemo(() => {
@@ -49,28 +48,28 @@ export function JobSeoLinks({ currentRoleSlug, currentCitySlug }: JobSeoLinksPro
   // 2. Popular Job Roles & Special Tracks
   const popularRolesAndTracks = useMemo(() => {
     const items = [
-      { label: "Frontend Developer Jobs", slug: "frontend-developer" },
-      { label: "Full Stack Developer Jobs", slug: "full-stack-developer" },
-      { label: "React Developer Jobs", slug: "react-developer" },
-      { label: "Python Developer Jobs", slug: "python-developer" },
-      { label: "Telecaller / Inside Sales Jobs", slug: "telecaller" },
-      { label: "Sales Executive Jobs", slug: "sales-executive" },
-      { label: "Business Development (BDM)", slug: "business-development-manager" },
-      { label: "Human Resources (HR) Jobs", slug: "hr-manager" },
-      { label: "Accounts & Finance Jobs", slug: "accountant" },
-      { label: "Back Office Executive Jobs", slug: "back-office-executive" },
-      { label: "Customer Support Jobs", slug: "customer-support-associate" },
-      { label: "Data Entry Operator Jobs", slug: "data-entry-operator" },
-      { label: "UI/UX Designer Jobs", slug: "ui-ux-designer" },
-      { label: "Digital Marketing Jobs", slug: "digital-marketing-specialist" },
-      { label: "Work from Home / Remote Jobs", slug: "remote-jobs" },
-      { label: "Fresher Jobs (0-1 yrs)", slug: "freshers-jobs" },
-      { label: "Part Time Jobs", slug: "part-time-jobs" },
-      { label: "Internships with Stipend", slug: "internship-jobs" },
-      { label: "Data Analyst Jobs", slug: "data-analyst" },
-      { label: "DevOps & Cloud Jobs", slug: "devops-engineer" },
-      { label: "QA & Software Testing Jobs", slug: "qa-automation-engineer" },
-      { label: "Verified Employer Jobs", slug: "verified-jobs" },
+      { label: "Frontend Developer Jobs", shortLabel: "Frontend Developer", slug: "frontend-developer" },
+      { label: "Full Stack Developer Jobs", shortLabel: "Full Stack Developer", slug: "full-stack-developer" },
+      { label: "React Developer Jobs", shortLabel: "React Developer", slug: "react-developer" },
+      { label: "Python Developer Jobs", shortLabel: "Python Developer", slug: "python-developer" },
+      { label: "Telecaller / Inside Sales Jobs", shortLabel: "Telecaller & Sales", slug: "telecaller" },
+      { label: "Sales Executive Jobs", shortLabel: "Sales Executive", slug: "sales-executive" },
+      { label: "Business Development (BDM)", shortLabel: "Business Dev (BD)", slug: "business-development-manager" },
+      { label: "Human Resources (HR) Jobs", shortLabel: "HR Executive", slug: "hr-manager" },
+      { label: "Accounts & Finance Jobs", shortLabel: "Accounts & Finance", slug: "accountant" },
+      { label: "Back Office Executive Jobs", shortLabel: "Back Office Exec", slug: "back-office-executive" },
+      { label: "Customer Support Jobs", shortLabel: "Customer Support", slug: "customer-support-associate" },
+      { label: "Data Entry Operator Jobs", shortLabel: "Data Entry", slug: "data-entry-operator" },
+      { label: "UI/UX Designer Jobs", shortLabel: "UI/UX Designer", slug: "ui-ux-designer" },
+      { label: "Digital Marketing Jobs", shortLabel: "Digital Marketing", slug: "digital-marketing-specialist" },
+      { label: "Work from Home / Remote Jobs", shortLabel: "Work from Home", slug: "remote-jobs" },
+      { label: "Fresher Jobs (0-1 yrs)", shortLabel: "Freshers (0-1 yrs)", slug: "freshers-jobs" },
+      { label: "Part Time Jobs", shortLabel: "Part Time Jobs", slug: "part-time-jobs" },
+      { label: "Internships with Stipend", shortLabel: "Internships", slug: "internship-jobs" },
+      { label: "Data Analyst Jobs", shortLabel: "Data Analyst", slug: "data-analyst" },
+      { label: "DevOps & Cloud Jobs", shortLabel: "DevOps & Cloud", slug: "devops-engineer" },
+      { label: "QA & Software Testing Jobs", shortLabel: "QA & Testing", slug: "qa-automation-engineer" },
+      { label: "Verified Employer Jobs", shortLabel: "Verified Employers", slug: "verified-jobs" },
     ];
     const seen = new Set<string>();
     return items.filter((item) => {
@@ -87,15 +86,26 @@ export function JobSeoLinks({ currentRoleSlug, currentCitySlug }: JobSeoLinksPro
   // 3. Jobs by Department / Category
   const departments = useMemo(() => {
     const items = [
-      { label: "Engineering & Software Development", slug: "software-developer-jobs" },
-      { label: "Data Science, Analytics & AI", slug: "data-analyst" },
-      { label: "Design, UI/UX & Creative", slug: "ui-ux-designer" },
-      { label: "Marketing, SEO & Content Growth", slug: "digital-marketing-specialist" },
-      { label: "Sales & Business Development", slug: "sales-executive" },
-      { label: "Operations, Admin & Back Office", slug: "operations-executive" },
-      { label: "Human Resources & Talent Acquisition", slug: "hr-manager" },
-      { label: "Accounting, Banking & Finance", slug: "accountant" },
-      { label: "Customer Support & Telecalling", slug: "customer-support-associate" },
+      { label: "Engineering & Software Development", shortLabel: "Engineering", slug: "software-developer-jobs" },
+      { label: "Data Science, Analytics & AI", shortLabel: "Data Science & AI", slug: "data-analyst" },
+      { label: "Design, UI/UX & Creative", shortLabel: "UI/UX & Design", slug: "ui-ux-designer" },
+      { label: "Marketing, SEO & Content Growth", shortLabel: "Marketing & SEO", slug: "digital-marketing-specialist" },
+      { label: "Sales & Business Development", shortLabel: "Sales & BD", slug: "sales-executive" },
+      { label: "Operations, Admin & Back Office", shortLabel: "Operations & Admin", slug: "operations-executive" },
+      { label: "Human Resources & Talent Acquisition", shortLabel: "HR & Hiring", slug: "hr-manager" },
+      { label: "Accounting, Banking & Finance", shortLabel: "Finance & Accounts", slug: "accountant" },
+      { label: "Customer Support & Telecalling", shortLabel: "Customer Support", slug: "customer-support-associate" },
+      { label: "Product & Project Management", shortLabel: "Product Mgmt", slug: "product-management" },
+      { label: "IT & Information Security", shortLabel: "IT & Security", slug: "it-information-security" },
+      { label: "Quality Assurance & Testing", shortLabel: "QA & Testing", slug: "quality-assurance" },
+      { label: "Logistics & Supply Chain", shortLabel: "Logistics", slug: "logistics-supply-chain" },
+      { label: "Healthcare & Pharmaceuticals", shortLabel: "Healthcare", slug: "healthcare-doctor-hospital" },
+      { label: "Hospitality & Tourism", shortLabel: "Hospitality", slug: "restaurant-hospitality-tourism" },
+      { label: "Retail & eCommerce", shortLabel: "Retail & eCommerce", slug: "retail-ecommerce" },
+      { label: "Content, Media & Journalism", shortLabel: "Content & Media", slug: "content-editorial-journalism" },
+      { label: "Education & Teaching", shortLabel: "Education", slug: "education" },
+      { label: "Legal & Regulatory Affairs", shortLabel: "Legal & Affairs", slug: "legal-regulatory" },
+      { label: "Construction & Site Engineering", shortLabel: "Construction", slug: "construction-site-engineering" },
     ];
     const seen = new Set<string>();
     return items.filter((item) => {
@@ -105,98 +115,57 @@ export function JobSeoLinks({ currentRoleSlug, currentCitySlug }: JobSeoLinksPro
     });
   }, []);
 
-  // 4. High-Demand Role & Location Combinations
-  const trendingHubs = useMemo(() => {
-    const items = [
-      { label: "React Developers in Bangalore", slug: "react-developer-in-bangalore" },
-      { label: "Fresher Jobs in Lucknow", slug: "freshers-jobs-in-lucknow" },
-      { label: "Remote Frontend Engineers", slug: "remote-frontend-developer" },
-      { label: "UI/UX Designers in Mumbai", slug: "ui-ux-designer-in-mumbai" },
-      { label: "Python & AI Jobs in Hyderabad", slug: "python-developer-in-hyderabad" },
-      { label: "Full Stack Developers in Pune", slug: "full-stack-developer-in-pune" },
-      { label: "Inside Sales / Telecallers in Delhi NCR", slug: "telecaller-in-delhi-ncr" },
-      { label: "Fresher Jobs in Bangalore", slug: "freshers-jobs-in-bangalore" },
-      { label: "Sales Executives in Lucknow", slug: "sales-executive-in-lucknow" },
-      { label: "Remote Product Designers", slug: "remote-product-designer" },
-      { label: "DevOps & Cloud Engineers in Chennai", slug: "devops-engineer-in-chennai" },
-      { label: "Data Analysts in Gurgaon", slug: "data-analyst-in-gurgaon" },
-      { label: "Digital Marketing in Noida", slug: "digital-marketing-specialist-in-noida" },
-      { label: "Fresher Jobs in Pune", slug: "freshers-jobs-in-pune" },
-      { label: "Back Office Executives in Mumbai", slug: "back-office-executive-in-mumbai" },
-      { label: "Accountants in Kolkata", slug: "accountant-in-kolkata" },
-      { label: "Customer Support in Ahmedabad", slug: "customer-support-associate-in-ahmedabad" },
-      { label: "Sales Executives in Jaipur", slug: "sales-executive-in-jaipur" },
-      { label: "HR Executives in Chandigarh", slug: "hr-manager-in-chandigarh" },
-      { label: "Software Engineers in Kochi", slug: "full-stack-developer-in-kochi" },
-    ];
-    const seen = new Set<string>();
-    return items.filter((item) => {
-      if (seen.has(item.slug)) return false;
-      seen.add(item.slug);
-      return true;
-    });
-  }, []);
-
-  const visibleTrendingHubs = showAllHubs ? trendingHubs : trendingHubs.slice(0, 10);
+  const visibleDepartments = showAllDepartments ? departments : departments.slice(0, 10);
 
   return (
     <section
       aria-labelledby="career-directory-heading"
-      className="w-full bg-slate-100/90 dark:bg-slate-900/80 border-t border-border/60 py-8 sm:py-10"
+      className="w-full pb-5 sm:pb-10"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-3 sm:gap-4 border-t border-border/60 pt-10">
 
-        {/* SECTION 1: JOBS BY LOCATION (Find Jobs) */}
-        <div id="directory-cities" className="pb-8 border-b border-border/40 scroll-mt-32">
-          <h3 className="text-base sm:text-lg font-bold text-foreground mb-6">
-            Find Jobs
+        {/* SECTION 1: JOBS BY CATEGORIES */}
+        <div id="directory-categories" className="pb-2 sm:pb-2.5 border-b border-border/40 scroll-mt-32">
+          <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2 sm:mb-2.5">
+            Jobs by Categories
           </h3>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-y-3.5 gap-x-4 sm:gap-x-6">
-            {visibleCities.map((city) => {
-              const isActive = currentCitySlug === city.slug;
-              return (
-                <Link
-                  key={city.slug}
-                  href={`/jobs/jobs-in-${city.slug}`}
-                  className={cn(
-                    "text-sm font-medium transition-all duration-150 truncate hover:underline hover:underline-offset-4",
-                    isActive
-                      ? "text-brand-600 dark:text-brand-400 font-semibold"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  Jobs in {city.name}
-                </Link>
-              );
-            })}
-          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-y-2 sm:gap-y-2.5 gap-x-3 sm:gap-x-6">
+            {visibleDepartments.map((dept) => (
+              <Link
+                key={dept.slug}
+                href={`/jobs/${dept.slug}`}
+                className="text-[11.5px] xs:text-xs sm:text-sm font-normal text-muted-foreground hover:text-foreground hover:underline hover:underline-offset-4 transition-all duration-150 truncate leading-snug"
+              >
+                <span className="sm:hidden">{dept.shortLabel || dept.label}</span>
+                <span className="hidden sm:inline">{dept.label}</span>
+              </Link>
+            ))}
 
-          {allCities.length > 10 && (
-            <div className="mt-8 flex justify-center">
+            {departments.length > 10 && (
               <button
                 type="button"
-                onClick={() => setShowAllCities(!showAllCities)}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground transition-all cursor-pointer"
+                onClick={() => setShowAllDepartments(!showAllDepartments)}
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-all cursor-pointer w-fit"
               >
-                <span>{showAllCities ? "View less" : "View more"}</span>
-                {showAllCities ? (
+                <span>{showAllDepartments ? "View less" : "View more"}</span>
+                {showAllDepartments ? (
                   <ChevronUp className="h-4 w-4" />
                 ) : (
                   <ChevronDown className="h-4 w-4" />
                 )}
               </button>
-            </div>
-          )}
+            )}
+          </div>
         </div>
 
-        {/* SECTION 2: POPULAR JOB ROLES (Popular Jobs) */}
-        <div className="pb-8 border-b border-border/40">
-          <h3 className="text-base sm:text-lg font-bold text-foreground mb-6">
-            Popular Jobs
+        {/* SECTION 2: JOBS BY ROLES */}
+        <div id="directory-roles" className="pb-2 sm:pb-2.5 border-b border-border/40">
+          <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2 sm:mb-2.5">
+            Jobs by Roles
           </h3>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-y-3.5 gap-x-4 sm:gap-x-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-y-2 sm:gap-y-2.5 gap-x-3 sm:gap-x-6">
             {visiblePopularRoles.map((role) => {
               const isActive = currentRoleSlug === role.slug;
               return (
@@ -204,24 +173,23 @@ export function JobSeoLinks({ currentRoleSlug, currentCitySlug }: JobSeoLinksPro
                   key={role.slug}
                   href={`/jobs/${role.slug}`}
                   className={cn(
-                    "text-sm font-medium transition-all duration-150 truncate hover:underline hover:underline-offset-4",
+                    "text-[11.5px] xs:text-xs sm:text-sm font-normal transition-all duration-150 truncate leading-snug hover:underline hover:underline-offset-4",
                     isActive
-                      ? "text-brand-600 dark:text-brand-400 font-semibold"
+                      ? "text-brand-400 dark:text-brand-400 font-semibold"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  {role.label}
+                  <span className="sm:hidden">{role.shortLabel || role.label}</span>
+                  <span className="hidden sm:inline">{role.label}</span>
                 </Link>
               );
             })}
-          </div>
 
-          {popularRolesAndTracks.length > 10 && (
-            <div className="mt-8 flex justify-center">
+            {popularRolesAndTracks.length > 10 && (
               <button
                 type="button"
                 onClick={() => setShowAllPopular(!showAllPopular)}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-all cursor-pointer w-fit"
               >
                 <span>{showAllPopular ? "View less" : "View more"}</span>
                 {showAllPopular ? (
@@ -230,67 +198,54 @@ export function JobSeoLinks({ currentRoleSlug, currentCitySlug }: JobSeoLinksPro
                   <ChevronDown className="h-4 w-4" />
                 )}
               </button>
-            </div>
-          )}
-        </div>
-
-        {/* SECTION 3: JOBS BY DEPARTMENT */}
-        <div id="directory-departments" className="pb-8 border-b border-border/40 scroll-mt-32">
-          <h3 className="text-base sm:text-lg font-bold text-foreground mb-6">
-            Jobs by Department
-          </h3>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-y-3.5 gap-x-4 sm:gap-x-6">
-            {departments.map((dept) => (
-              <Link
-                key={dept.slug}
-                href={`/jobs/${dept.slug}`}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground hover:underline hover:underline-offset-4 transition-all duration-150 truncate"
-              >
-                {dept.label}
-              </Link>
-            ))}
+            )}
           </div>
         </div>
 
-        {/* SECTION 4: TRENDING CAREER HUBS */}
-        <div className="pb-4">
-          <h3 className="text-base sm:text-lg font-bold text-foreground mb-6">
-            Trending Career Hubs
+        {/* SECTION 3: JOBS BY CITIES */}
+        <div id="directory-cities" className="pb-2 sm:pb-2.5 border-b border-border/40 scroll-mt-32">
+          <h3 className="text-sm sm:text-base font-semibold text-foreground mb-2 sm:mb-2.5">
+            Jobs by Cities
           </h3>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-y-3.5 gap-x-4 sm:gap-x-6">
-            {visibleTrendingHubs.map((hub) => (
-              <Link
-                key={hub.slug}
-                href={`/jobs/${hub.slug}`}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground hover:underline hover:underline-offset-4 transition-all duration-150 truncate"
-              >
-                {hub.label}
-              </Link>
-            ))}
-          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-y-2 sm:gap-y-2.5 gap-x-3 sm:gap-x-6">
+            {visibleCities.map((city) => {
+              const isActive = currentCitySlug === city.slug;
+              return (
+                <Link
+                  key={city.slug}
+                  href={`/jobs/jobs-in-${city.slug}`}
+                  className={cn(
+                    "text-[11.5px] xs:text-xs sm:text-sm font-normal transition-all duration-150 truncate leading-snug hover:underline hover:underline-offset-4",
+                    isActive
+                      ? "text-brand-400 dark:text-brand-400 font-semibold"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  <span className="sm:hidden">{city.name}</span>
+                  <span className="hidden sm:inline">Jobs in {city.name}</span>
+                </Link>
+              );
+            })}
 
-          {trendingHubs.length > 10 && (
-            <div className="mt-8 flex justify-center">
+            {allCities.length > 10 && (
               <button
                 type="button"
-                onClick={() => setShowAllHubs(!showAllHubs)}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground transition-all cursor-pointer"
+                onClick={() => setShowAllCities(!showAllCities)}
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-all cursor-pointer w-fit"
               >
-                <span>{showAllHubs ? "View less" : "View more"}</span>
-                {showAllHubs ? (
+                <span>{showAllCities ? "View less" : "View more"}</span>
+                {showAllCities ? (
                   <ChevronUp className="h-4 w-4" />
                 ) : (
                   <ChevronDown className="h-4 w-4" />
                 )}
               </button>
-            </div>
-          )}
+            )}
+          </div>
         </div>
 
       </div>
     </section>
   );
 }
-

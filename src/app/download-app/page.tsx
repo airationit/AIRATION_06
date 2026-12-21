@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type { Metadata } from "next";
 import { DownloadAppContent } from "@/components/download-app/download-app-content";
 
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: "https://hirance.com/download-app",
     title: "Download Hirance Mobile App | Swipe. Match. Get Hired.",
     description:
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     siteName: "Hirance",
     images: [
       {
-        url: "/og.png",
+        url: `${siteConfig.url}/images/hirance-social.png`,
         width: 1200,
         height: 630,
         alt: "Download Hirance App",
@@ -37,8 +38,14 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Download Hirance Mobile App | Swipe. Match. Get Hired.",
-    description: "Download the Hirance Mobile App. Form-free job search, 1-tap swipe application, and direct HR chats.",
-    images: ["/og.png"],
+    description:
+      "Find verified jobs, apply with a swipe, and connect with employers on the Hirance app.",
+    images: [
+      {
+        url: `${siteConfig.url}/images/hirance-social.png`,
+        alt: "Find jobs and apply with Hirance",
+      },
+    ],
   },
 };
 export default function DownloadAppPage() {

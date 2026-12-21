@@ -1,77 +1,68 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 import {
   Hero,
   TrustedBy,
-  AppDownload,
-  WantToHire,
+  JobSwipeShowcase,
   BrandStatement,
   SwipePlayground,
+  CandidateCTA,
 } from "@/components/sections";
 import {
   Footer,
-  InteractiveDots,
+  FloatingAppBanner,
 } from "@/components/shared";
-import { fetchCompanies } from "@/lib/api";
+import { JobSeoLinks } from "@/components/jobs/job-seo-links";
+import { fetchCompanies, fetchJobs } from "@/lib/api";
 
 export const metadata: Metadata = {
-  title: "Hirance | Swipe. Match. Get Hired.",
+  title: "Hirance - Next-Gen Swipe-Based Hiring Platform | Swipe. Match. Get Hired.",
   description:
-    "Fastest way to Post & Apply for jobs — No forms, No scrolling, No waiting. AI-calculated match scores for candidates and 60-second job postings for employers.",
-  alternates: {
-    canonical: "https://hirance.com",
-  },
+    "Fastest way to Post & Apply for jobs. No forms, No scrolling, No waiting. AI-calculated match scores for candidates and 60-second job postings for employers.",
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://hirance.com",
-    title: "Hirance | Swipe. Match. Get Hired.",
-    description:
-      "Fastest way to Post & Apply for jobs — No forms, No scrolling, No waiting. Match directly with verified talent and employers.",
-    siteName: "Hirance",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Hirance — Swipe. Match. Get Hired.",
-        type: "image/png",
-      },
-      {
-        url: "/hirance-social.png",
-        width: 1200,
-        height: 630,
-        alt: "Hirance — Swipe. Match. Get Hired.",
-        type: "image/png",
-      },
-    ],
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "Hirance - Swipe. Match. Get Hired." }],
+    title: siteConfig.socialTitle,
+    description: siteConfig.socialDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hirance | Swipe. Match. Get Hired.",
-    description:
-      "Fastest way to Post & Apply for jobs — No forms, No scrolling, No waiting. Direct connection, zero spam, instant matchmaking.",
-    images: ["/og.png"],
+    title: siteConfig.socialTitle,
+    description: siteConfig.socialDescription,
+    images: [{ url: siteConfig.ogImage, alt: "Hirance - Swipe. Match. Get Hired." }],
   },
+  alternates: { canonical: siteConfig.url },
 };
 
 export default async function Home() {
-  const companiesRes = await fetchCompanies({ search: "", page_size: 100 });
+  const [companiesRes, jobsRes] = await Promise.all([
+    fetchCompanies({ search: "", page_size: 100 }),
+    fetchJobs({ page_size: 10 }),
+  ]);
+
+  const liveJobs = jobsRes?.data && Array.isArray(jobsRes.data) && jobsRes.data.length > 0
+    ? jobsRes.data
+    : undefined;
 
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-x-clip">
-      {/* Unified interactive dot canvas spanning all home page sections */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <InteractiveDots />
-      </div>
-
+    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-background dark:bg-background">
       {/* Hero section */}
-      <Hero />
+      <Hero initialJobs={liveJobs} />
 
       {/* Main content sections scrolling normally */}
       <TrustedBy initialCompanies={companiesRes?.data} />
-      <AppDownload />
-      <SwipePlayground />
-      <WantToHire />
+
+      {/* 3-Card Swipe Showcase Section */}
+      <JobSwipeShowcase />
+
+      <SwipePlayground initialJobs={liveJobs ? liveJobs.slice(0, 5) : undefined} />
+
+      <CandidateCTA />
+
+      <JobSeoLinks />
       <BrandStatement />
       <Footer />
     </main>

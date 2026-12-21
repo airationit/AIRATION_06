@@ -313,7 +313,7 @@ export function LaunchWrapper({ children }: LaunchWrapperProps) {
               href="mailto:support@hirance.com"
               aria-label="Contact Support"
               title="Contact Support"
-              className="inline-flex h-9 sm:h-10 md:h-11 items-center justify-center gap-1.5 sm:gap-2 rounded-full border border-blue-200/90 dark:border-blue-900 bg-white/90 dark:bg-slate-900/90 px-2.5 sm:px-3.5 md:px-4 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-all shadow-xs shrink-0 whitespace-nowrap"
+              className="inline-flex h-9 sm:h-10 md:h-11 items-center justify-center gap-1.5 sm:gap-2 rounded-full border border-blue-200/90 dark:border-blue-900 bg-card/90 dark:bg-slate-900/90 px-2.5 sm:px-3.5 md:px-4 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-all shadow-xs shrink-0 whitespace-nowrap"
             >
               <Mail className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-blue-500 shrink-0" />
               <span className="hidden sm:inline">
@@ -408,7 +408,7 @@ export function LaunchWrapper({ children }: LaunchWrapperProps) {
           </p>
 
           {/* Countdown Card */}
-          <div className="relative mt-8 sm:mt-12 w-full max-w-3xl mx-auto rounded-3xl bg-white dark:bg-slate-900/90 p-4 sm:p-7 md:p-8 shadow-[0_20px_50px_rgba(37,99,235,0.07),0_2px_10px_rgba(0,0,0,0.02)] border border-blue-100/70 dark:border-slate-800">
+          <div className="relative mt-8 sm:mt-12 w-full max-w-3xl mx-auto rounded-3xl bg-card dark:bg-slate-900/90 p-4 sm:p-7 md:p-8 shadow-[0_20px_50px_rgba(37,99,235,0.07),0_2px_10px_rgba(0,0,0,0.02)] border border-blue-100/70 dark:border-slate-800">
             <div className="grid grid-cols-4 gap-2.5 sm:gap-4 md:gap-6">
               {countdownUnits.map((unit, idx) => (
                 <div
@@ -437,7 +437,7 @@ export function LaunchWrapper({ children }: LaunchWrapperProps) {
       {/* ─────────────────────────────────────────────────────────────
           FOOTER
          ───────────────────────────────────────────────────────────── */}
-      <footer className="relative z-20 w-full border-t border-blue-100/60 dark:border-slate-800/60 bg-white/40 dark:bg-slate-950/40 px-4 py-5 sm:px-8 sm:py-6 text-center text-xs text-slate-500 dark:text-slate-400 backdrop-blur-md">
+      <footer className="relative z-20 w-full border-t border-blue-100/60 dark:border-slate-800/60 bg-card/40 dark:bg-slate-950/40 px-4 py-5 sm:px-8 sm:py-6 text-center text-xs text-slate-500 dark:text-slate-400 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
           <p>© {new Date().getFullYear()} Hirance Pvt Ltd. All rights reserved.</p>
 

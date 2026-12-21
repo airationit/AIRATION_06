@@ -16,6 +16,12 @@ import {
   Loader2,
   ChevronDown,
   Sparkles,
+  Code2,
+  BarChart3,
+  Palette,
+  Layers,
+  TrendingUp,
+  Home,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Job, getJobs } from "@/lib/jobs-data";
@@ -25,8 +31,10 @@ import { JobFiltersSidebar, JobFilterValues } from "./job-filters-sidebar";
 import { JobSeoLinks } from "./job-seo-links";
 import { useMasterdataStore } from "@/store/masterdata-store";
 import { POPULAR_CITIES } from "@/config/jobs-taxonomy";
+import { EXPERIENCE_FILTERS } from "@/config/experience-ranges";
 import { cn } from "@/lib/utils";
 import { Footer, InteractiveDots } from "@/components/shared";
+import { SwipePlayground } from "@/components/sections/swipe-playground";
 import { faqs } from "./jobs-faq-data";
 
 interface JobsContentProps {
@@ -42,6 +50,33 @@ interface JobsContentProps {
   jobTypeSlug?: string;
   workShiftSlug?: string;
   initialSearch?: string;
+  initialCategoryId?: string;
+}
+
+const DEFAULT_REMOTE_WORK_MODE_ID = "bf5f80ba-b651-47c0-be52-9978569789d7";
+
+function isRemoteWorkMode(id: string, name = "") {
+  const normalizedId = id.toLowerCase();
+  const value = `${id} ${name}`.toLowerCase().replace(/[_-]+/g, " ");
+  return (
+    normalizedId === DEFAULT_REMOTE_WORK_MODE_ID ||
+    value.includes("remote") ||
+    value.includes("wfh") ||
+    value.includes("work from home")
+  );
+}
+
+function selectedIds(value: string) {
+  return value.split(",").filter(Boolean);
+}
+
+function removeSelectedId(value: string, id: string) {
+  return selectedIds(value).filter((selectedId) => selectedId !== id).join(",");
+}
+
+function toNonNegativeNumber(value: string) {
+  const parsed = Number(value);
+  return value && Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;
 }
 
 export function JobsContent({
@@ -57,9 +92,11 @@ export function JobsContent({
   jobTypeSlug,
   workShiftSlug,
   initialSearch = "",
+  initialCategoryId = "",
 }: JobsContentProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeCategory, setActiveCategory] = useState<string>("All Questions");
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
 
   const filteredFaqs = faqs.filter(
     (faq) => activeCategory === "All Questions" || faq.category === activeCategory
@@ -68,14 +105,20 @@ export function JobsContent({
   const {
     loadMasterdata,
     jobRoles,
+    roleCategories,
     cities,
     workModes,
     jobTypes,
     workShifts,
-    experienceRanges,
     salaryRanges,
     skills,
   } = useMasterdataStore();
+
+  // Stable refs so executeSearch doesn't recreate when masterdata loads
+  const skillsRef = useRef(skills);
+  const salaryRangesRef = useRef(salaryRanges);
+  useEffect(() => { skillsRef.current = skills; }, [skills]);
+  useEffect(() => { salaryRangesRef.current = salaryRanges; }, [salaryRanges]);
 
   useEffect(() => {
     loadMasterdata();
@@ -85,12 +128,11 @@ export function JobsContent({
   const [jobs, setJobs] = useState<Job[]>(initialJobs);
   const [totalJobs, setTotalJobs] = useState<number>(initialTotalJobs);
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const pageSize = 10;
   const [totalPages, setTotalPages] = useState<number>(
-    Math.max(1, Math.ceil(initialTotalJobs / 5))
+    Math.max(1, Math.ceil(initialTotalJobs / pageSize))
   );
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const pageSize = 5;
-  const isInitialMount = useRef(true);
   const streamTopRef = useRef<HTMLDivElement>(null);
 
   // Comprehensive filter state strictly matching jobs_browse.md query parameters
@@ -98,20 +140,113 @@ export function JobsContent({
     search: initialSearch || "",
     roleId: "",
     roleSlug: roleSlug,
+    categoryIds: initialCategoryId,
     workModeId: workModeSlug || "",
     jobTypeId: jobTypeSlug || "",
     workShiftId: workShiftSlug || "",
     experienceId: experienceSlug || "",
+    experienceMinYears: "",
+    experienceMaxYears: "",
     salaryRangeId: "",
+    minSalary: "",
+    maxSalary: "",
     cityId: "",
     citySlug: citySlug || "all",
-    stateId: "",
     selectedSkillIds: [],
-    isFreeForCandidates: false,
     ordering: "-published_at",
   });
 
-  const prevPropsRef = useRef({ roleSlug, citySlug, experienceSlug, workModeSlug, jobTypeSlug, workShiftSlug, initialSearch });
+  const [isSortOpen, setIsSortOpen] = useState(false);
+  const sortDropdownRef = useRef<HTMLDivElement>(null);
+  const [isExperienceOpen, setIsExperienceOpen] = useState(false);
+  const experienceDropdownRef = useRef<HTMLDivElement>(null);
+  const [isLocationOpen, setIsLocationOpen] = useState(false);
+  const locationDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isSortOpen && !isExperienceOpen && !isLocationOpen) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (sortDropdownRef.current && !sortDropdownRef.current.contains(event.target as Node)) {
+        setIsSortOpen(false);
+      }
+      if (
+        experienceDropdownRef.current &&
+        !experienceDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsExperienceOpen(false);
+      }
+      if (
+        locationDropdownRef.current &&
+        !locationDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsLocationOpen(false);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsSortOpen(false);
+        setIsExperienceOpen(false);
+        setIsLocationOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [isSortOpen, isExperienceOpen, isLocationOpen]);
+
+  const experienceOptions = [
+    { value: "", label: "All Experience" },
+    ...EXPERIENCE_FILTERS.map((exp) => ({ value: exp.id, label: exp.label })),
+    ...(filters.experienceId &&
+      !EXPERIENCE_FILTERS.some((exp) => exp.id === filters.experienceId) &&
+      !["exp-0-1", "exp-1-3", "exp-3-5", "exp-5+"].includes(filters.experienceId)
+      ? [{ value: filters.experienceId, label: filters.experienceId.replace(/[-_]/g, " ") }]
+      : []),
+  ];
+  const activeExperienceLabel =
+    experienceOptions.find((opt) => opt.value === filters.experienceId)?.label || "All Experience";
+
+  const sortOptions = [
+    { value: "-published_at", label: "Newest First" },
+    { value: "published_at", label: "Oldest First" },
+    { value: "-salary_min", label: "Highest Salary" },
+    { value: "salary_min", label: "Lowest Salary" },
+  ];
+  const activeSortLabel =
+    sortOptions.find((opt) => opt.value === filters.ordering)?.label || "Newest First";
+
+  const remoteWorkModeId =
+    workModes.find((mode) => isRemoteWorkMode(mode.id, mode.name))?.id ||
+    DEFAULT_REMOTE_WORK_MODE_ID;
+  const selectedCitySlugs =
+    filters.citySlug && filters.citySlug !== "all"
+      ? filters.citySlug.split(",").filter(Boolean)
+      : [];
+  const locationOptions =
+    cities.length > 0
+      ? cities.map((city) => ({
+        slug: city.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        name: city.name,
+      }))
+      : POPULAR_CITIES;
+  const selectedLocationLabel = selectedCitySlugs
+    .map(
+      (slug) =>
+        locationOptions.find((city) => city.slug === slug)?.name ||
+        (slug === "delhi-ncr"
+          ? "Delhi NCR"
+          : slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, " "))
+    )
+    .join(", ");
+  const showSelectedLocationOption =
+    selectedCitySlugs.length > 1 ||
+    (selectedCitySlugs.length === 1 &&
+      !locationOptions.some((city) => city.slug === selectedCitySlugs[0]));
+
+  const prevPropsRef = useRef({ roleSlug, citySlug, experienceSlug, workModeSlug, jobTypeSlug, workShiftSlug, initialSearch, initialCategoryId });
 
   // Sync props on route changes only when props actually change
   useEffect(() => {
@@ -123,13 +258,15 @@ export function JobsContent({
       prev.workModeSlug !== workModeSlug ||
       prev.jobTypeSlug !== jobTypeSlug ||
       prev.workShiftSlug !== workShiftSlug ||
-      prev.initialSearch !== initialSearch
+      prev.initialSearch !== initialSearch ||
+      prev.initialCategoryId !== initialCategoryId
     ) {
-      prevPropsRef.current = { roleSlug, citySlug, experienceSlug, workModeSlug, jobTypeSlug, workShiftSlug, initialSearch };
+      prevPropsRef.current = { roleSlug, citySlug, experienceSlug, workModeSlug, jobTypeSlug, workShiftSlug, initialSearch, initialCategoryId };
       setFilters((f) => ({
         ...f,
         citySlug: citySlug || "all",
         roleSlug: roleSlug || "",
+        categoryIds: initialCategoryId,
         experienceId: experienceSlug || "",
         workModeId: workModeSlug || "",
         jobTypeId: jobTypeSlug || "",
@@ -138,7 +275,7 @@ export function JobsContent({
       }));
       setCurrentPage(1);
     }
-  }, [citySlug, roleSlug, experienceSlug, workModeSlug, jobTypeSlug, workShiftSlug, initialSearch]);
+  }, [citySlug, roleSlug, experienceSlug, workModeSlug, jobTypeSlug, workShiftSlug, initialSearch, initialCategoryId]);
 
   // Synchronize slug-based filters with masterdata store once loaded
   useEffect(() => {
@@ -151,13 +288,11 @@ export function JobsContent({
       let updatedExpId = prev.experienceId;
 
       if (experienceSlug) {
-        const direct = experienceRanges.find((x) => x.id === experienceSlug);
+        const direct = EXPERIENCE_FILTERS.find((x) => x.id === experienceSlug);
         if (direct) {
           updatedExpId = direct.id;
         } else if (experienceSlug === "freshers" || experienceSlug.includes("fresher")) {
-          const e = experienceRanges.find(
-            (x) => x.label.toLowerCase().includes("fresher") || Number(x.min_experience) === 0
-          );
+          const e = EXPERIENCE_FILTERS.find((x) => x.id === "freshers");
           if (e) updatedExpId = e.id;
         }
       }
@@ -227,7 +362,7 @@ export function JobsContent({
         experienceId: updatedExpId,
       };
     });
-  }, [workModeSlug, jobTypeSlug, workShiftSlug, experienceSlug, workModes, jobTypes, workShifts, experienceRanges]);
+  }, [workModeSlug, jobTypeSlug, workShiftSlug, experienceSlug, workModes, jobTypes, workShifts]);
 
   // Smooth scroll into directory section if keyword is searching for directory
   useEffect(() => {
@@ -254,16 +389,10 @@ export function JobsContent({
     async (pageToFetch: number, activeFilters: JobFilterValues) => {
       setIsLoading(true);
       try {
-        const skillsQuery =
-          activeFilters.selectedSkillIds.length > 0
-            ? skills
-              .filter((s) => activeFilters.selectedSkillIds.includes(s.id))
-              .map((s) => s.name)
-              .join(",")
-            : undefined;
+        const skillsQuery = activeFilters.selectedSkillIds.join(",") || undefined;
 
         const salObj = activeFilters.salaryRangeId
-          ? salaryRanges.find((s) => s.id === activeFilters.salaryRangeId)
+          ? salaryRangesRef.current.find((s) => s.id === activeFilters.salaryRangeId)
           : undefined;
 
         let resolvedMinSalary =
@@ -283,14 +412,24 @@ export function JobsContent({
           else if (activeFilters.salaryRangeId === "sal-4") { resolvedMinSalary = 100000; }
         }
 
+        if (activeFilters.minSalary) {
+          const parsedMin = Number(activeFilters.minSalary);
+          if (!Number.isNaN(parsedMin) && parsedMin >= 0) resolvedMinSalary = parsedMin;
+        }
+        if (activeFilters.maxSalary) {
+          const parsedMax = Number(activeFilters.maxSalary);
+          if (!Number.isNaN(parsedMax) && parsedMax >= 0) resolvedMaxSalary = parsedMax;
+        }
+
         const res = await getJobs({
           roleSlug: activeFilters.roleSlug,
           roleId: activeFilters.roleId,
+          categoryId: activeFilters.categoryIds,
           citySlug: activeFilters.citySlug,
           cityId: activeFilters.cityId,
-          stateId: activeFilters.stateId,
           experienceSlug: activeFilters.experienceId,
-          experienceId: activeFilters.experienceId,
+          experienceMinYears: toNonNegativeNumber(activeFilters.experienceMinYears),
+          experienceMaxYears: toNonNegativeNumber(activeFilters.experienceMaxYears),
           salaryRangeId: activeFilters.salaryRangeId,
           minSalary: resolvedMinSalary,
           maxSalary: resolvedMaxSalary,
@@ -298,7 +437,6 @@ export function JobsContent({
           workModeId: activeFilters.workModeId,
           workShiftId: activeFilters.workShiftId,
           skills: skillsQuery,
-          isFreeForCandidates: activeFilters.isFreeForCandidates,
           search: activeFilters.search,
           ordering: activeFilters.ordering as any,
           page: pageToFetch,
@@ -314,13 +452,36 @@ export function JobsContent({
         setIsLoading(false);
       }
     },
-    [skills, salaryRanges, pageSize]
+    [pageSize]
+  );
+
+  // Snapshot of initial server-rendered state — skip API if nothing has changed
+  // (Strict Mode safe: comparing values, not a flag that mutates on first run)
+  const initialStateKey = useRef(
+    JSON.stringify({ page: 1, search: initialSearch || "", roleSlug, categoryIds: initialCategoryId, citySlug: citySlug || "all", experienceSlug: experienceSlug || "", workModeSlug: workModeSlug || "", jobTypeSlug: jobTypeSlug || "", workShiftSlug: workShiftSlug || "", minSalary: "", maxSalary: "" })
   );
 
   // Trigger server-side fetch on page or filter changes (debounced for search text)
   useEffect(() => {
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
+    const currentKey = JSON.stringify({
+      page: currentPage,
+      search: filters.search,
+      roleSlug: filters.roleSlug,
+      categoryIds: filters.categoryIds,
+      citySlug: filters.citySlug,
+      experienceSlug: filters.experienceId,
+      workModeSlug: filters.workModeId,
+      jobTypeSlug: filters.jobTypeId,
+      workShiftSlug: filters.workShiftId,
+      minSalary: filters.minSalary || "",
+      maxSalary: filters.maxSalary || "",
+    });
+
+    // Restore initial server-rendered jobs if state returns to the initial snapshot
+    if (currentKey === initialStateKey.current) {
+      setJobs(initialJobs);
+      setTotalJobs(initialTotalJobs);
+      setTotalPages(Math.max(1, Math.ceil(initialTotalJobs / pageSize)));
       return;
     }
 
@@ -346,17 +507,20 @@ export function JobsContent({
       search: "",
       roleId: "",
       roleSlug: "",
+      categoryIds: "",
       workModeId: "",
       jobTypeId: "",
       workShiftId: "",
       experienceId: "",
+      experienceMinYears: "",
+      experienceMaxYears: "",
       salaryRangeId: "",
+      minSalary: "",
+      maxSalary: "",
       cityId: "",
       citySlug: "all",
-      stateId: "",
       selectedSkillIds: [],
-      isFreeForCandidates: false,
-      ordering: "relevance",
+      ordering: "-published_at",
     });
     setCurrentPage(1);
   };
@@ -373,105 +537,82 @@ export function JobsContent({
       });
     }
 
-    if (filters.roleId || filters.roleSlug) {
-      const roleObj = jobRoles.find((r) => r.id === filters.roleId);
-      tags.push({
-        id: "role",
-        label: roleObj?.name || filters.roleSlug.replace(/-/g, " "),
-        onRemove: () =>
-          setFilters((f) => ({ ...f, roleId: "", roleSlug: "" })),
-      });
+    selectedIds(filters.roleId).forEach((id) => {
+      const role = jobRoles.find((item) => item.id === id);
+      tags.push({ id: `role-${id}`, label: role?.name || id, onRemove: () => setFilters((f) => ({ ...f, roleId: removeSelectedId(f.roleId, id) })) });
+    });
+    if (filters.roleSlug && !filters.roleId) {
+      tags.push({ id: "role-slug", label: filters.roleSlug.replace(/-/g, " "), onRemove: () => setFilters((f) => ({ ...f, roleSlug: "" })) });
     }
+    selectedIds(filters.categoryIds).forEach((id) => {
+      const category = roleCategories.find((item) => item.id === id);
+      tags.push({ id: `category-${id}`, label: category?.name || id, onRemove: () => setFilters((f) => ({ ...f, categoryIds: removeSelectedId(f.categoryIds, id) })) });
+    });
+    selectedIds(filters.workModeId).forEach((id) => {
+      const mode = workModes.find((item) => item.id === id);
+      const label = isRemoteWorkMode(id, mode?.name) ? "Remote" : mode?.name || id;
+      tags.push({ id: `mode-${id}`, label, onRemove: () => setFilters((f) => ({ ...f, workModeId: removeSelectedId(f.workModeId, id) })) });
+    });
+    selectedIds(filters.jobTypeId).forEach((id) => {
+      const type = jobTypes.find((item) => item.id === id);
+      tags.push({ id: `type-${id}`, label: type?.name || id, onRemove: () => setFilters((f) => ({ ...f, jobTypeId: removeSelectedId(f.jobTypeId, id) })) });
+    });
+    selectedIds(filters.workShiftId).forEach((id) => {
+      const shift = workShifts.find((item) => item.id === id);
+      tags.push({ id: `shift-${id}`, label: shift?.name || id, onRemove: () => setFilters((f) => ({ ...f, workShiftId: removeSelectedId(f.workShiftId, id) })) });
+    });
 
-    if (filters.workModeId) {
-      const modeObj = workModes.find((m) => m.id === filters.workModeId);
-      const label =
-        modeObj?.name ||
-        (filters.workModeId === "585ed3ae-c9eb-4f89-a715-33544efa1c07" || filters.workModeId === "onsite"
-          ? "Work from Office"
-          : filters.workModeId === "8c974af2-6d8b-49c8-b891-0a5ce9847024" || filters.workModeId === "field"
-            ? "Field Job"
-            : filters.workModeId === "bf5f80ba-b651-47c0-be52-9978569789d7" || filters.workModeId === "remote"
-              ? "Work from Home"
-              : filters.workModeId);
-      tags.push({
-        id: "mode",
-        label,
-        onRemove: () => setFilters((f) => ({ ...f, workModeId: "" })),
-      });
-    }
-
-    if (filters.jobTypeId) {
-      const typeObj = jobTypes.find((t) => t.id === filters.jobTypeId);
-      const label =
-        typeObj?.name ||
-        (filters.jobTypeId === "c2e13590-f69f-4bd4-9545-09cf81daae9e" || filters.jobTypeId === "full-time"
-          ? "Full Time"
-          : filters.jobTypeId === "fdde7c2d-88e6-4ecf-9fb5-596ca7f81c69" || filters.jobTypeId === "part-time"
-            ? "Part Time"
-            : filters.jobTypeId === "28ecf748-85c0-4deb-9133-8f24ec85fc11" || filters.jobTypeId === "both"
-              ? "Both (Full-Time/Part-Time)"
-              : filters.jobTypeId);
-      tags.push({
-        id: "type",
-        label,
-        onRemove: () => setFilters((f) => ({ ...f, jobTypeId: "" })),
-      });
-    }
-
-    if (filters.workShiftId) {
-      const shiftObj = workShifts.find((s) => s.id === filters.workShiftId);
-      const label =
-        shiftObj?.name ||
-        (filters.workShiftId === "f7d70b0b-57c0-4014-8002-7d170de4c299" || filters.workShiftId === "day"
-          ? "Day Shift"
-          : filters.workShiftId === "6e9a009a-35af-4bfe-baa9-a77b56ca443b" || filters.workShiftId === "night"
-            ? "Night Shift"
-            : filters.workShiftId === "8a5eafb2-daef-4246-9e58-5331a2c94dcd" || filters.workShiftId === "hybrid"
-              ? "Hybrid"
-              : filters.workShiftId);
-      tags.push({
-        id: "shift",
-        label,
-        onRemove: () => setFilters((f) => ({ ...f, workShiftId: "" })),
-      });
-    }
-
-    if (filters.experienceId) {
-      const expObj = experienceRanges.find((e) => e.id === filters.experienceId);
+    if (filters.experienceId && !filters.experienceMinYears && !filters.experienceMaxYears) {
+      const expLabels = selectedIds(filters.experienceId).map(
+        (id) => EXPERIENCE_FILTERS.find((e) => e.id === id)?.label || id
+      );
       tags.push({
         id: "exp",
-        label: expObj?.label || filters.experienceId,
-        onRemove: () => setFilters((f) => ({ ...f, experienceId: "" })),
+        label: expLabels.join(", "),
+        onRemove: () => setFilters((f) => ({ ...f, experienceId: "", experienceMinYears: "", experienceMaxYears: "" })),
       });
     }
-
-    if (filters.salaryRangeId) {
-      const salObj = salaryRanges.find((s) => s.id === filters.salaryRangeId || s.label === filters.salaryRangeId);
+    if (filters.experienceMinYears || filters.experienceMaxYears) {
+      const min = filters.experienceMinYears ? `${filters.experienceMinYears}+ yrs` : "Any";
+      const max = filters.experienceMaxYears ? `Up to ${filters.experienceMaxYears} yrs` : "Any";
+      tags.push({ id: "experience-range", label: `${min} · ${max}`, onRemove: () => setFilters((f) => ({ ...f, experienceId: "", experienceMinYears: "", experienceMaxYears: "" })) });
+    }
+    if (filters.salaryRangeId || filters.minSalary || filters.maxSalary) {
       const fallbackLabels: Record<string, string> = {
         "sal-1": "Up to ₹25,000 / mo",
         "sal-2": "₹25,000 - ₹50,000 / mo",
         "sal-3": "₹50,000 - ₹1,00,000 / mo",
         "sal-4": "₹1,00,000+ / mo",
       };
+      const salLabels = selectedIds(filters.salaryRangeId).map((id) => {
+        const salObj = salaryRanges.find((s) => s.id === id || s.label === id);
+        return salObj?.label || fallbackLabels[id] || id;
+      });
+      const salaryBounds = [
+        filters.minSalary ? `₹${Number(filters.minSalary).toLocaleString("en-IN")}` : "",
+        filters.maxSalary ? `₹${Number(filters.maxSalary).toLocaleString("en-IN")}` : "",
+      ].filter(Boolean);
       tags.push({
         id: "salary",
-        label: salObj?.label || fallbackLabels[filters.salaryRangeId] || "Salary Range",
-        onRemove: () => setFilters((f) => ({ ...f, salaryRangeId: "" })),
+        label:
+          salLabels.length > 0
+            ? salLabels.join(", ")
+            : salaryBounds.length === 2
+              ? `${salaryBounds[0]} – ${salaryBounds[1]}`
+              : salaryBounds[0]
+                ? `From ${salaryBounds[0]}`
+                : `Up to ${salaryBounds[1]}`,
+        onRemove: () =>
+          setFilters((f) => ({ ...f, salaryRangeId: "", minSalary: "", maxSalary: "" })),
       });
     }
 
-    if (filters.citySlug && filters.citySlug !== "all") {
-      const cityObj = cities.find(
-        (c) => c.id === filters.cityId || c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === filters.citySlug
-      );
-      tags.push({
-        id: "city",
-        label: cityObj?.name || (filters.citySlug === "delhi-ncr" ? "Delhi NCR" : filters.citySlug.charAt(0).toUpperCase() + filters.citySlug.slice(1).replace(/-/g, " ")),
-        onRemove: () =>
-          setFilters((f) => ({ ...f, cityId: "", citySlug: "all" })),
-      });
-    }
+    selectedIds(filters.citySlug === "all" ? "" : filters.citySlug).forEach((slug, index) => {
+      const cityId = selectedIds(filters.cityId)[index] || "";
+      const city = cities.find((candidate) => candidate.id === cityId || candidate.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === slug);
+      const label = city?.name || (slug === "delhi-ncr" ? "Delhi NCR" : slug.replace(/-/g, " "));
+      tags.push({ id: `city-${slug}`, label, onRemove: () => setFilters((f) => ({ ...f, cityId: cityId ? removeSelectedId(f.cityId, cityId) : f.cityId, citySlug: removeSelectedId(f.citySlug === "all" ? "" : f.citySlug, slug) || "all" })) });
+    });
 
     filters.selectedSkillIds.forEach((skillId) => {
       const skillObj = skills.find((s) => s.id === skillId);
@@ -491,18 +632,19 @@ export function JobsContent({
     return tags;
   }, [
     filters,
+    jobs,
     jobRoles,
+    roleCategories,
     cities,
     workModes,
     jobTypes,
     workShifts,
-    experienceRanges,
     salaryRanges,
     skills,
   ]);
 
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-[#F9F9F9] dark:bg-background pt-6 sm:pt-8 transition-colors">
+    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-background font-montserrat dark:bg-background pt-6 sm:pt-8 transition-colors">
       {/* Unified interactive dot canvas matching homescreen page */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <InteractiveDots />
@@ -513,57 +655,23 @@ export function JobsContent({
         className="pointer-events-none absolute inset-0 -z-10"
         aria-hidden="true"
       >
-        <div className="absolute left-1/2 top-[10%] h-[24rem] w-[38rem] -translate-x-1/2 rounded-full bg-brand-400/10 blur-[130px]" />
-        <div className="absolute right-[-8%] top-[30%] h-[20rem] w-[24rem] rounded-full bg-sky-300/10 blur-[120px]" />
+        <div className="absolute left-1/2 top-[10%] h-96 w-152 -translate-x-1/2 rounded-full bg-brand-400/10 blur-[130px]" />
+        <div className="absolute right-[-8%] top-[30%] h-80 w-[24rem] rounded-full bg-sky-300/10 blur-[120px]" />
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 max-w-7xl pb-0">
-        {/* Breadcrumb Navigation */}
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center space-x-2 text-xs text-muted-foreground"
-        >
-          <Link href="/" className="hover:text-foreground transition-colors">
-            Home
-          </Link>
-          <ChevronRight className="h-3 w-3 text-muted-foreground/60" />
-          <Link href="/jobs" className="hover:text-foreground transition-colors">
-            Jobs
-          </Link>
-          {breadcrumbLabel && breadcrumbLabel !== "All Jobs" && (
-            <>
-              <ChevronRight className="h-3 w-3 text-muted-foreground/60" />
-              <span className="font-medium text-foreground truncate max-w-[200px] sm:max-w-none">
-                {breadcrumbLabel}
-              </span>
-            </>
-          )}
-        </nav>
-
         {/* PAGE HERO / TITLE HEADER */}
-        <div className="mt-6 mb-6 sm:mt-8 sm:mb-8">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <div>
-              <h1 className="text-[1.8rem] font-bold tracking-tight text-foreground">
-                {heading}
-              </h1>
-              <p className="mt-2.5 max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
-                {subheading}
-              </p>
-            </div>
-
-            {/* Live Count Indicator */}
-            <div className="flex items-center gap-2 self-start md:self-end rounded-xl border border-border/80 bg-card px-3.5 py-2 text-xs font-semibold text-foreground shadow-2xs shrink-0">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>
-                {totalJobs > 0 ? `${totalJobs} Live Openings` : `${initialTotalJobs} Positions`}
-              </span>
-            </div>
-          </div>
+        <div className="mt-6 mb-6 sm:mt-8 sm:mb-8 text-center">
+          <h1 className="font-montserrat text-3xl sm:text-heading font-semibold tracking-tight text-foreground">
+            <span className="text-gradient-n">Swipe</span>{" "} Right On Your Next Job
+          </h1>
+          <p className="mt-2.5 text-lg font-medium text-muted-foreground">
+            Search jobs here. Get the Hirance app to see your match score and swipe to apply
+          </p>
         </div>
 
         {/* FULL-WIDTH PROFESSIONAL SEARCH SECTION OVER FILTERS & CARDS */}
-        <div className="relative overflow-hidden mb-8 rounded-2xl border border-border/70 bg-card/60 dark:bg-card/40 p-4 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.03)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.15)] backdrop-blur-xl before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-brand-500/30 before:to-transparent">
+        <div className="relative z-20 mb-8 rounded-2xl border border-border/70 bg-card dark:bg-card/40 p-4 sm:p-5 backdrop-blur-xl">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -572,7 +680,7 @@ export function JobsContent({
             className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5"
           >
             {/* 1. Keyword / Title / Skill Search Input */}
-            <div className="relative flex-1 min-w-[220px]">
+            <div className="relative flex-1 min-w-55">
               <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="text"
@@ -582,7 +690,7 @@ export function JobsContent({
                   setFilters((f) => ({ ...f, search: e.target.value }));
                   setCurrentPage(1);
                 }}
-                className="h-11 sm:h-12 w-full rounded-xl border border-border/80 bg-background pl-10 pr-9 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
+                className="h-11 sm:h-12 w-full rounded-xl border border-border/80 bg-card pl-10 pr-9 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all"
               />
               {filters.search && (
                 <button
@@ -596,77 +704,168 @@ export function JobsContent({
             </div>
 
             {/* 2. City / Location Select */}
-            <div className="relative w-full md:w-48 lg:w-52">
-              <MapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <select
-                value={filters.citySlug || "all"}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  const cityObj = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === val || c.id === val
-                  );
-                  setFilters((f) => ({
-                    ...f,
-                    citySlug: val,
-                    cityId: cityObj?.id || (val === "all" ? "" : val),
-                  }));
-                  setCurrentPage(1);
-                }}
-                className="h-11 sm:h-12 w-full rounded-xl border border-border/80 bg-background pl-10 pr-8 text-xs sm:text-sm font-medium text-foreground focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer"
-              >
-                <option value="all">All Locations</option>
-                {cities && cities.length > 0 ? (
-                  cities.map((c) => {
-                    const slug = c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-                    return (
-                      <option key={c.id} value={slug}>
-                        {c.name}
-                      </option>
-                    );
-                  })
-                ) : (
-                  POPULAR_CITIES.map((c) => (
-                    <option key={c.slug} value={c.slug}>
-                      {c.name}
-                    </option>
-                  ))
-                )}
-              </select>
+            <div ref={locationDropdownRef} className="relative w-full md:w-56 lg:w-64">
+              {(() => {
+                const locationOptions = [
+                  { value: "all", label: "All Locations" },
+                  ...(cities && cities.length > 0
+                    ? cities.map((c) => ({
+                      value: c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+                      label: c.name,
+                      key: c.id,
+                    }))
+                    : POPULAR_CITIES.map((c) => ({
+                      value: c.slug,
+                      label: c.name,
+                      key: c.slug,
+                    }))),
+                  ...(showSelectedLocationOption
+                    ? [
+                      {
+                        value: filters.citySlug,
+                        label: selectedLocationLabel,
+                        key: `selected-${filters.citySlug}`,
+                      },
+                    ]
+                    : []),
+                ];
+                const currentCityValue = filters.citySlug || "all";
+                const activeLocationLabel =
+                  locationOptions.find((opt) => opt.value === currentCityValue)?.label ||
+                  "All Locations";
+
+                return (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setIsLocationOpen((prev) => !prev)}
+                      aria-haspopup="listbox"
+                      aria-expanded={isLocationOpen}
+                      className="flex h-11 sm:h-12 w-full items-center justify-between rounded-xl border border-border/80 bg-card pl-3.5 pr-3 text-xs sm:text-sm font-medium text-foreground focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer"
+                    >
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        <MapPin className="h-4 w-4 shrink-0 text-muted-foreground" />
+                        <span className="truncate">{activeLocationLabel}</span>
+                      </span>
+                      <ChevronDown
+                        className={cn(
+                          "h-4 w-4 shrink-0 text-muted-foreground transition-transform",
+                          isLocationOpen && "rotate-180"
+                        )}
+                      />
+                    </button>
+
+                    {isLocationOpen && (
+                      <div
+                        role="listbox"
+                        aria-label="Filter by location"
+                        className="absolute left-0 top-full z-30 mt-1.5 w-full overflow-hidden rounded-2xl border border-border/80 bg-card shadow-lg"
+                      >
+                        <div
+                          data-lenis-prevent
+                          className="max-h-72 overflow-y-auto overscroll-contain p-1.5"
+                        >
+                          {locationOptions.map((option) => {
+                            const isSelected = currentCityValue === option.value;
+                            return (
+                              <button
+                                key={"key" in option ? option.key : option.value}
+                                type="button"
+                                role="option"
+                                aria-selected={isSelected}
+                                onClick={() => {
+                                  const val = option.value;
+                                  const cityObj = cities.find(
+                                    (c) =>
+                                      c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === val ||
+                                      c.id === val
+                                  );
+                                  setFilters((f) => ({
+                                    ...f,
+                                    citySlug: val,
+                                    cityId: cityObj?.id || (val === "all" ? "" : val),
+                                  }));
+                                  setCurrentPage(1);
+                                  setIsLocationOpen(false);
+                                }}
+                                className={cn(
+                                  "flex w-full items-center rounded-xl px-3 py-2 text-left text-xs sm:text-sm transition-colors cursor-pointer",
+                                  isSelected
+                                    ? "bg-muted font-semibold text-foreground"
+                                    : "font-medium text-foreground/90 hover:bg-muted/60"
+                                )}
+                              >
+                                {option.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
             </div>
 
             {/* 3. Experience Level Select */}
-            <div className="relative w-full md:w-44 lg:w-48">
-              <Briefcase className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <select
-                value={filters.experienceId}
-                onChange={(e) => {
-                  setFilters((f) => ({ ...f, experienceId: e.target.value }));
-                  setCurrentPage(1);
-                }}
-                className="h-11 sm:h-12 w-full rounded-xl border border-border/80 bg-background pl-10 pr-8 text-xs sm:text-sm font-medium text-foreground focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer"
+            <div ref={experienceDropdownRef} className="relative w-full md:w-48 lg:w-52">
+              <button
+                type="button"
+                onClick={() => setIsExperienceOpen((prev) => !prev)}
+                aria-haspopup="listbox"
+                aria-expanded={isExperienceOpen}
+                className="flex h-11 sm:h-12 w-full items-center justify-between rounded-xl border border-border/80 bg-card pl-3.5 pr-3 text-xs sm:text-sm font-medium text-foreground focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all cursor-pointer"
               >
-                <option value="">All Experience</option>
-                {experienceRanges && experienceRanges.length > 0 ? (
-                  experienceRanges.map((exp) => (
-                    <option key={exp.id} value={exp.id}>
-                      {exp.label}
-                    </option>
-                  ))
-                ) : (
-                  <>
-                    <option value="exp-0-1">0-1 yrs (Freshers)</option>
-                    <option value="exp-1-3">1-3 yrs</option>
-                    <option value="exp-3-5">3-5 yrs</option>
-                    <option value="exp-5+">5+ yrs</option>
-                  </>
-                )}
-              </select>
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <Briefcase className="h-4 w-4 shrink-0 text-muted-foreground" />
+                  <span className="truncate">{activeExperienceLabel}</span>
+                </span>
+                <ChevronDown
+                  className={cn(
+                    "h-4 w-4 shrink-0 text-muted-foreground transition-transform",
+                    isExperienceOpen && "rotate-180"
+                  )}
+                />
+              </button>
+
+              {isExperienceOpen && (
+                <div
+                  role="listbox"
+                  aria-label="Filter by experience"
+                  className="absolute left-0 top-full z-30 mt-1.5 w-full rounded-2xl border border-border/80 bg-card p-1.5 shadow-lg"
+                >
+                  {experienceOptions.map((option) => {
+                    const isSelected = filters.experienceId === option.value;
+                    return (
+                      <button
+                        key={option.value || "all"}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        onClick={() => {
+                          setFilters((f) => ({ ...f, experienceId: option.value }));
+                          setCurrentPage(1);
+                          setIsExperienceOpen(false);
+                        }}
+                        className={cn(
+                          "flex w-full items-center rounded-xl px-3 py-2 text-left text-xs sm:text-sm transition-colors cursor-pointer",
+                          isSelected
+                            ? "bg-muted font-semibold text-foreground"
+                            : "font-medium text-foreground/90 hover:bg-muted/60"
+                        )}
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             {/* 4. Professional Search Button on Right */}
             <button
               type="submit"
-              className="inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 sm:px-8 text-sm font-bold text-white shadow-sm transition-all hover:bg-brand-700 active:scale-98 cursor-pointer shrink-0"
+              className="inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 sm:px-8 text-[0.84375rem] font-bold text-white shadow-sm transition-all hover:bg-brand-500 hover:shadow-md active:scale-98 cursor-pointer shrink-0"
             >
               <Search className="h-4 w-4" />
               <span>Search Jobs</span>
@@ -674,37 +873,37 @@ export function JobsContent({
           </form>
 
           {/* Quick Discovery Shortcut Pills (Apna style) */}
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-border/50 text-xs">
-            <span className="text-muted-foreground font-medium mr-1 flex items-center gap-1">
-              <Sparkles className="h-3 w-3 text-brand-600 dark:text-brand-400" />
-              Popular:
-            </span>
+          <div className="mt-3.5 flex flex-wrap items-center gap-2 text-xs">
             <button
               type="button"
               onClick={() => {
                 setFilters((f) => ({
                   ...f,
-                  citySlug: f.citySlug === "remote" ? "all" : "remote",
-                  cityId: "",
+                  workModeId: isRemoteWorkMode(
+                    f.workModeId,
+                    workModes.find((mode) => mode.id === f.workModeId)?.name
+                  )
+                    ? ""
+                    : remoteWorkModeId,
                 }));
                 setCurrentPage(1);
               }}
               className={cn(
                 "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "remote"
+                isRemoteWorkMode(
+                  filters.workModeId,
+                  workModes.find((mode) => mode.id === filters.workModeId)?.name
+                )
                   ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
+                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
               )}
             >
-              Work from Home
+              Remote (WFH)
             </button>
             <button
               type="button"
               onClick={() => {
-                const fresherRange = experienceRanges.find(
-                  (e) => e.label.toLowerCase().includes("fresher") || Number(e.min_experience) === 0
-                );
-                const targetId = fresherRange ? fresherRange.id : "";
+                const targetId = "freshers";
                 if (!targetId) return;
                 setFilters((f) => ({
                   ...f,
@@ -714,256 +913,301 @@ export function JobsContent({
               }}
               className={cn(
                 "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                experienceRanges.some(
-                  (e) =>
-                    e.id === filters.experienceId &&
-                    (e.label.toLowerCase().includes("fresher") || Number(e.min_experience) === 0)
-                )
+                filters.experienceId === "freshers"
                   ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
+                  : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
               )}
             >
-              Freshers (0-1 yrs)
+              Freshers
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "bangalore" ? "all" : "bangalore";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "bangalore"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Bangalore
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "lucknow" ? "all" : "lucknow";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "lucknow"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Lucknow
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "delhi-ncr" ? "all" : "delhi-ncr";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "delhi-ncr"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Delhi NCR
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "mumbai" ? "all" : "mumbai";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "mumbai"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Mumbai
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "pune" ? "all" : "pune";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "pune"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Pune
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "hyderabad" ? "all" : "hyderabad";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "hyderabad"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Hyderabad
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "noida" ? "all" : "noida";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "noida"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Noida
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilters((f) => {
-                  const next = f.citySlug === "gurgaon" ? "all" : "gurgaon";
-                  const match = cities.find(
-                    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === next
-                  );
-                  return {
-                    ...f,
-                    citySlug: next,
-                    cityId: match?.id || "",
-                  };
-                });
-                setCurrentPage(1);
-              }}
-              className={cn(
-                "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
-                filters.citySlug === "gurgaon"
-                  ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
-                  : "border-border/70 bg-background/60 text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
-              )}
-            >
-              Gurgaon
-            </button>
+            {[
+              { label: "Bengaluru", slug: "bengaluru" },
+              { label: "Lucknow", slug: "lucknow" },
+              { label: "Delhi", slug: "delhi" },
+              { label: "Mumbai", slug: "mumbai" },
+              { label: "Pune", slug: "pune" },
+              { label: "Hyderabad", slug: "hyderabad" },
+              { label: "Noida", slug: "noida" },
+              { label: "Gurugram", slug: "gurugram" },
+            ].map(({ label, slug }) => {
+              const selectedSlugs =
+                filters.citySlug && filters.citySlug !== "all"
+                  ? filters.citySlug.split(",").filter(Boolean)
+                  : [];
+              const isSelected = selectedSlugs.includes(slug);
+              return (
+                <button
+                  key={slug}
+                  type="button"
+                  onClick={() => {
+                    setFilters((f) => {
+                      const current =
+                        f.citySlug && f.citySlug !== "all"
+                          ? f.citySlug.split(",").filter(Boolean)
+                          : [];
+                      const nextSlugs = current.includes(slug)
+                        ? current.filter((s) => s !== slug)
+                        : [...current, slug];
+                      const nextCitySlug = nextSlugs.length > 0 ? nextSlugs.join(",") : "all";
+                      const matchedIds = nextSlugs
+                        .map((s) =>
+                          cities.find(
+                            (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === s
+                          )?.id
+                        )
+                        .filter(Boolean);
+                      return {
+                        ...f,
+                        citySlug: nextCitySlug,
+                        cityId: matchedIds.length === 1 ? matchedIds[0]! : "",
+                      };
+                    });
+                    setCurrentPage(1);
+                  }}
+                  className={cn(
+                    "rounded-lg border px-2.5 py-1 font-medium transition-colors cursor-pointer",
+                    isSelected
+                      ? "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300 font-semibold"
+                      : "border-border/70 bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
+                  )}
+                >
+                  {label}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Active Filter Tags */}
-          {activeTags.length > 0 && (
-            <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-border/60 pt-3">
-              <span className="text-xs text-muted-foreground font-medium mr-1">
-                Active filters:
-              </span>
-              {activeTags.map((tag) => (
-                <span
-                  key={tag.id}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-brand-500/20 bg-brand-50/80 dark:bg-brand-950/30 px-2.5 py-1 text-xs font-medium text-brand-700 dark:text-brand-300"
-                >
-                  <span>{tag.label}</span>
-                  <button
-                    type="button"
-                    onClick={tag.onRemove}
-                    className="rounded-full hover:bg-brand-200/50 dark:hover:bg-brand-800/50 p-0.5"
-                  >
-                    <X className="h-3 w-3" />
-                  </button>
-                </span>
-              ))}
+        </div>
 
+        {/* Featured Job Categories (6 from API) + Remote Work Mode */}
+        {(roleCategories.length > 0 || workModes.length > 0) && (
+          <div className="mb-6 mx-auto grid w-full max-w-314.25 grid-cols-2 gap-2.5 rounded-[12px] pt-1 pr-1.75 pb-1 pl-2.25 sm:grid-cols-4 lg:flex lg:min-h-12 lg:items-center lg:justify-between lg:gap-2">
+            {roleCategories.slice(0, 6).map((cat) => {
+              const lower = cat.name.toLowerCase();
+              const Icon = lower.includes("ai") || lower.includes("machine")
+                ? Sparkles
+                : lower.includes("software") || lower.includes("engineer") || lower.includes("dev")
+                  ? Code2
+                  : lower.includes("analys") || lower.includes("business")
+                    ? BarChart3
+                    : lower.includes("design") || lower.includes("ui")
+                      ? Palette
+                      : lower.includes("product")
+                        ? Layers
+                        : lower.includes("sales")
+                          ? TrendingUp
+                          : Briefcase;
+              const isActive = selectedIds(filters.categoryIds).includes(cat.id);
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => {
+                    setFilters((f) => ({
+                      ...f,
+                      categoryIds: isActive
+                        ? removeSelectedId(f.categoryIds, cat.id)
+                        : [...selectedIds(f.categoryIds), cat.id].join(","),
+                    }));
+                    setCurrentPage(1);
+                  }}
+                  title={cat.name}
+                  style={
+                    isActive
+                      ? {
+                        backgroundImage:
+                          "linear-gradient(var(--card), var(--card)), linear-gradient(90deg, #205DDA 0%, #227D93 50%, #249756 100%)",
+                        backgroundOrigin: "border-box",
+                        backgroundClip: "padding-box, border-box",
+                      }
+                      : undefined
+                  }
+                  className={cn(
+                    "flex h-13.5 w-full items-center justify-between gap-2 rounded-xl border-[1.5px] px-2.5 py-1.5 text-left transition-all cursor-pointer hover:shadow-xs lg:flex-1 lg:min-w-0",
+                    isActive
+                      ? "border-transparent text-foreground font-semibold"
+                      : "border-border bg-card text-foreground hover:border-brand-300"
+                  )}
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span
+                      className={cn(
+                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
+                        isActive
+                          ? "bg-[linear-gradient(135deg,#104BAC_0%,#1A9153_100%)] text-white"
+                          : "bg-muted text-muted-foreground"
+                      )}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span className="truncate text-xs font-semibold text-foreground">
+                      {cat.name}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+
+            {(() => {
+              const remoteMode = workModes.find((w) => {
+                const lower = w.name.trim().toLowerCase();
+                return lower.includes("remote") || lower.includes("home") || lower.includes("wfh");
+              });
+              if (!remoteMode) return null;
+              const isRemoteActive = selectedIds(filters.workModeId).includes(remoteMode.id);
+              return (
+                <button
+                  key={remoteMode.id}
+                  type="button"
+                  onClick={() => {
+                    setFilters((f) => ({
+                      ...f,
+                      workModeId: selectedIds(f.workModeId).includes(remoteMode.id)
+                        ? removeSelectedId(f.workModeId, remoteMode.id)
+                        : [...selectedIds(f.workModeId), remoteMode.id].join(","),
+                    }));
+                    setCurrentPage(1);
+                  }}
+                  title={remoteMode.name}
+                  style={
+                    isRemoteActive
+                      ? {
+                        backgroundImage:
+                          "linear-gradient(var(--card), var(--card)), linear-gradient(90deg, #205DDA 0%, #227D93 50%, #249756 100%)",
+                        backgroundOrigin: "border-box",
+                        backgroundClip: "padding-box, border-box",
+                      }
+                      : undefined
+                  }
+                  className={cn(
+                    "flex h-13.5 w-full items-center justify-between gap-2 rounded-xl border-[1.5px] px-2.5 py-1.5 text-left transition-all cursor-pointer hover:shadow-xs lg:flex-1 lg:min-w-0",
+                    isRemoteActive
+                      ? "border-transparent text-foreground font-semibold"
+                      : "border-border bg-card text-foreground hover:border-brand-300"
+                  )}
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span
+                      className={cn(
+                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
+                        isRemoteActive
+                          ? "bg-[linear-gradient(135deg,#104BAC_0%,#1A9153_100%)] text-white"
+                          : "bg-muted text-muted-foreground"
+                      )}
+                    >
+                      <Home className="h-4 w-4" />
+                    </span>
+                    <span
+                      className={cn(
+                        "truncate text-xs font-semibold",
+                        isRemoteActive ? "text-brand-700 dark:text-brand-300" : "text-foreground"
+                      )}
+                    >
+                      Remote
+                    </span>
+                  </div>
+                </button>
+              );
+            })()}
+          </div>
+        )}
+
+        {/* Top Bar: Jobs Count + Sort + Mobile Filter Trigger */}
+        <div className="mb-2 flex flex-col-reverse items-start gap-4 sm:mb-4 sm:flex-row sm:items-center sm:justify-between px-1">
+          <div className="flex items-center gap-3">
+            <p className="text-[0.9375rem] font-medium text-[#475569] dark:text-slate-400">
+              <strong className="font-bold text-slate-900 dark:text-white">
+                {totalJobs}
+              </strong>{" "}
+              {totalJobs === 1 ? "job found" : "jobs found"}
+            </p>
+            {isLoading && (
+              <span className="flex items-center gap-1.5 text-xs font-medium text-brand-600 dark:text-brand-400">
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <span>Updating jobs...</span>
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            {/* Sort / Ordering Dropdown */}
+            <div ref={sortDropdownRef} className="relative">
               <button
                 type="button"
-                onClick={handleResetFilters}
-                className="text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors ml-auto cursor-pointer"
+                onClick={() => setIsSortOpen((prev) => !prev)}
+                aria-haspopup="listbox"
+                aria-expanded={isSortOpen}
+                className="flex h-9.5 items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3 text-xs transition-colors hover:border-border cursor-pointer"
               >
-                Clear All
+                <span className="text-muted-foreground whitespace-nowrap">Sort by:</span>
+                <span className="font-semibold text-foreground whitespace-nowrap">
+                  {activeSortLabel}
+                </span>
+                <ChevronDown
+                  className={cn(
+                    "h-3.5 w-3.5 text-muted-foreground transition-transform",
+                    isSortOpen && "rotate-180"
+                  )}
+                />
               </button>
+
+              {isSortOpen && (
+                <div
+                  role="listbox"
+                  aria-label="Sort jobs by"
+                  className="absolute right-0 top-full z-30 mt-1.5 w-48 rounded-2xl border border-border/80 bg-card p-1.5 shadow-lg"
+                >
+                  {sortOptions.map((option) => {
+                    const isSelected = filters.ordering === option.value;
+                    return (
+                      <button
+                        key={option.value}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        onClick={() => {
+                          setFilters((f) => ({ ...f, ordering: option.value }));
+                          setCurrentPage(1);
+                          setIsSortOpen(false);
+                        }}
+                        className={cn(
+                          "flex w-full items-center rounded-xl px-3 py-2 text-left text-xs transition-colors cursor-pointer",
+                          isSelected
+                            ? "bg-muted font-semibold text-foreground"
+                            : "font-medium text-foreground/90 hover:bg-muted/60"
+                        )}
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
-          )}
+
+            {/* Mobile Filters Button Trigger */}
+            <button
+              type="button"
+              onClick={() => setIsMobileDrawerOpen(true)}
+              className="lg:hidden inline-flex h-9.5 items-center gap-1.5 rounded-xl border border-border/80 bg-card px-3.5 text-xs font-semibold text-foreground shadow-2xs hover:bg-muted cursor-pointer"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 text-success-700" />
+              <span>Filters</span>
+              {activeTags.length > 0 && (
+                <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-foreground/70">
+                  <span>[</span>
+                  <span className="font-mono font-black text-foreground/80 blur-sm">{activeTags.length}</span>
+                  <span>]</span>
+                </span>
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Main 2-Column Layout: Left Filters + Middle Jobs List */}
-        <div className="grid grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-12 gap-8 items-stretch">
           {/* LEFT SIDEBAR: FILTERS */}
-          <div className="col-span-12 lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20 self-start">
+          <div className="col-span-12 lg:col-span-4 xl:col-span-3">
             <JobFiltersSidebar
               filters={filters}
               onChange={(newFilters) => {
@@ -979,81 +1223,105 @@ export function JobsContent({
           </div>
 
           {/* MIDDLE SCREEN: JOB LISTINGS */}
-          <div ref={streamTopRef} className="col-span-12 lg:col-span-8 xl:col-span-9 space-y-5">
-            {/* Stream Header Toolbar: Results count + Sort + Mobile Filter Trigger */}
-            <div className="flex items-center justify-between px-1">
-              <span className="text-xs sm:text-sm text-muted-foreground font-medium flex items-center gap-2">
-                {isLoading ? (
-                  <span className="flex items-center gap-1.5 text-brand-600 dark:text-brand-400">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    <span>Updating jobs...</span>
-                  </span>
-                ) : (
-                  <span>
-                    Showing{" "}
-                    <strong className="text-foreground">
-                      {totalJobs === 0 ? 0 : (currentPage - 1) * pageSize + 1}–
-                      {Math.min(currentPage * pageSize, totalJobs)}
-                    </strong>{" "}
-                    of <strong className="text-foreground">{totalJobs}</strong>{" "}
-                    {totalJobs === 1 ? "opening" : "openings"}
-                  </span>
-                )}
-              </span>
-
-              <div className="flex items-center gap-2.5">
-                {/* Sort / Ordering Dropdown */}
-                <div className="relative flex items-center">
-                  <ArrowUpDown className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-                  <select
-                    value={filters.ordering}
-                    onChange={(e) => {
-                      setFilters((f) => ({ ...f, ordering: e.target.value }));
-                      setCurrentPage(1);
-                    }}
-                    className="h-9.5 rounded-xl border border-border/80 bg-background pl-8.5 pr-7 text-xs font-semibold text-foreground focus:border-brand-500 focus:outline-none cursor-pointer"
+          <div ref={streamTopRef} className="col-span-12 lg:col-span-8 xl:col-span-9 flex flex-col gap-5">
+            {activeTags.length > 0 && (
+              <div role="group" aria-label="Active filters" className="flex flex-wrap items-center gap-2">
+                {activeTags.slice(0, 4).map((tag) => (
+                  <button
+                    key={tag.id}
+                    type="button"
+                    onClick={tag.onRemove}
+                    aria-label={`Remove ${tag.label} filter`}
+                    className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-800 transition-colors hover:border-brand-300 hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:border-brand-800 dark:bg-brand-950/40 dark:text-brand-200 dark:hover:bg-brand-900/50"
                   >
-                    <option value="relevance">Relevance</option>
-                    <option value="-published_at">Newest First</option>
-                    <option value="published_at">Oldest First</option>
-                    <option value="-compatibility_score">Most Relevant</option>
-                    <option value="-created_at">Recently Created</option>
-                  </select>
-                </div>
+                    <span className="truncate">{tag.label}</span>
+                    <X aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                  </button>
+                ))}
 
-                {/* Mobile Filters Button Trigger */}
-                <button
-                  type="button"
-                  onClick={() => setIsMobileDrawerOpen(true)}
-                  className="flex lg:hidden h-9.5 items-center gap-1.5 rounded-xl border border-border/80 bg-background px-3 text-xs font-semibold text-foreground hover:bg-muted cursor-pointer"
-                >
-                  <SlidersHorizontal className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />
-                  <span>Filters</span>
-                  {activeTags.length > 0 && (
-                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-[10px] font-bold text-white">
-                      {activeTags.length}
-                    </span>
-                  )}
-                </button>
+                {activeTags.length > 4 && (
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setShowMoreFilters((isOpen) => !isOpen)}
+                      aria-expanded={showMoreFilters}
+                      aria-controls="more-active-filters"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-brand-300 bg-brand-50 px-3 text-xs font-semibold text-brand-800 transition-colors hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:border-brand-700 dark:bg-brand-950/40 dark:text-brand-200 dark:hover:bg-brand-900/50"
+                    >
+                      +{activeTags.length - 4} more
+                      <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", showMoreFilters && "rotate-180")} />
+                    </button>
+
+                    {showMoreFilters && (
+                      <div
+                        id="more-active-filters"
+                        role="group"
+                        aria-label="More active filters"
+                        className="absolute left-0 top-full z-20 mt-2 flex min-w-64 max-w-[min(24rem,calc(100vw-2rem))] flex-wrap gap-2 rounded-xl border border-border bg-card p-3 shadow-lg"
+                      >
+                        {activeTags.slice(4).map((tag) => (
+                          <button
+                            key={tag.id}
+                            type="button"
+                            onClick={() => {
+                              tag.onRemove();
+                              if (activeTags.length <= 5) setShowMoreFilters(false);
+                            }}
+                            aria-label={`Remove ${tag.label} filter`}
+                            className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-800 transition-colors hover:border-brand-300 hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:border-brand-800 dark:bg-brand-950/40 dark:text-brand-200 dark:hover:bg-brand-900/50"
+                          >
+                            <span className="truncate">{tag.label}</span>
+                            <X aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
-            </div>
+            )}
 
-            {/* Job Listings Grid with Skeleton Loading State */}
             {isLoading ? (
-              <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 sm:gap-3.5 items-stretch">
+              <div className="grid grid-cols-1 gap-4">
                 <JobCardSkeleton count={pageSize} />
               </div>
             ) : jobs.length > 0 ? (
               <>
-                <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 sm:gap-3.5 items-stretch">
-                  {jobs.map((job, idx) => (
-                    <JobCard key={job.id} job={job} index={idx} />
-                  ))}
+                <div className="grid grid-cols-1 gap-4">
+                  {[...jobs]
+                    .sort((a, b) => {
+                      if (filters.search?.trim()) return 0;
+                      if (filters.ordering === "-salary_min") {
+                        const aHas = a.salaryMin != null && a.salaryMin > 0;
+                        const bHas = b.salaryMin != null && b.salaryMin > 0;
+                        if (aHas && !bHas) return -1;
+                        if (!aHas && bHas) return 1;
+                        if (!aHas && !bHas) return 0;
+                        return (b.salaryMin ?? 0) - (a.salaryMin ?? 0);
+                      }
+                      if (filters.ordering === "salary_min") {
+                        const aHas = a.salaryMin != null && a.salaryMin > 0;
+                        const bHas = b.salaryMin != null && b.salaryMin > 0;
+                        if (aHas && !bHas) return -1;
+                        if (!aHas && bHas) return 1;
+                        if (!aHas && !bHas) return 0;
+                        return (a.salaryMin ?? 0) - (b.salaryMin ?? 0);
+                      }
+                      const aDate = new Date(a.postedDate || 0).getTime();
+                      const bDate = new Date(b.postedDate || 0).getTime();
+                      if (filters.ordering === "published_at" || filters.ordering === "created_at") {
+                        return aDate - bDate;
+                      }
+                      return bDate - aDate;
+                    })
+                    .map((job, idx) => (
+                      <JobCard key={job.id} job={job} index={idx} />
+                    ))}
                 </div>
 
                 {/* Enhanced Server-Side Pagination Controls */}
                 {totalPages > 1 && (
-                  <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/60 pt-6">
+                  <div className="mt-6 lg:mt-auto flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/60 pt-6">
                     {/* Left status badge */}
                     <div className="text-xs text-muted-foreground font-medium order-2 sm:order-1">
                       Page <strong className="text-foreground">{currentPage}</strong> of{" "}
@@ -1069,7 +1337,7 @@ export function JobsContent({
                         disabled={currentPage === 1 || isLoading}
                         onClick={() => handlePageChange(1)}
                         aria-label="First page"
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border/70 bg-card text-muted-foreground transition-all hover:border-brand-500/40 hover:text-foreground hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border/70 bg-card text-muted-foreground transition-all hover:border-brand-500/40 hover:text-foreground hover:bg-muted disabled:text-muted-foreground/40 disabled:border-border/50 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
                       >
                         <ChevronsLeft className="h-4 w-4" />
                       </button>
@@ -1080,7 +1348,7 @@ export function JobsContent({
                         disabled={currentPage === 1 || isLoading}
                         onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
                         aria-label="Previous page"
-                        className="inline-flex h-9 items-center gap-1 rounded-xl border border-border/70 bg-card px-2.5 sm:px-3 text-xs font-medium text-foreground transition-all hover:border-brand-500/40 hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
+                        className="inline-flex h-9 items-center gap-1 rounded-xl border border-border/70 bg-card px-2.5 sm:px-3 text-xs font-medium text-foreground transition-all hover:border-brand-500/40 hover:bg-muted disabled:text-muted-foreground/40 disabled:border-border/50 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
                       >
                         <ChevronLeft className="h-4 w-4" />
                         <span className="hidden sm:inline">Prev</span>
@@ -1109,7 +1377,7 @@ export function JobsContent({
                                 onClick={() => handlePageChange(p)}
                                 aria-current={currentPage === p ? "page" : undefined}
                                 className={cn(
-                                  "h-9 min-w-[36px] px-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer",
+                                  "h-9 min-w-9 px-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer",
                                   currentPage === p
                                     ? "bg-brand-600 text-white shadow-xs font-bold ring-2 ring-brand-500/20"
                                     : "border border-border/70 bg-card text-muted-foreground hover:text-foreground hover:border-brand-500/40 hover:bg-muted"
@@ -1127,7 +1395,7 @@ export function JobsContent({
                         disabled={currentPage === totalPages || isLoading}
                         onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
                         aria-label="Next page"
-                        className="inline-flex h-9 items-center gap-1 rounded-xl border border-border/70 bg-card px-2.5 sm:px-3 text-xs font-medium text-foreground transition-all hover:border-brand-500/40 hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
+                        className="inline-flex h-9 items-center gap-1 rounded-xl border border-border/70 bg-card px-2.5 sm:px-3 text-xs font-medium text-foreground transition-all hover:border-brand-500/40 hover:bg-muted disabled:text-muted-foreground/40 disabled:border-border/50 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
                       >
                         <span className="hidden sm:inline">Next</span>
                         <ChevronRight className="h-4 w-4" />
@@ -1139,7 +1407,7 @@ export function JobsContent({
                         disabled={currentPage === totalPages || isLoading}
                         onClick={() => handlePageChange(totalPages)}
                         aria-label="Last page"
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border/70 bg-card text-muted-foreground transition-all hover:border-brand-500/40 hover:text-foreground hover:bg-muted disabled:opacity-30 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border/70 bg-card text-muted-foreground transition-all hover:border-brand-500/40 hover:text-foreground hover:bg-muted disabled:text-muted-foreground/40 disabled:border-border/50 disabled:cursor-not-allowed shadow-2xs cursor-pointer"
                       >
                         <ChevronsRight className="h-4 w-4" />
                       </button>
@@ -1149,111 +1417,57 @@ export function JobsContent({
               </>
             ) : (
               /* Authentic clean empty state without dummy jobs */
-              <div className="rounded-3xl border border-dashed border-border/80 p-12 text-center bg-card/60">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400">
-                  <Briefcase className="h-6 w-6" />
+              <div className="space-y-6">
+                <div className="rounded-3xl border border-dashed border-border/80 p-5 text-center bg-card">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.5 6.5C8.5 5.096 8.5 4.393 8.837 3.889C8.98296 3.67053 9.17053 3.48296 9.389 3.337C9.893 3 10.596 3 12 3C13.404 3 14.107 3 14.611 3.337C14.8295 3.48296 15.017 3.67053 15.163 3.889C15.5 4.393 15.5 5.096 15.5 6.5M2 12.5H22M22 13.5V14C22 17.3 22 18.95 20.975 19.975C19.95 21 18.3 21 15 21H9C5.7 21 4.05 21 3.025 19.975C2 18.95 2 17.3 2 14V13.5C2 10.2 2 8.55 3.025 7.525C4.05 6.5 5.7 6.5 9 6.5H15C18.3 6.5 19.95 6.5 20.975 7.525C22 8.55 22 10.2 22 13.5Z" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor" /><path d="M10 12.5V13.5C10 13.965 10 14.197 10.051 14.388C10.1192 14.6421 10.253 14.8739 10.4391 15.0599C10.6251 15.246 10.8569 15.3798 11.111 15.448C11.302 15.5 11.535 15.5 12 15.5C12.465 15.5 12.697 15.5 12.888 15.449C13.1421 15.3808 13.3739 15.247 13.5599 15.0609C13.746 14.8749 13.8798 14.6431 13.948 14.389C14 14.198 14 13.965 14 13.5V12.5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor" /></svg>
+                  </div>
+                  <h3 className="mt-4 text-base font-semibold text-foreground">
+                    No matching jobs found
+                  </h3>
+                  <p className="mt-1 max-w-md mx-auto text-xs sm:text-sm text-muted-foreground">
+                    We couldn't find any job openings matching your current filter criteria. Try clearing or expanding your filters.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="mt-5 inline-flex items-center rounded-xl bg-brand-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-brand-500 transition-colors shadow-sm cursor-pointer"
+                  >
+                    Reset All Filters
+                  </button>
                 </div>
-                <h3 className="mt-4 text-base font-bold text-foreground">
-                  No matching jobs found
-                </h3>
-                <p className="mt-1 max-w-sm mx-auto text-xs sm:text-sm text-muted-foreground">
-                  We couldn't find any job openings matching your current filter criteria. Try clearing or expanding your filters.
-                </p>
-                <button
-                  type="button"
-                  onClick={handleResetFilters}
-                  className="mt-5 inline-flex items-center rounded-xl bg-brand-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-brand-700 transition-colors shadow-sm cursor-pointer"
-                >
-                  Reset All Filters
-                </button>
+
+                {initialJobs.length > 0 && (
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="text-base font-semibold text-foreground">
+                        Browse Similar Jobs
+                      </h3>
+                      <button
+                        type="button"
+                        onClick={handleResetFilters}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-500 dark:text-brand-400 cursor-pointer"
+                      >
+                        <span>View all</span>
+                        <ChevronRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+
+                    <div className="space-y-4">
+                      {initialJobs.slice(0, 9).map((job) => (
+                        <JobCard key={job.id} job={job} />
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
           </div>
         </div>
 
-        {/* FAQ Section - Matching How It Works Page Style */}
-        <section id="faq" className="relative pt-14 pb-8 sm:pt-16 sm:pb-10 overflow-hidden border-t border-border/30">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 relative z-10">
-
-            {/* Section Header (Clean & Professional) */}
-            <div className="text-center space-y-2.5">
-              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
-                Frequently Asked{" "}
-                <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-brand-600 dark:from-brand-400 dark:via-indigo-300 dark:to-sky-300 bg-clip-text text-transparent">
-                  Questions
-                </span>
-              </h2>
-              <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
-                Everything you need to know about finding jobs on Hirance.
-              </p>
-            </div>
-
-            {/* Category Filter Pills */}
-            <div className="mt-8 flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
-              {["All Questions", "Candidates", "Employers", "General"].map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => {
-                    setActiveCategory(cat);
-                    setOpenFaq(0);
-                  }}
-                  className={`rounded-full px-5 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 ${activeCategory === cat
-                    ? "bg-brand-600 text-white shadow-md shadow-brand-600/20"
-                    : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground"
-                    }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            {/* Accordion FAQ Items (4-sided rounded border card) */}
-            <div className="mt-10 divide-y divide-border/40 border border-border/60 rounded-xl px-5 py-3.5 sm:px-8 sm:py-4 shadow-sm">
-              {filteredFaqs.map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div key={idx} className="py-3 sm:py-3.5 first:pt-0 last:pb-0 transition-colors">
-                    <button
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      aria-expanded={isOpen}
-                      aria-controls={`faq-answer-${idx}`}
-                      className="flex w-full items-start justify-between gap-4 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-lg py-1"
-                    >
-                      <span className="text-base font-medium text-foreground group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-                        {faq.question}
-                      </span>
-                      <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 transition-transform duration-200 ${isOpen ? "rotate-180 bg-brand-600 text-white dark:text-white" : ""
-                          }`}
-                      >
-                        <ChevronDown className="h-4 w-4" />
-                      </span>
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          id={`faq-answer-${idx}`}
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <p className="pt-3 pb-1 text-sm sm:text-base leading-relaxed text-muted-foreground">
-                            {faq.answer}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
-
-          </div>
-        </section>
+        {/* Interactive Swipe Playground Section */}
+        <SwipePlayground keepPadding={false} />
       </div>
 
       {/* Full-Width Programmatic SEO Career Hubs */}

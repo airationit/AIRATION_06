@@ -24,6 +24,7 @@ export interface JobCompanyRef {
  */
 export interface JobListItem {
   id: string;
+  slug?: string;
   title: string;
   company_id?: string | null;
   company_name: string;
@@ -34,6 +35,9 @@ export interface JobListItem {
   work_mode: (EntityRef & { display_order?: number }) | null;
   work_shift?: (EntityRef & { display_order?: number }) | null;
   experience_level: { id?: string; label?: string; name?: string } | null;
+  experience_min_years?: number | null;
+  experience_max_years?: number | null;
+  internship_duration_months?: number | null;
   notice_period?: number | null;
   salary_min: number | string | null;
   salary_max: number | string | null;
@@ -69,6 +73,7 @@ export interface JobListItem {
  */
 export interface JobDetail {
   id: string;
+  slug?: string;
   title: string;
   company_id?: string;
   company?: JobCompanyRef;
@@ -90,6 +95,9 @@ export interface JobDetail {
   work_mode: EntityRef | null;
   work_shift?: EntityRef | null;
   experience_level: EntityRef | null;
+  experience_min_years?: number | null;
+  experience_max_years?: number | null;
+  internship_duration_months?: number | null;
   salary_min: number | string | null;
   salary_max: number | string | null;
   currency: Currency | null;
@@ -148,7 +156,8 @@ export interface JobSearchParams {
   job_type?: string; // Comma-separated job type UUIDs; matches any type
   work_mode?: string; // Comma-separated work mode UUIDs; matches any mode
   work_shift?: string; // Comma-separated work shift UUIDs; matches any shift
-  experience_level?: string; // Comma-separated experience level UUIDs
+  experience_min_years?: number; // Keeps jobs whose maximum experience is at least this value, including jobs with no maximum
+  experience_max_years?: number; // Keeps jobs whose minimum experience is at most this value, including jobs with no minimum
   city?: string; // Comma-separated city UUIDs; matches any city ID or close location spelling
   state?: string; // Comma-separated state UUIDs; matches any state
   min_salary?: number; // Jobs whose maximum salary is at least this value
@@ -165,7 +174,9 @@ export interface JobSearchParams {
     | "-published_at"
     | "published_at"
     | "-created_at"
-    | "created_at";
+    | "created_at"
+    | "-salary_min"
+    | "salary_min";
   page?: number; // Default 1
   page_size?: number; // Default 10, max 100
 }

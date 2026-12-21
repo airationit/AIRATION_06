@@ -4,10 +4,10 @@ import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, Maximize2, Video, ArrowUpRight, Camera } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Maximize2, Video, ArrowUpRight, Camera, Play } from "lucide-react";
 import { Footer } from "@/components/shared";
 
-// Replace with your official YouTube launch video ID (e.g. from youtube.com/watch?v=VIDEO_ID)
+const YOUTUBE_VIDEO_ID = process.env.NEXT_PUBLIC_GALLERY_YOUTUBE_VIDEO_ID;
 
 const CATEGORIES = [
   { id: "all", label: "All Photos" },
@@ -206,6 +206,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
 export function GalleryContent() {
   const reducedMotion = useReducedMotion();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [videoOpen, setVideoOpen] = useState(false);
   
   const openLightbox = (index: number) => setLightboxIndex(index);
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
@@ -230,7 +231,9 @@ export function GalleryContent() {
   }, [lightboxIndex, closeLightbox, goPrev, goNext]);
 
   const heroItem = GALLERY_ITEMS.find((i) => i.id === 999);
-  const gridItems = GALLERY_ITEMS.filter((i) => i.id !== 999);
+  const galleryItems = GALLERY_ITEMS.filter((i) => i.id !== 999);
+  const gridItems = galleryItems.slice(0, -2);
+  const footerItems = galleryItems.slice(-2);
   const current = lightboxIndex !== null ? GALLERY_ITEMS[lightboxIndex] : null;
 
   const renderItem = (item: GalleryItem, index: number, isHero = false) => {
@@ -243,7 +246,7 @@ export function GalleryContent() {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95 }}
         transition={{ duration: 0.4, delay: index * 0.04 }}
-        className="group relative overflow-hidden rounded-lg border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 shadow-sm transition-shadow duration-300 flex flex-col h-full"
+        className="group relative overflow-hidden rounded-lg border border-slate-200/80 dark:border-slate-800/80 bg-card dark:bg-slate-900 shadow-sm transition-shadow duration-300 flex flex-col h-full"
       >
         <div
           onClick={() => openLightbox(originalIndex)}
@@ -258,7 +261,7 @@ export function GalleryContent() {
             sizes={isHero ? "100vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"}
           />
         </div>
-        <div className="px-5 py-4 flex flex-col justify-start h-[104px] shrink-0 bg-white dark:bg-slate-900">
+        <div className="px-5 py-4 flex flex-col justify-start h-[104px] shrink-0 bg-card dark:bg-slate-900">
           <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors line-clamp-1">
             {item.title}
           </h3>
@@ -304,8 +307,77 @@ export function GalleryContent() {
                 {gridItems.map((item, index) => renderItem(item, index + 1))}
               </div>
             </AnimatePresence>
+
+            {/* Bottom Row: 2 Images per row */}
+            <AnimatePresence mode="popLayout">
+              {footerItems.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-7">
+                  {footerItems.map((item, index) => renderItem(item, index + gridItems.length + 1))}
+                </div>
+              )}
+            </AnimatePresence>
           </div>
         </section>
+
+        {/* ── CINEMATIC VIDEO RECAP (LAST) ───── */}
+        {YOUTUBE_VIDEO_ID && (
+        <section aria-label="Event Video Highlight" className="flex flex-col justify-center py-2 mt-16">
+          <div className="mb-8 text-center flex flex-col items-center">
+            <h2 className="text-2xl lg:text-3xl font-semibold text-[#0f172a] dark:text-white tracking-tight mb-2">
+              Watch The Highlights
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
+              Relive the best moments of our launch event in this recap video.
+            </p>
+          </div>
+          <div className="relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 shadow-2xl w-full max-w-5xl mx-auto aspect-video">
+            {!videoOpen ? (
+              <button
+                id="gallery-play-btn"
+                onClick={() => setVideoOpen(true)}
+                className="group relative flex w-full h-full items-end justify-start overflow-hidden cursor-pointer p-6 sm:p-8"
+                aria-label="Play Hirance official launch event video"
+              >
+                <Image
+                  src="https://cdn.hirance.com/library/f6239f05-2463-4236-9155-f02bf29d6745.webp"
+                  alt="Hirance Launch Event Video Preview"
+                  fill
+                  className="object-cover brightness-75"
+                  priority
+                />
+
+                {/* Bottom Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
+
+                {/* Play Container & Text with Bold Left Line at Bottom Left */}
+                <div className="relative z-10 flex items-center gap-4 text-left">
+                  <div className="relative flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-full border border-white/40 bg-card/20 backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-600 group-hover:border-brand-400 shadow-xl">
+                    <Play className="h-6 w-6 sm:h-7 sm:w-7 text-white fill-white ml-0.5" />
+                  </div>
+                  <div className="border-l-4 border-brand-500 pl-4 py-0.5">
+                    <h3 className="text-base sm:text-xl font-bold text-white tracking-tight drop-shadow-sm">
+                      Hirance Official Launch Event
+                    </h3>
+                    <p className="text-xs text-slate-200 mt-1 font-medium drop-shadow-sm">
+                      20 Sep 2026 · Click to play launch video
+                    </p>
+                  </div>
+                </div>
+              </button>
+            ) : (
+              <div className="w-full h-full">
+                <iframe
+                  className="w-full h-full"
+                  src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1&enablejsapi=1`}
+                  title="Hirance Official Launch Video 2026"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+            )}
+          </div>
+        </section>
+        )}
 
 </div>
 
@@ -384,7 +456,7 @@ export function GalleryContent() {
                   </p>
 
                   {/* Image Counter */}
-                  <div className="inline-flex items-center bg-white/10 backdrop-blur-sm rounded-full px-4 py-2">
+                  <div className="inline-flex items-center bg-card/10 backdrop-blur-sm rounded-full px-4 py-2">
                     <span className="text-sm text-white font-medium">
                       {lightboxIndex + 1} / {GALLERY_ITEMS.length}
                     </span>

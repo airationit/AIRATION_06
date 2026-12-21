@@ -19,7 +19,12 @@ export async function fetchJobs(
       if (params.job_type) queryParams.job_type = params.job_type;
       if (params.work_mode) queryParams.work_mode = params.work_mode;
       if (params.work_shift) queryParams.work_shift = params.work_shift;
-      if (params.experience_level) queryParams.experience_level = params.experience_level;
+      if (params.experience_min_years !== undefined && params.experience_min_years >= 0) {
+        queryParams.experience_min_years = params.experience_min_years;
+      }
+      if (params.experience_max_years !== undefined && params.experience_max_years >= 0) {
+        queryParams.experience_max_years = params.experience_max_years;
+      }
       if (params.city) queryParams.city = params.city;
       if (params.state) queryParams.state = params.state;
       if (params.min_salary !== undefined && params.min_salary !== null) {
@@ -69,13 +74,18 @@ export async function fetchJobDetail(
   id: string,
   options?: { revalidate?: number | false }
 ): Promise<JobDetail | null> {
+  console.log('[fetchJobDetail] Fetching job ID:', id);
+  console.log('[fetchJobDetail] API URL:', `${process.env.NEXT_PUBLIC_API_URL || 'https://api.hirance.com'}/api/v1/jobs/${id}/`);
+  
   try {
     const res = await apiClient<ApiResponse<JobDetail>>(`/api/v1/jobs/${id}/`, {
       revalidate: options?.revalidate ?? 120,
     });
+    console.log('[fetchJobDetail] Response received:', res ? 'Data exists' : 'No data');
+    console.log('[fetchJobDetail] Response data:', JSON.stringify(res, null, 2));
     return res.data || null;
   } catch (error) {
-    console.error(`fetchJobDetail error for ID ${id}:`, error);
+    console.error(`[fetchJobDetail] Error for ID ${id}:`, error);
     return null;
   }
 }

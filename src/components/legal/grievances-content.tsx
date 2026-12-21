@@ -123,12 +123,12 @@ const TableOfContents = () => {
 
 export function GrievancesContent() {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 pt-20 md:pt-24">
+    <div className="min-h-screen bg-card dark:bg-slate-950 text-slate-900 dark:text-slate-100 pt-20 md:pt-24">
       <ReadingProgress />
       <ScrollToTop />
 
       {/* Hero */}
-      <div className="bg-white dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
+      <div className="bg-card dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12 py-10 sm:py-12">
           <div className="max-w-[820px]">
             <div className="flex items-center gap-1.5 text-[12.5px] text-slate-400 dark:text-slate-500 font-medium mb-5">
@@ -175,7 +175,7 @@ export function GrievancesContent() {
             <Para>
               In accordance with Rule 3(2) of the IT (Intermediary Guidelines) Rules, 2021 and Section 5 of the DPDP Act, 2023, Hirance has appointed a Grievance Officer:
             </Para>
-            <div className="mt-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 shadow-sm">
+            <div className="mt-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-card dark:bg-slate-900/60 p-6 shadow-sm">
               <div className="flex items-center gap-3 mb-4">
                 <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 shrink-0">
                   <UserCheck className="w-5 h-5" />
@@ -204,7 +204,7 @@ export function GrievancesContent() {
                 { step: "2", icon: <PhoneCall className="w-4 h-4" />, title: "Contact Page", desc: "Use the Contact Us form at hirance.com/contact to raise your concern. Select 'Grievance' as the topic." },
                 { step: "3", icon: <Scale className="w-4 h-4" />, title: "Written Communication", desc: "Send a formal written complaint to our registered address at 8/4, Sector-4, Jankipuram, Lucknow – 226021." },
               ].map((item) => (
-                <div key={item.step} className="flex gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
+                <div key={item.step} className="flex gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-card dark:bg-slate-900/60 p-5">
                   <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white text-[13px] font-bold shrink-0">{item.step}</span>
                   <div>
                     <p className="font-semibold text-[14.5px] text-slate-900 dark:text-white mb-1">{item.title}</p>
@@ -233,7 +233,7 @@ export function GrievancesContent() {
                 { label: "Resolution (Data-Related Complaints)", time: "Within 30 days (DPDP Act)", icon: <Clock className="w-4 h-4 text-amber-600" /> },
                 { label: "Illegal / Harmful Content Removal", time: "Within 24 hours", icon: <CheckCircle className="w-4 h-4 text-emerald-600" /> },
               ].map((item) => (
-                <div key={item.label} className="flex items-center gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 px-5 py-4">
+                <div key={item.label} className="flex items-center gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-card dark:bg-slate-900/60 px-5 py-4">
                   {item.icon}
                   <div className="flex-1">
                     <p className="text-[14px] font-semibold text-slate-900 dark:text-white">{item.label}</p>
@@ -249,7 +249,7 @@ export function GrievancesContent() {
               If you are not satisfied with the resolution provided by our Grievance Officer, you may escalate your complaint to the following authorities:
             </Para>
             <div className="mt-5 space-y-4">
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-card dark:bg-slate-900/60 p-5">
                 <div className="flex items-center gap-2.5 mb-2">
                   <ArrowRight className="w-4 h-4 text-blue-600 shrink-0" />
                   <p className="font-semibold text-[14.5px] text-slate-900 dark:text-white">Data Protection Board of India</p>
@@ -259,7 +259,7 @@ export function GrievancesContent() {
                   MeitY — meity.gov.in <ArrowRight className="w-3 h-3" />
                 </a>
               </div>
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-card dark:bg-slate-900/60 p-5">
                 <div className="flex items-center gap-2.5 mb-2">
                   <ArrowRight className="w-4 h-4 text-blue-600 shrink-0" />
                   <p className="font-semibold text-[14.5px] text-slate-900 dark:text-white">National Consumer Disputes Redressal Commission</p>

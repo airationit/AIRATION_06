@@ -91,7 +91,7 @@ export function JobsByDepartmentContent() {
         
         {/* Top Centered Search Bar Section */}
         <div className="flex flex-col items-center justify-center text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-          <div className="relative flex items-center w-full rounded-full border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card px-4 py-3 shadow-[0_6px_30px_rgba(0,0,0,0.05)] focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100 dark:focus-within:ring-blue-900/40 transition-all">
+          <div className="relative flex items-center w-full rounded-full border border-slate-200/90 dark:border-slate-800 bg-card dark:bg-card px-4 py-3 shadow-[0_6px_30px_rgba(0,0,0,0.05)] focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100 dark:focus-within:ring-blue-900/40 transition-all">
             <Search className="h-5 w-5 text-slate-400 shrink-0 ml-1" />
             <input
               type="text"

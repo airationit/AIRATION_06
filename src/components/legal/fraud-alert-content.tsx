@@ -121,12 +121,12 @@ const TableOfContents = () => {
 
 export function FraudAlertContent() {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 pt-20 md:pt-24">
+    <div className="min-h-screen bg-card dark:bg-slate-950 text-slate-900 dark:text-slate-100 pt-20 md:pt-24">
       <ReadingProgress />
       <ScrollToTop />
 
       {/* Hero */}
-      <div className="bg-white dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
+      <div className="bg-card dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12 py-10 sm:py-12">
           <div className="max-w-[820px]">
             <div className="flex items-center gap-1.5 text-[12.5px] text-slate-400 dark:text-slate-500 font-medium mb-5">
@@ -237,7 +237,7 @@ export function FraudAlertContent() {
             {/* Report Fraud */}
             <SectionHeading id="sec-report">Report Fraud</SectionHeading>
             <Para>If you have encountered or suspect fraud involving the Hirance name, please report it immediately:</Para>
-            <div className="mt-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 shadow-sm">
+            <div className="mt-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-card dark:bg-slate-900/60 p-6 shadow-sm">
               <div className="flex items-center gap-3 mb-4">
                 <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 shrink-0">
                   <Flag className="w-5 h-5" />

@@ -1,5 +1,11 @@
 import localFont from "next/font/local";
-import { Geist_Mono } from "next/font/google";
+
+export const fontMontserrat = localFont({
+  src: "../app/fonts/GoogleSansFlex-latin.woff2",
+  variable: "--font-montserrat",
+  display: "swap",
+  weight: "400 800",
+});
 
 export const fontSans = localFont({
   src: [
@@ -17,8 +23,9 @@ export const fontSans = localFont({
   weight: "100 900",
 });
 
-export const fontMono = Geist_Mono({
+export const fontMono = localFont({
+  src: "../app/fonts/GeistMono-latin.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
   display: "swap",
+  weight: "100 900",
 });

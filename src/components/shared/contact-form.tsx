@@ -88,7 +88,7 @@ export const ContactForm = () => {
   if (submitted) {
     return (
       <div
-        className="rounded-2xl border border-border/70 bg-white/80 px-6 py-12 text-center shadow-sm backdrop-blur-sm dark:bg-background/80"
+        className="rounded-2xl border border-border/70 bg-card/80 px-6 py-12 text-center shadow-sm backdrop-blur-sm dark:bg-background/80"
         role="status"
         aria-live="polite"
       >
@@ -165,7 +165,7 @@ export const ContactForm = () => {
 
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-border/70 bg-white/80 p-6 shadow-sm backdrop-blur-sm dark:bg-background/80 sm:p-8"
+        className="rounded-2xl border border-border/70 bg-card/80 p-6 shadow-sm backdrop-blur-sm dark:bg-background/80 sm:p-8"
         noValidate
       >
         <div className="grid gap-5 sm:grid-cols-2">

@@ -173,7 +173,7 @@ export function HeroVideoCarousel() {
             <div className="flex items-center gap-3">
               <button
                 onClick={toggleMute1}
-                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900/60 text-white backdrop-blur-md transition-all hover:bg-white/20 active:scale-95 shadow-lg"
+                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900/60 text-white backdrop-blur-md transition-all hover:bg-card/20 active:scale-95 shadow-lg"
                 aria-label={isMuted1 ? "Unmute video 1" : "Mute video 1"}
               >
                 {isMuted1 ? (
@@ -184,7 +184,7 @@ export function HeroVideoCarousel() {
               </button>
               <button
                 onClick={togglePlay1}
-                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900/60 text-white backdrop-blur-md transition-all hover:bg-white/20 active:scale-95 shadow-lg"
+                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900/60 text-white backdrop-blur-md transition-all hover:bg-card/20 active:scale-95 shadow-lg"
                 aria-label={isPlaying1 ? "Pause video 1" : "Play video 1"}
               >
                 {isPlaying1 ? (
@@ -198,7 +198,7 @@ export function HeroVideoCarousel() {
 
           {/* Slide 1 Center Text & Messaging */}
           <div className="relative z-20 mx-auto flex w-full max-w-5xl flex-col items-center justify-center text-center px-6 my-auto">
-            <h1 className="max-w-4xl text-balance text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.5rem]">
+            <h1 className="max-w-4xl text-balance text-2xl sm:text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.5rem]">
               {headlineWords.map((word, i) => (
                 <span
                   key={word}
@@ -231,7 +231,7 @@ export function HeroVideoCarousel() {
 
           {/* Slide 1 Bottom Bar Progress */}
           <div className="relative z-20 w-full p-6 sm:p-8 flex flex-col gap-3">
-            <div className="w-full h-1 rounded-full bg-white/20 overflow-hidden backdrop-blur-md">
+            <div className="w-full h-1 rounded-full bg-card/20 overflow-hidden backdrop-blur-md">
               <div
                 className="h-full bg-gradient-to-r from-brand-400 to-sky-400 transition-all duration-200 ease-out rounded-full"
                 style={{ width: `${progress1}%` }}
@@ -273,7 +273,7 @@ export function HeroVideoCarousel() {
             <div className="flex items-center gap-3">
               <button
                 onClick={toggleMute2}
-                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900/60 text-white backdrop-blur-md transition-all hover:bg-white/20 active:scale-95 shadow-lg"
+                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900/60 text-white backdrop-blur-md transition-all hover:bg-card/20 active:scale-95 shadow-lg"
                 aria-label={isMuted2 ? "Unmute video 2" : "Mute video 2"}
               >
                 {isMuted2 ? (
@@ -284,7 +284,7 @@ export function HeroVideoCarousel() {
               </button>
               <button
                 onClick={togglePlay2}
-                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900/60 text-white backdrop-blur-md transition-all hover:bg-white/20 active:scale-95 shadow-lg"
+                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-slate-900/60 text-white backdrop-blur-md transition-all hover:bg-card/20 active:scale-95 shadow-lg"
                 aria-label={isPlaying2 ? "Pause video 2" : "Play video 2"}
               >
                 {isPlaying2 ? (
@@ -300,7 +300,7 @@ export function HeroVideoCarousel() {
           <div className="relative z-20 w-full p-6 sm:p-10 flex flex-col gap-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
               <div className="max-w-xl">
-                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                <h2 className="text-lg sm:text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
                   Next-Gen <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-sky-300 to-indigo-300">Talent Dynamics</span>
                 </h2>
                 <p className="mt-2 text-xs sm:text-sm text-slate-300 font-medium max-w-md">
@@ -320,7 +320,7 @@ export function HeroVideoCarousel() {
             </div>
 
             {/* Video 2 Timeline Progress Bar */}
-            <div className="w-full h-1 rounded-full bg-white/20 overflow-hidden backdrop-blur-md">
+            <div className="w-full h-1 rounded-full bg-card/20 overflow-hidden backdrop-blur-md">
               <div
                 className="h-full bg-gradient-to-r from-brand-400 to-sky-400 transition-all duration-200 ease-out rounded-full"
                 style={{ width: `${progress2}%` }}
@@ -331,7 +331,7 @@ export function HeroVideoCarousel() {
 
         {/* Floating Carousel Navigation Pill (Bottom Center) */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-full border border-white/20 bg-slate-900/80 px-4 py-2 backdrop-blur-xl shadow-2xl">
-          <span className="text-[11px] font-extrabold tracking-wider text-slate-300">
+          <span className="text-xs font-extrabold tracking-wider text-slate-300">
             VIDEO SHOWCASE
           </span>
           <div className="flex items-center gap-1.5">
@@ -339,18 +339,18 @@ export function HeroVideoCarousel() {
               className={`h-2 rounded-full transition-all duration-300 ${
                 activeSlide === 0
                   ? "w-6 bg-brand-400 shadow-[0_0_10px_rgba(59,130,246,0.8)]"
-                  : "w-2 bg-white/30"
+                  : "w-2 bg-card/30"
               }`}
             />
             <span
               className={`h-2 rounded-full transition-all duration-300 ${
                 activeSlide === 1
                   ? "w-6 bg-brand-400 shadow-[0_0_10px_rgba(59,130,246,0.8)]"
-                  : "w-2 bg-white/30"
+                  : "w-2 bg-card/30"
               }`}
             />
           </div>
-          <span className="text-[11px] font-bold text-slate-400">
+          <span className="text-xs font-bold text-slate-400">
             0{activeSlide + 1} / 02
           </span>
         </div>

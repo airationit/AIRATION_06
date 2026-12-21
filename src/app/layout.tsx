@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { fontSans, fontMono } from "@/lib/fonts";
+import Script from "next/script";
+import { fontSans, fontMono, fontMontserrat } from "@/lib/fonts";
 import { Providers } from "@/providers";
-import { Navbar, GradientBackground, LaunchWrapper } from "@/components/shared";
+import { Navbar, GradientBackground } from "@/components/shared";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -46,35 +47,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    alternateLocale: ["en_US"],
     url: siteConfig.url,
-    title: "Hirance | Swipe. Match. Get Hired.",
-    description: siteConfig.description,
+    title: siteConfig.socialTitle,
+    description: siteConfig.socialDescription,
     siteName: siteConfig.name,
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Hirance — Swipe. Match. Get Hired.",
-        type: "image/png",
-      },
-      {
-        url: "/hirance-social.png",
-        width: 1200,
-        height: 630,
-        alt: "Hirance | Swipe. Match. Get Hired.",
-        type: "image/png",
-      },
-    ],
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "Hirance - Swipe. Match. Get Hired." }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hirance | Swipe. Match. Get Hired.",
-    description: siteConfig.description,
-    images: ["/og.png"],
-    creator: "@hiranceapp",
-    site: "@hiranceapp",
+    title: siteConfig.socialTitle,
+    description: siteConfig.socialDescription,
+    images: [{ url: siteConfig.ogImage, alt: "Hirance - Swipe. Match. Get Hired." }],
   },
 };
 
@@ -95,12 +78,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fontSans.variable} ${fontMono.variable}`}
+      className={`${fontSans.variable} ${fontMono.variable} ${fontMontserrat.variable}`}
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
     >
       <head>
-        <script
+        <Script
           id="hirance-launch-check"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var d=localStorage.getItem("hirance_web_date");if(d){var t=Date.parse(d.trim().replace(" ","T"));if(t&&Date.now()>=t){document.documentElement.classList.add("hirance-launched");}}}catch(e){}})();`,
           }}

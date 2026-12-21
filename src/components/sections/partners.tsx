@@ -39,7 +39,7 @@ function CompanyCard({ company }: { company: Company }) {
         <div className="absolute top-0 left-0 h-full w-[45%] bg-gradient-to-r from-transparent via-white/20 dark:via-white/10 to-transparent pointer-events-none opacity-0 group-hover/card:opacity-100 group-hover/card:animate-[card-shine_0.85s_ease-out_forwards]" />
       </div>
 
-      <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-white shadow-[inset_0_1px_2px_rgba(0,0,0,0.05)] ring-1 ring-black/5 transition-transform duration-500 group-hover/card:scale-105">
+      <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full bg-card shadow-[inset_0_1px_2px_rgba(0,0,0,0.05)] ring-1 ring-black/5 transition-transform duration-500 group-hover/card:scale-105">
         {failed ? (
           <span
             aria-hidden
@@ -64,7 +64,7 @@ function CompanyCard({ company }: { company: Company }) {
           />
         )}
       </span>
-      <span className="whitespace-nowrap text-lg font-semibold text-foreground/90 transition-colors group-hover/card:text-foreground">
+      <span className="whitespace-nowrap text-sm sm:text-lg font-semibold text-foreground/90 transition-colors group-hover/card:text-foreground">
         {company.name}
       </span>
     </div>
@@ -154,7 +154,7 @@ export function Partners() {
       >
         <h2
           id="partners-heading"
-          className="text-balance text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-5xl leading-tight"
+          className="text-balance text-lg sm:text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-5xl leading-tight"
         >
           Trusted by{" "}
           <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-brand-600 dark:from-brand-400 dark:via-indigo-300 dark:to-sky-300 bg-clip-text text-transparent">

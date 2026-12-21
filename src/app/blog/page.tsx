@@ -1,3 +1,4 @@
+﻿import { siteConfig } from "@/config/site";
 import type { Metadata } from "next";
 import { BlogListContent } from "@/components/blog/blog-list-content";
 import {
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: "https://hirance.com/blog",
     title: "Blog & Hiring Insights | Hirance",
     description:
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     siteName: "Hirance",
     images: [
       {
-        url: "/og.png",
+        url: siteConfig.ogImage,
         width: 1200,
         height: 630,
         alt: "Hirance Blog & Hiring Insights",
@@ -45,34 +46,35 @@ export const metadata: Metadata = {
     title: "Blog & Hiring Insights | Hirance",
     description:
       "Latest hiring trends, candidate Smart Score guides, and recruitment strategies built for speed.",
+    images: [{ url: siteConfig.ogImage, alt: "Hirance - Swipe. Match. Get Hired." }],
   },
 };
-
-import { fetchJobs } from "@/lib/api/jobs";
 
 interface BlogPageProps {
   searchParams?: Promise<{
     page?: string;
     category?: string;
     search?: string;
+    tag?: string;
   }>;
 }
 
 export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
   const resolvedParams = searchParams ? await searchParams : {};
-  const page = resolvedParams?.page ? Math.max(1, parseInt(resolvedParams.page, 10) || 1) : 1;
+  const requestedPage = Number(resolvedParams?.page || 1);
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
   const category = resolvedParams?.category && resolvedParams.category !== "all" ? resolvedParams.category : undefined;
   const search = resolvedParams?.search || undefined;
+  const tag = resolvedParams?.tag || undefined;
 
   // Pre-fetch initial data server-side for instant SSR & SEO indexing
-  const [blogsResponse, categories, tags, jobsRes] = await Promise.all([
+  const [blogsResponse, categories, tags] = await Promise.all([
     fetchBlogs(
-      { page, page_size: 6, category, search },
+      { page, page_size: 10, category, search, tag },
       { revalidate: 60 }
     ),
     fetchBlogCategories({ revalidate: 60 }),
     fetchBlogTags({ revalidate: 3600 }),
-    fetchJobs({ ordering: "-published_at", page_size: 4 }, { revalidate: 3600 }).catch(() => ({ data: [] })),
   ]);
 
   const blogsList = blogsResponse.data || [];
@@ -80,7 +82,7 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
   const totalPages =
     blogsResponse.pagination?.total_pages && blogsResponse.pagination.total_pages > 0
       ? blogsResponse.pagination.total_pages
-      : Math.max(1, Math.ceil(totalCount / 6));
+      : Math.max(1, Math.ceil(totalCount / 10));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -93,7 +95,7 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
       "@type": "Organization",
       name: "Hirance",
       url: "https://hirance.com",
-      logo: "https://hirance.com/og.png",
+      logo: siteConfig.logo,
       slogan: "Swipe. Match. Get Hired.",
     },
     blogPost: blogsList.map((post) => ({
@@ -122,8 +124,11 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
         initialTags={tags}
         currentPage={page}
         totalPages={totalPages}
-        featuredJobs={jobsRes?.data || []}
         initialCategory={category}
+        initialSearch={search}
+        initialTag={tag}
+        initialLoadSucceeded={blogsResponse.success}
+        initialLoadError={blogsResponse.success ? undefined : blogsResponse.message}
       />
     </>
   );

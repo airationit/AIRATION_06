@@ -7,6 +7,7 @@ export interface BlogCategory {
   id: string | null;
   name: string;
   slug: string;
+  img?: string;
   post_count?: number;
 }
 
@@ -135,7 +136,7 @@ export interface BlogDetail {
   author: BlogAuthor;
   tags: string[];
   key_takeaways?: string[];
-  sections: BlogSection[];
+  content: string;
   seo?: BlogSEO;
   cta?: BlogCTA | null;
   faq?: { question: string; answer: string }[];

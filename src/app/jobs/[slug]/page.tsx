@@ -156,21 +156,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: seo.metaTitle,
       description: seo.metaDescription,
       siteName: siteConfig.name,
-      images: [
-        {
-          url: "/og.png",
-          width: 1200,
-          height: 630,
-          alt: seo.metaTitle,
-          type: "image/png",
-        },
-      ],
+      images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: seo.heading }],
     },
     twitter: {
       card: "summary_large_image",
       title: seo.metaTitle,
       description: seo.metaDescription,
-      images: ["/og.png"],
+      images: [{ url: siteConfig.ogImage, alt: "Hirance - Swipe. Match. Get Hired." }],
     },
   };
 }
@@ -194,7 +186,7 @@ export default async function DynamicJobCategoryPage({ params }: PageProps) {
     jobType: parsed.jobTypeSlug,
     workShift: parsed.workShiftSlug,
     search: parsed.searchKeyword,
-    limit: 5,
+    limit: 10,
     page: 1,
   });
 

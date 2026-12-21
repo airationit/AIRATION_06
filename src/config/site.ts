@@ -4,7 +4,10 @@ export const siteConfig = {
   description:
     "Hirance is a next-generation swipe-based hiring platform. Fastest way to post & apply for jobs with zero forms, zero scrolling, zero waiting, and instant AI match scores.",
   url: "https://hirance.com",
-  ogImage: "/og.png",
+  ogImage: "https://hirance.com/images/hirance-social.png",
+  logo: "https://hirance.com/images/icon.png",
+  socialTitle: "Hirance - Next-Gen Swipe-Based Hiring Platform",
+  socialDescription: "Discover job opportunities and connect with employers on Hirance.",
   links: {
     // Google Play store listing
     playStore: "https://play.google.com/store/apps/details?id=com.hirance",
@@ -17,17 +20,17 @@ export const siteConfig = {
     {
       id: "employers",
       label: "Employers",
-      href: "https://employer.hirance.com/",
+      href: "/employers",
       hint: "Web platform",
-      cta: "Employer Dashboard",
-      external: true,
+      cta: "For Employers",
+      external: false,
     },
     {
       id: "candidates",
       label: "Candidates",
       href: "https://play.google.com/store/apps/details?id=com.hirance",
       hint: "Mobile app",
-      cta: "Candidate App",
+      cta: "Download App",
       external: true,
     },
   ],
@@ -121,8 +124,7 @@ export const siteConfig = {
     },
 
 
-    { label: "About Us", href: "/about-us" },
+    // { label: "Why Hirance?", href: "/about-us" },
     { label: "Blog", href: "/blog" },
-    { label: "Contact", href: "/contact" },
   ],
 };

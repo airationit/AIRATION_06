@@ -1,6 +1,7 @@
 import { fetchJobs as apiFetchJobs, fetchJobDetail as apiFetchJobDetail } from "@/lib/api/jobs";
-import { fetchExperienceRanges, fetchSalaryRanges } from "@/lib/api/masterdata";
+import { fetchSalaryRanges } from "@/lib/api/masterdata";
 import { JobListItem, JobDetail, JobSearchParams } from "@/types/jobs";
+import { EXPERIENCE_FILTERS, formatExperienceYears } from "@/config/experience-ranges";
 
 export interface Job {
   id: string;
@@ -33,6 +34,7 @@ export interface Job {
   salaryMax?: number;
   salaryRange: string;
   openings?: number;
+  internshipDurationMonths?: number | null;
   isFree?: boolean;
   skills: string[];
   requiredSkills?: { id: string; name: string }[];
@@ -209,8 +211,16 @@ export function normalizeJobItem(raw: JobListItem | JobDetail): Job {
 
   // Experience level resolution
   const expObj = raw.experience_level as { id?: string; label?: string; name?: string } | null;
-  const rawLabel = (expObj?.label || expObj?.name || "").replace(/[\uFFFD\u2013\u2014]/g, "-").trim();
-  const expLabel = rawLabel || "Open to All";
+  const minExp =
+    typeof raw.experience_min_years === "number" && Number.isFinite(raw.experience_min_years) && raw.experience_min_years >= 0
+      ? raw.experience_min_years
+      : undefined;
+  const maxExp =
+    typeof raw.experience_max_years === "number" && Number.isFinite(raw.experience_max_years) && raw.experience_max_years >= 0
+      ? raw.experience_max_years
+      : undefined;
+
+  const expLabel = formatExperienceYears(minExp, maxExp);
   let expSlug = "";
   if (expLabel && expLabel.toLowerCase() !== "open to all") {
     const expLower = expLabel.toLowerCase();
@@ -226,7 +236,7 @@ export function normalizeJobItem(raw: JobListItem | JobDetail): Job {
   const matchScore = typeof raw.compatibility_score === "number" ? raw.compatibility_score : 0;
 
   // Generate SEO-friendly slug
-  const seoSlug = generateJobSlug(raw.title, raw.company_name || "", cityName || locationStr, raw.id);
+  const seoSlug = raw.slug || generateJobSlug(raw.title, raw.company_name || "", cityName || locationStr, raw.id);
 
   return {
     id: raw.id,
@@ -264,6 +274,7 @@ export function normalizeJobItem(raw: JobListItem | JobDetail): Job {
     requiredSkills: raw.required_skills || [],
     matchScore,
     postedDate: raw.published_at || raw.created_at || "",
+    internshipDurationMonths: raw.internship_duration_months ?? null,
     isVerified: Boolean(
       raw.badge_active ??
       raw.is_verified ??
@@ -294,11 +305,14 @@ export function normalizeJobItem(raw: JobListItem | JobDetail): Job {
 export async function getJobs(params: {
   roleSlug?: string;
   roleId?: string;
+  categoryId?: string;
+  companyId?: string;
   citySlug?: string;
   cityId?: string;
   stateId?: string;
   experienceSlug?: string;
-  experienceId?: string;
+  experienceMinYears?: number;
+  experienceMaxYears?: number;
   jobType?: string;
   jobTypeId?: string;
   workMode?: string;
@@ -316,7 +330,7 @@ export async function getJobs(params: {
   ordering?: JobSearchParams["ordering"];
 }): Promise<JobsQueryResponse> {
   const page = params.page || 1;
-  const limit = params.limit || 5;
+  const limit = params.limit || 12;
 
   try {
     let effectiveCityId = params.cityId;
@@ -351,19 +365,13 @@ export async function getJobs(params: {
       .filter(Boolean)
       .join(" ");
 
-    let effectiveExpId = params.experienceId;
-    if (!effectiveExpId && params.experienceSlug) {
-      try {
-        const ranges = await fetchExperienceRanges();
-        const matched = ranges.find(
-          (r) =>
-            r.id === params.experienceSlug ||
-            (params.experienceSlug === "freshers" &&
-              (r.label.toLowerCase().includes("fresher") || Number(r.min_experience) === 0))
-        );
-        if (matched) effectiveExpId = matched.id;
-      } catch {
-        // Fallback silently if masterdata fetch fails
+    let resolvedExperienceMinYears = params.experienceMinYears;
+    let resolvedExperienceMaxYears = params.experienceMaxYears;
+    if (params.experienceSlug && resolvedExperienceMinYears === undefined && resolvedExperienceMaxYears === undefined) {
+      const matched = EXPERIENCE_FILTERS.find((range) => range.id === params.experienceSlug);
+      if (matched) {
+        resolvedExperienceMinYears = matched.min;
+        resolvedExperienceMaxYears = matched.max;
       }
     }
 
@@ -398,17 +406,20 @@ export async function getJobs(params: {
     const apiParams: JobSearchParams = {
       page,
       page_size: limit,
+      company_id: params.companyId || undefined,
+      category_id: params.categoryId || undefined,
       job_role: params.roleId || undefined,
       city: effectiveCityId || undefined,
       state: params.stateId || undefined,
       job_type: params.jobTypeId || params.jobType || undefined,
       work_mode: params.workModeId || params.workMode || undefined,
       work_shift: params.workShiftId || params.workShift || undefined,
-      experience_level: effectiveExpId || undefined,
+      experience_min_years: resolvedExperienceMinYears,
+      experience_max_years: resolvedExperienceMaxYears,
       min_salary: resolvedMinSalary != null ? Math.round(Number(resolvedMinSalary)) : undefined,
       max_salary: resolvedMaxSalary != null ? Math.round(Number(resolvedMaxSalary)) : undefined,
       skills: params.skills || undefined,
-      is_free_for_candidates: params.isFreeForCandidates || undefined,
+      is_free_for_candidates: params.isFreeForCandidates,
       search: searchTerms || undefined,
       ordering:
         params.ordering && params.ordering !== "relevance"
@@ -501,17 +512,29 @@ export async function getJobs(params: {
  */
 export async function getJobById(slugOrId: string): Promise<Job | null> {
   const cleanId = extractJobId(slugOrId);
-  if (!cleanId) return null;
-
-  try {
-    const detail = await apiFetchJobDetail(cleanId, { revalidate: 120 });
-    if (detail) {
-      return normalizeJobItem(detail);
-    }
-  } catch (error) {
-    console.error(`getJobById error for ${cleanId}:`, error);
+  console.log('[getJobById] Input:', slugOrId);
+  console.log('[getJobById] Extracted ID:', cleanId);
+  
+  if (!cleanId) {
+    console.error('[getJobById] No valid ID extracted from:', slugOrId);
+    return null;
   }
 
+  try {
+    console.log('[getJobById] Fetching job detail for ID:', cleanId);
+    const detail = await apiFetchJobDetail(cleanId, { revalidate: 120 });
+    console.log('[getJobById] API Response:', detail ? 'Job found' : 'No job data');
+    
+    if (detail) {
+      const normalized = normalizeJobItem(detail);
+      console.log('[getJobById] Normalized job:', normalized?.title || 'Unknown');
+      return normalized;
+    }
+  } catch (error) {
+    console.error(`[getJobById] Error for ${cleanId}:`, error);
+  }
+
+  console.warn('[getJobById] Returning null for:', cleanId);
   return null;
 }
 

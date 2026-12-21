@@ -56,7 +56,7 @@ export function EmployerCTA({
           </div>
 
           {/* Heading */}
-          <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.1] text-balance text-white">
+          <h3 className="text-xl sm:text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.1] text-balance text-white">
             Ready to Hire <span className="text-gradient-blue">Smarter?</span>
           </h3>
 
@@ -103,15 +103,15 @@ export function EmployerCTA({
               type="button"
               onClick={onExplorePlans}
               data-testid="employer-cta-explore-plans-button"
-              className="flex items-center justify-center font-semibold text-white border border-white/25 hover:border-white/50 hover:bg-white/10 px-8 py-3.5 sm:py-4 rounded-full transition-all duration-200"
+              className="flex items-center justify-center font-semibold text-white border border-white/25 hover:border-white/50 hover:bg-card/10 px-8 py-3.5 sm:py-4 rounded-full transition-all duration-200"
             >
               Explore Employer Plans
             </button>
           ) : (
             <Link
-              href="/request-demo"
+              href="/employers/pricing"
               data-testid="employer-cta-explore-plans-button"
-              className="flex items-center justify-center font-semibold text-white border border-white/25 hover:border-white/50 hover:bg-white/10 px-8 py-3.5 sm:py-4 rounded-full transition-all duration-200"
+              className="flex items-center justify-center font-semibold text-white border border-white/25 hover:border-white/50 hover:bg-card/10 px-8 py-3.5 sm:py-4 rounded-full transition-all duration-200"
             >
               Explore Employer Plans
             </Link>

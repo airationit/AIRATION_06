@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
+﻿import type { Metadata } from "next";
 import { GalleryContent } from "@/components/gallery/gallery-content";
 
 export const metadata: Metadata = {
@@ -8,17 +9,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://hirance.com/gallery" },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: "https://hirance.com/gallery",
     title: "Team & Culture Gallery | Hirance",
     description: "Meet the passionate team behind Hirance — the builders shaping modern hiring in India.",
     siteName: "Hirance",
-    images: [{ url: "https://cdn.hirance.com/library/1539226f-d31e-42c2-849a-5f53097cb00a.webp", width: 1200, height: 800, alt: "Hirance Team" }],
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "Hirance - Swipe. Match. Get Hired." }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Team & Culture Gallery | Hirance",
-    description: "Meet the passionate builders and minds behind Hirance.",
+    title: "Gallery | Hirance Launch Event",
+    description: "Behind every swipe is a story. Explore the Hirance launch event gallery.",
+    images: [{ url: siteConfig.ogImage, alt: "Hirance - Swipe. Match. Get Hired." }],
   },
 };
 

@@ -70,13 +70,13 @@ export function DownloadAppContent() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-white dark:bg-background text-foreground pt-28 sm:pt-32">
-      
+    <main className="relative flex min-h-dvh flex-col overflow-x-clip bg-background dark:bg-background text-foreground pt-28 sm:pt-32">
+
       {/* HERO SECTION */}
       <section className="relative overflow-hidden pb-16 sm:pb-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
+
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-50/80 dark:bg-brand-950/40 px-3.5 py-1.5 text-xs font-bold text-brand-700 dark:text-brand-300 shadow-xs">
@@ -139,7 +139,7 @@ export function DownloadAppContent() {
                 </p>
 
                 {/* QR Visual Card */}
-                <div className="my-6 mx-auto flex h-48 w-48 items-center justify-center rounded-2xl border border-border/80 bg-white p-3 shadow-inner">
+                <div className="my-6 mx-auto flex h-48 w-48 items-center justify-center rounded-2xl border border-border/80 bg-card p-3 shadow-inner">
                   <div className="relative flex h-full w-full flex-col items-center justify-center rounded-xl bg-slate-50 border border-slate-200/80 text-slate-800 p-2">
                     <img
                       src="/images/qr.png"
@@ -156,7 +156,7 @@ export function DownloadAppContent() {
                   href={siteConfig.links.playStore}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 py-3 text-xs font-bold transition-all hover:opacity-90 shadow-sm"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 dark:bg-card text-white dark:text-slate-900 py-3 text-xs font-bold transition-all hover:opacity-90 shadow-sm"
                 >
                   <span>Open Google Play Listing</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -232,9 +232,8 @@ export function DownloadAppContent() {
                       {faq.question}
                     </span>
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 bg-brand-600 text-white dark:text-white" : ""
-                      }`}
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 transition-transform duration-200 ${isOpen ? "rotate-180 bg-brand-600 text-white dark:text-white" : ""
+                        }`}
                     >
                       <ChevronDown className="h-4 w-4" />
                     </span>

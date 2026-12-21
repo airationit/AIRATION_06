@@ -1,11 +1,29 @@
+import { siteConfig } from "@/config/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { fetchBlogBySlug, fetchBlogSitemap, fetchBlogs } from "@/lib/api/blogs";
 import { BlogDetailContent } from "@/components/blog/blog-detail-content";
 import { fetchJobs } from "@/lib/api/jobs";
+import type { BlogListItem, BlogRelatedPost } from "@/types/blogs";
+import type { JobListItem } from "@/types/jobs";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+function toRelatedPost(post: BlogListItem): BlogRelatedPost {
+  return {
+    id: post.id,
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt,
+    category: post.category,
+    read_time: post.read_time,
+    published_at: post.published_at,
+    cover_image: post.cover_image?.url
+      ? { url: post.cover_image.url, alt: post.cover_image.alt || post.title }
+      : null,
+  };
 }
 
 export async function generateStaticParams() {
@@ -37,7 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const metaDesc = post.seo?.meta_description || post.excerpt;
   const canonicalUrl = post.seo?.canonical_url || `https://hirance.com/blog/${post.slug}`;
   const keywords = post.seo?.keywords && post.seo.keywords.length > 0 ? post.seo.keywords : post.tags;
-  const ogImageUrl = post.cover_image?.url || "/og.png";
+  const ogImageUrl = post.cover_image?.url || siteConfig.ogImage;
 
   return {
     title: metaTitle,
@@ -48,7 +66,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     openGraph: {
       type: "article",
-      locale: "en_US",
+      locale: "en_IN",
       url: canonicalUrl,
       title: metaTitle,
       description: metaDesc,
@@ -90,7 +108,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) {
     return (
       <main className="min-h-screen bg-slate-50 flex items-center justify-center p-6 text-center">
-        <div className="max-w-md bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+        <div className="max-w-md bg-card p-8 rounded-2xl border border-slate-200 shadow-sm">
           <h1 className="text-xl font-bold text-slate-900 mb-2">Article Not Found</h1>
           <p className="text-sm text-slate-500 mb-6">The requested article could not be loaded. Explore our latest hiring insights.</p>
           <a href="/blog" className="inline-flex items-center px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-medium text-sm transition-colors">
@@ -102,7 +120,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   // Fetch dynamic featured jobs for the sidebar
-  let featuredJobs: any[] = [];
+  let featuredJobs: JobListItem[] = [];
   try {
     const jobsRes = await fetchJobs({ ordering: "-published_at", page_size: 2 }, { revalidate: 3600 });
     if (jobsRes?.data) {
@@ -119,12 +137,12 @@ export default async function BlogPostPage({ params }: PageProps) {
       if (recentBlogs?.data) {
         const idx = recentBlogs.data.findIndex((b) => b.slug === post.slug);
         if (idx !== -1) {
-          if (idx < recentBlogs.data.length - 1) post.previous_post = recentBlogs.data[idx + 1] as any;
-          if (idx > 0) post.next_post = recentBlogs.data[idx - 1] as any;
+          if (idx < recentBlogs.data.length - 1) post.previous_post = toRelatedPost(recentBlogs.data[idx + 1]);
+          if (idx > 0) post.next_post = toRelatedPost(recentBlogs.data[idx - 1]);
         } else {
           // If not in the first 10, just use the latest two as generic suggestions
-          post.next_post = recentBlogs.data[0] as any;
-          if (recentBlogs.data.length > 1) post.previous_post = recentBlogs.data[1] as any;
+          post.next_post = toRelatedPost(recentBlogs.data[0]);
+          if (recentBlogs.data.length > 1) post.previous_post = toRelatedPost(recentBlogs.data[1]);
         }
       }
     } catch (e) {
@@ -148,13 +166,13 @@ export default async function BlogPostPage({ params }: PageProps) {
       "@type": "Organization",
       name: "Hirance",
       url: "https://hirance.com",
-      logo: "https://hirance.com/og.png",
+      logo: siteConfig.logo,
     },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": post.seo?.canonical_url || `https://hirance.com/blog/${post.slug}`,
     },
-    image: post.cover_image?.url || "https://hirance.com/og.png",
+    image: post.cover_image?.url || siteConfig.ogImage,
     keywords: (post.tags || []).join(", "),
   };
 

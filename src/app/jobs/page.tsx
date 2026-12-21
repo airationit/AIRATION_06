@@ -4,8 +4,41 @@ import { generateJobSeoData, generateJobsJsonLd } from "@/lib/seo-engine";
 import { JobsContent } from "@/components/jobs/jobs-content";
 import { faqs } from "@/components/jobs/jobs-faq-data";
 import { siteConfig } from "@/config/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
+import { fetchRoleCategories } from "@/lib/api/masterdata";
+import type { RoleCategory } from "@/types/masterdata";
+
+const CATEGORY_MATCHES: Record<string, string[]> = {
+  softwaredevelopment: ["Software Development", "Software Engineering", "IT & Software"],
+  qatesting: ["QA Testing", "Quality Assurance"],
+  aiml: ["AI/ML", "AI & Machine Learning", "Data / AI"],
+  productmanagement: ["Product Management"],
+  operations: ["Operations"],
+  hr: ["HR", "Human Resources", "HR & Admin"],
+  sales: ["Sales", "Sales & BD", "Sales & Business Development"],
+  customersupport: ["Customer Support"],
+  marketing: ["Marketing", "Marketing / Brand / Digital Marketing"],
+  uiux: ["UI/UX", "Design & Creative"],
+  graphicdesign: ["Graphic Design", "Design & Creative"],
+  finance: ["Finance", "Finance & Accounting", "Finance & Accounts"],
+};
+
+function normalizeCategoryName(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function resolveCategoryId(categoryName: string, categories: RoleCategory[]) {
+  const candidates = CATEGORY_MATCHES[normalizeCategoryName(categoryName)] ?? [categoryName];
+  const candidateNames = new Set(candidates.map(normalizeCategoryName));
+  return categories.find((category) => candidateNames.has(normalizeCategoryName(category.name)))?.id;
+}
 
 export const metadata: Metadata = {
+  ...pageMetadata(
+    "Search Jobs & Career Opportunities | Hirance",
+    "Explore verified job vacancies across top tech companies & startups in India. Swipe to apply directly on Hirance.",
+    "/jobs",
+  ),
   title: "Search Jobs & Career Opportunities in India (2026) | Hirance",
   description:
     "Explore verified job openings in tech, sales, design, and operations on Hirance. Swipe right to apply, get instant AI fit scores, and chat directly with employers.",
@@ -44,22 +77,19 @@ export const metadata: Metadata = {
     description:
       "Explore verified job vacancies across top tech companies & startups in India. Swipe to apply directly on Hirance.",
     siteName: "Hirance",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Search Jobs & Career Opportunities | Hirance",
-        type: "image/png",
-      },
-    ],
+    images: [{ url: `${siteConfig.url}/images/hirance-social.png`, width: 1200, height: 630, alt: "Find your next job on Hirance" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Search Jobs & Career Opportunities | Hirance",
     description:
-      "Explore verified job vacancies across top tech companies & startups in India. Swipe to apply directly on Hirance.",
-    images: ["/og.png"],
+      "Explore verified job openings in tech, sales, design, and operations on Hirance. Swipe right to apply and connect with employers.",
+    images: [
+      {
+        url: `${siteConfig.url}/images/hirance-social.png`,
+        alt: "Find your next job on Hirance",
+      },
+    ],
   },
 };
 
@@ -72,13 +102,22 @@ interface JobsPageProps {
     shift?: string;
     city?: string;
     role?: string;
+    category?: string;
     filter?: string;
   }>;
 }
 
 export default async function JobsPage({ searchParams }: JobsPageProps) {
   const resolvedParams = searchParams ? await searchParams : {};
-  const keyword = resolvedParams.keyword || resolvedParams.search || "";
+  const requestedCategory = resolvedParams.category || "";
+  const roleCategories = requestedCategory ? await fetchRoleCategories() : [];
+  const initialCategoryId = requestedCategory
+    ? resolveCategoryId(requestedCategory, roleCategories)
+    : undefined;
+  const keyword =
+    resolvedParams.keyword ||
+    resolvedParams.search ||
+    (requestedCategory && !initialCategoryId ? requestedCategory : "");
   const workModeSlug = resolvedParams.workMode;
   const jobTypeSlug = resolvedParams.jobType;
   const workShiftSlug = resolvedParams.shift;
@@ -86,9 +125,10 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
   const roleSlug = resolvedParams.role;
 
   const data = await getJobs({
-    limit: 5,
+    limit: 10,
     page: 1,
     search: keyword || undefined,
+    categoryId: initialCategoryId,
     workMode: workModeSlug,
     jobType: jobTypeSlug,
     workShift: workShiftSlug,
@@ -130,10 +170,11 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
       <JobsContent
         initialJobs={data.jobs}
         totalJobs={data.totalJobs}
-        heading={keyword ? `Jobs matching "${keyword}"` : "Find Your Next Career Move"}
-        subheading={keyword ? "Explore verified openings matching your search criteria." : "Search verified job openings across leading startups and enterprises. Apply with one swipe."}
-        breadcrumbLabel={keyword || "All Jobs"}
+        heading={keyword ? `Jobs matching "${keyword}"` : requestedCategory ? `${requestedCategory} Jobs` : "Find Your Next Career Move"}
+        subheading={keyword ? "Explore verified openings matching your search criteria." : requestedCategory ? `Explore verified ${requestedCategory} openings.` : "Search verified job openings across leading startups and enterprises. Apply with one swipe."}
+        breadcrumbLabel={requestedCategory || keyword || "All Jobs"}
         initialSearch={keyword}
+        initialCategoryId={initialCategoryId}
         workModeSlug={workModeSlug}
         jobTypeSlug={jobTypeSlug}
         workShiftSlug={workShiftSlug}
