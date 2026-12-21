@@ -62,7 +62,7 @@ export function EmployerHero() {
             className="mx-auto max-w-4xl text-balance text-lg sm:text-2xl  lg:text-5xl font-semibold leading-[1.12] tracking-tight text-slate-900 dark:text-white"
           >
             Post Jobs  {" "}<span className="text-gradient-n">Free{" "}</span>.
-            
+
             Pay Only <br /> When You Shortlist
           </motion.h1>
 
@@ -83,23 +83,16 @@ export function EmployerHero() {
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
           className="mt-8 sm:mt-12"
         >
-          <div className="relative mx-auto w-full max-w-[82rem] overflow-hidden">
-            <img
-              src="/pics/tabpng.png"
-              alt=""
-              className="pointer-events-none relative z-10 block w-full h-auto select-none"
+          <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+            <video
+              src="/videos/jobpost_video.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              className="block h-full w-full rounded-[10px] object-cover"
             />
-            <div className="absolute inset-[4%_4.1%_4%] z-0 overflow-hidden rounded-xl bg-black">
-              <video
-                src="/videos/jobpost_video.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                className="h-full w-full object-cover"
-              />
-            </div>
           </div>
         </motion.div>
       </div>
