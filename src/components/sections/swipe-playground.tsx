@@ -1301,7 +1301,7 @@ export function SwipePlayground({ initialJobs, keepPadding = true }: SwipePlaygr
                       className="inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-xl bg-black px-4 py-2.5 text-white shadow-sm transition-all hover:scale-[1.02] hover:bg-slate-900 active:scale-95 sm:w-auto sm:px-5"
                     >
                       <Image
-                        src="\icons\playstore.svg"
+                        src="/icons/playstore.svg"
                         alt="Google Play Store Badge"
                         width={24}
                         height={24}

@@ -212,7 +212,8 @@ export function JobsContent({
   const sortOptions = [
     { value: "-published_at", label: "Newest First" },
     { value: "published_at", label: "Oldest First" },
-    { value: "-salary_max", label: "Highest Salary" },
+    { value: "-salary_min", label: "Highest Salary" },
+    { value: "salary_min", label: "Lowest Salary" },
   ];
   const activeSortLabel =
     sortOptions.find((opt) => opt.value === filters.ordering)?.label || "Newest First";
@@ -519,7 +520,7 @@ export function JobsContent({
       cityId: "",
       citySlug: "all",
       selectedSkillIds: [],
-      ordering: "relevance",
+      ordering: "-published_at",
     });
     setCurrentPage(1);
   };
@@ -1043,7 +1044,6 @@ export function JobsContent({
                       {cat.name}
                     </span>
                   </div>
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                 </button>
               );
             })}
@@ -1106,7 +1106,6 @@ export function JobsContent({
                       Remote
                     </span>
                   </div>
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                 </button>
               );
             })()}
@@ -1291,14 +1290,26 @@ export function JobsContent({
                 <div className="grid grid-cols-1 gap-4">
                   {[...jobs]
                     .sort((a, b) => {
-                      if (filters.ordering === "-salary_max") {
-                        const aSal = a.salaryMax ?? a.salaryMin ?? -1;
-                        const bSal = b.salaryMax ?? b.salaryMin ?? -1;
-                        return bSal - aSal;
+                      if (filters.search?.trim()) return 0;
+                      if (filters.ordering === "-salary_min") {
+                        const aHas = a.salaryMin != null && a.salaryMin > 0;
+                        const bHas = b.salaryMin != null && b.salaryMin > 0;
+                        if (aHas && !bHas) return -1;
+                        if (!aHas && bHas) return 1;
+                        if (!aHas && !bHas) return 0;
+                        return (b.salaryMin ?? 0) - (a.salaryMin ?? 0);
+                      }
+                      if (filters.ordering === "salary_min") {
+                        const aHas = a.salaryMin != null && a.salaryMin > 0;
+                        const bHas = b.salaryMin != null && b.salaryMin > 0;
+                        if (aHas && !bHas) return -1;
+                        if (!aHas && bHas) return 1;
+                        if (!aHas && !bHas) return 0;
+                        return (a.salaryMin ?? 0) - (b.salaryMin ?? 0);
                       }
                       const aDate = new Date(a.postedDate || 0).getTime();
                       const bDate = new Date(b.postedDate || 0).getTime();
-                      if (filters.ordering === "published_at") {
+                      if (filters.ordering === "published_at" || filters.ordering === "created_at") {
                         return aDate - bDate;
                       }
                       return bDate - aDate;

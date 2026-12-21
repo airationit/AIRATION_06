@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { PlayStoreIcon } from "@/components/shared/play-store-icon";
 
 export function AppPromoBanner() {
   return (
@@ -54,28 +55,7 @@ export function AppPromoBanner() {
             </div>
 
             <div className="inline-flex items-center gap-2.5 rounded-sm bg-black hover:bg-slate-900 dark:bg-slate-950 dark:border dark:border-slate-700 px-4 sm:px-5 py-2.5 text-white shadow-sm transition-all hover:scale-[1.02] active:scale-95 shrink-0">
-              <svg
-                className="h-5 w-5 shrink-0"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path
-                  fill="#4285F4"
-                  d="M3.18 23.76a2.23 2.23 0 0 1-1.18-.34V.58A2.23 2.23 0 0 1 3.18.24L13.7 12 3.18 23.76z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M14.9 13.2l2.5 2.5-9.8 5.56 7.3-8.06z"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M17.4 8.3L14.9 10.8 7.6 2.74l9.8 5.56z"
-                />
-                <path
-                  fill="#EA4335"
-                  d="M19.06 9.8l2.87 1.63a1.4 1.4 0 0 1 0 2.44l-2.87 1.63-2.7-2.7 2.7-3z"
-                />
-              </svg>
+              <PlayStoreIcon className="h-5 w-5 shrink-0" />
               <div className="flex flex-col text-left leading-tight">
                 <span className="text-xs font-medium uppercase tracking-wider text-slate-300">
                   GET IT ON
