@@ -211,11 +211,11 @@ export function BlogAppPromoPhone() {
   return (
     <div className="mx-auto mb-4 flex justify-center">
       {/* Mobile Phone Frame */}
-      <div className="relative mx-auto w-full max-w-[310px]">
+      <div className="relative mx-auto w-full max-w-77.5">
         {/* Screen Content Area */}
-        <div className="relative mx-[38px] mt-[26px] mb-[26px] overflow-hidden rounded-[24px] bg-slate-100 px-[4px] pt-[34px] pb-[12px]">
+        <div className="relative mx-5.6 mt-6.5 mb-6.5 overflow-hidden rounded-[38px] bg-white px-1 pt-3 pb-1.5">
           {/* Scaled Job Card */}
-          <div className="relative mx-auto h-[360px] w-[224px]">
+          <div className="relative mx-auto h-92.5 w-53.75">
             <div
               className="origin-top-left scale-[0.55]"
               style={{ width: "390px" }}
@@ -223,30 +223,30 @@ export function BlogAppPromoPhone() {
               <article
                 ref={cardRef}
                 className={cn(
-                  "relative flex min-h-[620px] w-full flex-col justify-between overflow-hidden rounded-[24px] bg-white px-[20px] pt-[20px] pb-[16px] text-left text-[#0F172A] shadow-[0_18px_40px_rgba(15,23,42,0.16)] transition-[opacity,transform] duration-150",
+                  "relative flex h-168 w-full flex-col justify-between overflow-hidden rounded-[24px] bg-white px-5 pt-10.5 pb-5 text-left text-[#0F172A] shadow-[0_18px_40px_rgba(15,23,42,0.16)] transition-[opacity,transform] duration-150",
                   cardVisible
                     ? "opacity-100"
-                    : "translate-y-[8px] scale-[0.985] opacity-0"
+                    : "translate-y-2 scale-[0.985] opacity-0"
                 )}
               >
                 {/* APPLY / SKIP Stamps */}
                 <div
                   ref={stampApplyRef}
-                  className="pointer-events-none absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rotate-[12deg] rounded-[10px] border-[3px] border-[#1A8F4C] bg-white/85 px-[16px] py-[5px] text-base sm:text-xl font-extrabold tracking-[1.5px] text-[#1A8F4C] opacity-0 shadow-sm"
+                  className="pointer-events-none absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rotate-12deg rounded-[10px] border-[3px] border-[#1A8F4C] bg-white/85 px-4 py-1.25 text-base sm:text-xl font-extrabold tracking-[1.5px] text-[#1A8F4C] opacity-0 shadow-sm"
                 >
                   APPLY
                 </div>
                 <div
                   ref={stampSkipRef}
-                  className="pointer-events-none absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rotate-[12deg] rounded-[10px] border-[3px] border-[#64748B] bg-white/55 px-[16px] py-[5px] text-base sm:text-xl font-extrabold tracking-[1.5px] text-[#64748B] opacity-0 shadow-sm"
+                  className="pointer-events-none absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rotate-12deg rounded-[10px] border-[3px] border-[#64748B] bg-white/55 px-4 py-1.25 text-base sm:text-xl font-extrabold tracking-[1.5px] text-[#64748B] opacity-0 shadow-sm"
                 >
                   SKIP
                 </div>
 
                 {/* Card Header */}
-                <div className="flex items-start gap-[11px]">
+                <div className="flex items-start gap-2.75">
                   <div
-                    className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[12px] text-white"
+                    className="grid h-10.5 w-10.5 shrink-0 place-items-center rounded-[12px] text-white"
                     style={{ background: role.k }}
                   >
                     <svg
@@ -265,7 +265,7 @@ export function BlogAppPromoPhone() {
                     <div className="truncate text-sm font-semibold text-[#0F172A]">
                       {role.co}
                     </div>
-                    <div className="mt-[2px] flex items-center gap-[4px] truncate text-sm font-medium text-[#475569]">
+                    <div className="mt-0.5 flex items-center gap-1 truncate text-sm font-medium text-[#475569]">
                       <svg
                         width="13"
                         height="13"
@@ -282,8 +282,8 @@ export function BlogAppPromoPhone() {
                   </div>
 
                   {/* Match Ring */}
-                  <div className="relative h-[60px] w-[60px] shrink-0">
-                    <svg viewBox="0 0 54 54" className="h-[60px] w-[60px] -rotate-90">
+                  <div className="relative h-15 w-15 shrink-0">
+                    <svg viewBox="0 0 54 54" className="h-15 w-15 -rotate-90">
                       <circle
                         cx="27"
                         cy="27"
@@ -308,7 +308,7 @@ export function BlogAppPromoPhone() {
                       <strong className="text-sm font-extrabold text-[#1A8F4C]">
                         {role.m}%
                       </strong>
-                      <span className="mt-[2px] text-xs font-bold tracking-[0.4px] text-[#6B7280] uppercase">
+                      <span className="mt-0.5 text-xs font-bold tracking-[0.4px] text-[#6B7280] uppercase">
                         Match
                       </span>
                     </div>
@@ -316,15 +316,15 @@ export function BlogAppPromoPhone() {
                 </div>
 
                 {/* Role Title & Meta */}
-                <h4 className="mt-[12px] text-base sm:text-xl font-bold tracking-[-0.2px] text-[#0F172A]">
+                <h4 className="mt-3 text-base sm:text-xl font-bold tracking-[-0.2px] text-[#0F172A]">
                   {role.label}
                 </h4>
-                <div className="mt-[3px] text-sm font-medium text-[#64748B]">
+                <div className="mt-0.75 text-sm font-medium text-[#64748B]">
                   {role.cat} · {role.ago} ago
                 </div>
 
                 {/* Good Match Banner */}
-                <div className="mt-[12px] flex items-center gap-[8px] rounded-[10px] bg-[#ECFDF5] px-[10px] py-[8px] text-sm font-medium text-[#065F46]">
+                <div className="mt-3 flex items-center gap-2 rounded-[10px] bg-success-50 px-2.5 py-2 text-sm font-medium text-[#065F46]">
                   <svg
                     width="14"
                     height="14"
@@ -343,40 +343,40 @@ export function BlogAppPromoPhone() {
                 </div>
 
                 {/* Specs Grid */}
-                <div className="mt-[10px] grid grid-cols-2 gap-[6px]">
-                  <div className="flex items-center gap-[6px] rounded-[10px] border border-[#E2E8F0] bg-white px-[9px] py-[8px] text-xs font-semibold text-[#1E293B]">
+                <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+                  <div className="flex items-center gap-1.5 rounded-[10px] border border-[#E2E8F0] bg-white px-2.25 py-2 text-xs font-semibold text-[#1E293B]">
                     <span className="truncate">{role.mode}</span>
                   </div>
-                  <div className="flex items-center gap-[6px] rounded-[10px] border border-[#E2E8F0] bg-white px-[9px] py-[8px] text-xs font-semibold text-[#1E293B]">
+                  <div className="flex items-center gap-1.5 rounded-[10px] border border-[#E2E8F0] bg-white px-2.25 py-2 text-xs font-semibold text-[#1E293B]">
                     <span className="shrink-0 font-bold text-[#64748B]">₹</span>
                     <span className="truncate">{role.pay}</span>
                   </div>
-                  <div className="flex items-center gap-[6px] rounded-[10px] border border-[#E2E8F0] bg-white px-[9px] py-[8px] text-xs font-semibold text-[#1E293B]">
+                  <div className="flex items-center gap-1.5 rounded-[10px] border border-[#E2E8F0] bg-white px-2.25 py-2 text-xs font-semibold text-[#1E293B]">
                     <span className="truncate">{role.exp}</span>
                   </div>
-                  <div className="flex items-center gap-[6px] rounded-[10px] border border-[#E2E8F0] bg-white px-[9px] py-[8px] text-xs font-semibold text-[#1E293B]">
+                  <div className="flex items-center gap-1.5 rounded-[10px] border border-[#E2E8F0] bg-white px-2.25 py-2 text-xs font-semibold text-[#1E293B]">
                     <span className="truncate">Full time</span>
                   </div>
                 </div>
 
                 {/* Tags */}
-                <div className="mt-[9px] flex flex-wrap gap-[5px]">
+                <div className="mt-2.25 flex flex-wrap gap-1.25">
                   {role.tags.map((t) => (
                     <span
                       key={t}
-                      className="rounded-full bg-[#F1F5F9] px-[9px] py-[3px] text-xs font-semibold text-[#334155]"
+                      className="rounded-full bg-[#F1F5F9] px-2.25 py-0.75 text-xs font-semibold text-blog-takeaway-text"
                     >
                       {t}
                     </span>
                   ))}
-                  <span className="rounded-full bg-[#F1F5F9] px-[9px] py-[3px] text-xs font-semibold text-[#334155]">
+                  <span className="rounded-full bg-[#F1F5F9] px-2.25 py-0.75 text-xs font-semibold text-blog-takeaway-text">
                     +2 more
                   </span>
                 </div>
 
                 {/* Why it matches */}
-                <div className="mt-[12px] border-t border-[#E5E9F2] pt-[10px]">
-                  <div className="mb-[8px] flex items-center justify-between text-xs">
+                <div className="mt-3 border-t border-[#E5E9F2] pt-2.5">
+                  <div className="mb-2 flex items-center justify-between text-xs">
                     <span className="font-bold text-[#0F172A]">
                       Why {role.m}% match
                     </span>
@@ -384,7 +384,7 @@ export function BlogAppPromoPhone() {
                       {role.m} / 100 pts
                     </span>
                   </div>
-                  <div className="grid grid-cols-5 gap-[8px]">
+                  <div className="grid grid-cols-5 gap-2">
                     {role.sc.map((v, idx) => {
                       const pct = Math.round((v / BREAKDOWN_MAX[idx]) * 100);
                       return (
@@ -392,13 +392,13 @@ export function BlogAppPromoPhone() {
                           <span className="block text-xs font-medium text-[#64748B]">
                             {BREAKDOWN_NAMES[idx]}
                           </span>
-                          <span className="mt-[1px] block text-xs font-bold text-[#0F172A]">
+                          <span className="mt-px block text-xs font-bold text-[#0F172A]">
                             {v}/{BREAKDOWN_MAX[idx]}
                           </span>
-                          <span className="mt-[4px] block h-[4px] overflow-hidden rounded-full bg-[#E2E8F0]">
+                          <span className="mt-1 block h-1 overflow-hidden rounded-full bg-[#E2E8F0]">
                             <i
                               className={cn(
-                                "block h-full min-w-[6px] rounded-full",
+                                "block h-full min-w-1.5 rounded-full",
                                 pct < 50 ? "bg-[#F43F5E]" : "bg-success-700"
                               )}
                               style={{ width: `${pct}%` }}
@@ -411,17 +411,17 @@ export function BlogAppPromoPhone() {
                 </div>
 
                 {/* Action Row */}
-                <div className="mt-[22px] flex items-start gap-[12px]">
+                <div className="mt-5.5 flex items-start gap-3">
                   <button
                     type="button"
                     onClick={() => commit(-1)}
                     aria-label="Skip job"
-                    className="flex h-[40px] flex-1 cursor-pointer items-center justify-center gap-[6px] rounded-[11px] border border-[#FECACA] bg-[#FEF2F2] text-sm font-semibold text-[#B91C1C]"
+                    className="flex h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[11px] border border-[#FECACA] bg-[#FEF2F2] text-sm font-semibold text-[#B91C1C]"
                   >
                     <span>Skip</span>
                   </button>
 
-                  <div className="flex flex-col items-center gap-[3px]">
+                  <div className="flex flex-col items-center gap-0.75">
                     <button
                       type="button"
                       onClick={() =>
@@ -436,9 +436,9 @@ export function BlogAppPromoPhone() {
                       }
                       aria-pressed={bookmarked[cur]}
                       className={cn(
-                        "grid h-[40px] w-[40px] cursor-pointer place-items-center rounded-[11px] border",
+                        "grid h-10 w-10 cursor-pointer place-items-center rounded-[11px] border",
                         bookmarked[cur]
-                          ? "border-[#1E63F0] bg-[#EFF6FF] text-[#1E63F0]"
+                          ? "border-[#1E63F0] bg-brand-50 text-[#1E63F0]"
                           : "border-[#E2E8F0] bg-white text-[#475569]"
                       )}
                     >
@@ -462,7 +462,7 @@ export function BlogAppPromoPhone() {
                     type="button"
                     onClick={() => commit(1)}
                     aria-label="Apply to job"
-                    className="flex h-[40px] flex-1 cursor-pointer items-center justify-center gap-[6px] rounded-[11px] border-0 bg-[#15803D] text-sm font-semibold text-white"
+                    className="flex h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[11px] border-0 bg-success-700 text-sm font-semibold text-white"
                   >
                     <span>Apply</span>
                   </button>

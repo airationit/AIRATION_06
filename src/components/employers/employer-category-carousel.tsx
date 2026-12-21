@@ -303,6 +303,8 @@ export function EmployerCategoryCarousel() {
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
   const [barStyle, setBarStyle] = useState({ width: "30%", left: "0%" });
+  const [fadedCards, setFadedCards] = useState<Record<number, boolean>>({});
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const dragRef = useRef({
     down: false,
@@ -399,6 +401,41 @@ export function EmployerCategoryCarousel() {
     return () => cancelAnimationFrame(raf);
   }, [syncProgress]);
 
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row || !("IntersectionObserver" in window)) return;
+
+    const fadeObserver = new IntersectionObserver(
+      (entries) => {
+        setFadedCards((prev) => {
+          let changed = false;
+          const next = { ...prev };
+          const rootRight = row.getBoundingClientRect().right;
+          for (const entry of entries) {
+            const idxAttr = (entry.target as HTMLElement).dataset.cardIdx;
+            if (idxAttr === undefined) continue;
+            const idx = Number(idxAttr);
+            const clippedRight =
+              entry.intersectionRatio < 0.98 &&
+              entry.boundingClientRect.right > rootRight - 1;
+            if (Boolean(next[idx]) !== clippedRight) {
+              next[idx] = clippedRight;
+              changed = true;
+            }
+          }
+          return changed ? next : prev;
+        });
+      },
+      { root: row, threshold: [0, 0.98, 1] }
+    );
+
+    cardRefs.current.forEach((el) => {
+      if (el) fadeObserver.observe(el);
+    });
+
+    return () => fadeObserver.disconnect();
+  }, []);
+
   return (
     <section
       id="cat"
@@ -490,57 +527,86 @@ export function EmployerCategoryCarousel() {
         }}
         className="-mx-1.5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-1.5 pt-3 pb-5.5 scrollbar-none [&::-webkit-scrollbar]:hidden"
       >
-        {CATEGORIES.map((cat, idx) => (
-          <a
-            key={cat.title}
-            role="listitem"
-            href={siteConfig.links.employer}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ transitionDelay: inView ? "0s" : `${idx * 0.07}s` }}
-            className={cn(
-              "emp-cat-c group flex flex-[0_0_244px] snap-start flex-col overflow-hidden rounded-[26px] border border-[#E3EAF6] bg-white text-[#0F172A] no-underline shadow-[0_16px_34px_-20px_rgba(15,23,42,0.4)] transition-all duration-300 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#1E63F0] max-[900px]:flex-[0_0_200px]",
-              cat.tone === "b"
-                ? "hover:border-[#9DB8FF]"
-                : "hover:border-[#7FD6A7]",
-              inView
-                ? "translate-y-0 opacity-100 hover:-translate-y-2 hover:shadow-[0_30px_44px_-22px_rgba(15,23,42,0.5)]"
-                : "translate-y-5 opacity-0"
-            )}
-          >
-            <div className="relative h-42.5 overflow-hidden bg-[#D6E6FB] after:pointer-events-none after:absolute after:right-0 after:bottom-0 after:left-0 after:h-8.5 after:bg-linear-to-b after:from-transparent after:to-white/20 after:content-[''] max-[900px]:h-32.5">
-              {cat.img ? (
-                <img
-                  src={cat.img}
-                  alt=""
-                  width={220}
-                  height={141}
-                  className="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
-                />
-              ) : (
-                <div className="h-full w-full transition-transform duration-500 group-hover:scale-[1.06]">
-                  <CategorySvg index={idx} />
-                </div>
-              )}
-              <div className="pointer-events-none absolute right-0 bottom-0 left-0 translate-y-2.5 bg-linear-to-b from-transparent to-[#0A1020]/82 px-3.5 pt-7.5 pb-3 text-center text-xs leading-[1.45] font-semibold text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                {cat.overlay}
-              </div>
-            </div>
-
-            <div
+        {CATEGORIES.map((cat, idx) => {
+          const isFadeCandidate = idx >= 4;
+          const cardLink = (
+            <a
+              key={cat.title}
+              role={isFadeCandidate ? undefined : "listitem"}
+              href={siteConfig.links.employer}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ transitionDelay: inView ? "0s" : `${idx * 0.07}s` }}
               className={cn(
-                "flex h-19.5 shrink-0 items-center justify-center px-4 max-[900px]:h-17",
+                "emp-cat-c group flex flex-col overflow-hidden rounded-[26px] border border-[#E3EAF6] bg-white text-[#0F172A] no-underline shadow-[0_16px_34px_-20px_rgba(15,23,42,0.4)] transition-all duration-300 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#1E63F0]",
+                isFadeCandidate
+                  ? "w-full"
+                  : "flex-[0_0_244px] snap-start max-[900px]:flex-[0_0_200px]",
                 cat.tone === "b"
-                  ? "bg-linear-to-b from-[#EAF2FF] to-[#E2ECFD]"
-                  : "bg-linear-to-b from-[#E6FAEF] to-[#DAF4E6]"
+                  ? "hover:border-[#9DB8FF]"
+                  : "hover:border-[#7FD6A7]",
+                inView
+                  ? "translate-y-0 opacity-100 hover:-translate-y-2 hover:shadow-[0_30px_44px_-22px_rgba(15,23,42,0.5)]"
+                  : "translate-y-5 opacity-0"
               )}
             >
-              <div className="emp-cat-t flex items-center text-center text-sm sm:text-lg leading-[1.2] font-medium tracking-normal max-[900px]:text-base">
-                {cat.title}
+              <div className="relative h-42.5 overflow-hidden bg-[#D6E6FB] after:pointer-events-none after:absolute after:right-0 after:bottom-0 after:left-0 after:h-8.5 after:bg-linear-to-b after:from-transparent after:to-white/20 after:content-[''] max-[900px]:h-32.5">
+                {cat.img ? (
+                  <img
+                    src={cat.img}
+                    alt=""
+                    width={220}
+                    height={141}
+                    className="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
+                  />
+                ) : (
+                  <div className="h-full w-full transition-transform duration-500 group-hover:scale-[1.06]">
+                    <CategorySvg index={idx} />
+                  </div>
+                )}
+                <div className="pointer-events-none absolute right-0 bottom-0 left-0 translate-y-2.5 bg-linear-to-b from-transparent to-[#0A1020]/82 px-3.5 pt-7.5 pb-3 text-center text-xs leading-[1.45] font-semibold text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                  {cat.overlay}
+                </div>
               </div>
+
+              <div
+                className={cn(
+                  "flex h-19.5 shrink-0 items-center justify-center px-4 max-[900px]:h-17",
+                  cat.tone === "b"
+                    ? "bg-linear-to-b from-[#EAF2FF] to-[#E2ECFD]"
+                    : "bg-linear-to-b from-[#E6FAEF] to-[#DAF4E6]"
+                )}
+              >
+                <div className="emp-cat-t flex items-center text-center text-sm sm:text-lg leading-[1.2] font-medium tracking-normal max-[900px]:text-base">
+                  {cat.title}
+                </div>
+              </div>
+            </a>
+          );
+
+          if (!isFadeCandidate) return cardLink;
+
+          return (
+            <div
+              key={cat.title}
+              role="listitem"
+              data-card-idx={idx}
+              ref={(el) => {
+                cardRefs.current[idx] = el;
+              }}
+              className="relative flex flex-[0_0_244px] snap-start max-[900px]:flex-[0_0_200px]"
+            >
+              {cardLink}
+              <div
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none absolute -top-4 -right-4 -bottom-4 left-[40%] z-10 bg-linear-to-r from-transparent via-background/70 to-background transition-opacity duration-300",
+                  fadedCards[idx] ? "opacity-100" : "opacity-0"
+                )}
+              />
             </div>
-          </a>
-        ))}
+          );
+        })}
       </div>
 
       <div

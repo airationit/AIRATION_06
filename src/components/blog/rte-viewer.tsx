@@ -227,7 +227,7 @@ export function RTEViewer({ content, className = "" }: RTEViewerProps) {
     "[&_blockquote]:my-5 [&_blockquote]:border-l-2 [&_blockquote]:border-blue-500 [&_blockquote]:pl-4",
     "[&_figcaption]:mt-2 [&_figcaption]:text-center [&_figcaption]:text-xs [&_figcaption]:text-slate-500",
     "[&_figure]:my-6 [&_figure]:w-full",
-    "[&_h1]:my-5 [&_h1]:text-xl [&_h1]:font-bold [&_h2]:my-5 [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:my-4 [&_h3]:text-base [&_h3]:font-semibold",
+    "[&_h1]:my-5 [&_h1]:text-xl [&_h1]:font-bold [&_h2]:my-5 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:my-4 [&_h3]:text-base [&_h3]:font-semibold",
     "[&_h4]:my-3 [&_h4]:text-sm [&_h4]:font-semibold [&_h5]:my-3 [&_h5]:text-sm [&_h5]:font-medium [&_h6]:my-2 [&_h6]:text-xs [&_h6]:font-semibold [&_h6]:uppercase [&_h6]:tracking-wide",
     "[&_img]:mx-auto [&_img]:h-auto [&_img]:max-h-64 [&_img]:max-w-full [&_img]:object-top [&_img]:rounded-xl sm:[&_img]:max-h-80",
     "[&_li]:my-1 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-6",
