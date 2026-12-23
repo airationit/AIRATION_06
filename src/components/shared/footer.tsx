@@ -70,7 +70,7 @@ const COLS: FooterColumn[] = [
       { label: "Post a Job", href: siteConfig.links.employer },
       { label: "Pricing", href: "/pricing" },
       { label: "Employer Dashboard", href: siteConfig.links.employer },
-      { label: "Employer Feedback", href: "/feedback?role=employer" },
+      // { label: "Employer Feedback", href: "/feedback?role=employer" },
       { label: "Fraud Alert", href: "/fraud-alert" },
     ],
   },
@@ -97,7 +97,7 @@ const LEGAL_LINKS = [
   { label: "Delete Account", href: "/delete-account" },
   { label: "Grievances", href: "/grievances" },
   { label: "Vulnerability Disclosure", href: "/vulnerability-disclosure" },
-  { label: "Gallery", href: "/gallery" },
+  // { label: "Gallery", href: "/gallery" },
   { label: "Sitemap", href: "/sitemap.xml" },
 ];
 

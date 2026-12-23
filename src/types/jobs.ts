@@ -159,9 +159,11 @@ export interface JobSearchParams {
   experience_min_years?: number; // Keeps jobs whose maximum experience is at least this value, including jobs with no maximum
   experience_max_years?: number; // Keeps jobs whose minimum experience is at most this value, including jobs with no minimum
   city?: string; // Comma-separated city UUIDs; matches any city ID or close location spelling
+  city_name?: string; // Comma-separated city names or slugs for location-text matches
   state?: string; // Comma-separated state UUIDs; matches any state
-  min_salary?: number; // Jobs whose maximum salary is at least this value
-  max_salary?: number; // Jobs whose minimum salary is at most this value
+  min_salary?: number; // Rupees/month for monthly; LPA for yearly
+  max_salary?: number; // Rupees/month for monthly; LPA for yearly
+  salary_period?: "monthly" | "yearly"; // Unit for min_salary and max_salary
   salary_range?: string; // Backwards compatible UUID or range
   skills?: string; // Comma-separated skill UUIDs
   is_free_for_candidates?: boolean; // Jobs that do not consume daily apply quota

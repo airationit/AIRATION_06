@@ -26,6 +26,7 @@ export async function fetchJobs(
         queryParams.experience_max_years = params.experience_max_years;
       }
       if (params.city) queryParams.city = params.city;
+      if (params.city_name) queryParams.city_name = params.city_name;
       if (params.state) queryParams.state = params.state;
       if (params.min_salary !== undefined && params.min_salary !== null) {
         queryParams.min_salary = Math.round(Number(params.min_salary));
@@ -33,6 +34,7 @@ export async function fetchJobs(
       if (params.max_salary !== undefined && params.max_salary !== null) {
         queryParams.max_salary = Math.round(Number(params.max_salary));
       }
+      if (params.salary_period) queryParams.salary_period = params.salary_period;
       if (params.skills) queryParams.skills = params.skills;
       if (params.is_free_for_candidates !== undefined) {
         queryParams.is_free_for_candidates = params.is_free_for_candidates;

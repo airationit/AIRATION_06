@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Job, getJobs } from "@/lib/jobs-data";
+import type { JobSearchParams } from "@/types/jobs";
 import { JobCard } from "./job-card";
 import { JobCardSkeleton } from "./job-card-skeleton";
 import { JobFiltersSidebar, JobFilterValues } from "./job-filters-sidebar";
@@ -111,13 +112,10 @@ export function JobsContent({
     jobTypes,
     workShifts,
     salaryRanges,
-    skills,
   } = useMasterdataStore();
 
   // Stable refs so executeSearch doesn't recreate when masterdata loads
-  const skillsRef = useRef(skills);
   const salaryRangesRef = useRef(salaryRanges);
-  useEffect(() => { skillsRef.current = skills; }, [skills]);
   useEffect(() => { salaryRangesRef.current = salaryRanges; }, [salaryRanges]);
 
   useEffect(() => {
@@ -148,11 +146,11 @@ export function JobsContent({
     experienceMinYears: "",
     experienceMaxYears: "",
     salaryRangeId: "",
+    salaryPeriod: "yearly",
     minSalary: "",
     maxSalary: "",
     cityId: "",
     citySlug: citySlug || "all",
-    selectedSkillIds: [],
     ordering: "-published_at",
   });
 
@@ -389,8 +387,6 @@ export function JobsContent({
     async (pageToFetch: number, activeFilters: JobFilterValues) => {
       setIsLoading(true);
       try {
-        const skillsQuery = activeFilters.selectedSkillIds.join(",") || undefined;
-
         const salObj = activeFilters.salaryRangeId
           ? salaryRangesRef.current.find((s) => s.id === activeFilters.salaryRangeId)
           : undefined;
@@ -436,9 +432,9 @@ export function JobsContent({
           jobTypeId: activeFilters.jobTypeId,
           workModeId: activeFilters.workModeId,
           workShiftId: activeFilters.workShiftId,
-          skills: skillsQuery,
+          salaryPeriod: activeFilters.salaryPeriod,
           search: activeFilters.search,
-          ordering: activeFilters.ordering as any,
+          ordering: activeFilters.ordering as JobSearchParams["ordering"],
           page: pageToFetch,
           limit: pageSize,
         });
@@ -458,7 +454,7 @@ export function JobsContent({
   // Snapshot of initial server-rendered state — skip API if nothing has changed
   // (Strict Mode safe: comparing values, not a flag that mutates on first run)
   const initialStateKey = useRef(
-    JSON.stringify({ page: 1, search: initialSearch || "", roleSlug, categoryIds: initialCategoryId, citySlug: citySlug || "all", experienceSlug: experienceSlug || "", workModeSlug: workModeSlug || "", jobTypeSlug: jobTypeSlug || "", workShiftSlug: workShiftSlug || "", minSalary: "", maxSalary: "" })
+    JSON.stringify({ page: 1, search: initialSearch || "", roleSlug, roleId: "", categoryIds: initialCategoryId, citySlug: citySlug || "all", cityId: "", experienceSlug: experienceSlug || "", experienceMinYears: "", experienceMaxYears: "", workModeSlug: workModeSlug || "", jobTypeSlug: jobTypeSlug || "", workShiftSlug: workShiftSlug || "", minSalary: "", maxSalary: "", salaryPeriod: "yearly", ordering: "-published_at" })
   );
 
   // Trigger server-side fetch on page or filter changes (debounced for search text)
@@ -467,14 +463,20 @@ export function JobsContent({
       page: currentPage,
       search: filters.search,
       roleSlug: filters.roleSlug,
+      roleId: filters.roleId,
       categoryIds: filters.categoryIds,
       citySlug: filters.citySlug,
+      cityId: filters.cityId,
       experienceSlug: filters.experienceId,
+      experienceMinYears: filters.experienceMinYears,
+      experienceMaxYears: filters.experienceMaxYears,
       workModeSlug: filters.workModeId,
       jobTypeSlug: filters.jobTypeId,
       workShiftSlug: filters.workShiftId,
       minSalary: filters.minSalary || "",
       maxSalary: filters.maxSalary || "",
+      salaryPeriod: filters.salaryPeriod,
+      ordering: filters.ordering,
     });
 
     // Restore initial server-rendered jobs if state returns to the initial snapshot
@@ -515,11 +517,11 @@ export function JobsContent({
       experienceMinYears: "",
       experienceMaxYears: "",
       salaryRangeId: "",
+      salaryPeriod: "yearly",
       minSalary: "",
       maxSalary: "",
       cityId: "",
       citySlug: "all",
-      selectedSkillIds: [],
       ordering: "-published_at",
     });
     setCurrentPage(1);
@@ -589,19 +591,27 @@ export function JobsContent({
         return salObj?.label || fallbackLabels[id] || id;
       });
       const salaryBounds = [
-        filters.minSalary ? `₹${Number(filters.minSalary).toLocaleString("en-IN")}` : "",
-        filters.maxSalary ? `₹${Number(filters.maxSalary).toLocaleString("en-IN")}` : "",
+        filters.minSalary
+          ? filters.salaryPeriod === "yearly"
+            ? `₹${filters.minSalary} LPA`
+            : `₹${Number(filters.minSalary).toLocaleString("en-IN")} / mo`
+          : "",
+        filters.maxSalary
+          ? filters.salaryPeriod === "yearly"
+            ? `₹${filters.maxSalary} LPA`
+            : `₹${Number(filters.maxSalary).toLocaleString("en-IN")} / mo`
+          : "",
       ].filter(Boolean);
       tags.push({
         id: "salary",
-        label:
+        label: `${filters.salaryPeriod === "yearly" ? "Annual: " : "Monthly: "}${
           salLabels.length > 0
             ? salLabels.join(", ")
             : salaryBounds.length === 2
               ? `${salaryBounds[0]} – ${salaryBounds[1]}`
               : salaryBounds[0]
                 ? `From ${salaryBounds[0]}`
-                : `Up to ${salaryBounds[1]}`,
+                : `Up to ${salaryBounds[1]}`}`,
         onRemove: () =>
           setFilters((f) => ({ ...f, salaryRangeId: "", minSalary: "", maxSalary: "" })),
       });
@@ -612,21 +622,6 @@ export function JobsContent({
       const city = cities.find((candidate) => candidate.id === cityId || candidate.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === slug);
       const label = city?.name || (slug === "delhi-ncr" ? "Delhi NCR" : slug.replace(/-/g, " "));
       tags.push({ id: `city-${slug}`, label, onRemove: () => setFilters((f) => ({ ...f, cityId: cityId ? removeSelectedId(f.cityId, cityId) : f.cityId, citySlug: removeSelectedId(f.citySlug === "all" ? "" : f.citySlug, slug) || "all" })) });
-    });
-
-    filters.selectedSkillIds.forEach((skillId) => {
-      const skillObj = skills.find((s) => s.id === skillId);
-      if (skillObj) {
-        tags.push({
-          id: `skill-${skillId}`,
-          label: skillObj.name,
-          onRemove: () =>
-            setFilters((f) => ({
-              ...f,
-              selectedSkillIds: f.selectedSkillIds.filter((id) => id !== skillId),
-            })),
-        });
-      }
     });
 
     return tags;
@@ -640,7 +635,6 @@ export function JobsContent({
     jobTypes,
     workShifts,
     salaryRanges,
-    skills,
   ]);
 
   return (
@@ -783,7 +777,7 @@ export function JobsContent({
                                   setFilters((f) => ({
                                     ...f,
                                     citySlug: val,
-                                    cityId: cityObj?.id || (val === "all" ? "" : val),
+                                    cityId: cityObj?.id || "",
                                   }));
                                   setCurrentPage(1);
                                   setIsLocationOpen(false);
