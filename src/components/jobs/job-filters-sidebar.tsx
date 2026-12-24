@@ -40,6 +40,9 @@ export interface JobFilterValues {
   ordering: string;
 }
 
+const FILTER_CHECKBOX_CLASSNAME =
+  "h-4 w-4 shrink-0 appearance-none rounded-[4px] border-[1.5px] border-[#6B7280] bg-card transition-all cursor-pointer group-hover/opt:border-brand-500 checked:border-success-700 checked:bg-success-700 checked:bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%20fill=%22none%22%20stroke=%22white%22%20stroke-width=%222.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M3.5%208.5L6.5%2011.5L12.5%204.5%22/%3E%3C/svg%3E')] checked:bg-center checked:bg-no-repeat checked:bg-[length:12px_12px] checked:group-hover/opt:border-success-600 checked:group-hover/opt:bg-success-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40";
+
 function selectedIds(value: string) {
   return value.split(",").filter(Boolean);
 }
@@ -86,6 +89,7 @@ export function JobFiltersSidebar({
 
   // Accordion toggle states
   const [salaryUnit, setSalaryUnit] = useState<"lpa" | "monthly">("lpa");
+  const [selectedLpaIds, setSelectedLpaIds] = useState<string[]>([]);
   const [expandedSections, setExpandedSections] = useState({
     category: true,
     role: true,
@@ -358,19 +362,9 @@ export function JobFiltersSidebar({
                     key={city.id ? `${city.id}-${city.slug}` : city.slug}
                     className="flex items-center gap-2.5 cursor-pointer select-none group/opt py-1"
                   >
-                    <div
-                      className={cn(
-                        "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-lg border transition-all",
-                        isChecked
-                          ? "border-success-700 bg-success-700 text-white"
-                          : "border-[#6B7280] group-hover/opt:border-success-700"
-                      )}
-                    >
-                      {isChecked && <Check className="h-2.5 w-2.5 stroke-3 text-white" />}
-                    </div>
                     <input
                       type="checkbox"
-                      className="sr-only"
+                      className={FILTER_CHECKBOX_CLASSNAME}
                       checked={isChecked}
                       onChange={() => {
                         const citySlugs = toggleSelectedId(
@@ -457,19 +451,9 @@ export function JobFiltersSidebar({
                   key={mode.id}
                   className="flex items-center gap-3 cursor-pointer select-none group/opt py-1"
                 >
-                  <div
-                    className={cn(
-                      "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-lg border transition-all",
-                      isChecked
-                        ? "border-success-700 bg-success-700 text-white"
-                        : "border-[#6B7280] group-hover/opt:border-brand-500"
-                    )}
-                  >
-                    {isChecked && <Check className="h-2.5 w-2.5 stroke-3 text-white" />}
-                  </div>
                   <input
                     type="checkbox"
-                    className="sr-only"
+                    className={FILTER_CHECKBOX_CLASSNAME}
                     checked={isChecked}
                     onChange={() => {
                       onChange({ ...filters, workModeId: toggleSelectedId(filters.workModeId, mode.id) });
@@ -528,21 +512,11 @@ export function JobFiltersSidebar({
               return (
                 <label
                   key={exp.id}
-                  className="flex items-center gap-2.5 cursor-pointer group py-0.5 select-none"
+                  className="flex items-center gap-2.5 cursor-pointer group/opt py-0.5 select-none"
                 >
-                  <div
-                    className={cn(
-                      "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-lg border transition-all",
-                      isChecked
-                        ? "border-success-700 bg-success-700 text-white"
-                        : "border-[#6B7280] bg-card group-hover:border-success-700"
-                    )}
-                  >
-                    {isChecked && <Check className="h-2.5 w-2.5 stroke-3 text-white" />}
-                  </div>
                   <input
                     type="checkbox"
-                    className="sr-only"
+                    className={FILTER_CHECKBOX_CLASSNAME}
                     checked={isChecked}
                     onChange={() => {
                       const nextExpIds = toggleSelectedId(filters.experienceId, exp.id);
@@ -648,6 +622,20 @@ export function JobFiltersSidebar({
             });
           };
 
+          const lpaSalaryRanges = [
+            { id: "lpa-0-2", label: "₹0–2 LPA", min_salary: 0, max_salary: 200000 },
+            { id: "lpa-2-4", label: "₹2–4 LPA", min_salary: 200000, max_salary: 400000 },
+            { id: "lpa-4-6", label: "₹4–6 LPA", min_salary: 400000, max_salary: 600000 },
+            { id: "lpa-6-10", label: "₹6–10 LPA", min_salary: 600000, max_salary: 1000000 },
+            { id: "lpa-10-15", label: "₹10–15 LPA", min_salary: 1000000, max_salary: 1500000 },
+            { id: "lpa-15-20", label: "₹15–20 LPA", min_salary: 1500000, max_salary: 2000000 },
+            { id: "lpa-20-30", label: "₹20–30 LPA", min_salary: 2000000, max_salary: 3000000 },
+            { id: "lpa-30-50", label: "₹30–50 LPA", min_salary: 3000000, max_salary: 5000000 },
+            { id: "lpa-50-plus", label: "₹50+ LPA", min_salary: 5000000, max_salary: null as number | null },
+          ];
+          const activeLpaIds =
+            !filters.minSalary && !filters.maxSalary ? [] : selectedLpaIds;
+
           const presets = isLpa
             ? [
               { label: "0-3 Lakhs", min: 0, max: 300000 },
@@ -670,6 +658,7 @@ export function JobFiltersSidebar({
                   type="button"
                   onClick={() => {
                     setSalaryUnit("lpa");
+                    setSelectedLpaIds([]);
                     onChange({ ...filters, salaryRangeId: "", minSalary: "", maxSalary: "" });
                   }}
                   className={cn(
@@ -685,6 +674,7 @@ export function JobFiltersSidebar({
                   type="button"
                   onClick={() => {
                     setSalaryUnit("monthly");
+                    setSelectedLpaIds([]);
                     onChange({ ...filters, salaryRangeId: "", minSalary: "", maxSalary: "" });
                   }}
                   className={cn(
@@ -732,107 +722,146 @@ export function JobFiltersSidebar({
                 </div>
               </div>
 
-              {/* API Salary Ranges Checkboxes */}
+              {/* Salary Ranges Checkboxes (LPA brackets vs API Monthly ranges) */}
               <div className="space-y-2 pt-0.5">
-                {availableSalaryRanges.map((sal) => {
-                  const selectedSalaryIds = selectedIds(filters.salaryRangeId);
-                  const isChecked =
-                    selectedSalaryIds.includes(sal.id) || selectedSalaryIds.includes(sal.label);
-                  return (
-                    <label
-                      key={sal.id}
-                      className="flex items-center gap-3 cursor-pointer select-none group/opt py-0.5"
-                    >
-                      <div
-                        className={cn(
-                          "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-lg border transition-all",
-                          isChecked
-                            ? "border-success-700 bg-success-700 text-white"
-                            : "border-[#6B7280] bg-card group-hover/opt:border-success-700"
-                        )}
+                {isLpa
+                  ? lpaSalaryRanges.map((sal) => {
+                    const isChecked = activeLpaIds.includes(sal.id);
+                    return (
+                      <label
+                        key={sal.id}
+                        className="flex items-center gap-3 cursor-pointer select-none group/opt py-0.5"
                       >
-                        {isChecked && <Check className="h-2.5 w-2.5 stroke-3 text-white" />}
-                      </div>
-                      <input
-                        type="checkbox"
-                        className="sr-only"
-                        checked={isChecked}
-                        onChange={() => {
-                          const parseLabelAmount = (part: string): number | undefined => {
-                            const match = part.match(/([\d.]+)\s*(k|l)?/i);
-                            if (!match) return undefined;
-                            const num = Number(match[1]);
-                            if (!Number.isFinite(num)) return undefined;
-                            const unit = (match[2] || "").toLowerCase();
-                            if (unit === "l") return Math.round(num * 100000);
-                            if (unit === "k") return Math.round(num * 1000);
-                            return Math.round(num);
-                          };
-                          const getBounds = (item: typeof sal) => {
-                            const rec = item as {
-                              min_salary?: number | string | null;
-                              max_salary?: number | string | null;
-                              label: string;
-                            };
-                            let min = rec.min_salary != null ? Number(rec.min_salary) : undefined;
-                            let max = rec.max_salary != null ? Number(rec.max_salary) : undefined;
-                            if (min === undefined && max === undefined && rec.label) {
-                              const parts = rec.label.split(/[-–—]/).map((p) => p.trim());
-                              if (parts.length >= 2) {
-                                min = parseLabelAmount(parts[0]);
-                                max = parseLabelAmount(parts[1]);
-                              } else if (parts.length === 1) {
-                                min = parseLabelAmount(parts[0]);
-                              }
-                            }
-                            return { min, max };
-                          };
-                          const nextSalIds = toggleSelectedId(filters.salaryRangeId, sal.id);
-                          const nextSelectedIds = selectedIds(nextSalIds);
-                          const nextSelected = availableSalaryRanges.filter(
-                            (item) =>
-                              nextSelectedIds.includes(item.id) ||
-                              nextSelectedIds.includes(item.label)
-                          );
-                          const bounds = nextSelected.map(getBounds);
-                          const mins = bounds
-                            .map((b) => b.min)
-                            .filter((v): v is number => v !== undefined);
-                          const hasOpenMax = bounds.some((b) => b.max === undefined);
-                          const maxs = bounds
-                            .map((b) => b.max)
-                            .filter((v): v is number => v !== undefined);
-                          const nextMin = mins.length > 0 ? Math.min(...mins) : undefined;
-                          const nextMax =
-                            !hasOpenMax && maxs.length > 0 ? Math.max(...maxs) : undefined;
+                        <input
+                          type="checkbox"
+                          className={FILTER_CHECKBOX_CLASSNAME}
+                          checked={isChecked}
+                          onChange={() => {
+                            const nextIds = activeLpaIds.includes(sal.id)
+                              ? activeLpaIds.filter((id) => id !== sal.id)
+                              : [...activeLpaIds, sal.id];
+                            setSelectedLpaIds(nextIds);
+                            const nextSelected = lpaSalaryRanges.filter((item) =>
+                              nextIds.includes(item.id)
+                            );
+                            const mins = nextSelected.map((b) => b.min_salary);
+                            const hasOpenMax = nextSelected.some((b) => b.max_salary === null);
+                            const maxs = nextSelected
+                              .map((b) => b.max_salary)
+                              .filter((v): v is number => v !== null);
+                            const nextMin = mins.length > 0 ? Math.min(...mins) : undefined;
+                            const nextMax =
+                              !hasOpenMax && maxs.length > 0 ? Math.max(...maxs) : undefined;
 
-                          onChange({
-                            ...filters,
-                            salaryRangeId: nextSalIds,
-                            minSalary:
-                              nextMin !== undefined && nextMin > DEFAULT_SALARY_MIN
-                                ? String(nextMin)
-                                : "",
-                            maxSalary:
-                              nextMax !== undefined && nextMax < DEFAULT_SALARY_MAX
-                                ? String(nextMax)
-                                : "",
-                          });
-                        }}
-                      />
-                      <span
-                        className={cn(
-                          "text-[0.8125rem] font-semibold transition-colors",
-                          isChecked
-                            ? "font-semibold text-foreground"
-                            : "text-foreground"
-                        )}
+                            onChange({
+                              ...filters,
+                              salaryRangeId: "",
+                              minSalary:
+                                nextMin !== undefined && nextMin > DEFAULT_SALARY_MIN
+                                  ? String(nextMin)
+                                  : "",
+                              maxSalary:
+                                nextMax !== undefined && nextMax < DEFAULT_SALARY_MAX
+                                  ? String(nextMax)
+                                  : "",
+                            });
+                          }}
+                        />
+                        <span className="text-[0.8125rem] font-semibold transition-colors text-foreground">
+                          {sal.label}
+                        </span>
+                      </label>
+                    );
+                  })
+                  : availableSalaryRanges.map((sal) => {
+                    const selectedSalaryIds = selectedIds(filters.salaryRangeId);
+                    const isChecked =
+                      selectedSalaryIds.includes(sal.id) || selectedSalaryIds.includes(sal.label);
+                    return (
+                      <label
+                        key={sal.id}
+                        className="flex items-center gap-3 cursor-pointer select-none group/opt py-0.5"
                       >
-                        {sal.label}
-                      </span>
-                    </label>
-                  );
-                })}
+                        <input
+                          type="checkbox"
+                          className={FILTER_CHECKBOX_CLASSNAME}
+                          checked={isChecked}
+                          onChange={() => {
+                            const parseLabelAmount = (part: string): number | undefined => {
+                              const match = part.match(/([\d.]+)\s*(k|l)?/i);
+                              if (!match) return undefined;
+                              const num = Number(match[1]);
+                              if (!Number.isFinite(num)) return undefined;
+                              const unit = (match[2] || "").toLowerCase();
+                              if (unit === "l") return Math.round(num * 100000);
+                              if (unit === "k") return Math.round(num * 1000);
+                              return Math.round(num);
+                            };
+                            const getBounds = (item: typeof sal) => {
+                              const rec = item as {
+                                min_salary?: number | string | null;
+                                max_salary?: number | string | null;
+                                label: string;
+                              };
+                              let min = rec.min_salary != null ? Number(rec.min_salary) : undefined;
+                              let max = rec.max_salary != null ? Number(rec.max_salary) : undefined;
+                              if (min === undefined && max === undefined && rec.label) {
+                                const parts = rec.label.split(/[-–—]/).map((p) => p.trim());
+                                if (parts.length >= 2) {
+                                  min = parseLabelAmount(parts[0]);
+                                  max = parseLabelAmount(parts[1]);
+                                } else if (parts.length === 1) {
+                                  min = parseLabelAmount(parts[0]);
+                                }
+                              }
+                              return { min, max };
+                            };
+                            const nextSalIds = toggleSelectedId(filters.salaryRangeId, sal.id);
+                            const nextSelectedIds = selectedIds(nextSalIds);
+                            const nextSelected = availableSalaryRanges.filter(
+                              (item) =>
+                                nextSelectedIds.includes(item.id) ||
+                                nextSelectedIds.includes(item.label)
+                            );
+                            const bounds = nextSelected.map(getBounds);
+                            const mins = bounds
+                              .map((b) => b.min)
+                              .filter((v): v is number => v !== undefined);
+                            const hasOpenMax = bounds.some((b) => b.max === undefined);
+                            const maxs = bounds
+                              .map((b) => b.max)
+                              .filter((v): v is number => v !== undefined);
+                            const nextMin = mins.length > 0 ? Math.min(...mins) : undefined;
+                            const nextMax =
+                              !hasOpenMax && maxs.length > 0 ? Math.max(...maxs) : undefined;
+
+                            onChange({
+                              ...filters,
+                              salaryRangeId: nextSalIds,
+                              minSalary:
+                                nextMin !== undefined && nextMin > DEFAULT_SALARY_MIN
+                                  ? String(nextMin)
+                                  : "",
+                              maxSalary:
+                                nextMax !== undefined && nextMax < DEFAULT_SALARY_MAX
+                                  ? String(nextMax)
+                                  : "",
+                            });
+                          }}
+                        />
+                        <span
+                          className={cn(
+                            "text-[0.8125rem] font-semibold transition-colors",
+                            isChecked
+                              ? "font-semibold text-foreground"
+                              : "text-foreground"
+                          )}
+                        >
+                          {sal.label}
+                        </span>
+                      </label>
+                    );
+                  })}
               </div>
             </div>
           );
@@ -867,24 +896,19 @@ export function JobFiltersSidebar({
               return (
                 <label
                   key={cat.id}
-                  onClick={() => {
-                    onChange({
-                      ...filters,
-                      categoryIds: toggleSelectedId(filters.categoryIds, cat.id),
-                    });
-                  }}
-                  className="flex items-center gap-2.5 cursor-pointer group py-0.5"
+                  className="flex items-center gap-2.5 cursor-pointer group/opt py-0.5 select-none"
                 >
-                  <div
-                    className={cn(
-                      "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-lg border transition-all",
-                      isChecked
-                        ? "border-success-700 bg-success-700 text-white"
-                        : "border-[#6B7280] bg-card group-hover:border-success-700"
-                    )}
-                  >
-                    {isChecked && <Check className="h-2.5 w-2.5 stroke-lg text-white" />}
-                  </div>
+                  <input
+                    type="checkbox"
+                    className={FILTER_CHECKBOX_CLASSNAME}
+                    checked={isChecked}
+                    onChange={() => {
+                      onChange({
+                        ...filters,
+                        categoryIds: toggleSelectedId(filters.categoryIds, cat.id),
+                      });
+                    }}
+                  />
                   <span
                     className={cn(
                       "text-[0.8125rem] font-semibold transition-colors truncate",
@@ -1025,19 +1049,9 @@ export function JobFiltersSidebar({
                   key={type.id}
                   className="flex items-center gap-3 cursor-pointer select-none group/opt py-1"
                 >
-                  <div
-                    className={cn(
-                      "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-lg border transition-all",
-                      isChecked
-                        ? "border-success-700 bg-success-700 text-white"
-                        : "border-[#6B7280] group-hover/opt:border-brand-500"
-                    )}
-                  >
-                    {isChecked && <Check className="h-2.5 w-2.5 stroke-3 text-white" />}
-                  </div>
                   <input
                     type="checkbox"
-                    className="sr-only"
+                    className={FILTER_CHECKBOX_CLASSNAME}
                     checked={isChecked}
                     onChange={() => {
                       if (isChecked) {
@@ -1125,19 +1139,9 @@ export function JobFiltersSidebar({
                   key={shift.id}
                   className="flex items-center gap-3 cursor-pointer select-none group/opt py-1"
                 >
-                  <div
-                    className={cn(
-                      "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-lg border transition-all",
-                      isChecked
-                        ? "border-success-700 bg-success-700 text-white"
-                        : "border-[#6B7280] group-hover/opt:border-brand-500"
-                    )}
-                  >
-                    {isChecked && <Check className="h-2.5 w-2.5 stroke-lg text-white" />}
-                  </div>
                   <input
                     type="checkbox"
-                    className="sr-only"
+                    className={FILTER_CHECKBOX_CLASSNAME}
                     checked={isChecked}
                     onChange={() => {
                       if (isChecked) {

@@ -238,6 +238,9 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
   const relatedPosts = post.related_posts || [];
   const renderHeadingNodes = (nodes: HeadingNode[]): ReactNode => nodes.map(({ heading, children }) => {
     const { id, number, title } = heading;
+    const titleMatch = title.match(/^(\d+(?:\.\d+)*)[.)]?\s+(.+)$/);
+    const displayNumber = titleMatch ? titleMatch[1] : number;
+    const displayTitle = titleMatch ? titleMatch[2] : title;
     const isSelected = activeHeadingId ? activeHeadingId === id : id === headings[0]?.id;
 
     return (
@@ -270,9 +273,9 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
             ? "bg-blue-600 text-white shadow-xs ring-2 ring-blue-600/20"
             : "bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600 dark:bg-muted dark:text-slate-300 dark:group-hover:bg-blue-950/40"
             }`}>
-            {number}
+            {displayNumber}
           </span>
-          <span className="min-w-0 truncate leading-relaxed">{title}</span>
+          <span className="min-w-0 truncate leading-relaxed">{displayTitle}</span>
         </a>
         {children.length > 0 && (
           <ol className="mt-1 space-y-1 border-l border-slate-200 pl-3 dark:border-slate-700">
@@ -487,7 +490,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
 
           {/* Structured Section Content */}
           <article className="prose prose-slate dark:prose-invert max-w-none">
-            <RTEViewer content={post.content} className="my-5 text-base text-muted-foreground sm:text-lg" />
+            <RTEViewer content={post.content} className="my-5 text-base text-muted-foreground sm:text-base" />
           </article>
 
           {/* Post Pagination Block */}

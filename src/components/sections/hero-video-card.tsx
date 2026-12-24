@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useRef, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Volume2, VolumeX, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -17,8 +17,6 @@ export function HeroVideoCard({ className }: HeroVideoCardProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = useReducedMotion();
-
-  const [isMuted, setIsMuted] = useState(true);
 
   // Auto play/pause video when in viewport for optimal performance
   useEffect(() => {
@@ -40,13 +38,6 @@ export function HeroVideoCard({ className }: HeroVideoCardProps) {
     return () => observer.disconnect();
   }, []);
 
-  const toggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = !isMuted;
-    setIsMuted(!isMuted);
-  };
-
   return (
     <figure
       ref={containerRef}
@@ -66,7 +57,7 @@ export function HeroVideoCard({ className }: HeroVideoCardProps) {
           ref={videoRef}
           src="/videos/hero_video.mp4"
           autoPlay
-          muted={isMuted}
+          muted
           loop
           playsInline
           preload="metadata"
@@ -74,21 +65,6 @@ export function HeroVideoCard({ className }: HeroVideoCardProps) {
           aria-hidden="true"
         />
       </div>
-
-      {/* Floating Audio Control (Subtle, glassmorphic) */}
-      <button
-        type="button"
-        onClick={toggleMute}
-        aria-label={isMuted ? "Unmute video audio" : "Mute video audio"}
-        title={isMuted ? "Unmute Audio" : "Mute Audio"}
-        className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 z-30 flex h-7.5 w-7.5 sm:h-8.5 sm:w-8.5 items-center justify-center rounded-full border border-white/20 bg-slate-950/40 text-white backdrop-blur-md transition-all hover:bg-card/20 hover:scale-105 active:scale-95 cursor-pointer shadow-md"
-      >
-        {isMuted ? (
-          <VolumeX className="h-3.5 w-3.5 text-slate-300" />
-        ) : (
-          <Volume2 className="h-3.5 w-3.5 text-brand-400 animate-pulse" />
-        )}
-      </button>
 
       {/* Main Content Area: CTA positioned directly above "Search Hirance" */}
       <motion.div

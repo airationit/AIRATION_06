@@ -174,7 +174,9 @@ export interface JobSearchParams {
     | "-published_at"
     | "published_at"
     | "-created_at"
-    | "created_at";
+    | "created_at"
+    | "-salary_min"
+    | "salary_min";
   page?: number; // Default 1
   page_size?: number; // Default 10, max 100
 }
