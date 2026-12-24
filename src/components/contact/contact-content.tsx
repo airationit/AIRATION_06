@@ -146,7 +146,7 @@ export function ContactContent() {
       </div>
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-20">
+      <section className="relative pt-24 pb-10 sm:pt-40 sm:pb-20">
         <div
           className="pointer-events-none absolute inset-0 -z-10"
           aria-hidden="true"
@@ -154,12 +154,12 @@ export function ContactContent() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(37,99,235,0.15),transparent_70%)]" />
         </div>
 
-        <div className="mx-auto max-w-4xl px-6 text-center">
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
-            className="mb-3 text-base font-bold tracking-widest text-blue-600 dark:text-blue-400 uppercase sm:text-lg"
+            className="mb-2.5 text-sm font-bold tracking-widest text-blue-600 dark:text-blue-400 uppercase sm:mb-3 sm:text-lg"
           >
             HIRANCE SUPPORT
           </motion.p>
@@ -167,10 +167,10 @@ export function ContactContent() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.05, ease: [0.25, 0.1, 0.25, 1] }}
-            className="text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-foreground"
+            className="text-2xl leading-tight font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
           >
             We're Here to Help You{" "}
-            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">
               Connect & Grow
             </span>
           </motion.h1>
@@ -179,7 +179,7 @@ export function ContactContent() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
-            className="mt-4 text-lg font-bold tracking-wide text-foreground sm:text-xl"
+            className="mt-3 text-base font-bold tracking-wide text-foreground sm:mt-4 sm:text-xl"
           >
             Swipe. Match. Get Hired.
           </motion.p>
@@ -188,7 +188,7 @@ export function ContactContent() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
-            className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"
+            className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg"
           >
             Have a question, need assistance with your hiring or job search, or want to partner with Hirance? Reach out and we'll get back to you promptly.
           </motion.p>
@@ -196,14 +196,14 @@ export function ContactContent() {
       </section>
 
       {/* Main Content Section */}
-      <section className="mx-auto w-full max-w-6xl px-6 pb-24">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+      <section className="mx-auto w-full max-w-6xl px-4 pb-14 sm:px-6 sm:pb-24">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left Column - Contact Channels & Info (5 cols) */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="space-y-8 lg:col-span-5 lg:sticky lg:top-28 lg:self-start"
+            className="min-w-0 space-y-6 sm:space-y-8 lg:col-span-5 lg:sticky lg:top-28 lg:self-start"
           >
             {/* Direct Contact Methods */}
             <div>
@@ -225,20 +225,20 @@ export function ContactContent() {
                     {...(channel.href.startsWith("http")
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
-                    className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl border border-border/70 bg-card/60 p-4 transition-all duration-300 hover:border-blue-500/50 hover:bg-card hover:shadow-lg hover:shadow-blue-500/5 dark:bg-card/40 dark:hover:bg-card/80"
+                    className="group relative flex items-center justify-between gap-2.5 overflow-hidden rounded-2xl border border-border/70 bg-card/60 p-3.5 transition-all duration-300 hover:border-blue-500/50 hover:bg-card hover:shadow-lg hover:shadow-blue-500/5 dark:bg-card/40 dark:hover:bg-card/80 sm:gap-4 sm:p-4"
                   >
                     {/* Subtle hover gradient highlight */}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-blue-500/[0.04] to-indigo-500/[0.04] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-blue-500/4 to-indigo-500/4 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-                    <div className="relative flex items-center gap-3.5 min-w-0">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 transition-all duration-300 group-hover:scale-105 group-hover:bg-blue-600 group-hover:text-white dark:bg-blue-950/60 dark:text-blue-400 dark:group-hover:bg-blue-600 dark:group-hover:text-white shadow-sm">
-                        <Icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                    <div className="relative flex min-w-0 items-start gap-3 sm:items-center sm:gap-3.5">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 transition-all duration-300 group-hover:scale-105 group-hover:bg-blue-600 group-hover:text-white dark:bg-blue-950/60 dark:text-blue-400 dark:group-hover:bg-blue-600 dark:group-hover:text-white shadow-sm sm:h-11 sm:w-11">
+                        <Icon className="h-4.5 w-4.5 transition-transform duration-300 group-hover:scale-110 sm:h-5 sm:w-5" />
                       </div>
                       <div className="min-w-0">
                         <span className="block text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                           {channel.label}
                         </span>
-                        <span className="mt-0.5 block truncate text-sm sm:text-base font-semibold text-foreground transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                        <span className="mt-0.5 block wrap-break-word text-sm font-semibold text-foreground transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400 sm:truncate sm:text-base">
                           {channel.value}
                         </span>
                         <span className="mt-0.5 block text-xs text-muted-foreground">
@@ -286,7 +286,7 @@ export function ContactContent() {
             </div>
 
             {/* App Download Callout Card */}
-            <div className="relative overflow-hidden rounded-2xl border border-blue-500/25 bg-gradient-to-br from-blue-600/[0.08] via-indigo-600/[0.04] to-transparent p-5 sm:p-6 shadow-sm backdrop-blur-sm">
+            <div className="relative overflow-hidden rounded-2xl border border-blue-500/25 bg-linear-to-br from-blue-600/8 via-indigo-600/4 to-transparent p-5 sm:p-6 shadow-sm backdrop-blur-sm">
               <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-blue-500/15 blur-2xl" />
 
               <div className="relative flex items-center gap-2 text-blue-600 dark:text-blue-400 font-semibold text-xs sm:text-sm">
@@ -323,9 +323,9 @@ export function ContactContent() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="lg:col-span-7"
+            className="min-w-0 lg:col-span-7"
           >
-            <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-card/85 p-6 sm:p-10 shadow-xl shadow-blue-500/5 backdrop-blur-xl">
+            <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/85 p-4 shadow-xl shadow-blue-500/5 backdrop-blur-xl sm:rounded-3xl sm:p-10">
               {/* Subtle ambient light accents */}
               <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-blue-500/10 blur-3xl" />
               <div className="pointer-events-none absolute -left-20 -bottom-20 h-48 w-48 rounded-full bg-indigo-500/10 blur-3xl" />
@@ -401,7 +401,7 @@ export function ContactContent() {
                         value={form.name}
                         onChange={(e) => handleChange("name", e.target.value)}
                         placeholder="John Doe"
-                        className="w-full rounded-xl border border-border/80 bg-background/80 px-4 py-3 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/60 focus:border-blue-600 focus:bg-background focus:ring-4 focus:ring-blue-500/10"
+                        className="w-full rounded-xl border border-border/80 bg-background/80 px-3.5 py-2.5 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/60 focus:border-blue-600 focus:bg-background focus:ring-4 focus:ring-blue-500/10 sm:px-4 sm:py-3"
                       />
                     </div>
 
@@ -417,7 +417,7 @@ export function ContactContent() {
                         value={form.email}
                         onChange={(e) => handleChange("email", e.target.value)}
                         placeholder="you@company.com"
-                        className="w-full rounded-xl border border-border/80 bg-background/80 px-4 py-3 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/60 focus:border-blue-600 focus:bg-background focus:ring-4 focus:ring-blue-500/10"
+                        className="w-full rounded-xl border border-border/80 bg-background/80 px-3.5 py-2.5 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/60 focus:border-blue-600 focus:bg-background focus:ring-4 focus:ring-blue-500/10 sm:px-4 sm:py-3"
                       />
                     </div>
                   </div>
@@ -434,7 +434,7 @@ export function ContactContent() {
                       value={form.subject}
                       onChange={(e) => handleChange("subject", e.target.value)}
                       placeholder="How can we help you?"
-                      className="w-full rounded-xl border border-border/80 bg-background/80 px-4 py-3 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/60 focus:border-blue-600 focus:bg-background focus:ring-4 focus:ring-blue-500/10"
+                      className="w-full rounded-xl border border-border/80 bg-background/80 px-3.5 py-2.5 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/60 focus:border-blue-600 focus:bg-background focus:ring-4 focus:ring-blue-500/10 sm:px-4 sm:py-3"
                     />
                   </div>
 
@@ -450,7 +450,7 @@ export function ContactContent() {
                       value={form.message}
                       onChange={(e) => handleChange("message", e.target.value)}
                       placeholder="Please provide details about your inquiry..."
-                      className="w-full rounded-xl border border-border/80 bg-background/80 px-4 py-3 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/60 focus:border-blue-600 focus:bg-background focus:ring-4 focus:ring-blue-500/10 resize-y min-h-[120px]"
+                      className="w-full min-h-30 resize-y rounded-xl border border-border/80 bg-background/80 px-3.5 py-2.5 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground/60 focus:border-blue-600 focus:bg-background focus:ring-4 focus:ring-blue-500/10 sm:px-4 sm:py-3"
                     />
                   </div>
 
@@ -470,7 +470,7 @@ export function ContactContent() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-700 px-7 text-sm font-semibold text-white shadow-sm transition-all duration-200 active:scale-[0.98] disabled:opacity-60"
+                      className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 px-6 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all duration-200 active:scale-[0.98] disabled:opacity-60 sm:h-12 sm:w-auto sm:px-7"
                     >
                       {submitting ? (
                         <span>Sending...</span>
@@ -493,7 +493,7 @@ export function ContactContent() {
       <section
         id="office-location"
         aria-labelledby="office-location-heading"
-        className="mx-auto w-full max-w-6xl px-6 pb-16 sm:pb-24"
+        className="mx-auto w-full max-w-6xl px-4 pb-12 sm:px-6 sm:pb-24"
       >
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -502,7 +502,7 @@ export function ContactContent() {
               className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground"
             >
               Visit Our{" "}
-              <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">
                 Headquarters
               </span>
             </h2>
@@ -524,13 +524,16 @@ export function ContactContent() {
         </div>
 
         {/* Interactive Map Embed Container */}
-        <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-card/80 shadow-xl shadow-blue-500/5 backdrop-blur-md">
-          <div className="relative aspect-[16/9] sm:aspect-[21/9] min-h-[320px] sm:min-h-[420px] w-full">
+        <div className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xl shadow-blue-500/5 sm:rounded-3xl">
+          <div className="h-65 w-full sm:h-105">
             <iframe
-              src="https://www.google.com/maps?ll=26.923114,80.95313&z=15&t=m&hl=en&gl=IN&mapclient=embed&q=Jankipuram+Lucknow,+Uttar+Pradesh&output=embed"
+              src="https://maps.google.com/maps?q=Jankipuram,+Lucknow,+Uttar+Pradesh+226021&t=m&z=15&output=embed"
               title="Hirance Headquarters Location Map - Jankipuram, Lucknow"
-              className="absolute inset-0 h-full w-full border-0 filter dark:contrast-[0.95] dark:brightness-[0.92]"
-              loading="lazy"
+              width="100%"
+              height="100%"
+              style={{ width: "100%", height: "100%", border: 0 }}
+              className="block h-full w-full min-w-full border-0 dark:contrast-[0.95] dark:brightness-[0.92]"
+              loading="eager"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
             />
@@ -539,22 +542,22 @@ export function ContactContent() {
       </section>
 
       {/* SECTION: FREQUENTLY ASKED QUESTIONS */}
-      <section id="faq" className="border-t border-border/50 py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-6">
+      <section id="faq" className="border-t border-border/50 py-12 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="text-center space-y-3">
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
               Frequently Asked{" "}
-              <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">
                 Questions
               </span>
             </h2>
-            <p className="text-base text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
               Quick answers to common questions about contacting Hirance support.
             </p>
           </div>
 
           {/* Accordion List (4-sided rounded border card) */}
-          <div className="mt-10 divide-y divide-border/40 border border-border/60 rounded-xl px-5 py-3.5 sm:px-8 sm:py-4 shadow-sm">
+          <div className="mt-8 divide-y divide-border/40 border border-border/60 rounded-xl px-4 py-3 sm:mt-10 sm:px-8 sm:py-4 shadow-sm">
             {contactFaqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -563,9 +566,9 @@ export function ContactContent() {
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     aria-expanded={isOpen}
                     aria-controls={`contact-faq-answer-${idx}`}
-                    className="flex w-full items-start justify-between gap-4 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg py-1"
+                    className="flex w-full items-start justify-between gap-3 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg py-1 sm:gap-4"
                   >
-                    <span className="text-base font-medium text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    <span className="min-w-0 text-sm sm:text-base font-medium text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                       {faq.question}
                     </span>
                     <span
