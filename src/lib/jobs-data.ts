@@ -211,16 +211,10 @@ export function normalizeJobItem(raw: JobListItem | JobDetail): Job {
 
   // Experience level resolution
   const expObj = raw.experience_level as { id?: string; label?: string; name?: string } | null;
-  const minExp =
-    typeof raw.experience_min_years === "number" && Number.isFinite(raw.experience_min_years) && raw.experience_min_years >= 0
-      ? raw.experience_min_years
-      : undefined;
-  const maxExp =
-    typeof raw.experience_max_years === "number" && Number.isFinite(raw.experience_max_years) && raw.experience_max_years >= 0
-      ? raw.experience_max_years
-      : undefined;
-
-  const expLabel = formatExperienceYears(minExp, maxExp);
+  const expLabel = formatExperienceYears(
+    raw.experience_min_years,
+    raw.experience_max_years,
+  );
   let expSlug = "";
   if (expLabel && expLabel.toLowerCase() !== "open to all") {
     const expLower = expLabel.toLowerCase();
