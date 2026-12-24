@@ -12,6 +12,7 @@ interface GooglePlayButtonProps {
   sublabel?: string;
   label?: string;
   href?: string;
+  variant?: "black" | "blue";
 }
 
 /**
@@ -25,6 +26,7 @@ export function GooglePlayButton({
   sublabel = "Candidate App",
   label = "Apply for Jobs",
   href = siteConfig.links.playStore,
+  variant = "black",
 }: GooglePlayButtonProps) {
   const Tag = animate ? motion.a : "a";
   const motionProps = animate
@@ -34,6 +36,11 @@ export function GooglePlayButton({
         transition: { type: "spring", stiffness: 400, damping: 22 },
       }
     : {};
+
+  const bgStyle =
+    variant === "blue"
+      ? "bg-blue-600 hover:bg-blue-700 text-white shadow-blue-600/25 focus-visible:ring-blue-500/30"
+      : "bg-black hover:bg-neutral-900 dark:bg-slate-950 dark:hover:bg-slate-900 dark:border dark:border-slate-800 text-white shadow-black/20 focus-visible:ring-neutral-400/40";
 
   return (
     <Tag

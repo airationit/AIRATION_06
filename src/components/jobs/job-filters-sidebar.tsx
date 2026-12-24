@@ -32,11 +32,11 @@ export interface JobFilterValues {
   experienceMinYears: string;
   experienceMaxYears: string;
   salaryRangeId: string;
+  salaryPeriod: "monthly" | "yearly";
   minSalary?: string;
   maxSalary?: string;
   cityId: string;
   citySlug: string;
-  selectedSkillIds: string[];
   ordering: string;
 }
 
@@ -88,7 +88,6 @@ export function JobFiltersSidebar({
   const [showAllCategories, setShowAllCategories] = useState(false);
 
   // Accordion toggle states
-  const [salaryUnit, setSalaryUnit] = useState<"lpa" | "monthly">("lpa");
   const [selectedLpaIds, setSelectedLpaIds] = useState<string[]>([]);
   const [expandedSections, setExpandedSections] = useState({
     category: true,
@@ -293,7 +292,6 @@ export function JobFiltersSidebar({
     count += selectedIds(filters.workShiftId).length;
     count += selectedIds(filters.salaryRangeId).length || Number(Boolean(filters.minSalary || filters.maxSalary));
     count += selectedIds(filters.cityId).length || (filters.citySlug && filters.citySlug !== "all" ? selectedIds(filters.citySlug).length : 0);
-    count += filters.selectedSkillIds.length;
     return count;
   }, [filters]);
 
@@ -575,10 +573,10 @@ export function JobFiltersSidebar({
         </button>
 
         {expandedSections.salary && (() => {
-          const isLpa = salaryUnit === "lpa";
+          const isLpa = filters.salaryPeriod === "yearly";
           const DEFAULT_SALARY_MIN = isLpa ? 0 : 5000;
-          const DEFAULT_SALARY_MAX = isLpa ? 5000000 : 200000;
-          const STEP = isLpa ? 100000 : 5000;
+          const DEFAULT_SALARY_MAX = isLpa ? 50 : 200000;
+          const STEP = isLpa ? 1 : 5000;
 
           const parsedMin = Number(filters.minSalary);
           const parsedMax = Number(filters.maxSalary);
@@ -595,9 +593,8 @@ export function JobFiltersSidebar({
 
           const formatSalaryLabel = (val: number, isMax = false) => {
             if (isLpa) {
-              const lpa = Math.round((val / 100000) * 10) / 10;
               if (isMax && val >= DEFAULT_SALARY_MAX) return "₹50+ LPA";
-              return `₹${lpa} LPA`;
+              return `₹${val} LPA`;
             }
             if (isMax && val >= DEFAULT_SALARY_MAX) return "₹2L+";
             if (val >= 100000) {
@@ -623,25 +620,25 @@ export function JobFiltersSidebar({
           };
 
           const lpaSalaryRanges = [
-            { id: "lpa-0-2", label: "₹0–2 LPA", min_salary: 0, max_salary: 200000 },
-            { id: "lpa-2-4", label: "₹2–4 LPA", min_salary: 200000, max_salary: 400000 },
-            { id: "lpa-4-6", label: "₹4–6 LPA", min_salary: 400000, max_salary: 600000 },
-            { id: "lpa-6-10", label: "₹6–10 LPA", min_salary: 600000, max_salary: 1000000 },
-            { id: "lpa-10-15", label: "₹10–15 LPA", min_salary: 1000000, max_salary: 1500000 },
-            { id: "lpa-15-20", label: "₹15–20 LPA", min_salary: 1500000, max_salary: 2000000 },
-            { id: "lpa-20-30", label: "₹20–30 LPA", min_salary: 2000000, max_salary: 3000000 },
-            { id: "lpa-30-50", label: "₹30–50 LPA", min_salary: 3000000, max_salary: 5000000 },
-            { id: "lpa-50-plus", label: "₹50+ LPA", min_salary: 5000000, max_salary: null as number | null },
+            { id: "lpa-0-2", label: "₹0–2 LPA", min_salary: 0, max_salary: 2 },
+            { id: "lpa-2-4", label: "₹2–4 LPA", min_salary: 2, max_salary: 4 },
+            { id: "lpa-4-6", label: "₹4–6 LPA", min_salary: 4, max_salary: 6 },
+            { id: "lpa-6-10", label: "₹6–10 LPA", min_salary: 6, max_salary: 10 },
+            { id: "lpa-10-15", label: "₹10–15 LPA", min_salary: 10, max_salary: 15 },
+            { id: "lpa-15-20", label: "₹15–20 LPA", min_salary: 15, max_salary: 20 },
+            { id: "lpa-20-30", label: "₹20–30 LPA", min_salary: 20, max_salary: 30 },
+            { id: "lpa-30-50", label: "₹30–50 LPA", min_salary: 30, max_salary: 50 },
+            { id: "lpa-50-plus", label: "₹50+ LPA", min_salary: 50, max_salary: null as number | null },
           ];
           const activeLpaIds =
             !filters.minSalary && !filters.maxSalary ? [] : selectedLpaIds;
 
           const presets = isLpa
             ? [
-              { label: "0-3 Lakhs", min: 0, max: 300000 },
-              { label: "3-6 Lakhs", min: 300000, max: 600000 },
-              { label: "6-10 Lakhs", min: 600000, max: 1000000 },
-              { label: "10-15 Lakhs", min: 1000000, max: 1500000 },
+              { label: "₹0–3 LPA", min: 0, max: 3 },
+              { label: "₹3–6 LPA", min: 3, max: 6 },
+              { label: "₹6–10 LPA", min: 6, max: 10 },
+              { label: "₹10–15 LPA", min: 10, max: 15 },
             ]
             : [
               { label: "₹5k-₹20k", min: 5000, max: 20000 },
@@ -657,9 +654,8 @@ export function JobFiltersSidebar({
                 <button
                   type="button"
                   onClick={() => {
-                    setSalaryUnit("lpa");
                     setSelectedLpaIds([]);
-                    onChange({ ...filters, salaryRangeId: "", minSalary: "", maxSalary: "" });
+                    onChange({ ...filters, salaryPeriod: "yearly", salaryRangeId: "", minSalary: "", maxSalary: "" });
                   }}
                   className={cn(
                     "rounded-lg py-1.5 text-xs font-semibold transition-all cursor-pointer",
@@ -673,9 +669,8 @@ export function JobFiltersSidebar({
                 <button
                   type="button"
                   onClick={() => {
-                    setSalaryUnit("monthly");
                     setSelectedLpaIds([]);
-                    onChange({ ...filters, salaryRangeId: "", minSalary: "", maxSalary: "" });
+                    onChange({ ...filters, salaryPeriod: "monthly", salaryRangeId: "", minSalary: "", maxSalary: "" });
                   }}
                   className={cn(
                     "rounded-lg py-1.5 text-xs font-semibold transition-all cursor-pointer",
@@ -968,6 +963,7 @@ export function JobFiltersSidebar({
 
             <div className="space-y-1 pr-1 max-h-56 overflow-y-auto overscroll-contain scrollbar-thin] [scrollbar-color:rgba(156,163,175,0.4)_transparent]">
               {filteredRoles.map((role) => {
+                const isFallbackRole = jobRoles.length === 0;
                 const isSelected =
                   selectedIds(filters.roleId).includes(role.id) ||
                   filters.roleSlug === role.slug ||
@@ -977,11 +973,17 @@ export function JobFiltersSidebar({
                     key={role.id}
                     type="button"
                     onClick={() => {
-                      onChange({
-                        ...filters,
-                        roleId: toggleSelectedId(filters.roleId, role.id),
-                        roleSlug: "",
-                      });
+                      onChange(isFallbackRole
+                        ? {
+                            ...filters,
+                            roleId: "",
+                            roleSlug: filters.roleSlug === role.slug ? "" : role.slug,
+                          }
+                        : {
+                            ...filters,
+                            roleId: toggleSelectedId(filters.roleId, role.id),
+                            roleSlug: "",
+                          });
                     }}
                     className={cn(
                       "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[0.8125rem] font-semibold transition-all cursor-pointer",
@@ -1276,7 +1278,7 @@ export function JobFiltersSidebar({
               <button
                 type="button"
                 onClick={onCloseMobileDrawer}
-                className="w-full rounded-xl bg-brand-600 py-2.5 text-sm font-bold text-white shadow-md hover:bg-brand-500 cursor-pointer"
+                className="w-full rounded-xl bg-brand-600 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-brand-700 cursor-pointer"
               >
                 Apply Filters {totalJobsCount !== undefined ? `(${totalJobsCount})` : ""}
               </button>

@@ -39,6 +39,19 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/j/:path*",
+        headers: [
+          { key: "Cache-Control", value: "no-store, no-cache, must-revalidate" },
+        ],
+      },
+      {
+        source: "/",
+        has: [{ type: "query", key: "ref", value: ".*" }],
+        headers: [
+          { key: "Cache-Control", value: "no-store, no-cache, must-revalidate" },
+        ],
+      },
+      {
         source: "/.well-known/:path*",
         headers: [
           { key: "Content-Type", value: "application/json" },
@@ -53,6 +66,18 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
+  },
+
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          has: [{ type: "query", key: "ref", value: "(?<code>.*)" }],
+          destination: "/j/:code",
+        },
+      ],
+    };
   },
 
   async redirects() {

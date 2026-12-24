@@ -211,7 +211,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
                       src={job.companyLogo}
                       alt={job.company}
                       onError={() => setImgError(true)}
-                      className="h-full w-full object-contain p-1.5"
+                      className="h-full w-full object-contain p-1.5 filter blur-[2px]"
                     />
                   ) : (
                     <span>{initials}</span>
@@ -314,7 +314,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
                     src={job.companyLogo}
                     alt={job.company}
                     onError={() => setImgError(true)}
-                    className="h-full w-full object-contain p-1.5 sm:p-2"
+                    className="h-full w-full object-contain p-1.5 sm:p-2 filter blur-[2.5px]"
                   />
                 ) : (
                   <span>{initials}</span>
@@ -708,7 +708,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
             href={siteConfig.links.playStore}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-xs font-bold text-white shadow-xs transition-all hover:bg-brand-500 shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-xs font-bold text-white shadow-xs transition-all hover:bg-brand-700 shrink-0 cursor-pointer"
           >
             <Smartphone className="h-3.5 w-3.5" />
             <span>Apply on App</span>

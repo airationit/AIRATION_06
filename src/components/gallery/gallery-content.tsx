@@ -4,11 +4,10 @@ import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { X, Play, ChevronLeft, ChevronRight, Maximize2, Video, ArrowUpRight, Camera } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Maximize2, Video, ArrowUpRight, Camera, Play } from "lucide-react";
 import { Footer } from "@/components/shared";
 
-// Replace with your official YouTube launch video ID (e.g. from youtube.com/watch?v=VIDEO_ID)
-const YOUTUBE_VIDEO_ID = "tBPsumzal-U";
+const YOUTUBE_VIDEO_ID = process.env.NEXT_PUBLIC_GALLERY_YOUTUBE_VIDEO_ID;
 
 const CATEGORIES = [
   { id: "all", label: "All Photos" },
@@ -37,7 +36,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     src: "https://cdn.hirance.com/library/767fed1f-20e1-4df5-9d1f-56b10bc0a690.webp",
     alt: "Hirance Team",
     title: "Our Team",
-    caption: "The core team behind the successful launch.",
+    caption: "The passionate builders, engineers, and leaders behind Hirance.",
     date: "Lucknow Event",
     aspectRatio: "aspect-[16/9]",
   },
@@ -201,56 +200,6 @@ const GALLERY_ITEMS: GalleryItem[] = [
     date: "Lucknow Event",
     aspectRatio: "aspect-[4/3]",
   },
-  {
-    id: 8,
-    category: "networking",
-    src: "https://cdn.hirance.com/library/60643e5e-c81e-423e-a18b-bf62e8599725.webp",
-    alt: "Industry Leaders Discussion Panel Lucknow",
-    title: "Leadership Panel",
-    caption: "Chairing discussions on modern tech talent acquisition.",
-    date: "Lucknow Event",
-    aspectRatio: "aspect-[4/3]",
-  },
-  {
-    id: 15,
-    category: "highlights",
-    src: "https://cdn.hirance.com/library/4017e041-0a9b-404e-b91b-328d7046dfde.webp",
-    alt: "Stage Presentation at Lucknow Event",
-    title: "Stage Presentation",
-    caption: "Unfolding AI candidate matching technology at the launch.",
-    date: "Lucknow Event",
-    aspectRatio: "aspect-[4/3]",
-  },
-  {
-    id: 10,
-    category: "keynote",
-    src: "https://cdn.hirance.com/library/4a31c1d2-4504-4d12-9da9-45f822dc0415.webp",
-    alt: "Closing Keynote & Remarks at Lucknow Launch",
-    title: "Closing Remarks",
-    caption: "Delivering vote of thanks to all attendees and partners.",
-    date: "Lucknow Event",
-    aspectRatio: "aspect-[4/3]",
-  },
-  {
-    id: 17,
-    category: "team",
-    src: "https://cdn.hirance.com/library/cda472b9-adc0-4e5e-8af2-2b4b273ae587.webp",
-    alt: "Hirance Support and Growth Team in Lucknow",
-    title: "Growth Team Briefing",
-    caption: "Empowering candidates and employers at scale across Uttar Pradesh.",
-    date: "Lucknow Event",
-    aspectRatio: "aspect-[4/3]",
-  },
-  {
-    id: 6,
-    category: "highlights",
-    src: "https://cdn.hirance.com/library/624229dd-5a8f-40d3-9860-d8b7098de70e.webp",
-    alt: "Hirance Product Experience Zone Lucknow",
-    title: "Product Experience Zone",
-    caption: "Showcasing mobile app swipe workflows to event guests.",
-    date: "Lucknow Event",
-    aspectRatio: "aspect-[4/3]",
-  },
 
 ];
 
@@ -258,7 +207,7 @@ export function GalleryContent() {
   const reducedMotion = useReducedMotion();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [videoOpen, setVideoOpen] = useState(false);
-
+  
   const openLightbox = (index: number) => setLightboxIndex(index);
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
@@ -282,8 +231,9 @@ export function GalleryContent() {
   }, [lightboxIndex, closeLightbox, goPrev, goNext]);
 
   const heroItem = GALLERY_ITEMS.find((i) => i.id === 999);
-  const footerItems = GALLERY_ITEMS.filter((i) => i.id === 10 || i.id === 6);
-  const gridItems = GALLERY_ITEMS.filter((i) => i.id !== 999 && i.id !== 10 && i.id !== 6);
+  const galleryItems = GALLERY_ITEMS.filter((i) => i.id !== 999);
+  const gridItems = galleryItems.slice(0, -2);
+  const footerItems = galleryItems.slice(-2);
   const current = lightboxIndex !== null ? GALLERY_ITEMS[lightboxIndex] : null;
 
   const renderItem = (item: GalleryItem, index: number, isHero = false) => {
@@ -336,33 +286,9 @@ export function GalleryContent() {
         <section aria-label="Event photo showcase">
 
           <div className="mb-8 text-center flex flex-col items-center pt-8">
-            <div className="relative inline-block px-4 sm:px-6 py-2 mb-1">
-              {/* Transparent Brush Stroke Background PNG Spanning Full Text */}
-              <div className="absolute inset-0 w-[120%] h-[160%] -left-[10%] -top-[30%] pointer-events-none opacity-90">
-                {/* eslint-disable-next-alt */}
-                <img
-                  src="https://cdn.hirance.com/library/0453b6e6-642d-43c1-b6f7-0c5a2193cd90.webp"
-                  alt=""
-                  className="w-full h-full object-fill"
-                />
-              </div>
-
-              {/* Subtle Accent Rays on Upper Right */}
-              <svg className="absolute -top-3.5 -right-6 w-7 h-7 text-blue-600 dark:text-blue-400 pointer-events-none z-10" viewBox="0 0 28 28" fill="none">
-                <path d="M 6 18 L 14 6" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
-                <path d="M 13 22 L 20 12" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
-                <path d="M 19 25 L 25 20" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
-              </svg>
-
-              <h1 className="relative z-10 text-xl sm:text-2xl lg:text-3xl font-semibold text-[#0f172a] dark:text-white tracking-tight">
-                Highlights from our Lucknow launch event.
-              </h1>
-            </div>
-            {
-              // <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
-              //   Highlights from our Lucknow launch event.
-              // </p>
-            }
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-semibold text-[#0f172a] dark:text-white tracking-tight">
+              Meet the passionate team behind Hirance.
+            </h1>
           </div>
 
           <div className="space-y-8">
@@ -394,6 +320,7 @@ export function GalleryContent() {
         </section>
 
         {/* ── CINEMATIC VIDEO RECAP (LAST) ───── */}
+        {YOUTUBE_VIDEO_ID && (
         <section aria-label="Event Video Highlight" className="flex flex-col justify-center py-2 mt-16">
           <div className="mb-8 text-center flex flex-col items-center">
             <h2 className="text-2xl lg:text-3xl font-semibold text-[#0f172a] dark:text-white tracking-tight mb-2">
@@ -450,8 +377,9 @@ export function GalleryContent() {
             )}
           </div>
         </section>
+        )}
 
-      </div>
+</div>
 
       {/* ── LIGHTBOX MODAL ─────────────────────────────────────── */}
       <AnimatePresence>

@@ -65,9 +65,6 @@ export default async function Home() {
       <JobSeoLinks />
       <BrandStatement />
       <Footer />
-
-      {/* Fixed app download banner */}
-      <FloatingAppBanner />
     </main>
   );
 }

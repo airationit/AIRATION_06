@@ -34,7 +34,7 @@ export function JobCard({ job, index = 0 }: JobCardProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, delay: Math.min(index * 0.02, 0.1) }}
       className="font-montserrat group relative flex flex-col rounded-[18px] border border-[#d2d2d2cc] bg-card p-3 shadow-[0_4px_2px_rgba(0,0,0,0.03)] transition-all duration-200 hover:border-brand-500/40 hover:shadow-md hover:shadow-brand-500/5 dark:border-border/80 dark:hover:border-brand-400/30 sm:p-4"

@@ -48,7 +48,6 @@ export const metadata: Metadata = {
     ],
   },
 };
-
 export default function DownloadAppPage() {
   return <DownloadAppContent />;
 }

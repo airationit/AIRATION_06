@@ -8,11 +8,17 @@ export const EXPERIENCE_FILTERS = [
 ] as const;
 
 export function formatExperienceYears(
-  minYears: number | null | undefined,
-  maxYears: number | null | undefined,
+  minYears: number | string | null | undefined,
+  maxYears: number | string | null | undefined,
 ): string {
-  const min = Number(minYears ?? 0);
-  const max = maxYears == null ? null : Number(maxYears);
+  const toYears = (value: number | string | null | undefined) => {
+    if (value == null || (typeof value === "string" && value.trim() === "")) return null;
+    const years = Number(value);
+    return Number.isFinite(years) && years >= 0 ? years : null;
+  };
+
+  const min = toYears(minYears) ?? 0;
+  const max = toYears(maxYears);
 
   const yearLabel = (value: number) => (value === 1 ? "year" : "years");
 

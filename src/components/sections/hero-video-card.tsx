@@ -48,7 +48,7 @@ export function HeroVideoCard({ className }: HeroVideoCardProps) {
       aria-label="Hirance swipe-based job hiring platform showcase"
     >
       <figcaption className="sr-only">
-        Apply in Seconds. Match Instantly. Interactive job card swipe demo showcasing frictionless hiring on Hirance.
+        Apply in Seconds. Match Instantly. Video showcase of frictionless hiring on Hirance.
       </figcaption>
 
       {/* Video Background */}

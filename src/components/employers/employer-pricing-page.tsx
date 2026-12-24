@@ -328,7 +328,7 @@ export function EmployerPricingPage({ plans }: EmployerPricingPageProps) {
 
               <h2 className="font-montserrat mt-4 text-lg sm:text-3xl font-bold tracking-tight text-white">
                 Build your{" "}
-                <span className="italic font-normal text-gradient-n">
+                <span className="italic font-normal text-gradient-nd">
                   custom plan
                 </span>
               </h2>

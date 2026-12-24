@@ -1,7 +1,7 @@
 "use client";
 
 import { Footer } from "@/components/shared";
-import { PRICING_PLANS, PlanCard } from "@/components/sections/pricing-modal";
+import { TOKEN_PRICING_PLANS, PlanCard } from "@/components/sections/pricing-modal";
 
 export function PricingPage() {
   return (
@@ -20,7 +20,7 @@ export function PricingPage() {
 
         {/* 3 Cards Grid - Exactly matching image */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 items-stretch">
-          {PRICING_PLANS.map((plan, index) => (
+          {TOKEN_PRICING_PLANS.map((plan, index) => (
             <PlanCard key={plan.id} plan={plan} index={index} />
           ))}
         </div>

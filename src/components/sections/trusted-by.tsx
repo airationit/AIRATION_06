@@ -1,30 +1,39 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useMemo, memo } from "react";
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { getCompanyColorTheme, initials } from "@/config/companies";
 import { fetchCompanies } from "@/lib/api";
 import type { CompanyItem } from "@/types";
-import { cn } from "@/lib/utils";
-import { ArrowRight } from "lucide-react";
+
+type ProdCompany = CompanyItem;
 
 /**
- * Deduplicate company items by normalized company name.
- * Keeps entry with valid logo when duplicates exist.
+ * Filter and deduplicate companies strictly from the Production API.
+ * Cleans out obvious test entries and prioritizes profiles with verified logos.
  */
-function deduplicateCompanies(list: CompanyItem[]): CompanyItem[] {
-  if (!Array.isArray(list) || list.length === 0) return [];
-  const map = new Map<string, CompanyItem>();
+function cleanProdApiCompanies(apiCompanies: CompanyItem[]): ProdCompany[] {
+  if (!Array.isArray(apiCompanies) || apiCompanies.length === 0) return [];
 
-  for (const item of list) {
-    if (!item || !item.company_name) continue;
+  const map = new Map<string, ProdCompany>();
+
+  for (const item of apiCompanies) {
+    if (!item?.company_name) continue;
     const name = item.company_name.trim();
     const logo = item.company_logo?.trim();
     // Exclude companies without a logo
     if (!name || !logo) continue;
 
-    // Normalize: alphanumeric only, lowercase
+    // Filter out test/junk entries from prod database
+    if (
+      /^(67567|dummy|test|asdf|qwerty|jhg|ppppp|wewrr|wddw|eretrete|guty|hdfg|dgrgt|dfsddf|ddfdf|yu7i|kmjuhnh|buhbh|wrtfuh|xyzpriv|JHHG|I am user)/i.test(
+        name
+      )
+    ) {
+      continue;
+    }
+    if (/[;'"\\]/.test(name)) continue;
+
     const key = name.toLowerCase().replace(/[^a-z0-9]/g, "");
     if (!map.has(key)) {
       map.set(key, item);
@@ -333,7 +342,7 @@ const CompanyLogoItem = memo(function CompanyLogoItem({
   company,
   index,
 }: {
-  company: CompanyItem;
+  company: ProdCompany;
   index: number;
 }) {
   const [failed, setFailed] = useState(false);
@@ -378,7 +387,7 @@ function ContinuousMarqueeRow({
   speed = "50s",
   startIndex = 0,
 }: {
-  items: CompanyItem[];
+  items: ProdCompany[];
   direction?: "normal" | "reverse";
   speed?: string;
   startIndex?: number;
@@ -431,7 +440,7 @@ export function TrustedBy({ initialCompanies }: TrustedByProps) {
       const name = (c.company_name || "").toLowerCase().trim();
       return name.length > 2 && !name.match(/^[0-9]+$/) && !name.includes("test") && !name.includes("thank you");
     });
-    return deduplicateCompanies(validInitial);
+    return cleanProdApiCompanies(validInitial);
   });
 
   // Fetch and sync real-time API companies
@@ -445,7 +454,7 @@ export function TrustedBy({ initialCompanies }: TrustedByProps) {
             const name = (c.company_name || "").toLowerCase().trim();
             return name.length > 2 && !name.match(/^[0-9]+$/) && !name.includes("test") && !name.includes("thank you");
           });
-          setCompanyList(deduplicateCompanies(validApi));
+          setCompanyList(cleanProdApiCompanies(validApi));
         }
       })
       .catch(() => { });

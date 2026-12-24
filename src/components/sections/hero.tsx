@@ -66,7 +66,17 @@ export function Hero({ initialJobs }: HeroProps = {}) {
   };
 
   const handlePopularSearch = (term: string) => {
-    router.push(`/jobs?keyword=${encodeURIComponent(term)}`);
+    if (term === "Other") {
+      router.push("/jobs");
+      return;
+    }
+
+    if (term === "Work from Home") {
+      router.push("/jobs?workMode=bf5f80ba-b651-47c0-be52-9978569789d7");
+      return;
+    }
+
+    router.push(`/jobs?category=${encodeURIComponent(term)}`);
   };
 
   return (
@@ -192,7 +202,7 @@ export function Hero({ initialJobs }: HeroProps = {}) {
                         type="button"
                         onClick={() => handlePopularSearch(term)}
                         className={cn(
-                          "shrink-0 rounded-full border bg-card px-3 py-1.5 text-xs font-medium text-slate-600 shadow-xs transition-colors hover:border-slate-400 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-95 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white sm:text-xs",
+                          "shrink-0 cursor-pointer rounded-full border bg-card px-3 py-1.5 text-xs font-medium text-slate-600 shadow-xs transition-colors hover:border-slate-400 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-95 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white sm:text-xs",
                           term === "Work from Home"
                             ? "border-transparent border-2 [background:linear-gradient(var(--card),var(--card))_padding-box,linear-gradient(90.17deg,#205dda_44.81%,#227d93_61.55%,#249756_65.12%)_border-box]"
                             : "border-border/70",

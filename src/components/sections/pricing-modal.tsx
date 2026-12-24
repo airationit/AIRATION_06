@@ -16,7 +16,7 @@ import {
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
-export interface PricingPlan {
+export interface TokenPricingPlan {
   id: string;
   name: string;
   icon: LucideIcon;
@@ -32,7 +32,7 @@ export interface PricingPlan {
   showArrow?: boolean;
 }
 
-export const PRICING_PLANS: PricingPlan[] = [
+export const TOKEN_PRICING_PLANS: TokenPricingPlan[] = [
   {
     id: "lite",
     name: "Lite Pack",
@@ -117,7 +117,7 @@ function TokenCoinsIcon({ className }: { className?: string }) {
 }
 
 interface PlanCardProps {
-  plan: PricingPlan;
+  plan: TokenPricingPlan;
   onStartHiring?: () => void;
   index: number;
 }
@@ -342,7 +342,7 @@ export function PricingModal({ open, onClose, onStartHiring }: PricingModalProps
 
               {/* 3 Cards Grid - Exactly matching image */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-3.5 lg:gap-4 items-stretch">
-                {PRICING_PLANS.map((plan, index) => (
+                {TOKEN_PRICING_PLANS.map((plan, index) => (
                   <PlanCard
                     key={plan.id}
                     plan={plan}

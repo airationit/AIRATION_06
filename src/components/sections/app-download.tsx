@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -142,4 +142,3 @@ export function AppDownload({ initialJobs }: AppDownloadProps = {}) {
 
 export const CandidateExperience = AppDownload;
 export default AppDownload;
-

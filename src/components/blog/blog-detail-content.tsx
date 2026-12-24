@@ -770,7 +770,7 @@ export function BlogDetailContent({ post, featuredJobs = [] }: BlogDetailContent
                         </span>
                         <Link
                           href={`/blog/${relPost.slug}`}
-                          className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-white transition-all duration-200 hover:bg-blue-500 shadow-xs"
+                          className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-600 hover:bg-brand-700 text-white transition-all duration-200 shadow-xs"
                           aria-label={`Read ${relPost.title}`}
                         >
                           <ArrowUpRight className="h-3.5 w-3.5" />
