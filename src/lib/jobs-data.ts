@@ -48,7 +48,7 @@ export interface Job {
   responsibilities?: string;
   educationLevel?: string;
   educationSpecialization?: string;
-  englishProficiency?: string;
+  english_proficiency?: number;
   isWalkIn?: boolean;
   applicationDeadline?: string;
   department?: string;
@@ -286,7 +286,10 @@ export function normalizeJobItem(raw: JobListItem | JobDetail): Job {
           : String(raw.education_level)
         : undefined,
     educationSpecialization: "education_specialization" in raw ? raw.education_specialization || undefined : undefined,
-    englishProficiency: "english_proficiency" in raw ? raw.english_proficiency || undefined : undefined,
+    english_proficiency:
+      "english_proficiency" in raw && raw.english_proficiency != null && raw.english_proficiency !== ""
+        ? Number(raw.english_proficiency)
+        : undefined,
     isWalkIn: "is_walk_in" in raw ? Boolean(raw.is_walk_in) : false,
     applicationDeadline: "application_deadline" in raw ? raw.application_deadline || undefined : undefined,
     department: raw.role_category?.name || raw.job_role?.name || undefined,

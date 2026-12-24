@@ -531,7 +531,7 @@ export function JobDetailContent({ job, relatedJobs = [] }: JobDetailContentProp
                     {
                       icon: Languages,
                       label: "Language",
-                      value: job.englishProficiency || "—",
+                      value: `English (${job.english_proficiency === 0 ? "Basic" : job.english_proficiency === 1 ? "Good" : job.english_proficiency === 2 ? "Fluent" : "—"})` || "—",
                     },
                     {
                       icon: Video,
