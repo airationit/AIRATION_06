@@ -1,0 +1,4442 @@
+{
+  "NAMES": [
+    "Aarav Sharma",
+    "Ananya Gupta",
+    "Rohit Verma",
+    "Sneha Yadav",
+    "Vikram Singh",
+    "Pooja Mishra",
+    "Karan Malhotra",
+    "Neha Tiwari",
+    "Amit Pandey",
+    "Riya Saxena",
+    "Saurabh Dubey",
+    "Kavya Reddy",
+    "Manish Chauhan",
+    "Priyanka Rawat",
+    "Deepak Joshi",
+    "Shruti Agarwal",
+    "Harsh Vardhan",
+    "Isha Kapoor",
+    "Nikhil Srivastava",
+    "Megha Bansal",
+    "Arjun Mehra",
+    "Tanya Bhatt",
+    "Rahul Khanna",
+    "Simran Kaur",
+    "Abhishek Rai",
+    "Nidhi Jain",
+    "Gaurav Tripathi",
+    "Aditi Nair",
+    "Varun Sethi",
+    "Komal Shukla"
+  ],
+  "MORE_NAMES": [
+    "Ayesha Khan",
+    "Rohan Das",
+    "Pallavi Kulkarni",
+    "Imran Qureshi",
+    "Sakshi Chaudhary",
+    "Vivek Menon",
+    "Shreya Ghosh",
+    "Aditya Bhosale",
+    "Fatima Sheikh",
+    "Pranav Iyer",
+    "Nisha Pal",
+    "Mohit Bajaj",
+    "Lakshmi Pillai",
+    "Sameer Ansari",
+    "Divya Rathore",
+    "Yash Thakur",
+    "Anjali Prasad",
+    "Kunal Arora",
+    "Swati Pandey",
+    "Tarun Goel",
+    "Meera Hegde",
+    "Akash Maurya",
+    "Ritika Sen",
+    "Hemant Kushwaha",
+    "Zoya Mirza",
+    "Siddharth Rao",
+    "Bhavna Patel",
+    "Naveen Kumar",
+    "Jyoti Verma",
+    "Ashish Gautam"
+  ],
+  "ALL_NAMES": [
+    "Aarav Sharma",
+    "Ananya Gupta",
+    "Rohit Verma",
+    "Sneha Yadav",
+    "Vikram Singh",
+    "Pooja Mishra",
+    "Karan Malhotra",
+    "Neha Tiwari",
+    "Amit Pandey",
+    "Riya Saxena",
+    "Saurabh Dubey",
+    "Kavya Reddy",
+    "Manish Chauhan",
+    "Priyanka Rawat",
+    "Deepak Joshi",
+    "Shruti Agarwal",
+    "Harsh Vardhan",
+    "Isha Kapoor",
+    "Nikhil Srivastava",
+    "Megha Bansal",
+    "Arjun Mehra",
+    "Tanya Bhatt",
+    "Rahul Khanna",
+    "Simran Kaur",
+    "Abhishek Rai",
+    "Nidhi Jain",
+    "Gaurav Tripathi",
+    "Aditi Nair",
+    "Varun Sethi",
+    "Komal Shukla",
+    "Ayesha Khan",
+    "Rohan Das",
+    "Pallavi Kulkarni",
+    "Imran Qureshi",
+    "Sakshi Chaudhary",
+    "Vivek Menon",
+    "Shreya Ghosh",
+    "Aditya Bhosale",
+    "Fatima Sheikh",
+    "Pranav Iyer",
+    "Nisha Pal",
+    "Mohit Bajaj",
+    "Lakshmi Pillai",
+    "Sameer Ansari",
+    "Divya Rathore",
+    "Yash Thakur",
+    "Anjali Prasad",
+    "Kunal Arora",
+    "Swati Pandey",
+    "Tarun Goel",
+    "Meera Hegde",
+    "Akash Maurya",
+    "Ritika Sen",
+    "Hemant Kushwaha",
+    "Zoya Mirza",
+    "Siddharth Rao",
+    "Bhavna Patel",
+    "Naveen Kumar",
+    "Jyoti Verma",
+    "Ashish Gautam"
+  ],
+  "CITIES": [
+    "Lucknow, Uttar Pradesh",
+    "Noida, Uttar Pradesh",
+    "New Delhi",
+    "Gurugram, Haryana",
+    "Kanpur, Uttar Pradesh",
+    "Bengaluru, Karnataka",
+    "Pune, Maharashtra",
+    "Jaipur, Rajasthan",
+    "Indore, Madhya Pradesh",
+    "Hyderabad, Telangana"
+  ],
+  "BANK": {
+    "swdev": {
+      "ft": [
+        "Software Developer",
+        "Web Developer",
+        "Junior Software Engineer"
+      ],
+      "et": [
+        "Software Engineer",
+        "Senior Software Engineer",
+        "Full Stack Developer"
+      ],
+      "deg": [
+        "B.Tech in Computer Science",
+        "BCA",
+        "MCA",
+        "B.Tech in Information Technology"
+      ],
+      "proj": [
+        [
+          "Campus Job Portal",
+          "React, Node.js, MongoDB",
+          "Built a job portal with login, search and one-click apply\nAdded JWT authentication for students and recruiters\nUsed by 250+ students during placement season"
+        ],
+        [
+          "Expense Tracker API",
+          "Java, Spring Boot, MySQL",
+          "Designed 12 REST APIs with validation and error handling\nCut report load time by 40% using indexes and pagination"
+        ],
+        [
+          "Food Ordering App",
+          "React Native, Firebase",
+          "Built cart, payment and order tracking screens\nTested with 60 users and fixed 25 bugs before the demo"
+        ],
+        [
+          "Library Management System",
+          "Python, Django, PostgreSQL",
+          "Automated book issue and fine calculation for 3,000 books\nAdded role-based access for staff and students"
+        ]
+      ],
+      "job": [
+        "Built and shipped a payment module used by 50,000+ users\nReduced API response time by 35% with caching\nMentored 2 junior developers",
+        "Developed 20+ React screens for the customer dashboard\nRaised test coverage from 45% to 80%\nFixed 120+ production bugs",
+        "Moved a legacy PHP service to Node.js, cutting server cost by 25%\nSet up CI/CD with GitHub Actions for 6 services",
+        "Built internal admin tools used by 40 support staff\nAutomated weekly reports, saving 6 hours a week"
+      ],
+      "intern": [
+        "Software Development Intern",
+        "Fixed 30+ UI bugs in a client dashboard\nWrote unit tests for the billing module"
+      ],
+      "cert": [
+        [
+          "Java Programming",
+          "Sample Online Academy"
+        ],
+        [
+          "AWS Cloud Practitioner",
+          "Amazon Web Services"
+        ],
+        [
+          "Responsive Web Design",
+          "Sample Code Camp"
+        ]
+      ],
+      "ach": [
+        "Finalist (Top 10 of 200 teams), Sample National Hackathon",
+        "Solved 350+ problems on coding platforms",
+        "Technical lead, college coding club"
+      ]
+    },
+    "qa": {
+      "ft": [
+        "QA Engineer",
+        "Software Tester",
+        "QA Analyst"
+      ],
+      "et": [
+        "QA Engineer",
+        "Senior QA Engineer",
+        "Automation Test Engineer"
+      ],
+      "deg": [
+        "B.Tech in Computer Science",
+        "BCA",
+        "MCA",
+        "B.Sc. in Computer Science"
+      ],
+      "proj": [
+        [
+          "E-commerce Automation Suite",
+          "Selenium, Java, TestNG",
+          "Automated login, cart and checkout with 85 test scripts\nUsed Page Object Model and data-driven tests\nLogged 35 bugs in JIRA with clear steps to reproduce"
+        ],
+        [
+          "API Testing of a Booking App",
+          "Postman, Newman",
+          "Tested 18 REST APIs with 120 positive and negative cases\nSet up daily Newman runs with HTML reports"
+        ],
+        [
+          "Mobile App Test Plan",
+          "JIRA, Appium",
+          "Wrote a test plan and 90 test cases for 6 modules\nAutomated 20 smoke tests on Android with Appium"
+        ],
+        [
+          "Login Service Load Test",
+          "JMeter",
+          "Ran load tests up to 500 users\nFound a slow query that cut response time by 40% once fixed"
+        ]
+      ],
+      "job": [
+        "Wrote and ran 600+ test cases across 4 releases\nAutomated 150 regression tests, cutting test time by 60%\nFound 90+ bugs before production",
+        "Built an API test suite in Postman for 40 endpoints\nAdded tests to the CI pipeline so every build is checked",
+        "Led UAT with 3 client teams for a banking portal\nReduced production defects by 30% in two quarters",
+        "Tested Android and iOS apps on 15 devices\nTracked and verified 200+ JIRA tickets per quarter"
+      ],
+      "intern": [
+        "QA Intern",
+        "Executed 120+ regression test cases every release\nLogged 60+ bugs, 12 marked critical"
+      ],
+      "cert": [
+        [
+          "Software Testing Foundation",
+          "Sample Testing Board"
+        ],
+        [
+          "Selenium with Java",
+          "Sample Online Academy"
+        ],
+        [
+          "API Testing with Postman",
+          "Sample Learning"
+        ]
+      ],
+      "ach": [
+        "Runner-up, college bug-bash competition",
+        "Trained 40 juniors on manual testing basics",
+        "Volunteer, college tech fest QA team"
+      ]
+    },
+    "datasci": {
+      "ft": [
+        "Data Analyst",
+        "Junior Data Analyst",
+        "Business Intelligence Analyst"
+      ],
+      "et": [
+        "Data Analyst",
+        "Senior Data Analyst",
+        "Data Scientist"
+      ],
+      "deg": [
+        "B.Sc. in Statistics",
+        "B.Tech in Computer Science",
+        "BCA",
+        "B.Com (Hons)"
+      ],
+      "proj": [
+        [
+          "Sales Dashboard",
+          "Power BI, SQL",
+          "Built a dashboard for 2 years of sales data (1.2 lakh rows)\nShowed top 10 products and monthly trends for managers"
+        ],
+        [
+          "Customer Churn Analysis",
+          "Python, Pandas, Scikit-learn",
+          "Cleaned and analysed 10,000 customer records\nBuilt a churn model with 82% accuracy"
+        ],
+        [
+          "Delivery Time Prediction",
+          "Python, Scikit-learn",
+          "Trained a regression model with 8% average error\nFound 3 factors that cause most late deliveries"
+        ],
+        [
+          "IPL Data Analysis",
+          "Python, Matplotlib",
+          "Analysed 1,000+ matches to compare team strategies\nPublished charts and findings on GitHub"
+        ]
+      ],
+      "job": [
+        "Built 12 Power BI dashboards used by 40+ managers every week\nAutomated the monthly sales report, from 3 days to 4 hours\nFound pricing gaps that improved margin by 6%",
+        "Cleaned and analysed 2M+ rows of customer data in SQL and Python\nBuilt a churn model with 81% accuracy, helping cut churn by 9%",
+        "Designed A/B tests for 15+ marketing campaigns\nTracked results that raised conversion by 12%",
+        "Wrote 50+ SQL reports for finance and operations\nCut manual Excel work by 60% with Python scripts"
+      ],
+      "intern": [
+        "Data Analyst Intern",
+        "Built 3 Excel and Power BI reports for the sales team\nCleaned 50,000 rows of lead data"
+      ],
+      "cert": [
+        [
+          "Data Analytics Certificate",
+          "Sample Learning"
+        ],
+        [
+          "Power BI Data Analyst",
+          "Sample Cloud"
+        ],
+        [
+          "SQL for Data Analysis",
+          "Sample Online Academy"
+        ]
+      ],
+      "ach": [
+        "Winner, college data analytics challenge",
+        "Published 3 analysis notebooks on GitHub",
+        "Member, college statistics society"
+      ]
+    },
+    "sales": {
+      "ft": [
+        "Sales Executive",
+        "Business Development Executive",
+        "Inside Sales Associate"
+      ],
+      "et": [
+        "Business Development Executive",
+        "Sales Manager",
+        "Key Account Manager"
+      ],
+      "deg": [
+        "BBA",
+        "B.Com",
+        "MBA (Marketing)",
+        "B.A."
+      ],
+      "proj": [
+        [
+          "Market Survey of 120 Shops",
+          "Excel, Google Forms",
+          "Surveyed 120 shops in 3 markets about a new product\nPresented 5 findings that shaped the launch offer"
+        ],
+        [
+          "College Fest Sponsorship Drive",
+          "Cold calling, Email",
+          "Pitched to 60 local businesses for sponsorship\nClosed Rs. 1.5 lakh in sponsorship from 14 brands"
+        ],
+        [
+          "Product Demo Campaign",
+          "CRM, WhatsApp Business",
+          "Ran 40 product demos for small businesses\nConverted 9 demos into paid trials"
+        ],
+        [
+          "Lead Generation Project",
+          "LinkedIn, Excel",
+          "Built a list of 500 qualified leads for a B2B startup\nBooked 25 meetings for the sales team"
+        ]
+      ],
+      "job": [
+        "Achieved 115% of the yearly sales target\nClosed deals worth Rs. 48 lakh with 22 new clients\nManaged a pipeline of 80+ leads in CRM",
+        "Generated 60+ qualified leads a month through calls and LinkedIn\nRaised meeting-to-deal conversion from 18% to 26%",
+        "Handled 35 key accounts worth Rs. 1.2 crore a year\nKept 92% of accounts through renewals",
+        "Trained 6 new sales executives on pitching and CRM\nBuilt a call script that raised connects by 20%"
+      ],
+      "intern": [
+        "Sales Intern",
+        "Called 40+ prospects a day for a SaaS product\nBooked 18 demos in 2 months"
+      ],
+      "cert": [
+        [
+          "Digital Sales Certificate",
+          "Sample Learning"
+        ],
+        [
+          "CRM Basics",
+          "Sample Online Academy"
+        ],
+        [
+          "Negotiation Skills",
+          "Sample Institute"
+        ]
+      ],
+      "ach": [
+        "Top performer of the quarter (sales team of 12)",
+        "Led college marketing club events",
+        "Won inter-college business plan contest"
+      ]
+    },
+    "hr": {
+      "ft": [
+        "HR Executive",
+        "HR Recruiter",
+        "Talent Acquisition Associate"
+      ],
+      "et": [
+        "HR Executive",
+        "HR Generalist",
+        "Talent Acquisition Specialist"
+      ],
+      "deg": [
+        "MBA (HR)",
+        "BBA",
+        "B.Com",
+        "PGDM (HR)"
+      ],
+      "proj": [
+        [
+          "Employee Engagement Survey",
+          "Google Forms, Excel",
+          "Surveyed 150 employees on workplace satisfaction\nSuggested 4 changes the company adopted"
+        ],
+        [
+          "Campus Hiring Drive Support",
+          "Naukri, Excel",
+          "Screened 300 resumes for 3 fresher roles\nScheduled 80 interviews across 2 days"
+        ],
+        [
+          "HR Policy Handbook Draft",
+          "MS Word",
+          "Drafted leave, attendance and travel policies for a 50-person company\nReviewed them with the HR manager"
+        ],
+        [
+          "Onboarding Checklist Project",
+          "Google Sheets",
+          "Made a 30-step onboarding checklist\nCut new joiner paperwork time by 40%"
+        ]
+      ],
+      "job": [
+        "Hired 120+ candidates for tech and non-tech roles in a year\nCut average time-to-hire from 35 to 22 days\nManaged 6 job portals and LinkedIn Recruiter",
+        "Ran onboarding for 200+ new joiners\nKept HR records and payroll inputs for 350 employees in HRMS",
+        "Planned 12 engagement activities a year\nHelped reduce attrition from 24% to 17%",
+        "Handled employee queries on leave, payroll and policies\nResolved 95% of tickets within 2 days"
+      ],
+      "intern": [
+        "HR Intern",
+        "Screened 400+ resumes for 6 roles\nCoordinated 60 interviews with hiring managers"
+      ],
+      "cert": [
+        [
+          "Talent Acquisition Certificate",
+          "Sample Learning"
+        ],
+        [
+          "HR Analytics",
+          "Sample Online Academy"
+        ],
+        [
+          "Labour Laws Basics",
+          "Sample Institute"
+        ]
+      ],
+      "ach": [
+        "Organised college placement week for 500 students",
+        "Member, college HR club",
+        "Volunteer trainer for spoken English classes"
+      ]
+    },
+    "general": {
+      "ft": [
+        "Graduate Trainee",
+        "Office Executive",
+        "Back Office Executive"
+      ],
+      "et": [
+        "Office Executive",
+        "Back Office Executive",
+        "Customer Care Executive"
+      ],
+      "deg": [
+        "B.A.",
+        "B.Com",
+        "B.Sc.",
+        "Class 12 (Commerce)"
+      ],
+      "proj": [
+        [
+          "CCC Computer Course",
+          "Sample Computer Institute",
+          "Learned MS Word, Excel, PowerPoint and internet basics\nScored 78% in the final exam"
+        ],
+        [
+          "Tally with GST",
+          "Sample Commerce Academy",
+          "Practised billing, GST entries and ledgers\nCompleted 40 practice entries in Tally"
+        ],
+        [
+          "Spoken English Course",
+          "Sample Language Centre",
+          "Practised interviews and group discussions\nCompleted 60 hours of speaking practice"
+        ],
+        [
+          "Advanced Excel Course",
+          "Sample Computer Institute",
+          "Learned VLOOKUP, pivot tables and charts\nMade a monthly sales report as the final project"
+        ]
+      ],
+      "job": [
+        "Handled 50+ customer calls a day with 90% satisfaction\nUpdated customer records in CRM",
+        "Entered and checked 300+ records daily with 99% accuracy\nMaintained 12 Excel trackers for the sales team",
+        "Managed front desk, couriers and visitor register for 80 staff\nCoordinated meeting rooms and travel bookings",
+        "Prepared daily MIS reports for the branch manager\nReduced report errors by 30% with simple checks"
+      ],
+      "intern": [
+        "Office Assistant (Part-time)",
+        "Handled filing, billing and data entry at Sample Traders\nManaged daily cash register of Rs. 20,000"
+      ],
+      "cert": [
+        [
+          "CCC Certificate",
+          "Sample Board"
+        ],
+        [
+          "Tally Prime Certificate",
+          "Sample Commerce Academy"
+        ],
+        [
+          "Typing Certificate (35 WPM)",
+          "Sample Institute"
+        ]
+      ],
+      "ach": [
+        "NSS volunteer for 2 years",
+        "Class representative in final year",
+        "Won district-level essay competition"
+      ]
+    }
+  },
+  "GROUP_DEF": {
+    "tech": {
+      "deg": [
+        "B.Tech in Computer Science",
+        "B.Tech in Information Technology",
+        "BCA",
+        "MCA"
+      ],
+      "ach": [
+        "Finalist, college hackathon",
+        "Core member, college tech club",
+        "Published 2 projects on GitHub"
+      ]
+    },
+    "data": {
+      "deg": [
+        "B.Tech in Computer Science",
+        "B.Sc. in Statistics",
+        "BCA",
+        "M.Sc. in Data Science"
+      ],
+      "ach": [
+        "Winner, college data challenge",
+        "Published 3 notebooks on GitHub",
+        "Member, college analytics club"
+      ]
+    },
+    "design": {
+      "deg": [
+        "B.Des.",
+        "BFA (Applied Arts)",
+        "B.Sc. in Multimedia",
+        "Diploma in Graphic Design"
+      ],
+      "ach": [
+        "Winner, college design contest",
+        "Portfolio featured in college showcase",
+        "Designed posters for college fest"
+      ]
+    },
+    "mkt": {
+      "deg": [
+        "BBA",
+        "BMM (Mass Media)",
+        "B.A. in English",
+        "MBA (Marketing)"
+      ],
+      "ach": [
+        "Ran social media for college fest",
+        "Winner, inter-college marketing quiz",
+        "Editor, college magazine"
+      ]
+    },
+    "biz": {
+      "deg": [
+        "BBA",
+        "MBA",
+        "B.Tech",
+        "B.Com"
+      ],
+      "ach": [
+        "Led college management fest team of 20",
+        "Winner, case study competition",
+        "Class representative in final year"
+      ]
+    },
+    "people": {
+      "deg": [
+        "MBA (HR)",
+        "B.Ed.",
+        "BBA",
+        "M.A."
+      ],
+      "ach": [
+        "Organised college placement week",
+        "Volunteer teacher at a local NGO",
+        "Class representative in final year"
+      ]
+    },
+    "sales": {
+      "deg": [
+        "BBA",
+        "B.Com",
+        "B.A.",
+        "MBA (Marketing)"
+      ],
+      "ach": [
+        "Won inter-college debate",
+        "Volunteer at college events",
+        "Led fundraising for a college club"
+      ]
+    },
+    "fin": {
+      "deg": [
+        "B.Com",
+        "M.Com",
+        "BBA (Finance)",
+        "B.Com (Hons)"
+      ],
+      "ach": [
+        "Rank holder in B.Com final year",
+        "Member, college commerce society",
+        "Cleared CA Foundation"
+      ]
+    },
+    "basic": {
+      "deg": [
+        "Class 12",
+        "Class 10",
+        "B.A.",
+        "Class 12 (Commerce)"
+      ],
+      "ach": [
+        "NSS volunteer for 2 years",
+        "Helped run family shop on weekends",
+        "Won school sports medal"
+      ]
+    }
+  },
+  "BANK2": {
+    "devops": {
+      "ft": [
+        "DevOps Engineer",
+        "Cloud Support Associate"
+      ],
+      "et": [
+        "DevOps Engineer",
+        "Senior DevOps Engineer"
+      ],
+      "proj": [
+        [
+          "CI/CD Pipeline for a Web App",
+          "Built a Jenkins pipeline that builds, tests and deploys on every push\nCut manual deployment time from 40 minutes to 5"
+        ],
+        [
+          "Dockerised Microservices",
+          "Containerised 4 services with Docker and Docker Compose\nDeployed them on AWS EC2 with Nginx"
+        ]
+      ],
+      "job": [
+        "Managed 30+ services on AWS with Terraform\nCut cloud cost by 22% by right-sizing servers\nSet up alerts that reduced downtime by 40%",
+        "Built CI/CD pipelines for 12 teams in GitHub Actions\nMoved 15 apps to Kubernetes with zero downtime\nWrote runbooks for on-call engineers"
+      ],
+      "cert": [
+        [
+          "AWS Solutions Architect Associate",
+          "Amazon Web Services"
+        ],
+        [
+          "Certified Kubernetes Administrator",
+          "Sample Foundation"
+        ]
+      ]
+    },
+    "security": {
+      "ft": [
+        "Cybersecurity Analyst",
+        "SOC Analyst"
+      ],
+      "et": [
+        "Security Analyst",
+        "Senior Security Engineer"
+      ],
+      "proj": [
+        [
+          "Vulnerability Scan of a Demo App",
+          "Scanned a demo web app with Burp Suite and OWASP ZAP\nFound and reported 12 issues including 2 SQL injections"
+        ],
+        [
+          "Home Lab SOC Setup",
+          "Set up a SIEM with log alerts for 3 virtual machines\nWrote 10 detection rules for common attacks"
+        ]
+      ],
+      "job": [
+        "Monitored SIEM alerts for 2,000+ endpoints in a 24x7 SOC\nCut false positives by 30% by tuning rules\nHandled 150+ incidents a quarter",
+        "Ran quarterly VAPT on 25 web apps\nTracked fixes for 300+ findings with dev teams\nTrained 200 staff on phishing awareness"
+      ],
+      "cert": [
+        [
+          "Certified Ethical Hacker",
+          "Sample Council"
+        ],
+        [
+          "Security+ Certification",
+          "Sample Association"
+        ]
+      ]
+    },
+    "support": {
+      "ft": [
+        "IT Support Engineer",
+        "Desktop Support Engineer"
+      ],
+      "et": [
+        "IT Support Engineer",
+        "Network Engineer"
+      ],
+      "proj": [
+        [
+          "Office Network Setup",
+          "Set up LAN and Wi-Fi for a 30-desk office\nConfigured router, switch and printer sharing"
+        ],
+        [
+          "Helpdesk Ticket Tracker",
+          "Built a Google Sheets ticket tracker for 50 staff\nCut average reply time from 1 day to 3 hours"
+        ]
+      ],
+      "job": [
+        "Supported 400+ users on Windows, Office 365 and VPN\nClosed 90% of tickets within SLA\nSet up laptops for 60 new joiners a quarter",
+        "Managed LAN, Wi-Fi and firewalls across 3 branches\nCut network downtime by 35%\nKept asset records for 500 devices"
+      ],
+      "cert": [
+        [
+          "CCNA",
+          "Sample Networking Academy"
+        ],
+        [
+          "Microsoft 365 Fundamentals",
+          "Sample Cloud"
+        ]
+      ]
+    },
+    "dba": {
+      "ft": [
+        "Database Administrator",
+        "Junior DBA"
+      ],
+      "et": [
+        "Database Administrator",
+        "Senior DBA"
+      ],
+      "proj": [
+        [
+          "Backup and Restore Plan",
+          "Set up daily backups for a MySQL database\nTested restores every week with zero data loss"
+        ],
+        [
+          "Query Tuning Project",
+          "Tuned 15 slow queries using indexes\nCut report time from 2 minutes to 8 seconds"
+        ]
+      ],
+      "job": [
+        "Managed 40+ PostgreSQL and MySQL databases\nKept uptime at 99.95% for 2 years\nAutomated backups and monitoring",
+        "Tuned queries that cut page load time by 45%\nMigrated 2 TB of data to a new cluster with no downtime\nSet up replication for 6 databases"
+      ],
+      "cert": [
+        [
+          "Oracle Database Certified Associate",
+          "Sample Oracle Academy"
+        ],
+        [
+          "PostgreSQL Administration",
+          "Sample Learning"
+        ]
+      ]
+    },
+    "erp": {
+      "ft": [
+        "ERP Consultant",
+        "CRM Associate"
+      ],
+      "et": [
+        "SAP Consultant",
+        "Salesforce Consultant"
+      ],
+      "proj": [
+        [
+          "Salesforce CRM Setup",
+          "Set up leads, accounts and reports for a demo sales team\nBuilt 5 automated workflows"
+        ],
+        [
+          "SAP MM Training Project",
+          "Configured purchase orders and goods receipt in a sandbox\nDocumented 20 test cases"
+        ]
+      ],
+      "job": [
+        "Implemented SAP FICO for 3 clients with 200+ users\nCut month-end closing time by 2 days\nTrained 60 end users",
+        "Built 25 Salesforce flows and dashboards\nRaised sales team CRM adoption from 50% to 90%\nHandled 100+ support tickets a month"
+      ],
+      "cert": [
+        [
+          "Salesforce Administrator",
+          "Salesforce"
+        ],
+        [
+          "SAP FICO Certification",
+          "Sample SAP Academy"
+        ]
+      ]
+    },
+    "iot": {
+      "ft": [
+        "Embedded Systems Engineer",
+        "IoT Engineer"
+      ],
+      "et": [
+        "Embedded Engineer",
+        "Senior Firmware Engineer"
+      ],
+      "proj": [
+        [
+          "Smart Home Controller",
+          "Built an ESP32 device to control 4 appliances from a phone\nUsed MQTT for real-time updates"
+        ],
+        [
+          "Temperature Logger",
+          "Built an Arduino logger with SD card storage\nRan for 30 days on battery"
+        ]
+      ],
+      "job": [
+        "Wrote firmware in C for 3 industrial sensors\nCut power use by 25% with sleep modes\nFixed 60+ bugs found in field tests",
+        "Designed PCB and firmware for a GPS tracker\nShipped 5,000 units with under 1% returns\nSet up OTA updates"
+      ],
+      "cert": [
+        [
+          "Embedded C Programming",
+          "Sample Institute"
+        ],
+        [
+          "IoT Fundamentals",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "game": {
+      "ft": [
+        "Game Developer",
+        "Unity Developer"
+      ],
+      "et": [
+        "Game Developer",
+        "Senior Unity Developer"
+      ],
+      "proj": [
+        [
+          "2D Platformer Game",
+          "Built a 10-level 2D game in Unity and C#\nPublished on itch.io with 1,200+ plays"
+        ],
+        [
+          "Multiplayer Quiz Game",
+          "Built a 4-player quiz game with Photon\nTested with 50 players"
+        ]
+      ],
+      "job": [
+        "Built gameplay features for a mobile game with 1M+ downloads\nCut crash rate by 40%\nImproved frame rate on low-end phones",
+        "Developed 3 hyper-casual games in Unity\nAdded ads and in-app purchases\nWorked with artists on 200+ assets"
+      ],
+      "cert": [
+        [
+          "Unity Certified User",
+          "Unity"
+        ],
+        [
+          "Game Design Basics",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "web3": {
+      "ft": [
+        "Blockchain Developer",
+        "Smart Contract Developer"
+      ],
+      "et": [
+        "Blockchain Developer",
+        "Senior Solidity Engineer"
+      ],
+      "proj": [
+        [
+          "NFT Marketplace Demo",
+          "Built ERC-721 contracts and a React front end\nDeployed on a test network"
+        ],
+        [
+          "Token Vesting Contract",
+          "Wrote and tested a vesting contract in Solidity\nWrote 40 Hardhat tests"
+        ]
+      ],
+      "job": [
+        "Wrote and audited 20+ Solidity smart contracts\nCut gas cost by 30%\nWorked with auditors to fix all critical issues",
+        "Built wallet and payment features for a DeFi app\nIntegrated 3 chains\nWrote docs for 15 APIs"
+      ],
+      "cert": [
+        [
+          "Blockchain Basics",
+          "Sample Online Academy"
+        ],
+        [
+          "Solidity Developer",
+          "Sample Learning"
+        ]
+      ]
+    },
+    "aiml": {
+      "ft": [
+        "Machine Learning Engineer",
+        "AI Engineer"
+      ],
+      "et": [
+        "Machine Learning Engineer",
+        "Senior Data Scientist"
+      ],
+      "proj": [
+        [
+          "Resume Classifier",
+          "Trained an NLP model to sort resumes into 8 job roles\nReached 88% accuracy"
+        ],
+        [
+          "Crop Disease Detection",
+          "Built a CNN to detect 5 leaf diseases from photos\nReached 91% accuracy on test images"
+        ]
+      ],
+      "job": [
+        "Built a recommendation model that raised clicks by 14%\nServed it as an API with 50ms response time\nRetrained it weekly with Airflow",
+        "Fine-tuned a language model for support replies\nCut average handling time by 20%\nSet up evaluation for 500 test cases"
+      ],
+      "cert": [
+        [
+          "Machine Learning Specialisation",
+          "Sample Online Academy"
+        ],
+        [
+          "TensorFlow Developer",
+          "Sample Learning"
+        ]
+      ]
+    },
+    "dataeng": {
+      "ft": [
+        "Data Engineer",
+        "ETL Developer"
+      ],
+      "et": [
+        "Data Engineer",
+        "Senior Data Engineer"
+      ],
+      "proj": [
+        [
+          "Sales Data Pipeline",
+          "Built an Airflow pipeline loading 50,000 sales rows a day into a warehouse\nAdded 12 data quality checks"
+        ],
+        [
+          "Streaming Clickstream Demo",
+          "Processed 1 lakh live click events with Kafka and Spark\nStored results for 3 dashboards"
+        ]
+      ],
+      "job": [
+        "Built Spark pipelines processing 2 TB of data a day\nCut pipeline cost by 30%\nAdded data quality checks to 40 tables",
+        "Moved 120 ETL jobs to Airflow and Snowflake\nCut failures by 60%\nWrote docs for data users"
+      ],
+      "cert": [
+        [
+          "Databricks Data Engineer",
+          "Databricks"
+        ],
+        [
+          "Google Cloud Data Engineer",
+          "Sample Cloud"
+        ]
+      ]
+    },
+    "ba": {
+      "ft": [
+        "Business Analyst",
+        "Junior Business Analyst"
+      ],
+      "et": [
+        "Business Analyst",
+        "Senior Business Analyst"
+      ],
+      "proj": [
+        [
+          "Process Study of a College Canteen",
+          "Mapped the ordering process and found 3 delays\nSuggested a token system that cut wait time by 30%"
+        ],
+        [
+          "Sales Dashboard Requirements",
+          "Wrote a BRD for a sales dashboard\nGathered needs from 4 users"
+        ]
+      ],
+      "job": [
+        "Gathered requirements from 15 stakeholders for a billing system\nWrote 60+ user stories in JIRA\nCut change requests by 25%",
+        "Mapped 12 business processes and found savings of Rs. 20 lakh a year\nRan UAT with 3 teams"
+      ],
+      "cert": [
+        [
+          "Business Analysis Foundation",
+          "Sample Institute"
+        ],
+        [
+          "Agile Scrum Basics",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "techwrite": {
+      "ft": [
+        "Technical Writer",
+        "Documentation Associate"
+      ],
+      "et": [
+        "Technical Writer",
+        "Senior Technical Writer"
+      ],
+      "proj": [
+        [
+          "API Docs for a Demo App",
+          "Wrote reference docs for 12 REST endpoints\nAdded code samples in 2 languages"
+        ],
+        [
+          "User Guide for a Library App",
+          "Wrote a 25-page guide with screenshots\nTested it with 5 new users"
+        ]
+      ],
+      "job": [
+        "Wrote and maintained 200+ help articles\nCut support tickets by 18%\nSet up a style guide for 6 writers",
+        "Documented 40 APIs with examples\nWorked with engineers on every release\nMoved docs to a docs-as-code setup in Git"
+      ],
+      "cert": [
+        [
+          "Technical Writing Certificate",
+          "Sample Institute"
+        ],
+        [
+          "API Documentation",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "lead": {
+      "ft": [
+        "Team Lead",
+        "Assistant Manager"
+      ],
+      "et": [
+        "Engineering Manager",
+        "Team Lead"
+      ],
+      "proj": [
+        [
+          "College Fest Organising Lead",
+          "Led a team of 25 to run a 3-day fest\nManaged a budget of Rs. 4 lakh"
+        ],
+        [
+          "Mentoring Programme",
+          "Ran weekly sessions for 30 juniors\nHelped 12 get internships"
+        ]
+      ],
+      "job": [
+        "Led a team of 12 engineers across 2 products\nCut release delays by 40%\nHired and onboarded 6 people",
+        "Grew team output by 30% with better planning\nRan quarterly reviews and career plans\nKept attrition below 8%"
+      ],
+      "cert": [
+        [
+          "Leadership Essentials",
+          "Sample Institute"
+        ],
+        [
+          "Certified Scrum Master",
+          "Sample Alliance"
+        ]
+      ]
+    },
+    "pm": {
+      "ft": [
+        "Associate Product Manager",
+        "Product Analyst"
+      ],
+      "et": [
+        "Product Manager",
+        "Senior Product Manager"
+      ],
+      "proj": [
+        [
+          "Food Delivery App Teardown",
+          "Studied a delivery app and suggested 3 features\nBacked ideas with a 100-person survey"
+        ],
+        [
+          "College Event App Spec",
+          "Wrote a PRD and wireframes for an event app\nTested prototype with 20 students"
+        ]
+      ],
+      "job": [
+        "Launched a referral feature that added 40,000 users\nRaised 30-day retention by 9%\nWorked with 8 engineers and 2 designers",
+        "Owned the checkout flow for 2 million users\nCut drop-off by 15% with A/B tests\nWrote PRDs for 20+ features"
+      ],
+      "cert": [
+        [
+          "Product Management Certificate",
+          "Sample Institute"
+        ],
+        [
+          "Google Analytics",
+          "Google"
+        ]
+      ]
+    },
+    "project": {
+      "ft": [
+        "Project Coordinator",
+        "Junior Project Manager"
+      ],
+      "et": [
+        "Project Manager",
+        "Program Manager"
+      ],
+      "proj": [
+        [
+          "College Building Survey Project",
+          "Planned tasks and timelines for a 6-person team\nFinished 1 week early"
+        ],
+        [
+          "Event Planning Project",
+          "Managed vendors and budget for a 300-guest event\nStayed 10% under budget"
+        ]
+      ],
+      "job": [
+        "Delivered 8 projects worth Rs. 5 crore on time\nManaged teams of up to 20\nTracked risks and status in JIRA",
+        "Cut project delays by 35% with weekly reviews\nManaged client calls for 4 accounts\nKept budget variance under 5%"
+      ],
+      "cert": [
+        [
+          "PMP Certification",
+          "Sample Institute"
+        ],
+        [
+          "PRINCE2 Foundation",
+          "Sample Board"
+        ]
+      ]
+    },
+    "ops": {
+      "ft": [
+        "Operations Executive",
+        "Admin Executive"
+      ],
+      "et": [
+        "Operations Manager",
+        "Admin Manager"
+      ],
+      "proj": [
+        [
+          "Inventory Tracker",
+          "Built an Excel tracker for 400 items\nCut stock-outs by 30%"
+        ],
+        [
+          "Vendor Comparison Study",
+          "Compared 6 vendors on price and delivery\nHelped save Rs. 80,000 a year"
+        ]
+      ],
+      "job": [
+        "Managed daily operations for an office of 150 people\nCut admin costs by 18%\nHandled 25 vendors",
+        "Ran stock and dispatch for 2 warehouses\nImproved on-time dispatch from 85% to 96%\nPrepared weekly MIS reports"
+      ],
+      "cert": [
+        [
+          "Operations Management",
+          "Sample Institute"
+        ],
+        [
+          "Advanced Excel",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "bpo": {
+      "ft": [
+        "Customer Support Executive",
+        "Customer Care Associate"
+      ],
+      "et": [
+        "Customer Support Executive",
+        "Team Leader (Customer Support)"
+      ],
+      "proj": [
+        [
+          "Customer Feedback Survey",
+          "Called 100 customers of a local shop for feedback\nShared 5 improvement ideas"
+        ],
+        [
+          "Spoken English Practice Project",
+          "Did 40 mock support calls\nImproved call handling time by 20%"
+        ]
+      ],
+      "job": [
+        "Handled 80+ calls a day with 92% CSAT\nResolved 85% of issues on the first call\nTrained 5 new joiners",
+        "Handled chat and email support for an e-commerce brand\nCut response time from 6 hours to 1 hour\nKept quality score above 95%"
+      ],
+      "cert": [
+        [
+          "Customer Service Excellence",
+          "Sample Institute"
+        ],
+        [
+          "Typing Certificate (40 WPM)",
+          "Sample Institute"
+        ]
+      ]
+    },
+    "brand": {
+      "ft": [
+        "Marketing Executive",
+        "Brand Executive"
+      ],
+      "et": [
+        "Brand Manager",
+        "Marketing Manager"
+      ],
+      "proj": [
+        [
+          "Brand Study of a Local Cafe",
+          "Surveyed 150 customers about brand image\nSuggested a new tagline and menu design"
+        ],
+        [
+          "College Fest Promotion",
+          "Planned posters and events that brought 3,000 visitors\nWorked with 8 sponsors"
+        ]
+      ],
+      "job": [
+        "Ran 12 brand campaigns with a budget of Rs. 50 lakh\nRaised brand recall by 20%\nWorked with 3 agencies",
+        "Launched 2 new products in 5 cities\nPlanned in-store events that raised sales by 15%\nTracked results every month"
+      ],
+      "cert": [
+        [
+          "Brand Management",
+          "Sample Institute"
+        ],
+        [
+          "Marketing Fundamentals",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "digital": {
+      "ft": [
+        "Digital Marketing Executive",
+        "Social Media Executive"
+      ],
+      "et": [
+        "Digital Marketing Manager",
+        "Performance Marketing Specialist"
+      ],
+      "proj": [
+        [
+          "Instagram Growth for a Local Brand",
+          "Grew a bakery page from 500 to 4,000 followers in 3 months\nPlanned 60 posts and reels"
+        ],
+        [
+          "SEO for a College Blog",
+          "Optimised 20 blog posts\nRaised monthly visits from 300 to 2,100"
+        ]
+      ],
+      "job": [
+        "Managed Rs. 3 lakh monthly ad budget at 3.2x ROAS\nGrew Instagram from 8k to 31k followers\nRaised organic traffic by 45%",
+        "Ran Google and Meta ads for 8 clients\nCut cost per lead by 28%\nBuilt monthly reports in GA4"
+      ],
+      "cert": [
+        [
+          "Google Ads Search",
+          "Google"
+        ],
+        [
+          "Meta Certified Digital Marketing Associate",
+          "Meta"
+        ]
+      ]
+    },
+    "content": {
+      "ft": [
+        "Content Writer",
+        "Copywriter"
+      ],
+      "et": [
+        "Senior Content Writer",
+        "Content Manager"
+      ],
+      "proj": [
+        [
+          "Personal Blog on Careers",
+          "Wrote 30 articles on jobs and skills\nReached 5,000 monthly readers"
+        ],
+        [
+          "Product Copy for a Local Brand",
+          "Wrote website and packaging copy for 12 products\nRaised online orders by 10%"
+        ]
+      ],
+      "job": [
+        "Wrote 20+ SEO blogs a month\nRanked 40 articles on page 1\nRaised organic traffic by 60%",
+        "Wrote ad and email copy for 6 brands\nRaised email click rate from 2% to 4.5%\nManaged 3 freelance writers"
+      ],
+      "cert": [
+        [
+          "Content Marketing",
+          "Sample Online Academy"
+        ],
+        [
+          "SEO Writing",
+          "Sample Learning"
+        ]
+      ]
+    },
+    "uiux": {
+      "ft": [
+        "UI/UX Designer",
+        "Product Designer"
+      ],
+      "et": [
+        "UI/UX Designer",
+        "Senior Product Designer"
+      ],
+      "proj": [
+        [
+          "Health Tracker App (Case Study)",
+          "Interviewed 12 users and made 3 personas\nPrototype task success rose from 61% to 90%"
+        ],
+        [
+          "College Website Redesign",
+          "Redesigned 8 pages in Figma\nCut steps to find fees info from 5 to 2"
+        ]
+      ],
+      "job": [
+        "Redesigned onboarding, raising sign-up completion by 22%\nBuilt a design system with 60+ components\nRan usability tests with 25 users a quarter",
+        "Designed checkout that cut cart drop-off by 14%\nCreated 120+ screens for Android, iOS and web\nWorked closely with 6 engineers"
+      ],
+      "cert": [
+        [
+          "UX Design Professional",
+          "Sample Academy"
+        ],
+        [
+          "Accessibility for Designers",
+          "Sample Institute"
+        ]
+      ]
+    },
+    "graphic": {
+      "ft": [
+        "Graphic Designer",
+        "Visual Designer"
+      ],
+      "et": [
+        "Senior Graphic Designer",
+        "Art Director"
+      ],
+      "proj": [
+        [
+          "Brand Identity for a Cafe",
+          "Designed logo, menu and signboard\nDelivered 15 files for print and web"
+        ],
+        [
+          "Social Media Creatives Pack",
+          "Designed 40 posts for a fitness brand\nRaised engagement by 25%"
+        ]
+      ],
+      "job": [
+        "Designed 300+ creatives for social, print and ads\nCut turnaround to 24 hours\nBuilt brand templates for 4 clients",
+        "Led visual design for 3 product launches\nManaged 2 junior designers\nRaised ad click rate by 18% with new creatives"
+      ],
+      "cert": [
+        [
+          "Adobe Certified Professional",
+          "Adobe"
+        ],
+        [
+          "Graphic Design Specialisation",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "video": {
+      "ft": [
+        "Video Editor",
+        "Motion Graphics Designer"
+      ],
+      "et": [
+        "Senior Video Editor",
+        "Video Producer"
+      ],
+      "proj": [
+        [
+          "YouTube Channel Edits",
+          "Edited 25 videos for a tech channel\nGrew views from 2k to 40k per month"
+        ],
+        [
+          "College Fest Aftermovie",
+          "Shot and edited a 3-minute film\nGot 15,000 views on Instagram"
+        ]
+      ],
+      "job": [
+        "Edited 40+ videos a month for YouTube and Reels\nRaised average watch time by 30%\nMade motion graphics templates",
+        "Produced 12 brand films from script to final cut\nManaged shoots with a crew of 6\nDelivered all projects on time"
+      ],
+      "cert": [
+        [
+          "Premiere Pro Certification",
+          "Adobe"
+        ],
+        [
+          "After Effects Motion Graphics",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "finance": {
+      "ft": [
+        "Accounts Executive",
+        "Junior Accountant"
+      ],
+      "et": [
+        "Accountant",
+        "Senior Accounts Executive"
+      ],
+      "proj": [
+        [
+          "Financial Analysis of a Listed Company",
+          "Studied 3 years of annual reports\nCompared ratios with 2 competitors"
+        ],
+        [
+          "GST Practice Project",
+          "Prepared GST returns for a sample business\nReconciled 200 invoices"
+        ]
+      ],
+      "job": [
+        "Managed payables and receivables for 150+ vendors in Tally\nFiled GST and TDS on time for 24 months\nCut payment delays by 30%",
+        "Prepared monthly MIS and P&L for management\nCompleted bank reconciliation for 6 accounts\nSupported statutory audit with zero major points"
+      ],
+      "cert": [
+        [
+          "Tally Prime with GST",
+          "Sample Commerce Academy"
+        ],
+        [
+          "Advanced Excel for Finance",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "teach": {
+      "ft": [
+        "Trainer",
+        "Teacher"
+      ],
+      "et": [
+        "Senior Trainer",
+        "Academic Coordinator"
+      ],
+      "proj": [
+        [
+          "Community Coding Classes",
+          "Taught basic computers to 40 children on weekends\n30 students passed a final test"
+        ],
+        [
+          "Online Maths Videos",
+          "Made 25 short lessons on YouTube\nReached 8,000 views"
+        ]
+      ],
+      "job": [
+        "Taught 120+ students across 4 batches\nRaised pass rate from 72% to 91%\nCreated 50+ lesson plans",
+        "Trained 300 employees on soft skills and tools\nGot 4.6/5 average feedback\nBuilt an online course with 20 modules"
+      ],
+      "cert": [
+        [
+          "Certified Trainer",
+          "Sample Institute"
+        ],
+        [
+          "Online Teaching Certificate",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "legal": {
+      "ft": [
+        "Legal Associate",
+        "Legal Intern"
+      ],
+      "et": [
+        "Legal Associate",
+        "Compliance Manager"
+      ],
+      "deg": [
+        "LLB",
+        "BA LLB",
+        "BBA LLB",
+        "LLM"
+      ],
+      "proj": [
+        [
+          "Moot Court Competition",
+          "Drafted memorials on a contract dispute\nReached the semi-final"
+        ],
+        [
+          "Research Paper on Data Privacy",
+          "Wrote a 30-page paper on India's data protection law\nPresented at a college seminar"
+        ]
+      ],
+      "job": [
+        "Reviewed and drafted 200+ contracts a year\nCut contract turnaround from 7 to 3 days\nTracked compliance for 40 licences",
+        "Handled labour law compliance for 1,500 employees\nPrepared filings with zero penalties\nTrained managers on POSH policy"
+      ],
+      "cert": [
+        [
+          "Contract Drafting",
+          "Sample Law Academy"
+        ],
+        [
+          "Corporate Compliance",
+          "Sample Institute"
+        ]
+      ],
+      "ach": [
+        "Semi-finalist, national moot court competition",
+        "Member, college legal aid clinic",
+        "Published an article in the college law journal"
+      ]
+    },
+    "dataentry": {
+      "ft": [
+        "Data Entry Operator",
+        "Back Office Executive"
+      ],
+      "et": [
+        "Senior Data Entry Operator",
+        "MIS Executive"
+      ],
+      "proj": [
+        [
+          "CCC Computer Course",
+          "Learned MS Office and internet basics\nScored 78% in the final exam"
+        ],
+        [
+          "Hindi and English Typing Course",
+          "Reached 40 WPM in English and 30 in Hindi\nPassed the typing test"
+        ]
+      ],
+      "job": [
+        "Entered and checked 300+ records daily with 99% accuracy\nMaintained 12 Excel trackers\nCut data errors by 30% with double-checks",
+        "Prepared daily MIS reports for the branch\nUpdated 5,000 customer records in CRM\nTrained 2 new operators"
+      ],
+      "cert": [
+        [
+          "CCC Certificate",
+          "Sample Board"
+        ],
+        [
+          "Typing Certificate (40 WPM)",
+          "Sample Institute"
+        ]
+      ]
+    },
+    "frontoffice": {
+      "ft": [
+        "Front Office Executive",
+        "Receptionist"
+      ],
+      "et": [
+        "Front Office Executive",
+        "Front Office Supervisor"
+      ],
+      "proj": [
+        [
+          "Spoken English Course",
+          "Practised calls and visitor handling\nCompleted 60 hours of speaking practice"
+        ],
+        [
+          "MS Office Course",
+          "Learned Word, Excel and email\nMade a visitor log template"
+        ]
+      ],
+      "job": [
+        "Greeted and guided 100+ visitors a day\nHandled 80+ phone calls daily\nKept visitor register and meeting rooms organised",
+        "Managed front desk for an office of 200 staff\nBooked travel and couriers for 30 managers\nCut visitor wait time by 40%"
+      ],
+      "cert": [
+        [
+          "Front Office Operations",
+          "Sample Institute"
+        ],
+        [
+          "MS Office Certificate",
+          "Sample Computer Institute"
+        ]
+      ]
+    },
+    "retail": {
+      "ft": [
+        "Retail Sales Associate",
+        "Cashier"
+      ],
+      "et": [
+        "Senior Sales Associate",
+        "Store Supervisor"
+      ],
+      "proj": [
+        [
+          "Retail Sales Training",
+          "Learned billing, customer service and stock handling\nCompleted 30 hours of in-store practice"
+        ],
+        [
+          "Billing Software Course",
+          "Learned POS billing and GST invoices\nPractised 100 bills"
+        ]
+      ],
+      "job": [
+        "Served 80+ customers a day\nHandled billing and cash of Rs. 1 lakh a day with zero mismatch\nAchieved 110% of monthly sales target",
+        "Managed a team of 6 at a clothing store\nRaised store sales by 18% in a year\nKept stock accuracy above 98%"
+      ],
+      "cert": [
+        [
+          "Retail Sales Certificate",
+          "Sample Skill Centre"
+        ],
+        [
+          "POS and Billing",
+          "Sample Computer Institute"
+        ]
+      ]
+    },
+    "delivery": {
+      "ft": [
+        "Delivery Executive",
+        "Warehouse Associate"
+      ],
+      "et": [
+        "Senior Delivery Executive",
+        "Warehouse Supervisor"
+      ],
+      "proj": [
+        [
+          "Two-wheeler Safety Training",
+          "Completed road safety and defensive riding course\nPassed the practical test"
+        ],
+        [
+          "Smartphone Apps Training",
+          "Learned delivery, maps and payment apps\nCompleted 20 practice deliveries"
+        ]
+      ],
+      "job": [
+        "Delivered 40+ orders a day with a 97% on-time rate\nCollected cash of Rs. 15,000 a day with zero mismatch\nKept a 4.8/5 customer rating",
+        "Packed and dispatched 300+ parcels per shift\nKept pick accuracy above 99%\nTrained 4 new staff on scanning"
+      ],
+      "cert": [
+        [
+          "Valid Driving Licence (Two-wheeler)",
+          "RTO"
+        ],
+        [
+          "Warehouse Safety",
+          "Sample Skill Centre"
+        ]
+      ]
+    },
+    "technician": {
+      "ft": [
+        "Technician",
+        "Maintenance Technician"
+      ],
+      "et": [
+        "Senior Technician",
+        "Maintenance Supervisor"
+      ],
+      "deg": [
+        "ITI Electrician",
+        "Diploma in Mechanical Engineering",
+        "ITI Fitter",
+        "Diploma in Electrical Engineering"
+      ],
+      "proj": [
+        [
+          "ITI Practical Training",
+          "Did wiring, motor rewinding and panel work\nScored 82% in practicals"
+        ],
+        [
+          "Industrial Safety Course",
+          "Learned lockout-tagout and fire safety\nPassed the final test"
+        ]
+      ],
+      "job": [
+        "Did wiring and maintenance for 60+ machines\nCut breakdowns by 25% with preventive checks\nWorked with zero safety incidents",
+        "Handled maintenance for a production line of 20 machines\nFixed 150+ breakdowns a year\nKept maintenance logs up to date"
+      ],
+      "cert": [
+        [
+          "Electrician Licence",
+          "Sample Board"
+        ],
+        [
+          "Industrial Safety",
+          "Sample Skill Centre"
+        ]
+      ]
+    },
+    "hospitality": {
+      "ft": [
+        "Hospitality Executive",
+        "Steward"
+      ],
+      "et": [
+        "Senior Steward",
+        "Restaurant Supervisor"
+      ],
+      "deg": [
+        "Diploma in Hotel Management",
+        "Class 12",
+        "B.Sc. in Hospitality",
+        "Class 10"
+      ],
+      "proj": [
+        [
+          "Hotel Management Internship Training",
+          "Trained in food service, housekeeping and front desk\nCompleted 3 months of practice"
+        ],
+        [
+          "Food Safety Course",
+          "Learned hygiene and food storage rules\nPassed the final test"
+        ]
+      ],
+      "job": [
+        "Served 120+ guests per shift at a 4-star hotel\nGot 30+ positive guest reviews by name\nHandled billing for 20 tables",
+        "Supervised a team of 8 stewards\nCut order wait time by 20%\nKept hygiene audit scores above 95%"
+      ],
+      "cert": [
+        [
+          "Food Safety Certificate",
+          "Sample Authority"
+        ],
+        [
+          "Hospitality Basics",
+          "Sample Skill Centre"
+        ]
+      ]
+    },
+    "securityguard": {
+      "ft": [
+        "Security Guard",
+        "Security Staff"
+      ],
+      "et": [
+        "Senior Security Guard",
+        "Security Supervisor"
+      ],
+      "proj": [
+        [
+          "Security Guard Training",
+          "Learned patrolling, access control and first aid\nCompleted 100 hours of training"
+        ],
+        [
+          "Fire Safety Course",
+          "Learned fire extinguisher use and evacuation\nPassed the practical test"
+        ]
+      ],
+      "job": [
+        "Managed entry and exit for 500+ people a day\nMonitored 24 CCTV cameras\nKept visitor records with zero gaps",
+        "Supervised 10 guards across 3 shifts\nRan monthly fire drills\nHandled 15 emergency situations safely"
+      ],
+      "cert": [
+        [
+          "Private Security Training",
+          "Sample Academy"
+        ],
+        [
+          "First Aid Certificate",
+          "Sample Red Cross Society"
+        ]
+      ]
+    },
+    "driver": {
+      "ft": [
+        "Driver",
+        "Delivery Driver"
+      ],
+      "et": [
+        "Senior Driver",
+        "Fleet Driver"
+      ],
+      "proj": [
+        [
+          "Defensive Driving Course",
+          "Completed safe driving and road rules training\nPassed the practical test"
+        ],
+        [
+          "Smartphone Navigation Training",
+          "Learned Google Maps and trip apps\nCompleted 30 practice trips"
+        ]
+      ],
+      "job": [
+        "Drove 150+ km a day with zero accidents in 3 years\nKept vehicle serviced on time\nPicked up and dropped 20+ passengers daily",
+        "Drove company vehicles for senior managers\nPlanned routes that saved 20 minutes per trip\nKept fuel and trip logs"
+      ],
+      "cert": [
+        [
+          "Commercial Driving Licence",
+          "RTO"
+        ],
+        [
+          "Defensive Driving",
+          "Sample Driving School"
+        ]
+      ]
+    }
+  },
+  "GROUP_OF": {
+    "devops": "tech",
+    "security": "tech",
+    "support": "tech",
+    "dba": "tech",
+    "erp": "tech",
+    "iot": "tech",
+    "game": "tech",
+    "web3": "tech",
+    "aiml": "data",
+    "dataeng": "data",
+    "ba": "biz",
+    "techwrite": "mkt",
+    "lead": "biz",
+    "pm": "biz",
+    "project": "biz",
+    "ops": "biz",
+    "bpo": "sales",
+    "brand": "mkt",
+    "digital": "mkt",
+    "content": "mkt",
+    "uiux": "design",
+    "graphic": "design",
+    "video": "design",
+    "finance": "fin",
+    "teach": "people",
+    "legal": "fin",
+    "dataentry": "basic",
+    "frontoffice": "basic",
+    "retail": "basic",
+    "delivery": "basic",
+    "technician": "basic",
+    "hospitality": "basic",
+    "securityguard": "basic",
+    "driver": "basic"
+  },
+  "DOMAINS": [
+    {
+      "ind": "healthcare",
+      "app": "Clinic Booking App",
+      "biz": "a multi-specialty hospital",
+      "u": "patients",
+      "co": "Sample Care Hospital"
+    },
+    {
+      "ind": "banking",
+      "app": "Mobile Banking App",
+      "biz": "a private bank",
+      "u": "account holders",
+      "co": "Sample Bank Ltd"
+    },
+    {
+      "ind": "fashion e-commerce",
+      "app": "Fashion Shopping App",
+      "biz": "an online fashion brand",
+      "u": "shoppers",
+      "co": "Sample Fashion Pvt Ltd"
+    },
+    {
+      "ind": "food delivery",
+      "app": "Food Delivery App",
+      "biz": "a food delivery startup",
+      "u": "customers",
+      "co": "Sample Foods Pvt Ltd"
+    },
+    {
+      "ind": "education",
+      "app": "Online Learning Platform",
+      "biz": "an edtech company",
+      "u": "students",
+      "co": "Sample Learning Pvt Ltd"
+    },
+    {
+      "ind": "travel",
+      "app": "Bus and Hotel Booking App",
+      "biz": "an online travel company",
+      "u": "travellers",
+      "co": "Sample Travels Pvt Ltd"
+    },
+    {
+      "ind": "insurance",
+      "app": "Policy Renewal Portal",
+      "biz": "an insurance company",
+      "u": "policy holders",
+      "co": "Sample Insurance Ltd"
+    },
+    {
+      "ind": "real estate",
+      "app": "Property Listing Website",
+      "biz": "a real estate firm",
+      "u": "home buyers",
+      "co": "Sample Realty"
+    },
+    {
+      "ind": "logistics",
+      "app": "Shipment Tracking System",
+      "biz": "a logistics company",
+      "u": "shippers",
+      "co": "Sample Logistics Pvt Ltd"
+    },
+    {
+      "ind": "grocery retail",
+      "app": "Grocery Delivery App",
+      "biz": "a grocery chain",
+      "u": "customers",
+      "co": "Sample Mart"
+    },
+    {
+      "ind": "telecom",
+      "app": "Prepaid Recharge App",
+      "biz": "a telecom operator",
+      "u": "subscribers",
+      "co": "Sample Telecom Ltd"
+    },
+    {
+      "ind": "fintech",
+      "app": "UPI Payments App",
+      "biz": "a payments startup",
+      "u": "merchants",
+      "co": "Sample Pay Pvt Ltd"
+    },
+    {
+      "ind": "pharmacy",
+      "app": "Online Pharmacy App",
+      "biz": "a pharmacy chain",
+      "u": "customers",
+      "co": "Sample Pharma Retail"
+    },
+    {
+      "ind": "automobile",
+      "app": "Car Service Booking App",
+      "biz": "a car dealership network",
+      "u": "car owners",
+      "co": "Sample Motors Ltd"
+    },
+    {
+      "ind": "hospitality",
+      "app": "Hotel Booking Website",
+      "biz": "a hotel chain",
+      "u": "guests",
+      "co": "Sample Hotels & Resorts"
+    },
+    {
+      "ind": "media",
+      "app": "Video Streaming App",
+      "biz": "an OTT platform",
+      "u": "viewers",
+      "co": "Sample Media Pvt Ltd"
+    },
+    {
+      "ind": "fitness",
+      "app": "Fitness Tracking App",
+      "biz": "a fitness startup",
+      "u": "members",
+      "co": "Sample Fitness"
+    },
+    {
+      "ind": "public services",
+      "app": "Citizen Services Portal",
+      "biz": "a state e-governance project",
+      "u": "citizens",
+      "co": "Sample e-Services"
+    },
+    {
+      "ind": "agriculture",
+      "app": "Farmer Marketplace App",
+      "biz": "an agritech startup",
+      "u": "farmers",
+      "co": "Sample Agro Pvt Ltd"
+    },
+    {
+      "ind": "manufacturing",
+      "app": "Factory Inventory System",
+      "biz": "a manufacturing company",
+      "u": "plant teams",
+      "co": "Sample Industries Ltd"
+    },
+    {
+      "ind": "lending",
+      "app": "Personal Loan App",
+      "biz": "an NBFC",
+      "u": "borrowers",
+      "co": "Sample Finance Ltd"
+    },
+    {
+      "ind": "SaaS",
+      "app": "HR and Payroll Software",
+      "biz": "a SaaS company",
+      "u": "HR teams",
+      "co": "Sample Software Pvt Ltd"
+    },
+    {
+      "ind": "consumer electronics",
+      "app": "Electronics Store Website",
+      "biz": "an electronics retailer",
+      "u": "buyers",
+      "co": "Sample Electronics"
+    },
+    {
+      "ind": "events",
+      "app": "Event Ticketing App",
+      "biz": "an events company",
+      "u": "ticket buyers",
+      "co": "Sample Events"
+    },
+    {
+      "ind": "mobility",
+      "app": "Cab Booking App",
+      "biz": "a mobility startup",
+      "u": "riders",
+      "co": "Sample Mobility Pvt Ltd"
+    },
+    {
+      "ind": "diagnostics",
+      "app": "Lab Test Booking App",
+      "biz": "a diagnostics chain",
+      "u": "patients",
+      "co": "Sample Diagnostics"
+    }
+  ],
+  "BASIC_DOM": {
+    "frontoffice": [
+      0,
+      1,
+      4,
+      5,
+      6,
+      7,
+      13,
+      14,
+      17,
+      20,
+      21,
+      25
+    ],
+    "retail": [
+      2,
+      9,
+      12,
+      13,
+      22,
+      16,
+      10
+    ],
+    "delivery": [
+      2,
+      3,
+      8,
+      9,
+      12,
+      22,
+      25
+    ],
+    "technician": [
+      0,
+      10,
+      13,
+      14,
+      19,
+      22,
+      17
+    ],
+    "hospitality": [
+      14,
+      3,
+      5,
+      23,
+      0
+    ],
+    "securityguard": [
+      0,
+      1,
+      7,
+      9,
+      14,
+      19,
+      17,
+      22,
+      13,
+      4
+    ],
+    "driver": [
+      0,
+      4,
+      5,
+      8,
+      13,
+      14,
+      19,
+      24,
+      21,
+      1
+    ]
+  },
+  "KIT": {
+    "web3": {
+      "ft": [
+        "Junior Blockchain Developer",
+        "Web3 Developer Trainee",
+        "dApp Developer",
+        "Solidity Developer Intern"
+      ],
+      "et": [
+        "Web3 Engineer",
+        "Smart Contract Engineer",
+        "Blockchain Lead",
+        "DeFi Developer"
+      ],
+      "pj": [
+        [
+          "{app} on Blockchain",
+          "Solidity, Hardhat, React",
+          "Wrote a smart contract to record bookings for {u}\nAdded 25 Hardhat tests with full branch coverage\nDeployed to a public testnet with a simple React front end"
+        ],
+        [
+          "NFT Ticket Prototype",
+          "Solidity, ethers.js",
+          "Built mint and transfer flows for event tickets\nCapped gas use under 90,000 per mint"
+        ],
+        [
+          "Wallet Login for {biz}",
+          "ethers.js, Next.js",
+          "Added wallet sign-in with message signing\nCut sign-up steps from 5 to 2 in a test"
+        ]
+      ],
+      "jb": [
+        "Shipped smart contracts holding ₹40 crore in value with zero exploits",
+        "Cut gas costs by 32% by packing storage and batching calls",
+        "Wrote 300+ Foundry tests and fuzz cases",
+        "Passed 2 external audits with no high-severity findings",
+        "Built indexers with The Graph for 3 dApps",
+        "Integrated wallets and UPI on-ramp for the {app}"
+      ],
+      "ce": [
+        [
+          "Certified Blockchain Developer",
+          "Sample Blockchain Council"
+        ],
+        [
+          "Smart Contract Security",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "swdev": {
+      "ft": [
+        "Associate Software Engineer",
+        "Trainee Software Engineer",
+        "Backend Developer",
+        "Frontend Developer"
+      ],
+      "et": [
+        "Backend Engineer",
+        "Frontend Engineer",
+        "Software Engineer II",
+        "Lead Software Engineer"
+      ],
+      "pj": [
+        [
+          "{app} (Full Stack)",
+          "React, Node.js, PostgreSQL",
+          "Built sign-up, search and booking screens for {u}\nAdded role-based login and input validation on every form\nDeployed on a free cloud tier and tested with 40 users"
+        ],
+        [
+          "{app} Backend APIs",
+          "Java, Spring Boot, MySQL",
+          "Designed 15 REST APIs with pagination and error codes\nWrote 60 unit tests with JUnit and Mockito\nDocumented every endpoint in Swagger"
+        ],
+        [
+          "Admin Dashboard for {biz}",
+          "Next.js, Tailwind, Firebase",
+          "Built charts and filters for daily orders and users\nCut page load time to under 2 seconds with lazy loading"
+        ]
+      ],
+      "jb": [
+        "Built the {app} checkout flow used by 1.2 lakh {u} a month",
+        "Cut average API response time from 800 ms to 240 ms with Redis caching",
+        "Wrote integration tests that caught 40+ bugs before release",
+        "Split a monolith into 5 services with clear API contracts",
+        "Led code reviews for a team of 6 and set up lint rules",
+        "Shipped a feature-flag system that made weekly releases safe"
+      ],
+      "ce": [
+        [
+          "Spring Boot Developer",
+          "Sample Tech Academy"
+        ],
+        [
+          "Full Stack Web Development",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "qa": {
+      "ft": [
+        "Junior QA Engineer",
+        "Manual Tester",
+        "Test Engineer Trainee",
+        "QA Associate"
+      ],
+      "et": [
+        "Senior Test Engineer",
+        "SDET",
+        "QA Lead",
+        "Performance Test Engineer"
+      ],
+      "pj": [
+        [
+          "{app} Regression Suite",
+          "Selenium, Java, TestNG",
+          "Wrote 110 test cases for login, search and payments\nAutomated 45 of them with Page Object Model\nLogged 28 bugs with screenshots and steps"
+        ],
+        [
+          "{app} API Test Pack",
+          "Postman, Newman, JSON",
+          "Tested 22 APIs with valid, invalid and edge-case data\nRan the pack daily in CI and shared HTML reports"
+        ],
+        [
+          "Usability Test of {app}",
+          "JIRA, Excel",
+          "Ran task-based tests with 10 {u}\nReported 15 usability issues ranked by impact"
+        ]
+      ],
+      "jb": [
+        "Tested the {app} across 30+ releases with zero critical leaks to production",
+        "Automated 400+ regression cases, cutting test time from 3 days to 6 hours",
+        "Built a Cypress suite that runs on every pull request",
+        "Ran load tests for 5,000 concurrent {u} with JMeter",
+        "Brought bug reopen rate down from 18% to 6%",
+        "Trained 4 manual testers on writing automation scripts"
+      ],
+      "ce": [
+        [
+          "Cypress Test Automation",
+          "Sample Tech Academy"
+        ],
+        [
+          "Performance Testing with JMeter",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "devops": {
+      "ft": [
+        "Junior DevOps Engineer",
+        "Cloud Engineer Trainee",
+        "Build and Release Engineer",
+        "Site Reliability Intern"
+      ],
+      "et": [
+        "Site Reliability Engineer",
+        "Cloud Engineer",
+        "Platform Engineer",
+        "Lead DevOps Engineer"
+      ],
+      "pj": [
+        [
+          "Auto-scaling Setup for {app}",
+          "AWS, Terraform, Docker",
+          "Wrote Terraform for VPC, load balancer and auto-scaling group\nScaled from 2 to 6 servers in a load test without downtime"
+        ],
+        [
+          "Monitoring for {app}",
+          "Prometheus, Grafana",
+          "Built dashboards for CPU, memory and error rates\nSet alerts that notify on Slack within 1 minute"
+        ],
+        [
+          "GitOps Deploys for {app}",
+          "Kubernetes, Argo CD, Helm",
+          "Packaged 3 services as Helm charts\nSet up one-click rollbacks with Argo CD"
+        ]
+      ],
+      "jb": [
+        "Ran 99.95% uptime for the {app} serving 3 lakh {u}",
+        "Cut deployment time from 45 minutes to 8 with GitHub Actions",
+        "Moved 20 VMs to Kubernetes and saved 28% on cloud bills",
+        "Wrote Terraform modules reused by 9 teams",
+        "Set up centralised logs with ELK for 25 services",
+        "Ran monthly disaster-recovery drills with full restore in under 1 hour"
+      ],
+      "ce": [
+        [
+          "Docker and Kubernetes Essentials",
+          "Sample Online Academy"
+        ],
+        [
+          "Terraform Associate",
+          "Sample Cloud Institute"
+        ]
+      ]
+    },
+    "datasci": {
+      "ft": [
+        "Junior Data Analyst",
+        "Business Intelligence Trainee",
+        "Data Analyst Intern",
+        "MIS Analyst"
+      ],
+      "et": [
+        "Senior Data Analyst",
+        "Data Scientist",
+        "Analytics Lead",
+        "BI Developer"
+      ],
+      "pj": [
+        [
+          "{ind} Sales Dashboard",
+          "Power BI, SQL",
+          "Cleaned 80,000 rows of sales data in SQL\nBuilt a 4-page dashboard with region and product filters\nFound the top 3 reasons for falling repeat orders"
+        ],
+        [
+          "Customer Churn Study for {biz}",
+          "Python, Pandas, scikit-learn",
+          "Analysed 12 months of {u} activity\nBuilt a churn model with 79% accuracy and explained the top drivers"
+        ],
+        [
+          "A/B Test Review for {app}",
+          "Python, Excel",
+          "Checked 2 landing page versions with a z-test\nShowed version B lifted sign-ups by 9%"
+        ]
+      ],
+      "jb": [
+        "Built weekly KPI dashboards for the {app} used by 35 managers",
+        "Automated a 6-hour Excel report into a 10-minute Python script",
+        "Found a pricing gap that added 4% to monthly revenue",
+        "Wrote 200+ SQL queries for marketing and finance teams",
+        "Set up a data dictionary for 60 tables so teams trust one source",
+        "Ran A/B tests on {u} journeys that raised conversion by 11%"
+      ],
+      "ce": [
+        [
+          "Google Data Analytics Certificate",
+          "Sample Learning"
+        ],
+        [
+          "Advanced SQL for Analysts",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "aiml": {
+      "ft": [
+        "ML Engineer Trainee",
+        "Junior AI Engineer",
+        "Applied ML Intern",
+        "Computer Vision Trainee"
+      ],
+      "et": [
+        "Machine Learning Engineer",
+        "Senior ML Engineer",
+        "NLP Engineer",
+        "AI Engineer"
+      ],
+      "pj": [
+        [
+          "Support Chatbot for {biz}",
+          "Python, LangChain, FAISS",
+          "Built a retrieval chatbot over 200 help articles\nAnswered 84% of test questions correctly"
+        ],
+        [
+          "{app} Recommendation Model",
+          "Python, PyTorch",
+          "Trained a two-tower model on 50,000 interactions\nRaised top-10 hit rate from 21% to 33% over a baseline"
+        ],
+        [
+          "Document Classifier for {biz}",
+          "Python, Transformers",
+          "Fine-tuned a small BERT on 6,000 labelled documents\nReached 91% F1 across 8 classes"
+        ]
+      ],
+      "jb": [
+        "Shipped a ranking model for the {app} that lifted clicks by 14%",
+        "Cut model inference time by 55% with ONNX and batching",
+        "Built an evaluation set of 3,000 labelled samples for weekly checks",
+        "Set up MLflow tracking for 40+ experiments",
+        "Deployed 3 models as FastAPI services with monitoring",
+        "Reduced labelling cost by 30% using active learning"
+      ],
+      "ce": [
+        [
+          "Deep Learning Specialization",
+          "Sample Learning"
+        ],
+        [
+          "Generative AI with LLMs",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "dataeng": {
+      "ft": [
+        "Junior Data Engineer",
+        "ETL Developer Trainee",
+        "Big Data Intern",
+        "Data Platform Trainee"
+      ],
+      "et": [
+        "Senior Data Engineer",
+        "Analytics Engineer",
+        "Big Data Engineer",
+        "Data Platform Engineer"
+      ],
+      "pj": [
+        [
+          "{ind} Data Pipeline",
+          "Python, Airflow, PostgreSQL",
+          "Built a daily pipeline that loads 3 sources into one warehouse\nAdded data quality checks for nulls and duplicates"
+        ],
+        [
+          "Event Stream for {app}",
+          "Kafka, Spark Streaming",
+          "Processed 2,000 events a second in a local cluster\nWrote results to a dashboard every minute"
+        ],
+        [
+          "dbt Models for {biz}",
+          "dbt, BigQuery",
+          "Built 18 dbt models with tests and docs\nCut report query time from 40 seconds to 6"
+        ]
+      ],
+      "jb": [
+        "Built batch and streaming pipelines for the {app} handling 2 TB a day",
+        "Cut nightly ETL runtime from 5 hours to 70 minutes",
+        "Set up 120 data quality tests that block bad loads",
+        "Moved 300 tables from on-premise to the cloud warehouse",
+        "Built a self-serve data mart used by 6 analyst teams",
+        "Brought pipeline failures down from 12 a month to 2"
+      ],
+      "ce": [
+        [
+          "Databricks Data Engineer Associate",
+          "Sample Cloud Institute"
+        ],
+        [
+          "Apache Kafka Fundamentals",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "security": {
+      "ft": [
+        "Junior Security Analyst",
+        "Information Security Trainee",
+        "VAPT Intern",
+        "Security Operations Trainee"
+      ],
+      "et": [
+        "Penetration Tester",
+        "Cloud Security Engineer",
+        "Security Operations Lead",
+        "GRC Analyst"
+      ],
+      "pj": [
+        [
+          "Security Review of {app}",
+          "Burp Suite, OWASP Top 10",
+          "Tested login, payments and file upload for common flaws\nReported 9 issues with severity and fix steps"
+        ],
+        [
+          "Phishing Awareness Drive for {biz}",
+          "GoPhish, Google Forms",
+          "Ran a mock phishing test for 60 staff\nCut click rate from 32% to 9% after training"
+        ],
+        [
+          "Cloud Security Checklist",
+          "AWS, CIS Benchmarks",
+          "Checked IAM, S3 and logging against 40 controls\nWrote a fix plan for 14 gaps"
+        ]
+      ],
+      "jb": [
+        "Ran quarterly penetration tests on the {app} and closed 95% of high findings",
+        "Built 35 SIEM detection rules mapped to MITRE ATT&CK",
+        "Cut mean time to respond from 6 hours to 90 minutes",
+        "Led ISO 27001 audit prep with zero major non-conformities",
+        "Hardened 200 servers using CIS benchmarks",
+        "Set up MFA for 1,500 users with under 1% support tickets"
+      ],
+      "ce": [
+        [
+          "ISO 27001 Lead Implementer",
+          "Sample Standards Institute"
+        ],
+        [
+          "CompTIA CySA+",
+          "Sample Association"
+        ]
+      ]
+    },
+    "support": {
+      "ft": [
+        "Junior IT Support Engineer",
+        "Helpdesk Executive",
+        "Network Support Trainee",
+        "L1 Support Engineer"
+      ],
+      "et": [
+        "System Administrator",
+        "Network Administrator",
+        "IT Infrastructure Lead",
+        "L2 Support Engineer"
+      ],
+      "pj": [
+        [
+          "IT Setup for {biz}",
+          "Windows, Active Directory",
+          "Set up 25 user accounts and group policies\nConfigured shared drives with access by team"
+        ],
+        [
+          "Wi-Fi Survey of {biz}",
+          "Router, Network Tools",
+          "Mapped weak signal zones across 2 floors\nAdded 2 access points and cut drop complaints to zero"
+        ],
+        [
+          "Asset Register for {biz}",
+          "Excel, Google Sheets",
+          "Recorded 120 devices with owner and warranty date\nSet monthly reminders for renewals"
+        ]
+      ],
+      "jb": [
+        "Handled 1,200+ tickets a quarter for {biz} with 94% SLA",
+        "Rolled out Windows 11 to 350 laptops over 6 weekends",
+        "Cut repeat tickets by 30% with a self-help guide",
+        "Managed Microsoft 365 for 600 users and 40 shared mailboxes",
+        "Set up site-to-site VPN for 4 branches",
+        "Kept backups tested monthly with 100% restore success"
+      ],
+      "ce": [
+        [
+          "CCNA",
+          "Sample Networking Academy"
+        ],
+        [
+          "Microsoft 365 Administrator",
+          "Sample Cloud Institute"
+        ]
+      ]
+    },
+    "dba": {
+      "ft": [
+        "Junior DBA",
+        "Database Support Trainee",
+        "SQL Developer Trainee",
+        "Database Analyst"
+      ],
+      "et": [
+        "Senior Database Administrator",
+        "PostgreSQL DBA",
+        "Oracle DBA",
+        "Database Reliability Engineer"
+      ],
+      "pj": [
+        [
+          "Database Design for {app}",
+          "PostgreSQL, ER Diagrams",
+          "Designed 14 tables with keys and indexes\nWrote 20 stored procedures for reports"
+        ],
+        [
+          "Backup Plan for {biz}",
+          "MySQL, Shell Scripts",
+          "Scheduled daily backups with 30-day retention\nTested a full restore in 25 minutes"
+        ],
+        [
+          "Query Tuning Study",
+          "SQL Server, Execution Plans",
+          "Tuned 10 slow queries using indexes\nCut the slowest query from 12 seconds to 0.8"
+        ]
+      ],
+      "jb": [
+        "Managed 45 production databases for the {app} at 99.98% uptime",
+        "Cut storage cost by 25% with partitioning and archiving",
+        "Set up streaming replication with failover under 30 seconds",
+        "Tuned queries that brought peak CPU from 90% to 55%",
+        "Upgraded 12 databases with zero data loss",
+        "Automated health checks that flag issues before users notice"
+      ],
+      "ce": [
+        [
+          "PostgreSQL Administration",
+          "Sample Database Institute"
+        ],
+        [
+          "MongoDB Associate DBA",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "erp": {
+      "ft": [
+        "ERP Trainee Consultant",
+        "Junior Salesforce Developer",
+        "SAP Support Trainee",
+        "CRM Executive"
+      ],
+      "et": [
+        "ERP Functional Consultant",
+        "Salesforce Administrator",
+        "SAP MM Consultant",
+        "Dynamics 365 Consultant"
+      ],
+      "pj": [
+        [
+          "CRM Setup for {biz}",
+          "Salesforce, Flows",
+          "Built lead and opportunity stages with 6 automations\nCreated 5 reports for the sales head"
+        ],
+        [
+          "Inventory Module Demo",
+          "SAP S/4HANA (Trial)",
+          "Configured purchase order and goods receipt flow\nWrote a step-by-step user guide with screenshots"
+        ],
+        [
+          "Zoho Workflow for {biz}",
+          "Zoho CRM, Deluge",
+          "Automated follow-up tasks after every enquiry\nCut missed follow-ups to near zero in a 4-week trial"
+        ]
+      ],
+      "jb": [
+        "Rolled out ERP for {biz} across 5 locations and 220 users",
+        "Built 30+ Salesforce flows that saved sales teams 8 hours a week",
+        "Cleaned 40,000 duplicate customer records before go-live",
+        "Wrote functional specs for 18 custom reports",
+        "Trained 150 users in batches with a 92% test pass rate",
+        "Cut month-end closing by 3 days with automated postings"
+      ],
+      "ce": [
+        [
+          "Salesforce Platform App Builder",
+          "Sample Cloud Institute"
+        ],
+        [
+          "SAP S/4HANA Sourcing and Procurement",
+          "Sample ERP Academy"
+        ]
+      ]
+    },
+    "iot": {
+      "ft": [
+        "Embedded Engineer Trainee",
+        "Junior Firmware Engineer",
+        "IoT Developer Intern",
+        "Hardware Test Engineer"
+      ],
+      "et": [
+        "Embedded Software Engineer",
+        "Firmware Engineer",
+        "IoT Solutions Engineer",
+        "Senior Embedded Engineer"
+      ],
+      "pj": [
+        [
+          "Smart Monitor for {biz}",
+          "ESP32, MQTT, C",
+          "Built a sensor node that sends temperature and humidity every minute\nShowed live data on a web dashboard"
+        ],
+        [
+          "RFID Attendance System",
+          "Arduino, RFID, SQLite",
+          "Logged entry and exit for 60 users\nSent daily reports by email"
+        ],
+        [
+          "Low-power Tracker",
+          "STM32, LoRa",
+          "Cut sleep current to 15 µA with low-power modes\nRan 3 months on two AA cells in testing"
+        ]
+      ],
+      "jb": [
+        "Wrote firmware for 20,000 smart meters deployed by {biz}",
+        "Cut device boot time from 4 seconds to 1.2",
+        "Built OTA updates with rollback for 3 product lines",
+        "Reduced field failures by 35% with watchdog and brown-out handling",
+        "Wrote HAL drivers for SPI, I2C and UART",
+        "Built a hardware-in-loop test rig that runs 300 checks nightly"
+      ],
+      "ce": [
+        [
+          "Embedded C Programming",
+          "Sample Tech Academy"
+        ],
+        [
+          "AWS IoT Core Basics",
+          "Sample Cloud Institute"
+        ]
+      ]
+    },
+    "game": {
+      "ft": [
+        "Junior Game Developer",
+        "Unity Developer Trainee",
+        "Gameplay Programmer Intern",
+        "Game Tester"
+      ],
+      "et": [
+        "Unity Developer",
+        "Gameplay Programmer",
+        "Senior Game Developer",
+        "Technical Game Designer"
+      ],
+      "pj": [
+        [
+          "Endless Runner for {u}",
+          "Unity, C#",
+          "Built player controls, obstacles and a score system\nPublished a test build played by 150 friends"
+        ],
+        [
+          "Multiplayer Quiz Game",
+          "Unity, Photon",
+          "Added rooms for up to 8 players\nKept lag under 120 ms on mobile data"
+        ],
+        [
+          "Puzzle Game Prototype",
+          "Godot, GDScript",
+          "Designed 20 levels with rising difficulty\nRan 2 playtests and fixed 12 pain points"
+        ]
+      ],
+      "jb": [
+        "Built core gameplay for a mobile title with 5 lakh downloads",
+        "Raised frame rate from 38 to 60 FPS on low-end phones",
+        "Built a level editor that let designers ship 40 new levels",
+        "Added rewarded ads that lifted revenue per user by 18%",
+        "Fixed 150+ bugs across Android and iOS builds",
+        "Set up analytics events to track drop-off by level"
+      ],
+      "ce": [
+        [
+          "Unity Certified Programmer",
+          "Sample Game Academy"
+        ],
+        [
+          "Game Design Fundamentals",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "ba": {
+      "ft": [
+        "Junior Business Analyst",
+        "Business Analyst Trainee",
+        "Process Analyst",
+        "Associate Consultant"
+      ],
+      "et": [
+        "Senior Business Analyst",
+        "IT Business Analyst",
+        "Product Analyst",
+        "Functional Analyst"
+      ],
+      "pj": [
+        [
+          "Process Study for {biz}",
+          "Visio, Excel",
+          "Mapped the order-to-delivery process in 14 steps\nFound 3 hand-offs that caused most delays"
+        ],
+        [
+          "Requirements for {app}",
+          "Confluence, Figma",
+          "Wrote 25 user stories with acceptance criteria\nBuilt a clickable flow for 4 key screens"
+        ],
+        [
+          "Cost Analysis for {biz}",
+          "Excel, Power BI",
+          "Compared 3 vendor options on cost and risk\nRecommended one that saves ₹6 lakh a year"
+        ]
+      ],
+      "jb": [
+        "Gathered and signed off requirements for the {app} with 12 stakeholders",
+        "Wrote 180+ user stories with clear acceptance criteria",
+        "Mapped as-is and to-be processes that cut approval time by 40%",
+        "Ran UAT with 30 users and closed 95% of issues before launch",
+        "Built a KPI dashboard used in monthly business reviews",
+        "Reduced scope change requests by 25% with a change log"
+      ],
+      "ce": [
+        [
+          "CBAP Preparation",
+          "Sample BA Institute"
+        ],
+        [
+          "Agile Business Analysis",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "techwrite": {
+      "ft": [
+        "Junior Technical Writer",
+        "Documentation Trainee",
+        "Content Developer (Tech)",
+        "API Writer Intern"
+      ],
+      "et": [
+        "Technical Writer",
+        "Senior Technical Writer",
+        "API Documentation Specialist",
+        "Documentation Lead"
+      ],
+      "pj": [
+        [
+          "User Guide for {app}",
+          "Markdown, MkDocs",
+          "Wrote a 20-page guide with screenshots\nTested every step with 5 first-time {u}"
+        ],
+        [
+          "API Reference for {biz}",
+          "OpenAPI, Postman",
+          "Documented 15 endpoints with request and response samples\nAdded a quick-start that works in 5 minutes"
+        ],
+        [
+          "Help Centre Rewrite",
+          "Zendesk Guide",
+          "Rewrote 30 articles in plain English\nCut average reading level from grade 12 to grade 8"
+        ]
+      ],
+      "jb": [
+        "Wrote and maintained 250+ help articles for the {app}",
+        "Cut support tickets by 22% after a help centre rewrite",
+        "Built a docs-as-code workflow with Git and review checks",
+        "Wrote release notes for 40+ releases",
+        "Created a style guide followed by 15 writers and engineers",
+        "Made API docs that cut partner onboarding time by half"
+      ],
+      "ce": [
+        [
+          "Technical Writing Course",
+          "Sample Writing Institute"
+        ],
+        [
+          "Docs as Code",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "lead": {
+      "ft": [
+        "Management Trainee",
+        "Team Lead Trainee",
+        "Associate Manager",
+        "Operations Lead Trainee"
+      ],
+      "et": [
+        "Team Manager",
+        "Senior Manager",
+        "Head of Operations",
+        "General Manager"
+      ],
+      "pj": [
+        [
+          "Team Productivity Study at {biz}",
+          "Excel, Surveys",
+          "Surveyed 40 staff on workload and blockers\nSuggested 3 changes adopted by the branch head"
+        ],
+        [
+          "Training Plan for {biz}",
+          "PowerPoint, Google Forms",
+          "Built a 2-week onboarding plan for new joiners\nRaised quiz scores from 58% to 84%"
+        ],
+        [
+          "Cost-saving Proposal",
+          "Excel",
+          "Found ₹4 lakh of yearly savings in vendor contracts\nPresented to the management committee"
+        ]
+      ],
+      "jb": [
+        "Led a team of 25 at {biz} and hit targets 10 quarters in a row",
+        "Cut attrition from 28% to 14% with clear growth plans",
+        "Grew business unit revenue by 32% in 2 years",
+        "Set up weekly 1:1s and OKRs for 4 team leads",
+        "Managed a ₹3 crore yearly budget within 2% variance",
+        "Promoted 6 team members into lead roles"
+      ],
+      "ce": [
+        [
+          "Leadership Essentials",
+          "Sample Management Institute"
+        ],
+        [
+          "Coaching for Managers",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "pm": {
+      "ft": [
+        "Associate Product Manager",
+        "Product Analyst",
+        "Product Trainee",
+        "APM Intern"
+      ],
+      "et": [
+        "Product Manager",
+        "Senior Product Manager",
+        "Growth Product Manager",
+        "Group Product Manager"
+      ],
+      "pj": [
+        [
+          "Feature Teardown: {app}",
+          "Figma, Notion",
+          "Studied the sign-up flow and found 4 drop-off points\nProposed a shorter flow with a mock-up"
+        ],
+        [
+          "PRD for {biz}",
+          "Notion, Miro",
+          "Interviewed 8 {u} and wrote a one-page PRD\nDefined success metrics and launch checklist"
+        ],
+        [
+          "Pricing Survey",
+          "Google Forms, Excel",
+          "Ran a survey with 120 responses\nSuggested a 3-tier plan based on willingness to pay"
+        ]
+      ],
+      "jb": [
+        "Owned the {app} roadmap and grew monthly active {u} by 40%",
+        "Launched 12 features with clear success metrics",
+        "Cut onboarding drop-off from 46% to 29%",
+        "Ran 25 user interviews a quarter to guide priorities",
+        "Worked with 3 engineering squads in 2-week sprints",
+        "Grew paid conversion by 18% with a pricing page revamp"
+      ],
+      "ce": [
+        [
+          "Product Management Certificate",
+          "Sample Business School"
+        ],
+        [
+          "Product Analytics",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "project": {
+      "ft": [
+        "Project Coordinator",
+        "PMO Analyst",
+        "Junior Project Manager",
+        "Project Associate"
+      ],
+      "et": [
+        "Project Manager",
+        "Program Manager",
+        "Scrum Master",
+        "Senior Project Manager"
+      ],
+      "pj": [
+        [
+          "Project Plan for {biz} Launch",
+          "MS Project, Excel",
+          "Built a 12-week plan with 60 tasks and owners\nTracked risks in a weekly RAID log"
+        ],
+        [
+          "Sprint Board for {app}",
+          "JIRA, Confluence",
+          "Set up a Kanban board for a 5-member team\nCut work-in-progress items by half"
+        ],
+        [
+          "Event Delivery",
+          "Trello, Google Sheets",
+          "Ran a college event for 900 guests\nKept spend 8% under budget"
+        ]
+      ],
+      "jb": [
+        "Delivered the {app} programme on time across 4 teams and 3 vendors",
+        "Managed projects worth ₹12 crore with under 3% budget variance",
+        "Cut delivery delays by 35% with weekly risk reviews",
+        "Ran sprint ceremonies for 3 Scrum teams",
+        "Built a PMO dashboard used by the leadership team",
+        "Closed 98% of audit points on project governance"
+      ],
+      "ce": [
+        [
+          "PMP",
+          "Sample PM Institute"
+        ],
+        [
+          "Certified ScrumMaster",
+          "Sample Scrum Alliance"
+        ]
+      ]
+    },
+    "ops": {
+      "ft": [
+        "Operations Executive",
+        "Admin Executive",
+        "Operations Trainee",
+        "Office Coordinator"
+      ],
+      "et": [
+        "Operations Manager",
+        "Admin Manager",
+        "Facility Manager",
+        "Supply Chain Executive"
+      ],
+      "pj": [
+        [
+          "Vendor Tracker for {biz}",
+          "Excel, Google Sheets",
+          "Tracked 35 vendors with rates and renewal dates\nFlagged 6 overpriced contracts"
+        ],
+        [
+          "Office Move Plan",
+          "Excel, Trello",
+          "Planned the move of 60 desks over one weekend\nZero downtime on Monday morning"
+        ],
+        [
+          "Stock Audit at {biz}",
+          "Excel",
+          "Counted 1,500 items and matched them with records\nFound and fixed a 3% gap"
+        ]
+      ],
+      "jb": [
+        "Ran daily operations for {biz} across 3 sites",
+        "Cut purchase costs by 14% by re-negotiating with 20 vendors",
+        "Brought order processing time from 48 hours to 18",
+        "Managed housekeeping, security and transport for 400 staff",
+        "Set up an SOP library of 35 documents",
+        "Kept audit findings at zero for 2 straight years"
+      ],
+      "ce": [
+        [
+          "Lean Six Sigma Yellow Belt",
+          "Sample Quality Institute"
+        ],
+        [
+          "Facility Management Basics",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "hr": {
+      "ft": [
+        "HR Trainee",
+        "Talent Acquisition Executive",
+        "HR Coordinator",
+        "Junior Recruiter"
+      ],
+      "et": [
+        "HR Business Partner",
+        "Talent Acquisition Lead",
+        "HR Generalist",
+        "HR Manager"
+      ],
+      "pj": [
+        [
+          "Onboarding Kit for {biz}",
+          "Google Docs, Canva",
+          "Built a welcome kit and first-week plan\nNew joiner rating rose to 4.6 out of 5"
+        ],
+        [
+          "Exit Interview Study",
+          "Excel, Google Forms",
+          "Analysed 50 exit interviews\nFound pay and manager issues as top 2 reasons"
+        ],
+        [
+          "Job Description Library",
+          "Google Docs",
+          "Wrote 20 clear job descriptions\nCut back-and-forth with hiring managers"
+        ]
+      ],
+      "jb": [
+        "Hired 140+ people a year for {biz} with 30-day average time to hire",
+        "Cut cost per hire by 25% with referrals and job portals",
+        "Ran payroll inputs for 600 employees with zero errors",
+        "Set up an HRMS for leave, attendance and appraisals",
+        "Ran engagement surveys and lifted scores by 12 points",
+        "Handled 40+ employee relations cases with full documentation"
+      ],
+      "ce": [
+        [
+          "Certified HR Analytics",
+          "Sample HR Institute"
+        ],
+        [
+          "Labour Law Basics",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "sales": {
+      "ft": [
+        "Sales Trainee",
+        "Inside Sales Executive",
+        "Business Development Associate",
+        "Field Sales Executive"
+      ],
+      "et": [
+        "Area Sales Manager",
+        "Key Account Manager",
+        "Business Development Manager",
+        "Sales Team Lead"
+      ],
+      "pj": [
+        [
+          "Market Study for {biz}",
+          "Excel, Google Forms",
+          "Surveyed 80 shop owners on buying habits\nFound 3 gaps a new product could fill"
+        ],
+        [
+          "Lead List for {app}",
+          "LinkedIn, Excel",
+          "Built a list of 150 qualified leads with contact roles\nBooked 12 demo calls in 3 weeks"
+        ],
+        [
+          "Sales Pitch Deck",
+          "PowerPoint",
+          "Wrote a 10-slide pitch for {u}\nUsed by the team in 30+ meetings"
+        ]
+      ],
+      "jb": [
+        "Closed ₹1.8 crore of new business for {biz} in a year",
+        "Achieved 118% of quarterly target 5 times in a row",
+        "Grew a territory of 60 dealers to 95",
+        "Ran 50+ product demos a month",
+        "Cut sales cycle from 45 days to 30",
+        "Kept a 92% renewal rate across 40 key accounts"
+      ],
+      "ce": [
+        [
+          "B2B Sales Mastery",
+          "Sample Sales Academy"
+        ],
+        [
+          "Negotiation Skills",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "bpo": {
+      "ft": [
+        "Customer Support Executive",
+        "Customer Care Associate",
+        "Chat Support Executive",
+        "Voice Process Trainee"
+      ],
+      "et": [
+        "Senior Customer Support Executive",
+        "Team Leader (Customer Support)",
+        "Quality Analyst",
+        "Escalations Specialist"
+      ],
+      "pj": [
+        [
+          "Support FAQ for {app}",
+          "Google Docs",
+          "Wrote 25 FAQs from common customer questions\nTested them with 10 users"
+        ],
+        [
+          "Call Quality Review",
+          "Excel",
+          "Scored 60 recorded calls on 8 quality points\nShared 5 coaching tips with the team"
+        ],
+        [
+          "Customer Feedback Study",
+          "Google Forms, Excel",
+          "Collected 150 feedback forms\nFound the top 3 reasons for complaints"
+        ]
+      ],
+      "jb": [
+        "Handled 90+ calls and chats a day for the {app} with 4.7 CSAT",
+        "Kept average handle time under 5 minutes",
+        "Resolved 85% of issues on the first contact",
+        "Trained 12 new agents on process and tools",
+        "Cut escalations by 30% with better call notes",
+        "Hit 98% quality score for 6 months in a row"
+      ],
+      "ce": [
+        [
+          "Customer Service Excellence",
+          "Sample Skill Centre"
+        ],
+        [
+          "Business English Communication",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "brand": {
+      "ft": [
+        "Marketing Executive",
+        "Brand Trainee",
+        "Marketing Associate",
+        "Brand Coordinator"
+      ],
+      "et": [
+        "Brand Manager",
+        "Senior Marketing Manager",
+        "Product Marketing Manager",
+        "Category Manager"
+      ],
+      "pj": [
+        [
+          "Brand Audit of {biz}",
+          "PowerPoint, Survey",
+          "Studied 5 competitors on price, look and message\nSuggested a clearer tagline tested with 40 people"
+        ],
+        [
+          "Launch Plan for {app}",
+          "Excel, Canva",
+          "Built a 6-week launch calendar across 4 channels\nSet a budget and target for each channel"
+        ],
+        [
+          "Customer Persona Study",
+          "Google Forms",
+          "Ran a survey with 200 responses\nBuilt 3 personas used in campaign planning"
+        ]
+      ],
+      "jb": [
+        "Launched 4 products for {biz} that reached ₹10 crore in year one",
+        "Grew brand awareness from 18% to 31% in target cities",
+        "Ran campaigns across TV, digital and retail with 3.2x ROI",
+        "Managed a ₹5 crore yearly marketing budget",
+        "Built a brand guide used by 3 agencies",
+        "Lifted repeat purchase by 15% with a loyalty programme"
+      ],
+      "ce": [
+        [
+          "Brand Management",
+          "Sample Business School"
+        ],
+        [
+          "Consumer Insights",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "digital": {
+      "ft": [
+        "Digital Marketing Executive",
+        "SEO Executive",
+        "Social Media Executive",
+        "Performance Marketing Trainee"
+      ],
+      "et": [
+        "Digital Marketing Manager",
+        "Performance Marketing Manager",
+        "SEO Manager",
+        "Growth Marketer"
+      ],
+      "pj": [
+        [
+          "SEO Plan for {biz}",
+          "Google Search Console, Ahrefs",
+          "Fixed 40 on-page issues on a test site\nGrew organic clicks by 60% in 8 weeks"
+        ],
+        [
+          "Instagram Growth for {biz}",
+          "Meta Business Suite, Canva",
+          "Posted 36 reels in 6 weeks\nGrew followers from 400 to 2,100"
+        ],
+        [
+          "Google Ads Test",
+          "Google Ads, GA4",
+          "Ran a ₹5,000 test campaign\nCut cost per lead from ₹180 to ₹95"
+        ]
+      ],
+      "jb": [
+        "Managed ₹40 lakh a month in ads for the {app} at 4.1x ROAS",
+        "Grew organic traffic from 20,000 to 95,000 visits a month",
+        "Cut cost per install by 35% with creative testing",
+        "Built email flows that drive 12% of monthly revenue",
+        "Grew Instagram to 1.2 lakh followers",
+        "Set up GA4 and conversion tracking across 3 websites"
+      ],
+      "ce": [
+        [
+          "Google Ads Search Certification",
+          "Sample Ads Academy"
+        ],
+        [
+          "Meta Certified Media Buyer",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "content": {
+      "ft": [
+        "Content Writer",
+        "Junior Copywriter",
+        "Content Executive",
+        "Content Writer Intern"
+      ],
+      "et": [
+        "Senior Content Writer",
+        "Copywriter",
+        "Content Strategist",
+        "Content Lead"
+      ],
+      "pj": [
+        [
+          "Blog Series for {biz}",
+          "WordPress, SEO",
+          "Wrote 10 blogs of 1,200 words each\n3 posts reached page one on Google"
+        ],
+        [
+          "Ad Copy for {app}",
+          "Google Docs",
+          "Wrote 30 ad lines in 3 tones\nBest version had a 2.4% click rate in a test"
+        ],
+        [
+          "Newsletter for {u}",
+          "Mailchimp",
+          "Wrote 8 weekly newsletters\nOpen rate stayed above 38%"
+        ]
+      ],
+      "jb": [
+        "Wrote 300+ blogs and landing pages for {biz}",
+        "Grew blog traffic by 140% in a year",
+        "Wrote ad copy that cut cost per lead by 22%",
+        "Ran a content calendar for 4 channels",
+        "Edited work from 6 freelance writers",
+        "Wrote product pages that raised add-to-cart by 9%"
+      ],
+      "ce": [
+        [
+          "Content Marketing",
+          "Sample Online Academy"
+        ],
+        [
+          "SEO Writing",
+          "Sample Digital Academy"
+        ]
+      ]
+    },
+    "uiux": {
+      "ft": [
+        "Junior UI/UX Designer",
+        "Product Design Intern",
+        "UI Designer",
+        "UX Research Trainee"
+      ],
+      "et": [
+        "Product Designer",
+        "Senior Product Designer",
+        "UX Researcher",
+        "Lead UI/UX Designer"
+      ],
+      "pj": [
+        [
+          "{app} Redesign",
+          "Figma, Maze",
+          "Ran 6 user interviews and found 4 pain points\nRedesigned 12 screens and raised task success to 88%"
+        ],
+        [
+          "Design System for {biz}",
+          "Figma",
+          "Built 40 components with variants and tokens\nWrote usage notes for developers"
+        ],
+        [
+          "Accessibility Review",
+          "Figma, WCAG",
+          "Checked 15 screens for contrast and labels\nFixed 22 issues before hand-off"
+        ]
+      ],
+      "jb": [
+        "Designed the {app} used by 8 lakh {u}",
+        "Raised checkout completion from 61% to 74% after a redesign",
+        "Built a design system that cut design time by 40%",
+        "Ran 30+ usability tests a year",
+        "Worked with 10 engineers to ship pixel-perfect screens",
+        "Cut support tickets by 18% with clearer error states"
+      ],
+      "ce": [
+        [
+          "Google UX Design Certificate",
+          "Sample Learning"
+        ],
+        [
+          "Interaction Design Foundation",
+          "Sample Design Institute"
+        ]
+      ]
+    },
+    "graphic": {
+      "ft": [
+        "Junior Graphic Designer",
+        "Visual Designer Trainee",
+        "Graphic Design Intern",
+        "Social Media Designer"
+      ],
+      "et": [
+        "Graphic Designer",
+        "Senior Visual Designer",
+        "Art Director",
+        "Brand Designer"
+      ],
+      "pj": [
+        [
+          "Brand Kit for {biz}",
+          "Illustrator, Photoshop",
+          "Designed a logo, colours and 2 fonts\nMade 12 ready-to-use social templates"
+        ],
+        [
+          "Festive Campaign Creatives",
+          "Photoshop, Canva",
+          "Made 20 posts and 5 banners\nPost reach grew by 70% during the campaign"
+        ],
+        [
+          "Packaging Concept",
+          "Illustrator",
+          "Designed packaging for 3 product sizes\nPrinted mock-ups for review"
+        ]
+      ],
+      "jb": [
+        "Designed 1,500+ creatives a year for {biz}",
+        "Built brand guidelines used across 8 cities",
+        "Cut design turnaround from 3 days to 1",
+        "Designed packaging for 25 products",
+        "Led design for 4 major festive campaigns",
+        "Built a template library used by the marketing team"
+      ],
+      "ce": [
+        [
+          "Adobe Certified Professional",
+          "Sample Design Institute"
+        ],
+        [
+          "Typography Basics",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "video": {
+      "ft": [
+        "Video Editor",
+        "Junior Video Editor",
+        "Motion Graphics Trainee",
+        "Video Production Intern"
+      ],
+      "et": [
+        "Senior Video Editor",
+        "Motion Graphics Designer",
+        "Video Producer",
+        "Post-Production Lead"
+      ],
+      "pj": [
+        [
+          "Brand Film for {biz}",
+          "Premiere Pro, After Effects",
+          "Edited a 90-second film with music and captions\nGot 25,000 views in 2 weeks"
+        ],
+        [
+          "Reels Series for {app}",
+          "CapCut, Premiere Pro",
+          "Edited 24 short reels with hooks in the first 3 seconds\nAverage watch time went up by 35%"
+        ],
+        [
+          "Explainer Animation",
+          "After Effects",
+          "Made a 60-second animated explainer\nUsed on the landing page"
+        ]
+      ],
+      "jb": [
+        "Edited 400+ videos for {biz} across YouTube and Instagram",
+        "Grew YouTube watch time by 85% in a year",
+        "Cut edit turnaround from 4 days to 2",
+        "Built motion templates used by 3 editors",
+        "Colour graded 30+ ad films",
+        "Managed shoots with crews of up to 12 people"
+      ],
+      "ce": [
+        [
+          "Adobe Premiere Pro Certified",
+          "Sample Design Institute"
+        ],
+        [
+          "DaVinci Resolve Colour",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "finance": {
+      "ft": [
+        "Accounts Executive",
+        "Finance Trainee",
+        "Junior Accountant",
+        "Audit Assistant"
+      ],
+      "et": [
+        "Senior Accountant",
+        "Finance Manager",
+        "Financial Analyst",
+        "Accounts Manager"
+      ],
+      "pj": [
+        [
+          "Financial Analysis of {biz}",
+          "Excel",
+          "Studied 3 years of financial statements\nBuilt ratio analysis and a 1-year forecast"
+        ],
+        [
+          "GST Reconciliation Practice",
+          "Tally Prime, Excel",
+          "Matched 400 invoices with GSTR-2B\nFound and fixed 18 mismatches"
+        ],
+        [
+          "Budget Model",
+          "Excel",
+          "Built a monthly budget with 3 scenarios\nPresented to the finance professor"
+        ]
+      ],
+      "jb": [
+        "Closed monthly books for {biz} within 4 working days",
+        "Filed GST and TDS returns for 12 entities on time",
+        "Cut receivables over 90 days by 40%",
+        "Built MIS reports for the CFO every month",
+        "Handled statutory audits with zero qualifications",
+        "Saved ₹22 lakh a year by fixing vendor payment terms"
+      ],
+      "ce": [
+        [
+          "GST Practitioner Course",
+          "Sample Tax Institute"
+        ],
+        [
+          "Financial Modelling",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "teach": {
+      "ft": [
+        "Teacher Trainee",
+        "Assistant Teacher",
+        "Tutor",
+        "Training Coordinator"
+      ],
+      "et": [
+        "Senior Teacher",
+        "Corporate Trainer",
+        "Academic Coordinator",
+        "Learning and Development Specialist"
+      ],
+      "pj": [
+        [
+          "Lesson Plans for Class 8",
+          "Google Docs",
+          "Wrote 20 activity-based lesson plans\nClass test average rose from 61% to 78%"
+        ],
+        [
+          "Online Course for {u}",
+          "Canva, Google Classroom",
+          "Built a 6-week online course with quizzes\n45 learners finished it"
+        ],
+        [
+          "Teacher Training Workshop",
+          "PowerPoint",
+          "Ran a workshop on smart class tools\nTrained 25 teachers"
+        ]
+      ],
+      "jb": [
+        "Taught 180+ students a year with 96% pass rate",
+        "Raised board exam average in my subject by 11%",
+        "Designed training for {biz} staff with 4.6 rating",
+        "Built a question bank of 1,200 questions",
+        "Mentored 6 new teachers",
+        "Ran parent meetings and cut absenteeism by 20%"
+      ],
+      "ce": [
+        [
+          "CTET Qualified",
+          "Sample Board"
+        ],
+        [
+          "Train the Trainer",
+          "Sample Training Institute"
+        ]
+      ]
+    },
+    "legal": {
+      "ft": [
+        "Legal Associate",
+        "Compliance Trainee",
+        "Junior Legal Executive",
+        "Legal Intern"
+      ],
+      "et": [
+        "Legal Counsel",
+        "Compliance Manager",
+        "Senior Associate (Corporate)",
+        "Company Secretary"
+      ],
+      "pj": [
+        [
+          "Contract Review Practice",
+          "MS Word, Legal Research",
+          "Reviewed 15 vendor contracts for risk clauses\nMade a checklist of 20 key points"
+        ],
+        [
+          "Privacy Policy for {app}",
+          "DPDP Act, Research",
+          "Drafted a plain-language privacy policy\nMapped data use to consent points"
+        ],
+        [
+          "Moot Court",
+          "Research, Drafting",
+          "Wrote memorials for a 3-member team\nReached the semi-finals"
+        ]
+      ],
+      "jb": [
+        "Drafted and reviewed 400+ contracts for {biz}",
+        "Cut contract turnaround from 10 days to 4",
+        "Ran compliance for 3 group companies with zero penalties",
+        "Handled 25 consumer and labour cases with outside counsel",
+        "Built a compliance calendar for 60 filings a year",
+        "Trained 200 staff on POSH and data privacy"
+      ],
+      "ce": [
+        [
+          "Contract Drafting",
+          "Sample Law School"
+        ],
+        [
+          "Data Privacy and DPDP Act",
+          "Sample Online Academy"
+        ]
+      ]
+    },
+    "general": {
+      "ft": [
+        "Graduate Trainee",
+        "Management Trainee",
+        "Trainee Executive",
+        "Office Assistant"
+      ],
+      "et": [
+        "Executive",
+        "Senior Executive",
+        "Coordinator",
+        "Team Lead"
+      ],
+      "pj": [
+        [
+          "Computer Course (CCC)",
+          "Sample Computer Centre",
+          "Learned MS Office, email and internet basics\nScored 82% in the final exam"
+        ],
+        [
+          "Spoken English Course",
+          "Sample Skill Centre",
+          "Practised daily speaking and interviews\nGave a 5-minute talk in front of 30 people"
+        ],
+        [
+          "Advanced Excel",
+          "Sample Skill Centre",
+          "Learned VLOOKUP, pivot tables and charts\nMade a monthly sales report as a final task"
+        ]
+      ],
+      "jb": [
+        "Handled daily reports and files at {biz}",
+        "Answered 40+ customer calls a day politely",
+        "Kept stock and billing records in Excel",
+        "Coordinated with 3 teams for daily work",
+        "Prepared weekly reports for the manager",
+        "Trained 2 new joiners on office work"
+      ],
+      "ce": [
+        [
+          "MS Office Course",
+          "Sample Computer Centre"
+        ],
+        [
+          "Communication Skills",
+          "Sample Skill Centre"
+        ]
+      ]
+    },
+    "dataentry": {
+      "ft": [
+        "Data Entry Operator",
+        "Computer Operator",
+        "Back Office Executive",
+        "MIS Assistant"
+      ],
+      "et": [
+        "Senior Data Entry Operator",
+        "MIS Executive",
+        "Back Office Coordinator",
+        "Data Entry Team Lead"
+      ],
+      "pj": [
+        [
+          "Typing Speed Course",
+          "Sample Typing Institute",
+          "Reached 45 WPM in English and 30 in Hindi\nPassed the final speed test"
+        ],
+        [
+          "Tally Prime with GST",
+          "Sample Computer Centre",
+          "Made vouchers, ledgers and GST bills\nCompleted 30 practice entries"
+        ],
+        [
+          "MIS Reporting in Excel",
+          "Sample Skill Centre",
+          "Learned pivot tables and charts\nMade a daily sales MIS"
+        ]
+      ],
+      "jb": [
+        "Entered 600+ records a day at {biz} with 99.5% accuracy",
+        "Updated billing and stock data in Tally every day",
+        "Made daily MIS reports in Excel for the manager",
+        "Scanned and filed 2,000+ documents a month",
+        "Checked data for errors before upload",
+        "Kept backup copies of all records every week"
+      ],
+      "ce": [
+        [
+          "Typing Certificate (40 WPM)",
+          "Sample Typing Institute"
+        ],
+        [
+          "Tally Prime",
+          "Sample Computer Centre"
+        ]
+      ]
+    },
+    "frontoffice": {
+      "ft": [
+        "Front Office Executive",
+        "Receptionist",
+        "Front Desk Associate",
+        "Guest Relations Executive"
+      ],
+      "et": [
+        "Senior Front Office Executive",
+        "Front Office Supervisor",
+        "Guest Relations Manager",
+        "Reception Lead"
+      ],
+      "pj": [
+        [
+          "Front Office Training",
+          "Sample Hotel Institute",
+          "Learned check-in, check-out and phone etiquette\nPractised with role plays"
+        ],
+        [
+          "Computer Basics (CCC)",
+          "Sample Computer Centre",
+          "Learned MS Office and email\nScored 80% in the exam"
+        ],
+        [
+          "Spoken English Course",
+          "Sample Skill Centre",
+          "Practised greetings and phone calls\nImproved confidence with visitors"
+        ]
+      ],
+      "jb": [
+        "Greeted 150+ visitors a day at {biz}",
+        "Managed calls, emails and appointments for 3 departments",
+        "Kept the visitor register and ID passes up to date",
+        "Handled courier and letters for the office",
+        "Solved visitor complaints calmly",
+        "Coordinated meeting rooms for 20+ meetings a week"
+      ],
+      "ce": [
+        [
+          "Front Office Operations",
+          "Sample Hotel Institute"
+        ],
+        [
+          "MS Office Basics",
+          "Sample Computer Centre"
+        ]
+      ]
+    },
+    "retail": {
+      "ft": [
+        "Retail Sales Associate",
+        "Store Assistant",
+        "Cashier",
+        "Customer Service Associate"
+      ],
+      "et": [
+        "Senior Sales Associate",
+        "Floor Supervisor",
+        "Assistant Store Manager",
+        "Store Manager"
+      ],
+      "pj": [
+        [
+          "Retail Sales Training",
+          "Sample Retail Academy",
+          "Learned greeting, product display and billing\nPractised upselling with role plays"
+        ],
+        [
+          "POS Billing Course",
+          "Sample Computer Centre",
+          "Learned billing, returns and card payments\nPassed a practice test"
+        ],
+        [
+          "Customer Service Course",
+          "Sample Skill Centre",
+          "Learned polite handling of complaints\nCompleted 10 role plays"
+        ]
+      ],
+      "jb": [
+        "Helped 80+ customers a day at {biz}",
+        "Hit monthly sales target 9 months out of 12",
+        "Handled billing and cash with zero shortage",
+        "Kept shelves stocked and neatly displayed",
+        "Sold add-on products worth ₹1.5 lakh a month",
+        "Did monthly stock count with the store team"
+      ],
+      "ce": [
+        [
+          "Retail Sales Skills",
+          "Sample Retail Academy"
+        ],
+        [
+          "POS Billing",
+          "Sample Computer Centre"
+        ]
+      ]
+    },
+    "delivery": {
+      "ft": [
+        "Delivery Executive",
+        "Warehouse Associate",
+        "Picker and Packer",
+        "Delivery Partner"
+      ],
+      "et": [
+        "Senior Delivery Executive",
+        "Warehouse Supervisor",
+        "Inventory Associate",
+        "Fleet Coordinator"
+      ],
+      "pj": [
+        [
+          "Two-wheeler Safety Training",
+          "Sample Transport School",
+          "Learned safe riding and road rules\nPassed the practical test"
+        ],
+        [
+          "Warehouse Basics",
+          "Sample Skill Centre",
+          "Learned picking, packing and scanning\nPractised in a mock warehouse"
+        ],
+        [
+          "Smartphone App Training",
+          "Sample Skill Centre",
+          "Learned delivery apps and maps\nCompleted 20 practice orders"
+        ]
+      ],
+      "jb": [
+        "Delivered 40+ orders a day for {biz} on time",
+        "Kept a 4.8 customer rating",
+        "Collected cash on delivery with zero shortage",
+        "Packed and scanned 300+ items a shift",
+        "Loaded and unloaded trucks safely",
+        "Kept the delivery bike clean and serviced"
+      ],
+      "ce": [
+        [
+          "Road Safety Certificate",
+          "Sample Transport School"
+        ],
+        [
+          "Warehouse Operations",
+          "Sample Skill Centre"
+        ]
+      ]
+    },
+    "technician": {
+      "ft": [
+        "Technician",
+        "Electrician",
+        "Maintenance Technician",
+        "Service Technician"
+      ],
+      "et": [
+        "Senior Technician",
+        "Maintenance Supervisor",
+        "Service Engineer",
+        "Shift Technician"
+      ],
+      "pj": [
+        [
+          "Electrical Wiring Practice",
+          "Sample Government ITI",
+          "Did house wiring and panel work\nTested circuits with a multimeter"
+        ],
+        [
+          "Motor Rewinding",
+          "Sample Government ITI",
+          "Rewound 5 small motors\nChecked them on a test bench"
+        ],
+        [
+          "Safety Training",
+          "Sample Skill Centre",
+          "Learned PPE use and lock-out tag-out\nPassed the safety test"
+        ]
+      ],
+      "jb": [
+        "Maintained machines at {biz} with 98% uptime",
+        "Fixed 15+ breakdowns a month on time",
+        "Did monthly preventive maintenance as per checklist",
+        "Kept a daily log of all repairs",
+        "Followed safety rules with zero accidents",
+        "Helped install 3 new machines"
+      ],
+      "ce": [
+        [
+          "Electrician (NCVT)",
+          "Sample Government ITI"
+        ],
+        [
+          "Industrial Safety",
+          "Sample Skill Centre"
+        ]
+      ]
+    },
+    "hospitality": {
+      "ft": [
+        "Hospitality Executive",
+        "Steward",
+        "Housekeeping Attendant",
+        "Commis Chef"
+      ],
+      "et": [
+        "Senior Steward",
+        "Captain",
+        "Housekeeping Supervisor",
+        "Restaurant Supervisor"
+      ],
+      "pj": [
+        [
+          "Food and Beverage Service",
+          "Sample Hotel Institute",
+          "Learned table setting and order taking\nServed at 3 practice events"
+        ],
+        [
+          "Housekeeping Course",
+          "Sample Hotel Institute",
+          "Learned room cleaning standards\nPractised bed making and linen care"
+        ],
+        [
+          "Food Safety Training",
+          "Sample Skill Centre",
+          "Learned hygiene and safe food handling\nPassed the final test"
+        ]
+      ],
+      "jb": [
+        "Served 120+ guests a shift at {biz}",
+        "Kept guest rating at 4.6 out of 5",
+        "Set up banquets for up to 300 guests",
+        "Cleaned and set 16 rooms a shift to standard",
+        "Followed food safety rules in every shift",
+        "Trained 3 new staff on service steps"
+      ],
+      "ce": [
+        [
+          "Food Safety (FoSTaC)",
+          "Sample Food Authority"
+        ],
+        [
+          "Hospitality Basics",
+          "Sample Hotel Institute"
+        ]
+      ]
+    },
+    "securityguard": {
+      "ft": [
+        "Security Guard",
+        "Security Officer",
+        "Facility Executive",
+        "Housekeeping Staff"
+      ],
+      "et": [
+        "Senior Security Guard",
+        "Security Supervisor",
+        "Facility Supervisor",
+        "Shift In-charge"
+      ],
+      "pj": [
+        [
+          "Security Guard Training",
+          "Sample Security Academy",
+          "Learned patrolling, access control and first aid\nPassed the final test"
+        ],
+        [
+          "Fire Safety Training",
+          "Sample Fire Academy",
+          "Learned fire extinguisher use\nTook part in 2 mock drills"
+        ],
+        [
+          "First Aid Course",
+          "Sample Skill Centre",
+          "Learned basic first aid and CPR\nGot a certificate"
+        ]
+      ],
+      "jb": [
+        "Guarded the main gate at {biz} in 12-hour shifts",
+        "Checked 300+ visitors a day and kept the register",
+        "Did night patrols with zero incidents",
+        "Handled CCTV monitoring for 24 cameras",
+        "Helped in fire drills every quarter",
+        "Reported issues to the supervisor on time"
+      ],
+      "ce": [
+        [
+          "Private Security Training (PSARA)",
+          "Sample Security Academy"
+        ],
+        [
+          "Fire Safety",
+          "Sample Fire Academy"
+        ]
+      ]
+    },
+    "driver": {
+      "ft": [
+        "Driver",
+        "Car Driver",
+        "Delivery Van Driver",
+        "Staff Driver"
+      ],
+      "et": [
+        "Senior Driver",
+        "Truck Driver",
+        "Fleet Driver",
+        "Transport Supervisor"
+      ],
+      "pj": [
+        [
+          "Driving Training",
+          "Sample Motor School",
+          "Learned defensive driving and road rules\nPassed the driving test"
+        ],
+        [
+          "Basic Vehicle Care",
+          "Sample Motor School",
+          "Learned oil, tyre and battery checks\nPractised on 2 vehicles"
+        ],
+        [
+          "First Aid Course",
+          "Sample Skill Centre",
+          "Learned basic first aid\nGot a certificate"
+        ]
+      ],
+      "jb": [
+        "Drove staff for {biz} with zero accidents",
+        "Covered 200+ km a day safely",
+        "Kept the vehicle clean and serviced on time",
+        "Kept fuel and trip logs every day",
+        "Used GPS to plan the shortest routes",
+        "Was always on time for pickups"
+      ],
+      "ce": [
+        [
+          "Driving Licence (LMV)",
+          "Sample RTO"
+        ],
+        [
+          "Defensive Driving",
+          "Sample Motor School"
+        ]
+      ]
+    }
+  },
+  "HOBBY_POOL": [
+    "Cricket, Reading",
+    "Chess, Blogging",
+    "Badminton, Travel",
+    "Music, Volunteering",
+    "Photography, Cooking",
+    "Yoga, Sketching",
+    "Football, Podcasts",
+    "Table tennis, Gardening",
+    "Running, Puzzles",
+    "Cycling, Documentaries",
+    "Swimming, Short story writing",
+    "Kabaddi, Cooking",
+    "Painting, Trekking",
+    "Volleyball, Learning languages"
+  ],
+  "CITY_LANG": {
+    "Bengaluru": "Kannada",
+    "Pune": "Marathi",
+    "Hyderabad": "Telugu",
+    "Jaipur": "Rajasthani"
+  },
+  "ACH_EXTRA": {
+    "tech": [
+      "Top 5% in a national coding contest",
+      "Mentor, 30-day coding bootcamp for juniors",
+      "Open-source contributor with 12 merged pull requests",
+      "Speaker at a college tech talk on cloud basics",
+      "Built the college fest website used by 3,000 visitors"
+    ],
+    "qa": [
+      "Found 40+ bugs in a public bug bash",
+      "Runner-up, college software testing quiz",
+      "Volunteer tester for the college fest app",
+      "Wrote a blog series on API testing",
+      "Mentored 10 juniors on manual testing"
+    ],
+    "data": [
+      "Top 10, inter-college data hackathon",
+      "Kaggle notebook with 1,000+ views",
+      "Taught Excel basics to 40 juniors",
+      "Presented a sales forecasting paper at a student conference",
+      "Winner, college analytics quiz"
+    ],
+    "design": [
+      "Shortlisted in a national design challenge",
+      "Designed the college magazine cover",
+      "Ran a Figma workshop for 35 students",
+      "Portfolio piece featured by a design community",
+      "Volunteer designer for a local NGO"
+    ],
+    "mkt": [
+      "Grew the college club page to 5,000 followers",
+      "Winner, ad-making contest at college fest",
+      "Wrote for the college newsletter for 2 years",
+      "Ran a fundraiser campaign that raised ₹60,000",
+      "Campus ambassador for a consumer brand"
+    ],
+    "biz": [
+      "Winner, inter-college business plan contest",
+      "Led a team of 12 in a social impact project",
+      "Campus ambassador for a startup",
+      "Organised a 2-day college fest for 2,000 guests",
+      "Volunteer, local literacy drive"
+    ],
+    "people": [
+      "Led the college cultural committee",
+      "Organised a blood donation camp with 150 donors",
+      "Peer mentor for 20 first-year students",
+      "Volunteer, NGO teaching programme",
+      "Winner, college debate on workplace topics"
+    ],
+    "sales": [
+      "Top seller at a college fest stall",
+      "Campus ambassador with 200 sign-ups",
+      "Winner, sales pitch contest",
+      "Raised ₹40,000 in sponsorship for the college fest",
+      "Volunteer, local business fair"
+    ],
+    "fin": [
+      "Cleared CA Intermediate Group 1",
+      "Winner, college stock market game",
+      "Volunteer, tax help desk for small shops",
+      "Rank holder in Class 12 Commerce",
+      "Treasurer of the college commerce club"
+    ],
+    "basic": [
+      "Best attendance award at part-time job",
+      "Volunteer at local community events",
+      "Employee of the month at part-time job",
+      "Kept 100% attendance for 6 months",
+      "Helped neighbours fill online forms and pay bills",
+      "Member of the school sports team"
+    ]
+  },
+  "PEX": {
+    "tech": [
+      "Wrote a clear README with setup steps",
+      "Used Git with small, clear commits",
+      "Added input validation and friendly error messages",
+      "Deployed a live demo for reviewers",
+      "Wrote unit tests for the core logic"
+    ],
+    "qa": [
+      "Shared a test summary with pass and fail counts",
+      "Tracked every bug in JIRA with priority",
+      "Re-tested all fixed bugs before sign-off",
+      "Wrote a short test strategy document",
+      "Kept test data in a reusable sheet"
+    ],
+    "data": [
+      "Shared findings in a 5-slide summary",
+      "Documented data cleaning steps for others",
+      "Checked results with a simple hold-out test",
+      "Built charts that non-technical readers can follow",
+      "Kept the notebook and data on GitHub"
+    ],
+    "design": [
+      "Presented the work to 3 reviewers and applied feedback",
+      "Kept files organised with named layers and pages",
+      "Tested the design on mobile and desktop",
+      "Wrote a short case study for my portfolio",
+      "Made a hand-off file with specs for developers"
+    ],
+    "mkt": [
+      "Tracked results weekly in a simple sheet",
+      "Presented the plan to the faculty panel",
+      "Tested 2 versions to see which worked better",
+      "Kept a content calendar for the whole plan",
+      "Shared a final report with lessons learned"
+    ],
+    "biz": [
+      "Presented the findings to the faculty panel",
+      "Shared a one-page summary with clear next steps",
+      "Used simple charts to explain the numbers",
+      "Interviewed 6 people to check the findings",
+      "Kept a clear timeline and met every deadline"
+    ],
+    "people": [
+      "Shared a summary report with the HR head",
+      "Collected feedback forms from every participant",
+      "Kept all records neat and confidential",
+      "Presented results in a short meeting",
+      "Followed up on every open point"
+    ],
+    "sales": [
+      "Tracked every lead in a simple CRM sheet",
+      "Followed up on all leads within 24 hours",
+      "Shared a weekly progress note with the mentor",
+      "Practised the pitch with 5 mock calls",
+      "Recorded objections and the best answers"
+    ],
+    "fin": [
+      "Checked every figure twice before submission",
+      "Shared a summary with charts for the professor",
+      "Kept working papers neat and referenced",
+      "Used Excel formulas to avoid manual errors",
+      "Explained the results in a short viva"
+    ],
+    "basic": [
+      "Got a completion certificate after the final test",
+      "Practised daily for 4 weeks",
+      "Learned to work neatly and on time",
+      "Attended every class and practical",
+      "Scored well in the practical test"
+    ]
+  },
+  "CLOSE_FR": [
+    "Comfortable working in a team and meeting deadlines.",
+    "Quick learner who takes feedback well.",
+    "Available to join immediately and open to relocation.",
+    "Enjoy solving problems and explaining my work clearly.",
+    "Organised, punctual and keen to grow with the company."
+  ],
+  "CLOSE_EX": [
+    "Comfortable working with cross-functional teams and senior stakeholders.",
+    "Known for clear reporting and keeping commitments.",
+    "Enjoy mentoring juniors and improving team processes.",
+    "Open to roles with ownership and measurable goals.",
+    "Calm under pressure and steady on deadlines."
+  ],
+  "RICH_SLOTS": [
+    1,
+    5,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    18,
+    19
+  ],
+  "PRO_AC": [
+    "#1D4ED8",
+    "#0F766E",
+    "#1E3A5F",
+    "#B45309",
+    "#0E7490",
+    "#9F1239",
+    "#15803D",
+    "#4338CA"
+  ],
+  "SAMPLE_LOOKS": [
+    [
+      "modern",
+      0,
+      0
+    ],
+    [
+      "classic",
+      0,
+      0
+    ],
+    [
+      "sidebar",
+      0,
+      1
+    ],
+    [
+      "modern",
+      1,
+      2
+    ],
+    [
+      "sidebar",
+      1,
+      3
+    ],
+    [
+      "modern",
+      2,
+      4
+    ],
+    [
+      "sidebar",
+      2,
+      5
+    ],
+    [
+      "classic",
+      1,
+      0
+    ],
+    [
+      "modern",
+      0,
+      3
+    ],
+    [
+      "sidebar",
+      0,
+      4
+    ],
+    [
+      "modern",
+      1,
+      5
+    ],
+    [
+      "sidebar",
+      1,
+      0
+    ],
+    [
+      "modern",
+      2,
+      1
+    ],
+    [
+      "sidebar",
+      2,
+      2
+    ],
+    [
+      "classic",
+      2,
+      0
+    ],
+    [
+      "modern",
+      0,
+      5
+    ],
+    [
+      "sidebar",
+      0,
+      2
+    ],
+    [
+      "modern",
+      1,
+      4
+    ],
+    [
+      "sidebar",
+      1,
+      1
+    ],
+    [
+      "modern",
+      2,
+      3
+    ],
+    [
+      "sidebar",
+      2,
+      0
+    ],
+    [
+      "modern",
+      0,
+      1
+    ],
+    [
+      "sidebar",
+      1,
+      5
+    ],
+    [
+      "modern",
+      1,
+      0
+    ],
+    [
+      "sidebar",
+      2,
+      4
+    ]
+  ]
+}
