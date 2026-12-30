@@ -469,7 +469,7 @@ export function SampleLibraryModal({
               {previewLock?.locked && (
                 <div className="pointer-events-none absolute inset-x-0 top-6 z-10 flex justify-center px-3">
                   <span className="rounded-full bg-[#0F172A]/85 px-3.5 py-1.5 text-[12.5px] font-semibold text-white shadow">
-                    {previewSample.label} design · Preview is blurred
+                    Locked design · Preview is blurred
                   </span>
                 </div>
               )}

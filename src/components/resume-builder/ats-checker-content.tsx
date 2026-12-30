@@ -23,7 +23,15 @@ import {
 } from "@/lib/resume-builder/ats";
 import { cn } from "@/lib/utils";
 
-export function AtsCheckerContent() {
+interface AtsCheckerContentProps {
+  embedded?: boolean;
+  onClose?: () => void;
+}
+
+export function AtsCheckerContent({
+  embedded = false,
+  onClose,
+}: AtsCheckerContentProps = {}) {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -84,7 +92,9 @@ export function AtsCheckerContent() {
           ? `${file.name}${parsed.pages ? ` · ${parsed.pages} page${parsed.pages > 1 ? "s" : ""}` : ""} · ${analysis.words} words`
           : `Pasted text · ${analysis.words} words`
       );
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!embedded) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     } catch (err) {
       const msg = err instanceof Error ? err.message : "";
       setError(
@@ -114,6 +124,10 @@ export function AtsCheckerContent() {
       } catch {
         // ignore
       }
+    }
+    if (onClose) {
+      onClose();
+      return;
     }
     router.push("/resume-builder");
   };
@@ -152,30 +166,79 @@ export function AtsCheckerContent() {
 
   const goodChecks = result && result.words >= 40 ? result.checks.filter((c) => c.ok) : [];
 
+  const Wrapper = embedded ? "div" : "main";
+
   return (
-    <main className="min-h-dvh bg-[#F8F9FA] pb-20 pt-24 sm:pt-28">
-      <div className="mx-auto w-full max-w-[760px] px-4 sm:px-6">
-        {/* Hero Header */}
-        <div className="mx-auto mb-7 max-w-2xl text-center">
-          <h1 className="font-display text-[clamp(28px,4vw,42px)] font-semibold leading-[1.12] tracking-[-0.025em] text-slate-900">
-            Check your resume&apos;s{" "}
-            <span
-              className="bg-clip-text pr-[0.06em] text-transparent"
-              style={{
-                backgroundImage:
-                  "linear-gradient(90.17deg, #205DDA 20%, #227D93 62%, #249756 95%)",
-              }}
-            >
-              ATS score
-            </span>
-          </h1>
-          <p className="mt-2.5 text-[15px] font-medium text-slate-600 sm:text-base">
-            See if company hiring software can read your resume, and what to fix.
-          </p>
-        </div>
+    <Wrapper
+      className={
+        embedded
+          ? "relative bg-white p-4 sm:p-5"
+          : "min-h-dvh bg-[#F8F9FA] pb-20 pt-24 sm:pt-28"
+      }
+    >
+      <div className={cn("mx-auto w-full", embedded ? "max-w-none" : "max-w-[760px] px-4 sm:px-6")}>
+        {/* Header */}
+        {embedded ? (
+          <div className="mb-4 flex items-start justify-between gap-4">
+            <div>
+              <h2 className="font-display text-[22px] font-bold leading-tight tracking-[-0.02em] text-[#0F172A] sm:text-[24px]">
+                Check your resume&apos;s ATS score
+              </h2>
+              <p className="mt-1 text-[13.5px] font-normal text-[#475569]">
+                See if company hiring software can read your resume, and what to fix.
+              </p>
+            </div>
+            {onClose && (
+              <button
+                type="button"
+                aria-label="Close ATS checker"
+                onClick={onClose}
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-400 transition hover:bg-slate-50 hover:text-slate-700"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="mx-auto mb-7 max-w-2xl text-center">
+            <h1 className="font-display text-[clamp(28px,4vw,42px)] font-semibold leading-[1.12] tracking-[-0.025em] text-slate-900">
+              Check your resume&apos;s{" "}
+              <span
+                className="bg-clip-text pr-[0.06em] text-transparent"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(90.17deg, #205DDA 20%, #227D93 62%, #249756 95%)",
+                }}
+              >
+                ATS score
+              </span>
+            </h1>
+            <p className="mt-2.5 text-[15px] font-medium text-slate-600 sm:text-base">
+              See if company hiring software can read your resume, and what to fix.
+            </p>
+          </div>
+        )}
 
         {/* Main Card */}
-        <div className="rounded-[22px] border border-[#E2E8F0] bg-white p-5 shadow-[0_18px_44px_rgba(15,23,42,0.07)] sm:p-7">
+        <div
+          className={
+            embedded
+              ? "bg-white"
+              : "rounded-[22px] border border-[#E2E8F0] bg-white p-5 shadow-[0_18px_44px_rgba(15,23,42,0.07)] sm:p-7"
+          }
+        >
           {!result ? (
             <div>
               {/* Upload Dropzone */}
@@ -199,12 +262,15 @@ export function AtsCheckerContent() {
                   if (dropped) handleFileChange(dropped);
                 }}
                 className={cn(
-                  "flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 border-dashed px-4 py-7 text-center transition",
+                  "flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 border-dashed px-4 text-center transition",
+                  embedded ? "py-5" : "py-7",
                   dragging
                     ? "border-[#205DDA] bg-[#F5F9FF]"
                     : file
                       ? "border-solid border-[#15803D] bg-[#F3FBF6]"
-                      : "border-[#CBD5E1] bg-[#FBFCFD] hover:border-[#205DDA] hover:bg-[#F5F9FF]"
+                      : embedded
+                        ? "border-[#205DDA] bg-[#FAFCFF] hover:bg-[#F5F9FF]"
+                        : "border-[#CBD5E1] bg-[#FBFCFD] hover:border-[#205DDA] hover:bg-[#F5F9FF]"
                 )}
               >
                 <input
@@ -215,10 +281,13 @@ export function AtsCheckerContent() {
                   onChange={(e) => handleFileChange(e.target.files?.[0] || null)}
                 />
                 <span
-                  className="mb-1.5 grid h-[52px] w-[52px] place-items-center rounded-[14px] text-white"
+                  className={cn(
+                    "mb-1.5 grid h-[52px] w-[52px] place-items-center rounded-[14px]",
+                    embedded ? "text-slate-900/50" : "text-white"
+                  )}
                   style={{
                     background:
-                      "linear-gradient(90deg, #205DDA 0%, #227D93 52%, #249756 100%)",
+                      "linear-gradient(135deg, #205DDA 0%, #227D93 52%, #249756 100%)",
                   }}
                 >
                   {file ? (
@@ -227,16 +296,16 @@ export function AtsCheckerContent() {
                     <FileUp className="h-[26px] w-[26px]" aria-hidden="true" />
                   )}
                 </span>
-                <b className="text-[16px] font-bold text-[#0F172A]">
+                <b className={cn("font-bold text-[#0F172A]", embedded ? "text-[16px]" : "text-[16px]")}>
                   {file ? file.name : "Upload your resume"}
                 </b>
-                <span className="text-[13px] text-[#475569]">
+                <span className={cn("text-[13px] text-[#475569]", embedded && "font-semibold")}>
                   {file
                     ? "Click or drop another file to replace"
                     : "PDF, Word (.docx) or .txt, up to 5 MB"}
                 </span>
-                <small className="mt-1 inline-flex items-center gap-1.5 text-[12px] font-medium text-[#15803D]">
-                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                <small className="mt-1 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#15803D]">
+                  {!embedded && <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />}
                   Your file is read on your device. It is not uploaded anywhere.
                 </small>
               </label>
@@ -262,15 +331,18 @@ export function AtsCheckerContent() {
 
               {/* Optional Field & Job Description */}
               <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-[1fr_1.4fr]">
-                <label className="flex flex-col gap-1.5 text-[13px] font-semibold text-[#0F172A]">
-                  <span>
+                <label className="flex flex-col gap-1.5 text-[13px] font-bold text-[#0F172A]">
+                  <span className={cn(embedded && "flex flex-col gap-0.5")}>
                     Your field{" "}
-                    <span className="font-medium text-[#475569]">(optional)</span>
+                    <span className="text-[12.5px] font-medium text-[#475569]">(optional)</span>
                   </span>
                   <select
                     value={fieldId}
                     onChange={(e) => setFieldId(e.target.value)}
-                    className="rounded-xl border-[1.5px] border-[#E2E8F0] bg-white px-3 py-2.5 text-[13.5px] font-medium text-[#0F172A] outline-none transition focus:border-[#205DDA]"
+                    className={cn(
+                      "rounded-xl border border-[#CBD5E1] bg-white px-3 py-2.5 text-[13.5px] text-[#0F172A] outline-none transition focus:border-[#205DDA]",
+                      embedded ? "font-semibold" : "border-[1.5px] border-[#E2E8F0] font-medium"
+                    )}
                   >
                     <option value="">Choose your field</option>
                     {sortedFields.map((f) => (
@@ -281,17 +353,20 @@ export function AtsCheckerContent() {
                   </select>
                 </label>
 
-                <label className="flex flex-col gap-1.5 text-[13px] font-semibold text-[#0F172A]">
-                  <span>
+                <label className="flex flex-col gap-1.5 text-[13px] font-bold text-[#0F172A]">
+                  <span className={cn(embedded && "flex flex-col gap-0.5")}>
                     Job description{" "}
-                    <span className="font-medium text-[#475569]">(optional)</span>
+                    <span className="text-[12.5px] font-medium text-[#475569]">(optional)</span>
                   </span>
                   <textarea
                     value={jd}
                     onChange={(e) => setJd(e.target.value)}
                     placeholder="Paste a job post to check keyword match"
                     rows={1}
-                    className="min-h-[44px] w-full resize-y rounded-xl border-[1.5px] border-[#E2E8F0] bg-white px-3 py-2.5 text-[13.5px] font-normal text-[#0F172A] outline-none transition focus:border-[#205DDA]"
+                    className={cn(
+                      "min-h-[44px] w-full resize-y rounded-xl bg-white px-3 py-2.5 text-[13.5px] font-normal text-[#0F172A] outline-none transition focus:border-[#205DDA]",
+                      embedded ? "border border-[#CBD5E1]" : "border-[1.5px] border-[#E2E8F0]"
+                    )}
                   />
                 </label>
               </div>
@@ -310,7 +385,12 @@ export function AtsCheckerContent() {
                 type="button"
                 disabled={checking}
                 onClick={handleAnalyze}
-                className="mt-4 w-full rounded-[14px] bg-[#15803D] py-[15px] text-[15.5px] font-semibold text-white transition hover:bg-[#116632] disabled:cursor-wait disabled:opacity-60"
+                className={cn(
+                  "mt-4 w-full rounded-[14px] text-[15px] text-white transition disabled:cursor-wait disabled:opacity-60",
+                  embedded
+                    ? "bg-[#0B9F4D] py-3 font-bold hover:bg-[#098A42]"
+                    : "bg-[#15803D] py-[15px] text-[15.5px] font-semibold hover:bg-[#116632]"
+                )}
               >
                 {checking ? "Checking…" : "Check ATS Score"}
               </button>
@@ -477,24 +557,26 @@ export function AtsCheckerContent() {
         </div>
 
         {/* Bottom CTA to Resume Builder */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-4 pl-5">
-          <div className="min-w-0 flex-1">
-            <b className="block text-[15px] font-bold text-[#0F172A]">
-              Don&apos;t have a resume yet?
-            </b>
-            <span className="text-[13px] text-[#475569]">
-              Build an ATS-friendly resume step by step and download it as PDF.
-            </span>
+        {!embedded && (
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-4 pl-5">
+            <div className="min-w-0 flex-1">
+              <b className="block text-[15px] font-bold text-[#0F172A]">
+                Don&apos;t have a resume yet?
+              </b>
+              <span className="text-[13px] text-[#475569]">
+                Build an ATS-friendly resume step by step and download it as PDF.
+              </span>
+            </div>
+            <Link
+              href="/resume-builder"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[14px] bg-black px-[18px] py-3 text-[14px] font-semibold text-white transition hover:bg-[#1E293B]"
+            >
+              Build Resume Free
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
-          <Link
-            href="/resume-builder"
-            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[14px] bg-black px-[18px] py-3 text-[14px] font-semibold text-white transition hover:bg-[#1E293B]"
-          >
-            Build Resume Free
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
+        )}
       </div>
-    </main>
+    </Wrapper>
   );
 }

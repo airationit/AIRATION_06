@@ -4,11 +4,20 @@ import { useEffect, useRef, useState } from "react"
 import { usePathname, useSelectedLayoutSegment } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
+import dynamic from "next/dynamic"
 import { AnimatePresence, motion } from "framer-motion"
 import { ArrowUpRight, Menu, X, ChevronRight, ChevronDown, ArrowRight } from "lucide-react"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { GooglePlayButton } from "./google-play-button"
+
+const AtsCheckerContent = dynamic(
+  () =>
+    import("@/components/resume-builder/ats-checker-content").then(
+      (m) => m.AtsCheckerContent
+    ),
+  { ssr: false }
+)
 
 interface NavbarProps {
   className?: string
@@ -37,6 +46,7 @@ export function Navbar({ className }: NavbarProps) {
   const isEmployersPage = segment === "employers" || pathname === "/employers" || pathname?.startsWith("/employers")
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [atsOpen, setAtsOpen] = useState(false)
   const [mobileJobsOpen, setMobileJobsOpen] = useState(false)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const actionsRef = useRef<HTMLDivElement>(null)
@@ -75,10 +85,13 @@ export function Navbar({ className }: NavbarProps) {
     }
   }, [menuOpen])
 
-  // Close menu on ESC key
+  // Close menu or ATS modal on ESC key
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false)
+      if (e.key === "Escape") {
+        setMenuOpen(false)
+        setAtsOpen(false)
+      }
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
@@ -253,6 +266,21 @@ export function Navbar({ className }: NavbarProps) {
                       >
                         {label}
                       </a>
+                    )
+                  }
+
+                  if (item.href === "/ats-checker") {
+                    return (
+                      <button
+                        key={item.href}
+                        type="button"
+                        onClick={() => setAtsOpen(true)}
+                        onMouseEnter={() => setHoveredIndex(index)}
+                        className={linkClass}
+                        tabIndex={0}
+                      >
+                        {label}
+                      </button>
                     )
                   }
 
@@ -632,6 +660,23 @@ export function Navbar({ className }: NavbarProps) {
                           )
                         }
 
+                        if (item.href === "/ats-checker") {
+                          return (
+                            <button
+                              key={item.href}
+                              type="button"
+                              onClick={() => {
+                                handleMenuClose()
+                                setAtsOpen(true)
+                              }}
+                              className="w-full rounded-xl px-3.5 sm:px-4 py-2 sm:py-3 text-left text-sm sm:text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-500/40"
+                              tabIndex={0}
+                            >
+                              {item.label}
+                            </button>
+                          )
+                        }
+
                         return (
                           <Link
                             key={item.href}
@@ -684,6 +729,25 @@ export function Navbar({ className }: NavbarProps) {
           </>
         )}
       </AnimatePresence>
+
+      {atsOpen && (
+        <div
+          className="fixed inset-0 z-[75] flex items-center justify-center bg-slate-900/55 p-3 sm:p-5"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Check your resume's ATS score"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setAtsOpen(false)
+          }}
+        >
+          <div
+            data-lenis-prevent
+            className="relative max-h-[90dvh] w-full max-w-[640px] overflow-y-auto overscroll-contain rounded-[20px] bg-white shadow-2xl"
+          >
+            <AtsCheckerContent embedded onClose={() => setAtsOpen(false)} />
+          </div>
+        </div>
+      )}
     </>
   )
 }

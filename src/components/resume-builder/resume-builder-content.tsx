@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { createPortal } from "react-dom";
 import {
   ChevronDown,
   FileCheck2,
@@ -25,7 +25,6 @@ import {
   RESUME_STORAGE_KEY,
   SKILL_SUGGESTIONS,
   blankResume,
-  calculateResumeScore,
   createId,
   getAllKeywords,
   getFieldById,
@@ -34,6 +33,7 @@ import {
   keywordRegex,
   type ExperienceLevel,
   type ResumeField,
+  type ResumeLayoutVariant,
   type ResumeState,
   type SampleResumePreset,
   type TemplateId,
@@ -41,6 +41,7 @@ import {
 import { SampleResumePaper } from "./sample-resume-paper";
 import { SampleLibraryModal } from "./sample-library-modal";
 import { BuilderSampleZone } from "./builder-sample-zone";
+import { AtsCheckerContent } from "./ats-checker-content";
 
 const MONTH_OPTIONS = [
   "Jan",
@@ -152,7 +153,17 @@ export function ResumeBuilderContent() {
   const [libOpen, setLibOpen] = useState(false);
   const [previewTarget, setPreviewTarget] = useState<SampleResumePreset | null>(null);
   const [sampleZoneLevel, setSampleZoneLevel] = useState<ExperienceLevel>("fresher");
+  const [appliedDesign, setAppliedDesign] = useState<{
+    label: string;
+    variant?: number;
+    layoutVariant?: ResumeLayoutVariant;
+    darkSidebar?: boolean;
+    headerBand?: boolean;
+    serif?: boolean;
+  } | null>(null);
+  const [previewFlash, setPreviewFlash] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [atsOpen, setAtsOpen] = useState(false);
   const [dlOpen, setDlOpen] = useState(false);
   const [skillInput, setSkillInput] = useState("");
   const [toast, setToast] = useState<string | null>(null);
@@ -172,25 +183,15 @@ export function ResumeBuilderContent() {
     toastTimer.current = setTimeout(() => setToast(null), 2600);
   };
 
-  // Hydrate saved draft from localStorage
+  // Start fresh on every page load / refresh by clearing any old saved draft
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(RESUME_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<ResumeState>;
-        const merged = { ...blankResume(), ...parsed };
-        if (merged.field && !RESUME_FIELDS.some((f) => f.id === merged.field)) {
-          merged.field = null;
-          merged.level = null;
-        }
-        setState(merged);
-        if (merged.field) {
-          setFieldQuery(getFieldById(merged.field)?.name || "");
-        }
-      }
+      localStorage.removeItem(RESUME_STORAGE_KEY);
     } catch {
       // ignore storage errors
     }
+    setState(blankResume());
+    setFieldQuery("");
     setHydrated(true);
   }, []);
 
@@ -219,10 +220,11 @@ export function ResumeBuilderContent() {
     return () => document.removeEventListener("mousedown", onDocClick);
   }, []);
 
-  // Cleanup toast timer
+  // Cleanup toast timer & print class
   useEffect(() => {
     return () => {
       if (toastTimer.current) clearTimeout(toastTimer.current);
+      document.body.classList.remove("hrb-printing");
     };
   }, []);
 
@@ -234,7 +236,108 @@ export function ResumeBuilderContent() {
   const safeStep = Math.min(state.step, steps.length - 1);
   const activeStepId = steps[safeStep]?.id || "personal";
 
-  const scoreInfo = useMemo(() => calculateResumeScore(state), [state]);
+  const scoreInfo = useMemo(() => {
+    const P = state.personal;
+    const fr = state.level === "fresher";
+    const basic = Boolean(currentField?.basic);
+    const getLines = (t: string) =>
+      (t || "")
+        .split("\n")
+        .map((l) => l.replace(/^[•\-*]\s*/, "").trim())
+        .filter(Boolean);
+    const allDesc = [
+      ...state.projects,
+      ...state.internships,
+      ...state.experience,
+    ]
+      .map((x) => x.desc)
+      .join("\n");
+
+    const checks: [number, boolean, string][] = [
+      [10, Boolean(P.name && (P.email || P.phone)), "Add your name and contact details"],
+      [5, Boolean(P.email && P.phone), "Add both email and phone"],
+      [
+        10,
+        P.summary.split(/\s+/).filter(Boolean).length >= 20,
+        'Write a 2–3 line summary (try "Write it for me")',
+      ],
+      [10, state.education.some((e) => Boolean(e.degree && e.school)), "Add your education"],
+      fr && basic
+        ? [
+          15,
+          state.internships.some((i) => Boolean(i.role || i.company)) ||
+          state.projects.some((p) => Boolean(p.title)),
+          "Add a part-time job, internship or training course",
+        ]
+        : fr
+          ? [
+            15,
+            state.projects.filter((p) => p.title && getLines(p.desc).length >= 2)
+              .length >= 2,
+            "Add 2+ projects with at least 2 points each",
+          ]
+          : [
+            15,
+            state.experience.some(
+              (x) => Boolean(x.role && x.company && getLines(x.desc).length >= 3)
+            ),
+            "Add 3+ points to your latest job",
+          ],
+      [
+        10,
+        /\d/.test(allDesc.replace(/\[[^\]]*\]/g, "")),
+        basic
+          ? "Add numbers to your points (customers, orders, items, ₹)"
+          : "Add numbers to your points (users, %, ₹, time)",
+      ],
+      [
+        15,
+        state.skills.length >= 6,
+        `Add ${Math.max(0, 6 - state.skills.length)} more skill${6 - state.skills.length === 1 ? "" : "s"}`,
+      ],
+      basic
+        ? [10, Boolean(P.city), "Add your city, since many of these jobs hire locally"]
+        : [
+          10,
+          Boolean(P.linkedin || P.portfolio),
+          "Add your LinkedIn or GitHub / portfolio link",
+        ],
+      [
+        5,
+        state.certs.some((c) => Boolean(c.name)) ||
+        Boolean(state.achievements) ||
+        state.internships.some((i) => Boolean(i.company)),
+        fr
+          ? "Add a certification, internship or achievement"
+          : "Add a certification or achievement",
+      ],
+      [
+        10,
+        !/\[[^\]]*\]/.test(allDesc + P.summary),
+        "Replace all [bracket] placeholders with real details",
+      ],
+    ];
+
+    let score = 0;
+    const todo: string[] = [];
+    for (const [w, ok, tip] of checks) {
+      if (ok) score += w;
+      else todo.push(tip);
+    }
+
+    const title =
+      score >= 80
+        ? "Strong resume 💪"
+        : score >= 50
+          ? "Good, a few fixes left"
+          : "Resume score: keep going";
+
+    const tips = todo.length
+      ? todo.slice(0, 3).map((text) => ({ text, good: false }))
+      : [{ text: "Looks great. Download and start applying!", good: true }];
+
+    return { score, title, tips };
+  }, [state, currentField]);
 
   const filteredGroups = useMemo(() => {
     const raw = fieldQuery.trim().toLowerCase();
@@ -302,27 +405,27 @@ export function ResumeBuilderContent() {
       education: prev.education.length
         ? prev.education
         : [
-            {
-              id: createId("edu"),
-              degree: "",
-              school: "",
-              board: "",
-              score: "",
-              start: "",
-              end: "",
-            },
-          ],
+          {
+            id: createId("edu"),
+            degree: "",
+            school: "",
+            board: "",
+            score: "",
+            start: "",
+            end: "",
+          },
+        ],
       projects:
         prev.level === "fresher" && !prev.projects.length
           ? [
-              {
-                id: createId("proj"),
-                title: "",
-                tech: "",
-                link: "",
-                desc: "",
-              },
-            ]
+            {
+              id: createId("proj"),
+              title: "",
+              tech: "",
+              link: "",
+              desc: "",
+            },
+          ]
           : prev.projects,
     }));
     if (state.level) setSampleZoneLevel(state.level);
@@ -348,6 +451,30 @@ export function ResumeBuilderContent() {
     showToast("Started a fresh resume");
   };
 
+  const handleSelectMarqueeSample = (sample: SampleResumePreset) => {
+    setState((prev) => ({
+      ...prev,
+      template: sample.template,
+      accent: sample.accent,
+    }));
+    setAppliedDesign({
+      label: sample.label,
+      variant: sample.variant,
+      layoutVariant: sample.layoutVariant,
+      darkSidebar: sample.darkSidebar,
+      headerBand: sample.headerBand,
+      serif: sample.serif,
+    });
+    const displayLabel =
+      sample.label ||
+      (sample.template === "classic"
+        ? "Classic ATS"
+        : sample.template === "sidebar"
+          ? "Two-column"
+          : "Modern");
+    showToast(`Template set: ${displayLabel}. Click Build Resume to start.`);
+  };
+
   const handleUseSampleDesign = (sample: SampleResumePreset) => {
     setState((prev) => ({
       ...prev,
@@ -360,12 +487,24 @@ export function ResumeBuilderContent() {
         title: prev.personal.title || sample.role,
       },
     }));
+    setAppliedDesign({
+      label: sample.label,
+      variant: sample.variant,
+      layoutVariant: sample.layoutVariant,
+      darkSidebar: sample.darkSidebar,
+      headerBand: sample.headerBand,
+      serif: sample.serif,
+    });
     if (!fieldQuery) {
       const f = getFieldById(sample.fieldId);
       if (f) setFieldQuery(f.name);
     }
+    setPreviewTarget(null);
     setLibOpen(false);
     setView("builder");
+    setMobTab("preview");
+    setPreviewFlash(true);
+    window.setTimeout(() => setPreviewFlash(false), 1400);
     showToast(`Applied ${sample.label} design`);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -493,6 +632,12 @@ export function ResumeBuilderContent() {
       showToast("Add your name and contact details first");
       return;
     }
+    const cleanup = () => {
+      document.body.classList.remove("hrb-printing");
+      window.removeEventListener("afterprint", cleanup);
+    };
+    document.body.classList.add("hrb-printing");
+    window.addEventListener("afterprint", cleanup);
     showToast('Choose "Save as PDF" in the print dialog');
     setTimeout(() => window.print(), 100);
   };
@@ -515,7 +660,12 @@ export function ResumeBuilderContent() {
   const shareMessage = `I just built my resume for free on Hirance Resume Builder (${shareUrl}). Try it out!`;
 
   return (
-    <div className="min-h-dvh bg-[#F8F9FA] pb-16 pt-24 sm:pt-28">
+    <div
+      className={cn(
+        "min-h-dvh bg-[#F8F9FA] pb-16",
+        view === "builder" ? "pt-4 sm:pt-6" : "pt-24 sm:pt-28"
+      )}
+    >
       <style jsx global>{`
         @keyframes hrb-marquee {
           to {
@@ -544,12 +694,48 @@ export function ResumeBuilderContent() {
             animation: none;
           }
         }
+        @media print {
+          @page {
+            size: A4 portrait;
+            margin: 0;
+          }
+          html,
+          body {
+            background: #ffffff;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+          }
+          body.hrb-printing > :not(#hrb-print-root) {
+            display: none !important;
+          }
+          body.hrb-printing #hrb-print-root {
+            display: block !important;
+            position: static;
+            width: 794px;
+            margin: 0 auto;
+            padding: 0;
+            background: #ffffff;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+          body.hrb-printing #hrb-print-root * {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+          body.hrb-printing #hrb-print-root .resume-paper {
+            box-shadow: none;
+            margin: 0;
+          }
+        }
       `}</style>
 
       {view === "chooser" ? (
         <section className="mx-auto flex w-full max-w-[1380px] flex-col items-center px-4 text-center sm:px-6">
           {/* Hero */}
-          <h1 className="mx-auto mt-4 max-w-[900px] font-display text-[clamp(32px,4.6vw,52px)] font-semibold leading-[1.1] tracking-[-0.025em] text-slate-900">
+          <h1 className="mx-auto mt-4 max-w-none font-display text-[clamp(30px,4vw,50px)] font-semibold leading-[1.1] tracking-[-0.025em] text-slate-900 lg:whitespace-nowrap">
             Your next job starts with a better{" "}
             <span
               className="bg-clip-text pr-[0.06em] text-transparent"
@@ -561,7 +747,7 @@ export function ResumeBuilderContent() {
               resume
             </span>
           </h1>
-          <p className="mt-4 max-w-xl text-base font-medium text-slate-600 sm:text-lg">
+          <p className="mt-4 max-w-xl text-[17px] font-medium text-slate-600">
             Free, in a few simple steps. Download it as a PDF.
           </p>
 
@@ -664,7 +850,7 @@ export function ResumeBuilderContent() {
               <User className="hidden h-5 w-5 shrink-0 text-slate-400 md:block" aria-hidden="true" />
               <div
                 className={cn(
-                  "flex flex-1 rounded-full bg-slate-100 p-1 transition-shadow md:flex-none",
+                  "flex flex-1 rounded-full bg-[#F1F5F9] p-[3px] transition-shadow md:flex-none",
                   levelShake && "hrb-shake shadow-[0_0_0_2px_#E5484D]"
                 )}
               >
@@ -674,10 +860,10 @@ export function ResumeBuilderContent() {
                     type="button"
                     onClick={() => selectLevel(lvl)}
                     className={cn(
-                      "flex-1 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition md:flex-none",
+                      "flex-1 whitespace-nowrap rounded-full px-[14px] py-[6px] text-[14px] font-medium transition md:flex-none",
                       state.level === lvl
-                        ? "bg-white text-blue-600 shadow-sm"
-                        : "text-slate-600 hover:text-slate-900"
+                        ? "bg-white text-[#205DDA] shadow-[0_1px_5px_rgba(15,23,42,0.12)]"
+                        : "text-[#475569] hover:text-[#0F172A]"
                     )}
                   >
                     {lvl === "fresher" ? "Fresher" : "Experienced"}
@@ -690,38 +876,14 @@ export function ResumeBuilderContent() {
             <button
               type="button"
               onClick={handleStartBuilder}
-              className="shrink-0 whitespace-nowrap rounded-2xl bg-[#15803D] px-10 py-3.5 text-[15px] font-semibold text-white transition hover:bg-[#116632]"
+              className="shrink-0 whitespace-nowrap rounded-2xl bg-[#15803D] px-10 py-3 text-[15px] font-semibold text-white transition hover:bg-[#116632] md:h-12 md:py-0"
             >
               Build Resume
             </button>
           </div>
 
-          {/* Saved Draft Bar */}
-          {hydrated && state.personal.name && state.field && state.level && (
-            <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-slate-200 bg-white py-2 pl-4 pr-2 text-sm text-slate-600">
-              <span>
-                Saved draft: <b className="text-slate-900">{state.personal.name}</b> ·{" "}
-                {currentField?.name}
-              </span>
-              <button
-                type="button"
-                onClick={() => setView("builder")}
-                className="rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-slate-800"
-              >
-                Continue editing
-              </button>
-              <button
-                type="button"
-                onClick={handleReset}
-                className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-red-600 hover:border-red-200"
-              >
-                Start new
-              </button>
-            </div>
-          )}
-
           {/* Perks */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium text-slate-700">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] font-medium text-slate-700">
             {["Free", "No sign-up", "ATS-friendly", "PDF download"].map((perk) => (
               <span key={perk}>
                 <span className="font-bold text-emerald-700">✓ </span>
@@ -749,12 +911,13 @@ export function ResumeBuilderContent() {
                 Check its ATS score for free and see what to fix.
               </span>
             </div>
-            <Link
-              href="/ats-checker"
+            <button
+              type="button"
+              onClick={() => setAtsOpen(true)}
               className="w-full shrink-0 whitespace-nowrap rounded-[14px] bg-black px-[18px] py-3 text-center text-[14px] font-semibold text-white transition hover:bg-[#1E293B] sm:w-auto"
             >
               Check ATS Score
-            </Link>
+            </button>
           </div>
 
           {/* Sample Resumes Marquee — full viewport width, 5 cards visible, zero blur */}
@@ -791,7 +954,7 @@ export function ResumeBuilderContent() {
                     <button
                       key={`${sample.id}_${idx}`}
                       type="button"
-                      onClick={() => handleUseSampleDesign(sample)}
+                      onClick={() => handleSelectMarqueeSample(sample)}
                       className="group shrink-0 text-left"
                     >
                       <div
@@ -924,7 +1087,7 @@ export function ResumeBuilderContent() {
                   {currentField?.name || "Select Field"}
                 </b>
                 <span className="text-xs font-medium text-slate-500">
-                  {state.level === "experienced" ? "Experienced" : "Fresher"}
+                  {state.level === "experienced" ? "Experienced resume" : "Fresher resume"}
                 </span>
               </div>
               <button
@@ -937,15 +1100,20 @@ export function ResumeBuilderContent() {
             </div>
 
             <div className="flex flex-wrap items-center gap-4 text-sm">
-              <Link
-                href="/ats-checker"
+              <button
+                type="button"
+                onClick={() => setAtsOpen(true)}
                 className="font-semibold text-blue-600 underline decoration-blue-600/30 underline-offset-4 hover:decoration-blue-600"
               >
                 Check ATS score
-              </Link>
+              </button>
               <button
                 type="button"
-                onClick={() => setLibOpen(true)}
+                onClick={() => {
+                  document
+                    .getElementById("sampleZone")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
                 className="font-semibold text-blue-600 underline decoration-blue-600/30 underline-offset-4 hover:decoration-blue-600"
               >
                 Sample resumes
@@ -1542,9 +1710,9 @@ export function ResumeBuilderContent() {
                                     experience: prev.experience.map((x) =>
                                       x.id === exp.id
                                         ? {
-                                            ...x,
-                                            desc: x.desc ? `${x.desc}\n${lines}` : lines,
-                                          }
+                                          ...x,
+                                          desc: x.desc ? `${x.desc}\n${lines}` : lines,
+                                        }
                                         : x
                                     ),
                                   }));
@@ -1580,9 +1748,9 @@ export function ResumeBuilderContent() {
                                       experience: prev.experience.map((x) =>
                                         x.id === exp.id
                                           ? {
-                                              ...x,
-                                              desc: x.desc ? `${x.desc}\n${verb} ` : `${verb} `,
-                                            }
+                                            ...x,
+                                            desc: x.desc ? `${x.desc}\n${verb} ` : `${verb} `,
+                                          }
                                           : x
                                       ),
                                     }))
@@ -1736,9 +1904,9 @@ export function ResumeBuilderContent() {
                                       projects: prev.projects.map((x) =>
                                         x.id === proj.id
                                           ? {
-                                              ...x,
-                                              desc: x.desc ? `${x.desc}\n${lines}` : lines,
-                                            }
+                                            ...x,
+                                            desc: x.desc ? `${x.desc}\n${lines}` : lines,
+                                          }
                                           : x
                                       ),
                                     }));
@@ -1774,9 +1942,9 @@ export function ResumeBuilderContent() {
                                         projects: prev.projects.map((x) =>
                                           x.id === proj.id
                                             ? {
-                                                ...x,
-                                                desc: x.desc ? `${x.desc}\n${verb} ` : `${verb} `,
-                                              }
+                                              ...x,
+                                              desc: x.desc ? `${x.desc}\n${verb} ` : `${verb} `,
+                                            }
                                             : x
                                         ),
                                       }))
@@ -1934,9 +2102,9 @@ export function ResumeBuilderContent() {
                                       internships: prev.internships.map((x) =>
                                         x.id === item.id
                                           ? {
-                                              ...x,
-                                              desc: x.desc ? `${x.desc}\n${lines}` : lines,
-                                            }
+                                            ...x,
+                                            desc: x.desc ? `${x.desc}\n${lines}` : lines,
+                                          }
                                           : x
                                       ),
                                     }));
@@ -1972,9 +2140,9 @@ export function ResumeBuilderContent() {
                                         internships: prev.internships.map((x) =>
                                           x.id === item.id
                                             ? {
-                                                ...x,
-                                                desc: x.desc ? `${x.desc}\n${verb} ` : `${verb} `,
-                                              }
+                                              ...x,
+                                              desc: x.desc ? `${x.desc}\n${verb} ` : `${verb} `,
+                                            }
                                             : x
                                         ),
                                       }))
@@ -2024,7 +2192,7 @@ export function ResumeBuilderContent() {
                       <label className="text-sm font-extrabold text-slate-900">
                         Skills
                       </label>
-                      <span className="text-[11.5px] font-medium text-slate-500">
+                      <span className="text-[11.5px] font-semibold text-slate-500">
                         {state.skills.length} added, aim for 6–12
                       </span>
                     </div>
@@ -2413,32 +2581,33 @@ export function ResumeBuilderContent() {
               )}
             >
               {/* Live Score Card */}
-              <div className="flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-white p-4">
+              <div className="flex items-start gap-4 rounded-2xl border border-[#E2E8F0] bg-white px-5 py-4">
                 <div
                   className="grid h-14 w-14 shrink-0 place-items-center rounded-full"
                   style={{
-                    background: `conic-gradient(${
-                      scoreInfo.score >= 80
-                        ? "#12B76A"
-                        : scoreInfo.score >= 50
-                          ? "#F79009"
-                          : "#E5484D"
-                    } ${scoreInfo.score}%, #E2E8F0 0)`,
+                    background: `conic-gradient(${scoreInfo.score >= 80
+                      ? "#12B76A"
+                      : scoreInfo.score >= 50
+                        ? "#F79009"
+                        : "#E5484D"
+                      } ${scoreInfo.score}%, #EEF1F4 0)`,
                   }}
                 >
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-sm font-extrabold text-slate-900">
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-[15px] font-extrabold text-[#0F172A]">
                     {scoreInfo.score}
                   </span>
                 </div>
                 <div className="min-w-0 flex-1">
-                  <b className="font-display text-sm text-slate-900">Resume score</b>
-                  <ul className="mt-1 space-y-0.5 text-xs text-slate-600">
+                  <b className="font-display text-[14.5px] font-bold tracking-[-0.2px] text-[#0F172A]">
+                    {scoreInfo.title}
+                  </b>
+                  <ul className="mt-1 space-y-0.5 text-[12.5px] leading-[1.45] text-[#475569]">
                     {scoreInfo.tips.map((tip, i) => (
-                      <li key={i} className="flex items-center gap-1.5">
+                      <li key={i} className="flex items-start gap-2">
                         <span
                           className={cn(
-                            "h-1.5 w-1.5 shrink-0 rounded-full",
-                            tip.good ? "bg-emerald-500" : "bg-amber-500"
+                            "mt-[6px] h-[6px] w-[6px] shrink-0 rounded-full",
+                            tip.good ? "bg-[#12B76A]" : "bg-[#F79009]"
                           )}
                         />
                         <span>{tip.text}</span>
@@ -2517,30 +2686,50 @@ export function ResumeBuilderContent() {
 
               {/* Design Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5">
-                <div className="flex gap-1.5">
+                <div className="flex flex-wrap gap-1.5">
                   {(
                     [
                       { id: "classic", label: "Classic ATS" },
                       { id: "modern", label: "Modern" },
                       { id: "sidebar", label: "Two-column" },
                     ] as { id: TemplateId; label: string }[]
-                  ).map((tpl) => (
-                    <button
-                      key={tpl.id}
-                      type="button"
-                      onClick={() =>
-                        setState((prev) => ({ ...prev, template: tpl.id }))
-                      }
-                      className={cn(
-                        "rounded-lg border px-2.5 py-1.5 text-xs font-bold transition",
-                        state.template === tpl.id
-                          ? "border-blue-600 bg-blue-50 text-blue-600"
-                          : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
-                      )}
-                    >
-                      {tpl.label}
-                    </button>
-                  ))}
+                  ).map((tpl) => {
+                    const isProActive = Boolean(
+                      appliedDesign?.layoutVariant &&
+                      !["classic", "modern", "sidebar"].includes(
+                        appliedDesign.layoutVariant
+                      )
+                    );
+                    return (
+                      <button
+                        key={tpl.id}
+                        type="button"
+                        onClick={() => {
+                          setAppliedDesign(null);
+                          setState((prev) => ({ ...prev, template: tpl.id }));
+                        }}
+                        className={cn(
+                          "rounded-lg border px-2.5 py-1.5 text-xs font-bold transition",
+                          !isProActive && state.template === tpl.id
+                            ? "border-blue-600 bg-blue-50 text-blue-600"
+                            : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
+                        )}
+                      >
+                        {tpl.label}
+                      </button>
+                    );
+                  })}
+                  {appliedDesign?.layoutVariant &&
+                    !["classic", "modern", "sidebar"].includes(
+                      appliedDesign.layoutVariant
+                    ) && (
+                      <button
+                        type="button"
+                        className="rounded-lg border border-blue-600 bg-blue-50 px-2.5 py-1.5 text-xs font-bold text-blue-600"
+                      >
+                        {appliedDesign.label}
+                      </button>
+                    )}
                 </div>
                 <div className="flex items-center gap-1.5">
                   {ACCENTS.map((hex) => (
@@ -2565,11 +2754,23 @@ export function ResumeBuilderContent() {
               {/* Paper Preview */}
               <div
                 data-lenis-prevent
-                className="min-h-[420px] max-h-[calc(100vh-260px)] overflow-auto overscroll-contain rounded-2xl bg-slate-200/80 p-3 sm:p-4"
+                className={cn(
+                  "min-h-[420px] max-h-[calc(100vh-260px)] overflow-auto overscroll-contain rounded-2xl bg-slate-200/80 p-3 transition-shadow sm:p-4",
+                  previewFlash && "ring-4 ring-blue-500/45"
+                )}
               >
                 <div className="mx-auto w-fit origin-top">
                   <div className="origin-top-left scale-[0.42] sm:scale-[0.58] lg:scale-[0.62] xl:scale-[0.72]">
-                    <SampleResumePaper resume={state} />
+                    <SampleResumePaper
+                      resume={state}
+                      template={state.template}
+                      accent={state.accent}
+                      variant={appliedDesign?.variant}
+                      layoutVariant={appliedDesign?.layoutVariant}
+                      darkSidebar={appliedDesign?.darkSidebar}
+                      headerBand={appliedDesign?.headerBand}
+                      serif={appliedDesign?.serif}
+                    />
                   </div>
                 </div>
               </div>
@@ -2591,6 +2792,9 @@ export function ResumeBuilderContent() {
               setPreviewTarget(null);
               setLibOpen(true);
             }}
+            onNotify={() =>
+              showToast("Premium pack is coming soon. Get the Hirance app to hear first.")
+            }
           />
 
           {/* Bottom App CTA */}
@@ -2673,6 +2877,26 @@ export function ResumeBuilderContent() {
         onUseDesign={handleUseSampleDesign}
       />
 
+      {/* ATS Checker Popup */}
+      {atsOpen && (
+        <div
+          className="fixed inset-0 z-[75] flex items-center justify-center bg-slate-900/55 p-3 sm:p-5"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Check your resume's ATS score"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setAtsOpen(false);
+          }}
+        >
+          <div
+            data-lenis-prevent
+            className="relative max-h-[90dvh] w-full max-w-[670px] overflow-y-auto overscroll-contain rounded-[20px] bg-white shadow-2xl"
+          >
+            <AtsCheckerContent embedded onClose={() => setAtsOpen(false)} />
+          </div>
+        </div>
+      )}
+
       {/* Share Sheet */}
       {shareOpen && (
         <div
@@ -2747,6 +2971,24 @@ export function ResumeBuilderContent() {
           {toast}
         </div>
       )}
+
+      {/* Print-only unscaled resume sheet (Save as PDF) */}
+      {hydrated &&
+        createPortal(
+          <div id="hrb-print-root" className="hidden" aria-hidden="true">
+            <SampleResumePaper
+              resume={state}
+              template={state.template}
+              accent={state.accent}
+              variant={appliedDesign?.variant}
+              layoutVariant={appliedDesign?.layoutVariant}
+              darkSidebar={appliedDesign?.darkSidebar}
+              headerBand={appliedDesign?.headerBand}
+              serif={appliedDesign?.serif}
+            />
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
