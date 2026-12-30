@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
+  ArrowDown,
+  ArrowUp,
   ChevronDown,
   FileCheck2,
   Plus,
@@ -87,7 +89,7 @@ function MonthYearSelect({
           const m = e.target.value;
           onChange(yearVal ? (m ? `${m} ${yearVal}` : yearVal) : m);
         }}
-        className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm text-slate-800 outline-none focus:border-blue-600"
+        className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm font-normal text-slate-800 outline-none focus:border-blue-600"
       >
         <option value="">Month</option>
         {MONTH_OPTIONS.map((m) => (
@@ -103,7 +105,7 @@ function MonthYearSelect({
           const y = e.target.value;
           onChange(y ? (monthVal ? `${monthVal} ${y}` : y) : "");
         }}
-        className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm text-slate-800 outline-none focus:border-blue-600"
+        className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm font-normal text-slate-800 outline-none focus:border-blue-600"
       >
         <option value="">Year</option>
         {YEAR_OPTIONS.map((y) => (
@@ -117,6 +119,40 @@ function MonthYearSelect({
 }
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
+import type { RoleCategory, Skill } from "@/types/masterdata";
+
+function normalizeCategoryName(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function matchResumeFieldForCategory(categoryName: string): ResumeField {
+  const norm = normalizeCategoryName(categoryName);
+  const exact = RESUME_FIELDS.find((f) => normalizeCategoryName(f.name) === norm);
+  if (exact) return exact;
+
+  const partial = RESUME_FIELDS.find((f) => {
+    const fn = normalizeCategoryName(f.name);
+    return fn.includes(norm) || norm.includes(fn);
+  });
+  if (partial) return partial;
+
+  const lower = categoryName.toLowerCase();
+  const byKw = RESUME_FIELDS.find((f) => {
+    const hay = `${f.name} ${f.title} ${f.kw || ""} ${FIELD_KW[f.id] || ""}`.toLowerCase();
+    return lower
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 3)
+      .some((w) => hay.includes(w));
+  });
+  if (byKw) return byKw;
+
+  return getFieldById("general") || RESUME_FIELDS[0];
+}
+
+interface ResumeBuilderContentProps {
+  roleCategories?: RoleCategory[];
+  apiSkills?: Skill[];
+}
 
 function FieldIcon({ id, size = 18 }: { id: string; size?: number }) {
   const path = FIELD_ICON_PATHS[id] || "";
@@ -136,15 +172,85 @@ function FieldIcon({ id, size = 18 }: { id: string; size?: number }) {
   );
 }
 
-export function ResumeBuilderContent() {
+function ScaledPaperPreview({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const outerRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.68);
+  const [paperHeight, setPaperHeight] = useState(1123);
+
+  useEffect(() => {
+    const outer = outerRef.current;
+    const inner = innerRef.current;
+    if (!outer || !inner) return;
+
+    const update = () => {
+      const availableWidth = outer.clientWidth - 28;
+      if (availableWidth > 0) {
+        setScale(Math.min(1, availableWidth / 794));
+      }
+      if (inner.scrollHeight > 0) {
+        setPaperHeight(inner.scrollHeight);
+      }
+    };
+
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(outer);
+    ro.observe(inner);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={outerRef}
+      data-lenis-prevent
+      className={cn(
+        "min-h-[420px] max-h-[calc(100vh-220px)] overflow-y-auto overflow-x-hidden overscroll-contain rounded-2xl bg-[#EEF2F6] p-3.5 transition-shadow",
+        className
+      )}
+    >
+      <div
+        className="mx-auto overflow-hidden"
+        style={{
+          width: `${Math.round(794 * scale)}px`,
+          height: `${Math.round(paperHeight * scale)}px`,
+        }}
+      >
+        <div
+          ref={innerRef}
+          className="origin-top-left"
+          style={{
+            width: "794px",
+            transform: `scale(${scale})`,
+          }}
+        >
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ResumeBuilderContent({
+  roleCategories = [],
+  apiSkills = [],
+}: ResumeBuilderContentProps = {}) {
   const [state, setState] = useState<ResumeState>(() => blankResume());
   const [hydrated, setHydrated] = useState(false);
   const [view, setView] = useState<"chooser" | "builder">("chooser");
+  const [cameFromChange, setCameFromChange] = useState(false);
   const [mobTab, setMobTab] = useState<"edit" | "preview">("edit");
   const [saveLabel, setSaveLabel] = useState("✓ Auto-saved");
 
   // Searchable field dropdown
   const [fieldQuery, setFieldQuery] = useState("");
+  const [selectedCategoryName, setSelectedCategoryName] = useState<string | null>(null);
   const [ddOpen, setDdOpen] = useState(false);
   const [levelShake, setLevelShake] = useState(false);
   const ddRef = useRef<HTMLDivElement>(null);
@@ -192,6 +298,7 @@ export function ResumeBuilderContent() {
     }
     setState(blankResume());
     setFieldQuery("");
+    setSelectedCategoryName(null);
     setHydrated(true);
   }, []);
 
@@ -341,15 +448,45 @@ export function ResumeBuilderContent() {
 
   const filteredGroups = useMemo(() => {
     const raw = fieldQuery.trim().toLowerCase();
-    const q =
-      currentField && raw === currentField.name.toLowerCase() ? "" : raw;
+    const activeLabel = (selectedCategoryName || currentField?.name || "").toLowerCase();
+    const q = activeLabel && raw === activeLabel ? "" : raw;
+
+    if (roleCategories.length > 0) {
+      const apiItems = roleCategories.map((cat) => {
+        const matched = matchResumeFieldForCategory(cat.name);
+        return {
+          key: cat.id,
+          displayName: cat.name,
+          field: matched,
+        };
+      });
+
+      const hits = !q
+        ? apiItems
+        : apiItems.filter((item) => {
+            const hay = `${item.displayName} ${item.field.name} ${item.field.kw || ""} ${FIELD_KW[item.field.id] || ""} ${(SKILL_SUGGESTIONS[item.field.id] || []).join(" ")}`.toLowerCase();
+            return q.includes(" ")
+              ? hay.includes(q)
+              : hay.split(/[^a-z0-9.+#]+/).some((w) => w.startsWith(q));
+          });
+
+      return hits.length > 0
+        ? [
+            {
+              name: q ? "Matching categories" : "Job Categories",
+              items: hits,
+            },
+          ]
+        : [];
+    }
 
     if (!q) {
       return FIELD_GROUPS.map((g) => ({
         name: g.name,
-        fields: g.ids
+        items: g.ids
           .map((id) => RESUME_FIELDS.find((f) => f.id === id))
-          .filter((f): f is ResumeField => Boolean(f)),
+          .filter((f): f is ResumeField => Boolean(f))
+          .map((f) => ({ key: f.id, displayName: f.name, field: f })),
       }));
     }
 
@@ -363,24 +500,97 @@ export function ResumeBuilderContent() {
         : t.split(/[^a-z0-9.+#]+/).some((w) => w.startsWith(q));
     });
 
-    return hits.length > 0 ? [{ name: "Matching fields", fields: hits }] : [];
-  }, [fieldQuery, currentField]);
+    return hits.length > 0
+      ? [
+          {
+            name: "Matching fields",
+            items: hits.map((f) => ({ key: f.id, displayName: f.name, field: f })),
+          },
+        ]
+      : [];
+  }, [fieldQuery, currentField, selectedCategoryName, roleCategories]);
 
-  const selectField = (f: ResumeField) => {
+  const selectField = (f: ResumeField, displayName?: string) => {
+    const label = displayName || f.name;
     setState((prev) => ({
       ...prev,
       field: f.id,
       personal: {
         ...prev.personal,
-        title: prev.personal.title || f.title,
+        title: prev.personal.title || (displayName ? displayName : f.title),
       },
     }));
-    setFieldQuery(f.name);
+    setSelectedCategoryName(label);
+    setFieldQuery(label);
     setDdOpen(false);
   };
 
   const selectLevel = (lvl: ExperienceLevel) => {
     setState((prev) => ({ ...prev, level: lvl }));
+  };
+
+  const validateStep = (stepId: string): string | null => {
+    if (stepId === "personal") {
+      const P = state.personal;
+      if (!P.name.trim()) return "Please enter your full name";
+      if (!P.title.trim()) return "Please enter your job title / headline";
+      if (!P.email.trim()) return "Please enter your email address";
+      if (!P.phone.trim()) return "Please enter your phone number";
+      return null;
+    }
+    if (stepId === "education") {
+      if (state.education.length === 0) return "Please add at least one education entry";
+      for (let i = 0; i < state.education.length; i++) {
+        const edu = state.education[i];
+        if (!edu.degree.trim()) {
+          return `Please enter Degree / Class for Education ${i + 1}`;
+        }
+        if (!edu.school.trim()) {
+          return `Please enter College / School for Education ${i + 1}`;
+        }
+      }
+      return null;
+    }
+    if (stepId === "experience" || stepId === "work") {
+      if (state.experience.length === 0) return "Please add at least one job entry";
+      for (let i = 0; i < state.experience.length; i++) {
+        const exp = state.experience[i];
+        if (!exp.role.trim()) {
+          return `Please enter Job title for Job ${i + 1}`;
+        }
+        if (!exp.company.trim()) {
+          return `Please enter Company for Job ${i + 1}`;
+        }
+      }
+      return null;
+    }
+    if (stepId === "projects") {
+      for (let i = 0; i < state.projects.length; i++) {
+        if (!state.projects[i].title.trim()) {
+          return `Please enter Project title for Project ${i + 1}`;
+        }
+      }
+      return null;
+    }
+    return null;
+  };
+
+  const handleGoToStep = (targetIdx: number) => {
+    if (targetIdx <= safeStep) {
+      setState((prev) => ({ ...prev, step: targetIdx }));
+      return;
+    }
+    for (let i = safeStep; i < targetIdx; i++) {
+      const err = validateStep(steps[i]?.id || "");
+      if (err) {
+        if (i !== safeStep) {
+          setState((prev) => ({ ...prev, step: i }));
+        }
+        showToast(err);
+        return;
+      }
+    }
+    setState((prev) => ({ ...prev, step: targetIdx }));
   };
 
   const handleStartBuilder = () => {
@@ -415,6 +625,21 @@ export function ResumeBuilderContent() {
             end: "",
           },
         ],
+      experience:
+        prev.level === "experienced" && !prev.experience.length
+          ? [
+            {
+              id: createId("exp"),
+              role: "",
+              company: "",
+              city: "",
+              start: "",
+              end: "",
+              current: false,
+              desc: "",
+            },
+          ]
+          : prev.experience,
       projects:
         prev.level === "fresher" && !prev.projects.length
           ? [
@@ -429,6 +654,7 @@ export function ResumeBuilderContent() {
           : prev.projects,
     }));
     if (state.level) setSampleZoneLevel(state.level);
+    setCameFromChange(false);
     setView("builder");
     setMobTab("edit");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -441,7 +667,9 @@ export function ResumeBuilderContent() {
     const fresh = blankResume();
     setState(fresh);
     setFieldQuery("");
+    setSelectedCategoryName(null);
     setJdMatched(null);
+    setCameFromChange(false);
     setView("chooser");
     try {
       localStorage.removeItem(RESUME_STORAGE_KEY);
@@ -655,7 +883,45 @@ export function ResumeBuilderContent() {
     showToast("Downloaded plain text resume");
   };
 
-  const suggestedSkills = (state.field && SKILL_SUGGESTIONS[state.field]) || SKILL_SUGGESTIONS.swdev;
+  const suggestedSkills = useMemo(() => {
+    const fallback =
+      (state.field && SKILL_SUGGESTIONS[state.field]) || SKILL_SUGGESTIONS.swdev;
+    if (!apiSkills.length) return fallback;
+
+    const uniqueNames = (list: Skill[]) => {
+      const seen = new Set<string>();
+      const out: string[] = [];
+      for (const s of list) {
+        const name = (s.name || "").trim();
+        const key = name.toLowerCase();
+        if (name && !seen.has(key)) {
+          seen.add(key);
+          out.push(name);
+        }
+      }
+      return out;
+    };
+
+    const catLabel = selectedCategoryName || currentField?.name || "";
+    const normCat = normalizeCategoryName(catLabel);
+    const byCategory = normCat
+      ? apiSkills.filter((s) => {
+          const sc = normalizeCategoryName(s.category || "");
+          return Boolean(sc && (sc === normCat || sc.includes(normCat) || normCat.includes(sc)));
+        })
+      : [];
+
+    if (byCategory.length >= 4) {
+      return uniqueNames(byCategory).slice(0, 12);
+    }
+
+    const fallbackSet = new Set(fallback.map((x) => x.toLowerCase()));
+    const prioritized = apiSkills.filter((s) =>
+      fallbackSet.has((s.name || "").trim().toLowerCase())
+    );
+    const combined = uniqueNames([...byCategory, ...prioritized, ...apiSkills]);
+    return combined.length ? combined.slice(0, 12) : fallback;
+  }, [apiSkills, state.field, selectedCategoryName, currentField]);
   const shareUrl = `${siteConfig.url}/resume-builder`;
   const shareMessage = `I just built my resume for free on Hirance Resume Builder (${shareUrl}). Try it out!`;
 
@@ -805,15 +1071,18 @@ export function ResumeBuilderContent() {
                         <div className="px-3 pb-1 pt-2.5 text-xs font-semibold text-slate-500">
                           {group.name}
                         </div>
-                        {group.fields.map((f) => {
-                          const selected = state.field === f.id;
+                        {group.items.map((item) => {
+                          const f = item.field;
+                          const selected = selectedCategoryName
+                            ? selectedCategoryName === item.displayName
+                            : state.field === f.id;
                           return (
                             <button
-                              key={f.id}
+                              key={item.key}
                               type="button"
                               role="option"
                               aria-selected={selected}
-                              onClick={() => selectField(f)}
+                              onClick={() => selectField(f, item.displayName)}
                               className={cn(
                                 "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition",
                                 selected
@@ -831,7 +1100,7 @@ export function ResumeBuilderContent() {
                               >
                                 <FieldIcon id={f.id} size={17} />
                               </span>
-                              <span className="flex-1 truncate">{f.name}</span>
+                              <span className="flex-1 truncate">{item.displayName}</span>
                               {selected && <span className="font-bold text-blue-600">✓</span>}
                             </button>
                           );
@@ -881,6 +1150,33 @@ export function ResumeBuilderContent() {
               Build Resume
             </button>
           </div>
+
+          {/* Saved Draft Bar (shown only when returning via Change while editing) */}
+          {cameFromChange && state.personal.name && state.field && state.level && (
+            <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-slate-200 bg-white py-2 pl-4 pr-2 text-sm text-slate-600">
+              <span>
+                Saved draft: <b className="text-slate-900">{state.personal.name}</b> ·{" "}
+                {selectedCategoryName || currentField?.name}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setCameFromChange(false);
+                  setView("builder");
+                }}
+                className="rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-slate-800"
+              >
+                Continue editing
+              </button>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-red-600 hover:border-red-200"
+              >
+                Start new
+              </button>
+            </div>
+          )}
 
           {/* Perks */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] font-medium text-slate-700">
@@ -1084,7 +1380,7 @@ export function ResumeBuilderContent() {
               </span>
               <div className="leading-tight">
                 <b className="block font-display text-[15px] text-slate-900">
-                  {currentField?.name || "Select Field"}
+                  {selectedCategoryName || currentField?.name || "Select Field"}
                 </b>
                 <span className="text-xs font-medium text-slate-500">
                   {state.level === "experienced" ? "Experienced resume" : "Fresher resume"}
@@ -1092,7 +1388,10 @@ export function ResumeBuilderContent() {
               </div>
               <button
                 type="button"
-                onClick={() => setView("chooser")}
+                onClick={() => {
+                  setCameFromChange(true);
+                  setView("chooser");
+                }}
                 className="ml-2 text-sm font-semibold text-blue-600 underline decoration-blue-600/30 underline-offset-4 hover:decoration-blue-600"
               >
                 Change
@@ -1134,7 +1433,7 @@ export function ResumeBuilderContent() {
               <button
                 key={s.id}
                 type="button"
-                onClick={() => setState((prev) => ({ ...prev, step: idx }))}
+                onClick={() => handleGoToStep(idx)}
                 className={cn(
                   "flex min-w-[130px] flex-1 items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition",
                   idx === safeStep
@@ -1224,7 +1523,7 @@ export function ResumeBuilderContent() {
 
                   <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1 block text-xs font-bold text-slate-700">
+                      <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                         Full name <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -1241,7 +1540,7 @@ export function ResumeBuilderContent() {
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-bold text-slate-700">
+                      <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                         Job title / headline <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -1258,7 +1557,7 @@ export function ResumeBuilderContent() {
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-bold text-slate-700">
+                      <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                         Email <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -1275,7 +1574,7 @@ export function ResumeBuilderContent() {
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-bold text-slate-700">
+                      <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                         Phone <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -1292,7 +1591,7 @@ export function ResumeBuilderContent() {
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-bold text-slate-700">
+                      <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                         City
                       </label>
                       <input
@@ -1309,7 +1608,7 @@ export function ResumeBuilderContent() {
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-bold text-slate-700">
+                      <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                         LinkedIn
                       </label>
                       <input
@@ -1326,7 +1625,7 @@ export function ResumeBuilderContent() {
                       />
                     </div>
                     <div className="sm:col-span-2">
-                      <label className="mb-1 block text-xs font-bold text-slate-700">
+                      <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                         GitHub / Portfolio / Website
                       </label>
                       <input
@@ -1344,7 +1643,7 @@ export function ResumeBuilderContent() {
                     </div>
                     <div className="sm:col-span-2">
                       <div className="mb-1 flex items-center justify-between gap-2">
-                        <label className="text-xs font-bold text-slate-700">
+                        <label className="text-[12.5px] font-bold text-slate-700">
                           {state.level === "fresher"
                             ? "Career Objective"
                             : "Professional Summary"}
@@ -1420,23 +1719,57 @@ export function ResumeBuilderContent() {
                           <b className="truncate text-xs font-bold text-slate-900">
                             {edu.degree || `Education ${idx + 1}`}
                           </b>
-                          <button
-                            type="button"
-                            aria-label="Remove education"
-                            onClick={() =>
-                              setState((prev) => ({
-                                ...prev,
-                                education: prev.education.filter((x) => x.id !== edu.id),
-                              }))
-                            }
-                            className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-red-500 hover:text-red-600"
-                          >
-                            <X className="h-3.5 w-3.5" aria-hidden="true" />
-                          </button>
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            {idx > 0 && (
+                              <button
+                                type="button"
+                                aria-label="Move education up"
+                                onClick={() =>
+                                  setState((prev) => {
+                                    const next = [...prev.education];
+                                    [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+                                    return { ...prev, education: next };
+                                  })
+                                }
+                                className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 transition hover:border-blue-500 hover:text-blue-600"
+                              >
+                                <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
+                            )}
+                            {idx < state.education.length - 1 && (
+                              <button
+                                type="button"
+                                aria-label="Move education down"
+                                onClick={() =>
+                                  setState((prev) => {
+                                    const next = [...prev.education];
+                                    [next[idx], next[idx + 1]] = [next[idx + 1], next[idx]];
+                                    return { ...prev, education: next };
+                                  })
+                                }
+                                className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 transition hover:border-blue-500 hover:text-blue-600"
+                              >
+                                <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              aria-label="Remove education"
+                              onClick={() =>
+                                setState((prev) => ({
+                                  ...prev,
+                                  education: prev.education.filter((x) => x.id !== edu.id),
+                                }))
+                              }
+                              className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 transition hover:border-red-500 hover:text-red-600"
+                            >
+                              <X className="h-3.5 w-3.5" aria-hidden="true" />
+                            </button>
+                          </div>
                         </div>
                         <div className="grid grid-cols-1 gap-3 p-3.5 sm:grid-cols-2">
                           <div>
-                            <label className="mb-1 block text-xs font-bold text-slate-700">
+                            <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                               Degree / Class <span className="text-red-500">*</span>
                             </label>
                             <input
@@ -1459,7 +1792,7 @@ export function ResumeBuilderContent() {
                             />
                           </div>
                           <div>
-                            <label className="mb-1 block text-xs font-bold text-slate-700">
+                            <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                               College / School <span className="text-red-500">*</span>
                             </label>
                             <input
@@ -1482,7 +1815,7 @@ export function ResumeBuilderContent() {
                             />
                           </div>
                           <div>
-                            <label className="mb-1 block text-xs font-bold text-slate-700">
+                            <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                               University / Board
                             </label>
                             <input
@@ -1505,7 +1838,7 @@ export function ResumeBuilderContent() {
                             />
                           </div>
                           <div>
-                            <label className="mb-1 block text-xs font-bold text-slate-700">
+                            <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                               CGPA / Percentage
                             </label>
                             <input
@@ -1524,7 +1857,7 @@ export function ResumeBuilderContent() {
                             />
                           </div>
                           <div>
-                            <label className="mb-1 block text-xs font-bold text-slate-700">
+                            <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                               Start
                             </label>
                             <MonthYearSelect
@@ -1541,7 +1874,7 @@ export function ResumeBuilderContent() {
                             />
                           </div>
                           <div>
-                            <label className="mb-1 block text-xs font-bold text-slate-700">
+                            <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                               End (or expected)
                             </label>
                             <MonthYearSelect
@@ -1591,113 +1924,149 @@ export function ResumeBuilderContent() {
               {(activeStepId === "experience" || activeStepId === "work") && (
                 <div>
                   <h2 className="font-display text-2xl font-bold text-slate-900">
-                    {activeStepId === "work" ? "Work & Training" : "Experience"}
+                    {activeStepId === "work" ? "Work & Training" : "Work Experience"}
                   </h2>
                   <p className="mb-5 mt-1 text-sm text-slate-500">
-                    List your most recent role first. Use action words and measurable results.
+                    Latest job first. Recruiters look for results and numbers.
                   </p>
                   <div className="space-y-3">
                     {state.experience.map((exp, idx) => (
                       <div
                         key={exp.id}
-                        className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50/70"
+                        className="rounded-2xl border border-slate-200 bg-white p-4"
                       >
-                        <div className="flex items-center justify-between border-b border-slate-200 bg-white px-3.5 py-2.5">
-                          <b className="truncate text-xs font-bold text-slate-900">
-                            {exp.role || exp.company || `Experience #${idx + 1}`}
+                        <div className="mb-3 flex items-center justify-between gap-2">
+                          <b className="truncate text-[13px] font-bold text-slate-900">
+                            {exp.role || exp.company || `Job ${idx + 1}`}
                           </b>
                           <button
                             type="button"
-                            aria-label="Remove experience"
+                            aria-label="Remove job"
                             onClick={() =>
                               setState((prev) => ({
                                 ...prev,
                                 experience: prev.experience.filter((x) => x.id !== exp.id),
                               }))
                             }
-                            className="rounded-md p-1 text-slate-400 hover:text-red-600"
+                            className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-slate-200 text-slate-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
                           >
-                            <Trash2 className="h-4 w-4" aria-hidden="true" />
+                            <X className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                         </div>
-                        <div className="grid grid-cols-1 gap-3 p-3.5 sm:grid-cols-2">
-                          <input
-                            type="text"
-                            placeholder="Job Title / Role"
-                            value={exp.role}
-                            onChange={(e) =>
-                              setState((prev) => ({
-                                ...prev,
-                                experience: prev.experience.map((x) =>
-                                  x.id === exp.id ? { ...x, role: e.target.value } : x
-                                ),
-                              }))
-                            }
-                            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600"
-                          />
-                          <input
-                            type="text"
-                            placeholder="Company Name"
-                            value={exp.company}
-                            onChange={(e) =>
-                              setState((prev) => ({
-                                ...prev,
-                                experience: prev.experience.map((x) =>
-                                  x.id === exp.id ? { ...x, company: e.target.value } : x
-                                ),
-                              }))
-                            }
-                            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600"
-                          />
-                          <input
-                            type="text"
-                            placeholder="Start (e.g., Jan 2023)"
-                            value={exp.start}
-                            onChange={(e) =>
-                              setState((prev) => ({
-                                ...prev,
-                                experience: prev.experience.map((x) =>
-                                  x.id === exp.id ? { ...x, start: e.target.value } : x
-                                ),
-                              }))
-                            }
-                            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600"
-                          />
-                          <input
-                            type="text"
-                            placeholder="End (e.g., Dec 2025)"
-                            disabled={exp.current}
-                            value={exp.current ? "Present" : exp.end}
-                            onChange={(e) =>
-                              setState((prev) => ({
-                                ...prev,
-                                experience: prev.experience.map((x) =>
-                                  x.id === exp.id ? { ...x, end: e.target.value } : x
-                                ),
-                              }))
-                            }
-                            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600 disabled:bg-slate-100"
-                          />
-                          <label className="flex items-center gap-2 text-xs font-medium text-slate-700 sm:col-span-2">
+                        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                          <label className="flex flex-col gap-1.5 text-[12.5px] font-bold text-slate-800">
+                            <span>
+                              Job title <span className="text-red-500">*</span>
+                            </span>
                             <input
-                              type="checkbox"
-                              checked={exp.current}
+                              type="text"
+                              placeholder="Software Developer"
+                              value={exp.role}
                               onChange={(e) =>
                                 setState((prev) => ({
                                   ...prev,
                                   experience: prev.experience.map((x) =>
-                                    x.id === exp.id ? { ...x, current: e.target.checked } : x
+                                    x.id === exp.id ? { ...x, role: e.target.value } : x
                                   ),
                                 }))
                               }
-                              className="accent-blue-600"
+                              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-normal text-slate-900 outline-none focus:border-blue-600"
                             />
-                            I currently work here
                           </label>
+                          <label className="flex flex-col gap-1.5 text-[12.5px] font-bold text-slate-800">
+                            <span>
+                              Company <span className="text-red-500">*</span>
+                            </span>
+                            <input
+                              type="text"
+                              placeholder="Infosys"
+                              value={exp.company}
+                              onChange={(e) =>
+                                setState((prev) => ({
+                                  ...prev,
+                                  experience: prev.experience.map((x) =>
+                                    x.id === exp.id ? { ...x, company: e.target.value } : x
+                                  ),
+                                }))
+                              }
+                              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-normal text-slate-900 outline-none focus:border-blue-600"
+                            />
+                          </label>
+                          <label className="flex flex-col gap-1.5 text-[12.5px] font-bold text-slate-800">
+                            <span>Location</span>
+                            <input
+                              type="text"
+                              placeholder="Noida"
+                              value={exp.city || ""}
+                              onChange={(e) =>
+                                setState((prev) => ({
+                                  ...prev,
+                                  experience: prev.experience.map((x) =>
+                                    x.id === exp.id ? { ...x, city: e.target.value } : x
+                                  ),
+                                }))
+                              }
+                              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-normal text-slate-900 outline-none focus:border-blue-600"
+                            />
+                          </label>
+                          <div className="flex items-end pb-2">
+                            <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800">
+                              <input
+                                type="checkbox"
+                                checked={exp.current}
+                                onChange={(e) =>
+                                  setState((prev) => ({
+                                    ...prev,
+                                    experience: prev.experience.map((x) =>
+                                      x.id === exp.id ? { ...x, current: e.target.checked } : x
+                                    ),
+                                  }))
+                                }
+                                className="h-4 w-4 rounded border-slate-300 accent-blue-600"
+                              />
+                              I currently work here
+                            </label>
+                          </div>
+                          <div className="flex flex-col gap-1.5 text-[12.5px] font-bold text-slate-800">
+                            <span>Start</span>
+                            <MonthYearSelect
+                              label="Start"
+                              value={exp.start}
+                              onChange={(val) =>
+                                setState((prev) => ({
+                                  ...prev,
+                                  experience: prev.experience.map((x) =>
+                                    x.id === exp.id ? { ...x, start: val } : x
+                                  ),
+                                }))
+                              }
+                            />
+                          </div>
+                          <div className="flex flex-col gap-1.5 text-[12.5px] font-bold text-slate-800">
+                            <span>End</span>
+                            {exp.current ? (
+                              <div className="flex h-[38px] items-center rounded-lg border border-slate-200 bg-slate-100 px-3 text-sm font-normal text-slate-500">
+                                Present
+                              </div>
+                            ) : (
+                              <MonthYearSelect
+                                label="End"
+                                value={exp.end}
+                                onChange={(val) =>
+                                  setState((prev) => ({
+                                    ...prev,
+                                    experience: prev.experience.map((x) =>
+                                      x.id === exp.id ? { ...x, end: val } : x
+                                    ),
+                                  }))
+                                }
+                              />
+                            )}
+                          </div>
                           <div className="sm:col-span-2">
-                            <div className="mb-1 flex items-center justify-between">
-                              <span className="text-xs font-bold text-slate-700">
-                                Key responsibilities & results (one per line)
+                            <div className="mb-1.5 flex items-center justify-between gap-2">
+                              <span className="text-[12.5px] font-bold text-slate-800">
+                                Key work &amp; achievements
                               </span>
                               <button
                                 type="button"
@@ -1725,7 +2094,7 @@ export function ResumeBuilderContent() {
                             </div>
                             <textarea
                               rows={4}
-                              placeholder="One achievement per line..."
+                              placeholder="One point per line..."
                               value={exp.desc}
                               onChange={(e) =>
                                 setState((prev) => ({
@@ -1735,10 +2104,10 @@ export function ResumeBuilderContent() {
                                   ),
                                 }))
                               }
-                              className="w-full resize-y rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600"
+                              className="w-full resize-y rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-normal text-slate-900 outline-none focus:border-blue-600"
                             />
-                            <div className="mt-1.5 flex flex-wrap gap-1">
-                              {ACTION_VERBS.slice(0, 8).map((verb) => (
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                              {ACTION_VERBS.slice(0, 12).map((verb) => (
                                 <button
                                   key={verb}
                                   type="button"
@@ -1755,12 +2124,15 @@ export function ResumeBuilderContent() {
                                       ),
                                     }))
                                   }
-                                  className="rounded border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-600 hover:border-blue-500 hover:text-blue-600"
+                                  className="rounded-md border border-slate-200 bg-white px-2.5 py-0.5 text-[11.5px] font-semibold text-slate-600 transition hover:border-blue-500 hover:text-blue-600"
                                 >
-                                  + {verb}
+                                  {verb}
                                 </button>
                               ))}
                             </div>
+                            <p className="mt-2 text-[11.5px] text-slate-500">
+                              3–5 points. Numbers stand out: users, %, ₹, time saved.
+                            </p>
                           </div>
                         </div>
                       </div>
@@ -1789,7 +2161,7 @@ export function ResumeBuilderContent() {
                     className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-blue-300 px-4 py-3 text-sm font-bold text-blue-600 transition hover:bg-blue-50"
                   >
                     <Plus className="h-4 w-4" aria-hidden="true" />
-                    Add Experience
+                    Add another job
                   </button>
                 </div>
               )}
@@ -1816,23 +2188,57 @@ export function ResumeBuilderContent() {
                             <b className="truncate text-xs font-bold text-slate-900">
                               {proj.title || `Project ${idx + 1}`}
                             </b>
-                            <button
-                              type="button"
-                              aria-label="Remove project"
-                              onClick={() =>
-                                setState((prev) => ({
-                                  ...prev,
-                                  projects: prev.projects.filter((x) => x.id !== proj.id),
-                                }))
-                              }
-                              className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-red-500 hover:text-red-600"
-                            >
-                              <X className="h-3.5 w-3.5" aria-hidden="true" />
-                            </button>
+                            <div className="flex shrink-0 items-center gap-1.5">
+                              {idx > 0 && (
+                                <button
+                                  type="button"
+                                  aria-label="Move project up"
+                                  onClick={() =>
+                                    setState((prev) => {
+                                      const next = [...prev.projects];
+                                      [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+                                      return { ...prev, projects: next };
+                                    })
+                                  }
+                                  className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 transition hover:border-blue-500 hover:text-blue-600"
+                                >
+                                  <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                              )}
+                              {idx < state.projects.length - 1 && (
+                                <button
+                                  type="button"
+                                  aria-label="Move project down"
+                                  onClick={() =>
+                                    setState((prev) => {
+                                      const next = [...prev.projects];
+                                      [next[idx], next[idx + 1]] = [next[idx + 1], next[idx]];
+                                      return { ...prev, projects: next };
+                                    })
+                                  }
+                                  className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 transition hover:border-blue-500 hover:text-blue-600"
+                                >
+                                  <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                aria-label="Remove project"
+                                onClick={() =>
+                                  setState((prev) => ({
+                                    ...prev,
+                                    projects: prev.projects.filter((x) => x.id !== proj.id),
+                                  }))
+                                }
+                                className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 transition hover:border-red-500 hover:text-red-600"
+                              >
+                                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
+                            </div>
                           </div>
                           <div className="grid grid-cols-1 gap-3 p-3.5 sm:grid-cols-2">
                             <div>
-                              <label className="mb-1 block text-xs font-bold text-slate-700">
+                              <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                                 Project title <span className="text-red-500">*</span>
                               </label>
                               <input
@@ -1851,7 +2257,7 @@ export function ResumeBuilderContent() {
                               />
                             </div>
                             <div>
-                              <label className="mb-1 block text-xs font-bold text-slate-700">
+                              <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                                 Tools / tech used
                               </label>
                               <input
@@ -1870,7 +2276,7 @@ export function ResumeBuilderContent() {
                               />
                             </div>
                             <div className="sm:col-span-2">
-                              <label className="mb-1 block text-xs font-bold text-slate-700">
+                              <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                                 Link (GitHub / live / Drive)
                               </label>
                               <input
@@ -1890,7 +2296,7 @@ export function ResumeBuilderContent() {
                             </div>
                             <div className="sm:col-span-2">
                               <div className="mb-1 flex items-center justify-between gap-2">
-                                <label className="text-xs font-bold text-slate-700">
+                                <label className="text-[12.5px] font-bold text-slate-700">
                                   What did you do?
                                 </label>
                                 <button
@@ -1999,23 +2405,57 @@ export function ResumeBuilderContent() {
                             <b className="truncate text-xs font-bold text-slate-900">
                               {item.role || item.company || `Internship ${idx + 1}`}
                             </b>
-                            <button
-                              type="button"
-                              aria-label="Remove internship"
-                              onClick={() =>
-                                setState((prev) => ({
-                                  ...prev,
-                                  internships: prev.internships.filter((x) => x.id !== item.id),
-                                }))
-                              }
-                              className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-red-500 hover:text-red-600"
-                            >
-                              <X className="h-3.5 w-3.5" aria-hidden="true" />
-                            </button>
+                            <div className="flex shrink-0 items-center gap-1.5">
+                              {idx > 0 && (
+                                <button
+                                  type="button"
+                                  aria-label="Move internship up"
+                                  onClick={() =>
+                                    setState((prev) => {
+                                      const next = [...prev.internships];
+                                      [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+                                      return { ...prev, internships: next };
+                                    })
+                                  }
+                                  className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 transition hover:border-blue-500 hover:text-blue-600"
+                                >
+                                  <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                              )}
+                              {idx < state.internships.length - 1 && (
+                                <button
+                                  type="button"
+                                  aria-label="Move internship down"
+                                  onClick={() =>
+                                    setState((prev) => {
+                                      const next = [...prev.internships];
+                                      [next[idx], next[idx + 1]] = [next[idx + 1], next[idx]];
+                                      return { ...prev, internships: next };
+                                    })
+                                  }
+                                  className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 transition hover:border-blue-500 hover:text-blue-600"
+                                >
+                                  <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                aria-label="Remove internship"
+                                onClick={() =>
+                                  setState((prev) => ({
+                                    ...prev,
+                                    internships: prev.internships.filter((x) => x.id !== item.id),
+                                  }))
+                                }
+                                className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 transition hover:border-red-500 hover:text-red-600"
+                              >
+                                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
+                            </div>
                           </div>
                           <div className="grid grid-cols-1 gap-3 p-3.5 sm:grid-cols-2">
                             <div>
-                              <label className="mb-1 block text-xs font-bold text-slate-700">
+                              <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                                 Role
                               </label>
                               <input
@@ -2034,7 +2474,7 @@ export function ResumeBuilderContent() {
                               />
                             </div>
                             <div>
-                              <label className="mb-1 block text-xs font-bold text-slate-700">
+                              <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                                 Company
                               </label>
                               <input
@@ -2053,7 +2493,7 @@ export function ResumeBuilderContent() {
                               />
                             </div>
                             <div>
-                              <label className="mb-1 block text-xs font-bold text-slate-700">
+                              <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                                 Start
                               </label>
                               <MonthYearSelect
@@ -2070,7 +2510,7 @@ export function ResumeBuilderContent() {
                               />
                             </div>
                             <div>
-                              <label className="mb-1 block text-xs font-bold text-slate-700">
+                              <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                                 End
                               </label>
                               <MonthYearSelect
@@ -2088,7 +2528,7 @@ export function ResumeBuilderContent() {
                             </div>
                             <div className="sm:col-span-2">
                               <div className="mb-1 flex items-center justify-between gap-2">
-                                <label className="text-xs font-bold text-slate-700">
+                                <label className="text-[12.5px] font-bold text-slate-700">
                                   What you did
                                 </label>
                                 <button
@@ -2200,7 +2640,7 @@ export function ResumeBuilderContent() {
                       {state.skills.map((skill) => (
                         <span
                           key={skill}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 py-1 pl-2.5 pr-1.5 text-xs font-semibold text-white"
+                          className="inline-flex items-center gap-1.5 rounded-[8px] bg-blue-600 py-1 pl-2.5 pr-1.5 text-xs font-semibold text-white"
                         >
                           {skill}
                           <button
@@ -2230,7 +2670,7 @@ export function ResumeBuilderContent() {
                     {suggestedSkills.filter((s) => !state.skills.includes(s)).length > 0 && (
                       <div className="mt-2">
                         <p className="mb-1.5 text-[11.5px] text-slate-500">
-                          Popular in {currentField?.name || "your field"}:
+                          Popular in {selectedCategoryName || currentField?.name || "your field"}:
                         </p>
                         <div className="flex flex-wrap gap-1.5">
                           {suggestedSkills
@@ -2268,23 +2708,57 @@ export function ResumeBuilderContent() {
                             <b className="truncate text-xs font-bold text-slate-900">
                               {cert.name || `Certification ${idx + 1}`}
                             </b>
-                            <button
-                              type="button"
-                              aria-label="Remove certification"
-                              onClick={() =>
-                                setState((prev) => ({
-                                  ...prev,
-                                  certs: prev.certs.filter((x) => x.id !== cert.id),
-                                }))
-                              }
-                              className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 hover:border-red-500 hover:text-red-600"
-                            >
-                              <X className="h-3.5 w-3.5" aria-hidden="true" />
-                            </button>
+                            <div className="flex shrink-0 items-center gap-1.5">
+                              {idx > 0 && (
+                                <button
+                                  type="button"
+                                  aria-label="Move certification up"
+                                  onClick={() =>
+                                    setState((prev) => {
+                                      const next = [...prev.certs];
+                                      [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+                                      return { ...prev, certs: next };
+                                    })
+                                  }
+                                  className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 transition hover:border-blue-500 hover:text-blue-600"
+                                >
+                                  <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                              )}
+                              {idx < state.certs.length - 1 && (
+                                <button
+                                  type="button"
+                                  aria-label="Move certification down"
+                                  onClick={() =>
+                                    setState((prev) => {
+                                      const next = [...prev.certs];
+                                      [next[idx], next[idx + 1]] = [next[idx + 1], next[idx]];
+                                      return { ...prev, certs: next };
+                                    })
+                                  }
+                                  className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 transition hover:border-blue-500 hover:text-blue-600"
+                                >
+                                  <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                aria-label="Remove certification"
+                                onClick={() =>
+                                  setState((prev) => ({
+                                    ...prev,
+                                    certs: prev.certs.filter((x) => x.id !== cert.id),
+                                  }))
+                                }
+                                className="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-500 transition hover:border-red-500 hover:text-red-600"
+                              >
+                                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
+                            </div>
                           </div>
                           <div className="grid grid-cols-1 gap-3 p-3.5 sm:grid-cols-2">
                             <div>
-                              <label className="mb-1 block text-xs font-bold text-slate-700">
+                              <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                                 Certificate
                               </label>
                               <input
@@ -2303,7 +2777,7 @@ export function ResumeBuilderContent() {
                               />
                             </div>
                             <div>
-                              <label className="mb-1 block text-xs font-bold text-slate-700">
+                              <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                                 Issued by
                               </label>
                               <input
@@ -2322,7 +2796,7 @@ export function ResumeBuilderContent() {
                               />
                             </div>
                             <div>
-                              <label className="mb-1 block text-xs font-bold text-slate-700">
+                              <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                                 Year
                               </label>
                               <input
@@ -2369,7 +2843,7 @@ export function ResumeBuilderContent() {
                       <span className="text-xs font-medium text-slate-500">Optional</span>
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-bold text-slate-700">
+                      <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                         Languages
                       </label>
                       <input
@@ -2383,7 +2857,7 @@ export function ResumeBuilderContent() {
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-bold text-slate-700">
+                      <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                         Achievements / Activities
                       </label>
                       <textarea
@@ -2397,7 +2871,7 @@ export function ResumeBuilderContent() {
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-bold text-slate-700">
+                      <label className="mb-1 block text-[12.5px] font-bold text-slate-700">
                         Hobbies
                       </label>
                       <input
@@ -2426,26 +2900,24 @@ export function ResumeBuilderContent() {
 
               {/* Step Navigation */}
               <div className="mt-6 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-200 pt-4">
-                <button
-                  type="button"
-                  disabled={safeStep === 0}
-                  onClick={() =>
-                    setState((prev) => ({ ...prev, step: Math.max(0, safeStep - 1) }))
-                  }
-                  className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-slate-900 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  Back
-                </button>
+                {safeStep > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setState((prev) => ({ ...prev, step: Math.max(0, safeStep - 1) }))
+                    }
+                    className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-slate-900"
+                  >
+                    Back
+                  </button>
+                ) : (
+                  <span />
+                )}
 
                 {safeStep < steps.length - 1 ? (
                   <button
                     type="button"
-                    onClick={() =>
-                      setState((prev) => ({
-                        ...prev,
-                        step: Math.min(steps.length - 1, safeStep + 1),
-                      }))
-                    }
+                    onClick={() => handleGoToStep(Math.min(steps.length - 1, safeStep + 1))}
                     className="rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
                   >
                     Continue
@@ -2752,35 +3224,27 @@ export function ResumeBuilderContent() {
               </div>
 
               {/* Paper Preview */}
-              <div
-                data-lenis-prevent
-                className={cn(
-                  "min-h-[420px] max-h-[calc(100vh-260px)] overflow-auto overscroll-contain rounded-2xl bg-slate-200/80 p-3 transition-shadow sm:p-4",
-                  previewFlash && "ring-4 ring-blue-500/45"
-                )}
+              <ScaledPaperPreview
+                className={cn(previewFlash && "ring-4 ring-blue-500/45")}
               >
-                <div className="mx-auto w-fit origin-top">
-                  <div className="origin-top-left scale-[0.42] sm:scale-[0.58] lg:scale-[0.62] xl:scale-[0.72]">
-                    <SampleResumePaper
-                      resume={state}
-                      template={state.template}
-                      accent={state.accent}
-                      variant={appliedDesign?.variant}
-                      layoutVariant={appliedDesign?.layoutVariant}
-                      darkSidebar={appliedDesign?.darkSidebar}
-                      headerBand={appliedDesign?.headerBand}
-                      serif={appliedDesign?.serif}
-                    />
-                  </div>
-                </div>
-              </div>
+                <SampleResumePaper
+                  resume={state}
+                  template={state.template}
+                  accent={state.accent}
+                  variant={appliedDesign?.variant}
+                  layoutVariant={appliedDesign?.layoutVariant}
+                  darkSidebar={appliedDesign?.darkSidebar}
+                  headerBand={appliedDesign?.headerBand}
+                  serif={appliedDesign?.serif}
+                />
+              </ScaledPaperPreview>
             </div>
           </div>
 
           {/* Sample Zone below builder (Image 1) */}
           <BuilderSampleZone
             fieldId={state.field || "swdev"}
-            fieldName={currentField?.name || "Software Development"}
+            fieldName={selectedCategoryName || currentField?.name || "Software Development"}
             level={sampleZoneLevel}
             onLevelChange={(lvl) => setSampleZoneLevel(lvl)}
             onPreview={(sample) => {

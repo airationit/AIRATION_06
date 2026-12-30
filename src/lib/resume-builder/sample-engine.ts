@@ -829,11 +829,135 @@ export function buildFieldSamplesExact(
     }
     seenLooks.add(lookKey());
 
-    // Match fillToPage() deterministic additions (hobbies + extra achievement line)
+    // Match fillToPage() deterministic additions so all 20 sample cards fill A4 cleanly
     const hobbies = DATA.HOBBY_POOL[seed % DATA.HOBBY_POOL.length];
+
+    // 1. Ensure 3 projects (and 4 for pro or sidebar layouts when available)
+    const targetProjects = proId || template === "sidebar" ? 4 : 3;
+    while (projects.length < targetProjects && projs[projects.length]) {
+      const pNext = projs[projects.length];
+      projects = [
+        ...projects,
+        {
+          ...pNext,
+          link:
+            portfolio.startsWith("github") && !basicF
+              ? `${portfolio}/${pNext.title.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "")}`
+              : "",
+        },
+      ];
+    }
+
+    // 2. Ensure at least 3 bullets per project using pex extras where available
+    let pexIdx = 0;
+    projects = projects.map((p) => {
+      const lines = p.desc.split("\n").filter(Boolean);
+      while (lines.length < 3 && pex[pexIdx]) {
+        const extra = pex[pexIdx++];
+        if (!lines.includes(extra)) lines.push(extra);
+      }
+      return { ...p, desc: lines.join("\n") };
+    });
+
+    // 3. Ensure internships fill the main column on non-basic fresher samples
+    if (fr && !basicF) {
+      const endY = 2025 + (i % 2);
+      if (internships.length === 0) {
+        internships = [
+          {
+            id: `int_${i}_fill_0`,
+            role: `${tl[(i + 2) % tl.length].replace(/ (Intern|Trainee)$/, "")} Intern`,
+            company: coAt(D3, 1),
+            start: fmtDate(`${endY}-01`),
+            end: fmtDate(`${endY}-04`),
+            desc: internLines(2).join("\n"),
+          },
+        ];
+      }
+      if (template === "sidebar" && internships.length < 2) {
+        internships = [
+          ...internships,
+          {
+            id: `int_${i}_fill_1`,
+            role: `${tl[(i + 3) % tl.length].replace(/ (Intern|Trainee)$/, "")} Trainee`,
+            company: coAt(D2, 2),
+            start: fmtDate(`${endY - 1}-06`),
+            end: fmtDate(`${endY - 1}-09`),
+            desc: internLines(2).join("\n"),
+          },
+        ];
+      }
+    }
+
+    // 3b. For experienced samples, ensure fuller education (adds Class XII) and a 3rd role when helpful
+    if (!fr && !basicF) {
+      if (education.length < 2) {
+        const endYear = 2026 - (2 + ((i + fi) % 6)) - 3;
+        education = [
+          ...education,
+          {
+            id: `ed_${i}_xii`,
+            degree: "Class XII",
+            school: `${schoolFor(city, i + fi)} · ${boardFor(city, i + fi)}`,
+            score: `${78 + ((i * 5 + fi) % 18)}%`,
+            start: "",
+            end: fmtDate(`${endYear}-05`),
+          },
+        ];
+      }
+      if (experience.length < 3 && (template === "sidebar" || proId)) {
+        const prev = experience[experience.length - 1];
+        const prevStartYear = parseInt((prev?.start || "2020").slice(-4), 10) || 2020;
+        experience = [
+          ...experience,
+          {
+            id: `ex_${i}_2`,
+            role: `${Pl.ft[(i + fi + 2) % Pl.ft.length].replace(/ (Intern|Trainee)$/, "")} Associate`,
+            company: coAt(D3, 3),
+            city: DATA.CITIES[(fi + i * 5 + 3) % DATA.CITIES.length].split(",")[0],
+            start: fmtDate(`${Math.max(2016, prevStartYear - 2)}-07`),
+            end: fmtDate(`${prevStartYear}-06`),
+            current: false,
+            desc: take(2, null, D3).join("\n"),
+          },
+        ];
+      }
+    }
+
+    // 4. Fill certifications (3 for base, up to 4 for pro/sidebar layouts)
+    const targetCerts = proId ? 4 : 3;
+    if (certItems.length < targetCerts && certs.length > certItems.length) {
+      const endYear = 2025 + (i % 2);
+      while (certItems.length < targetCerts && certs[certItems.length]) {
+        const k = certItems.length;
+        const c = certs[k];
+        certItems = [
+          ...certItems,
+          {
+            id: `c_${i}_${k}`,
+            name: c[0],
+            org: c[1],
+            year: String(endYear - k),
+          },
+        ];
+      }
+    }
+
+    // 5. Fill achievements (3 for base, up to 6 for sidebar/pro layouts)
+    const targetAch = template === "sidebar" ? 6 : proId ? 4 : 3;
     const achArr = achievements.split("\n").filter(Boolean);
-    if (achArr.length < 2 && achs[achArr.length]) {
+    while (achArr.length < targetAch && achs[achArr.length]) {
       achArr.push(achs[achArr.length]);
+    }
+    const extraAchFallback = [
+      "Mentored 5+ junior peers on best practices and project reviews",
+      "Recognised for consistent on-time delivery and team collaboration",
+      "Active contributor to open-source documentation and peer learning",
+    ];
+    let eai = 0;
+    while (achArr.length < targetAch && extraAchFallback[eai]) {
+      const cand = extraAchFallback[eai++];
+      if (!achArr.includes(cand)) achArr.push(cand);
     }
     achievements = achArr.join("\n");
 

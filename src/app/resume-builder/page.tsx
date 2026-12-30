@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { fetchRoleCategories, fetchSkills } from "@/lib/api/masterdata";
 import { siteConfig } from "@/config/site";
 import { ResumeBuilderContent } from "@/components/resume-builder/resume-builder-content";
 import { Footer } from "@/components/shared/footer";
@@ -10,7 +11,11 @@ export const metadata: Metadata = pageMetadata(
   "/resume-builder"
 );
 
-export default function ResumeBuilderPage() {
+export default async function ResumeBuilderPage() {
+  const [roleCategories, apiSkills] = await Promise.all([
+    fetchRoleCategories(),
+    fetchSkills(),
+  ]);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -37,7 +42,10 @@ export default function ResumeBuilderPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ResumeBuilderContent />
+      <ResumeBuilderContent
+        roleCategories={roleCategories}
+        apiSkills={apiSkills}
+      />
       <Footer />
     </>
   );

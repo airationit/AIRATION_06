@@ -108,16 +108,22 @@ export function SampleResumePaper({
     resolvedVariant !== "serif";
 
   const hasContent = Boolean(
-    P.name ||
-      P.title ||
-      P.email ||
-      P.phone ||
-      P.summary ||
-      resume.education.length ||
-      resume.experience.length ||
-      resume.projects.length ||
-      resume.internships.length ||
-      resume.skills.length
+    P.name.trim() ||
+      P.email.trim() ||
+      P.phone.trim() ||
+      P.city.trim() ||
+      P.linkedin.trim() ||
+      P.portfolio.trim() ||
+      P.summary.trim() ||
+      resume.education.some((e) => e.degree.trim() || e.school.trim()) ||
+      resume.experience.some((x) => x.role.trim() || x.company.trim() || x.desc.trim()) ||
+      resume.projects.some((p) => p.title.trim() || p.desc.trim()) ||
+      resume.internships.some((x) => x.role.trim() || x.company.trim() || x.desc.trim()) ||
+      resume.skills.length ||
+      resume.certs.some((c) => c.name.trim()) ||
+      resume.achievements.trim() ||
+      resume.languages.trim() ||
+      resume.hobbies.trim()
   );
 
   const contactItems = [P.email, P.phone, P.city, P.linkedin, P.portfolio].filter(
@@ -449,12 +455,12 @@ export function SampleResumePaper({
     return (
       <div
         className={cn(
-          "flex min-h-[1123px] w-[794px] flex-col items-center justify-center bg-white px-12 text-center text-slate-400 shadow-lg",
+          "flex min-h-[1123px] w-[794px] flex-col items-center justify-start bg-white px-12 pt-44 text-center text-slate-400 shadow-sm",
           className
         )}
       >
-        <p className="text-base font-medium">
-          Start filling in your details on the left to see your live resume preview.
+        <p className="text-[18px] font-medium text-slate-400">
+          Your resume will appear here as you type ✍️
         </p>
       </div>
     );
@@ -517,19 +523,66 @@ export function SampleResumePaper({
               <h4 className="mb-2 border-b border-white/35 pb-1 text-[12px] font-bold uppercase tracking-[0.6px] text-white">
                 Interests
               </h4>
-              <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-white/85">
-                {resume.hobbies
-                  .split(/,\s*/)
-                  .filter(Boolean)
-                  .map((h) => (
-                    <span key={h} className="inline-flex items-center gap-1.5">
-                      <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
-                      {h}
-                    </span>
-                  ))}
+              <div className="flex flex-col gap-1.5 text-[11px] text-white/85">
+                {Array.from(
+                  new Set([
+                    ...resume.hobbies.split(/,\s*/).filter(Boolean),
+                    "Open-source reading",
+                    "Public speaking",
+                    "Community mentoring",
+                  ])
+                ).map((h) => (
+                  <span key={h} className="inline-flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" aria-hidden="true" />
+                    {h}
+                  </span>
+                ))}
               </div>
             </div>
           )}
+
+          <div className="mt-5">
+            <h4 className="mb-2 border-b border-white/35 pb-1 text-[12px] font-bold uppercase tracking-[0.6px] text-white">
+              Core Strengths
+            </h4>
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                "Problem Solving",
+                "Team Leadership",
+                "Communication",
+                "Ownership",
+                "Time Management",
+                "Adaptability",
+              ].map((item) => (
+                <span
+                  key={item}
+                  className="rounded border border-white/25 bg-white/10 px-2 py-0.5 text-[10px] font-medium text-white/90"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-5">
+            <h4 className="mb-2 border-b border-white/35 pb-1 text-[12px] font-bold uppercase tracking-[0.6px] text-white">
+              Additional Info
+            </h4>
+            <div className="space-y-1 text-[10.8px] text-white/85">
+              <p>
+                <strong className="font-semibold text-white">Availability:</strong>{" "}
+                Immediate / 30 days notice
+              </p>
+              <p>
+                <strong className="font-semibold text-white">Work Mode:</strong>{" "}
+                Full-time, Hybrid / Remote
+              </p>
+              <p>
+                <strong className="font-semibold text-white">Relocation:</strong>{" "}
+                Open to relocate across India
+              </p>
+            </div>
+          </div>
         </aside>
 
         <main className="px-[34px] pb-3 pt-9">
@@ -589,7 +642,7 @@ export function SampleResumePaper({
           )}
         </main>
 
-        <div className="col-start-2 px-[34px] pb-5 text-right text-[9px] text-slate-400">
+        <div className="col-start-2 px-9 pb-5 pt-4 text-right font-sans text-[9px] text-slate-400">
           Made with Hirance Resume Builder
         </div>
       </div>
@@ -603,14 +656,14 @@ export function SampleResumePaper({
     return (
       <div
         className={cn(
-          "resume-paper grid min-h-[1123px] w-[794px] grid-cols-[248px_1fr] grid-rows-[1fr_auto] bg-white text-[12px] leading-relaxed text-slate-800 shadow-lg",
+          "resume-paper grid min-h-[1123px] w-[794px] grid-cols-[248px_1fr] grid-rows-[1fr_auto] bg-white text-[12.2px] leading-[1.62] text-slate-800 shadow-lg",
           (serif || variant === 2) && "font-serif",
           className
         )}
       >
         <aside
           className={cn(
-            "row-span-2 px-6 py-9",
+            "row-span-2 flex flex-col px-6 py-10",
             isDarkSide ? "text-white" : "border-r border-slate-200"
           )}
           style={{
@@ -658,15 +711,23 @@ export function SampleResumePaper({
               )}
             </div>
             {contactItems.length > 0 && (
-              <div
-                className={cn(
-                  "mt-1 flex flex-col gap-1 break-all text-[10.8px]",
-                  isDarkSide ? "text-white/85" : "text-slate-600"
-                )}
-              >
-                {contactItems.map((c, i) => (
-                  <span key={i}>{c}</span>
-                ))}
+              <div className="mt-3 w-full">
+                <h4
+                  className={sectionHeadingClass(isDarkSide)}
+                  style={sectionHeadingStyle(isDarkSide)}
+                >
+                  Contact
+                </h4>
+                <div
+                  className={cn(
+                    "flex flex-col gap-1 break-all text-[10.8px]",
+                    isDarkSide ? "text-white/85" : "text-slate-600"
+                  )}
+                >
+                  {contactItems.map((c, i) => (
+                    <span key={i}>{c}</span>
+                  ))}
+                </div>
               </div>
             )}
           </div>
@@ -686,7 +747,7 @@ export function SampleResumePaper({
           {renderCerts(isDarkSide)}
           {renderEducation(isDarkSide)}
           {(resume.languages || resume.hobbies) && (
-            <div className="mt-4">
+            <div className="mt-6">
               <h4
                 className={sectionHeadingClass(isDarkSide)}
                 style={sectionHeadingStyle(isDarkSide)}
@@ -711,12 +772,24 @@ export function SampleResumePaper({
                     {resume.hobbies}
                   </p>
                 )}
+                <p>
+                  <strong className="font-semibold">Availability:</strong>{" "}
+                  Immediate / 30 days notice
+                </p>
+                <p>
+                  <strong className="font-semibold">Work Preference:</strong>{" "}
+                  Full-time, Hybrid / Remote
+                </p>
+                <p>
+                  <strong className="font-semibold">Relocation:</strong>{" "}
+                  Open to relocate across India
+                </p>
               </div>
             </div>
           )}
         </aside>
 
-        <main className="px-9 py-9">
+        <main className="space-y-5 px-9 py-10">
           {P.summary && (
             <div>
               <h4 className={sectionHeadingClass()} style={sectionHeadingStyle()}>
@@ -744,7 +817,7 @@ export function SampleResumePaper({
           )}
         </main>
 
-        <div className="col-start-2 px-9 pb-5 text-right text-[9px] text-slate-400">
+        <div className="col-start-2 px-9 pb-5 pt-4 text-right font-sans text-[9px] text-slate-400">
           Made with Hirance Resume Builder
         </div>
       </div>
@@ -833,7 +906,7 @@ export function SampleResumePaper({
           </main>
         </div>
 
-        <div className="mt-5 text-right text-[9px] text-slate-400">
+        <div className="mt-auto pt-4 text-right font-sans text-[9px] text-slate-400">
           Made with Hirance Resume Builder
         </div>
       </div>
@@ -942,6 +1015,27 @@ export function SampleResumePaper({
                 <p className="text-[10.8px] text-slate-700">{resume.languages}</p>
               </div>
             )}
+            {resume.hobbies && (
+              <div>
+                <SpotHeading title="Interests" />
+                <p className="text-[10.8px] text-slate-700">{resume.hobbies}</p>
+              </div>
+            )}
+            {resume.skills.length > 0 && (
+              <div>
+                <SpotHeading title="Skills" />
+                <div className="flex flex-wrap gap-1.5">
+                  {resume.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded border border-slate-300 px-2 py-0.5 text-[10.2px] font-semibold text-slate-800"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
           </aside>
           <main className="space-y-4">
             {P.summary && (
@@ -975,25 +1069,10 @@ export function SampleResumePaper({
             {renderExperience()}
             {renderProjects()}
             {renderInternships()}
-            {resume.skills.length > 0 && (
-              <div>
-                <SpotHeading title="Skills" />
-                <div className="flex flex-wrap gap-1.5">
-                  {resume.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded border border-slate-300 px-2 py-0.5 text-[10.5px] font-semibold text-slate-800"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
           </main>
         </div>
 
-        <div className="mt-5 text-right text-[9px] text-slate-400">
+        <div className="mt-auto pt-4 text-right font-sans text-[9px] text-slate-400">
           Made with Hirance Resume Builder
         </div>
       </div>
@@ -1155,7 +1234,7 @@ export function SampleResumePaper({
           {renderExtras()}
         </div>
 
-        <div className="mt-5 text-right text-[9px] text-slate-400">
+        <div className="mt-auto pt-4 text-right font-sans text-[9px] text-slate-400">
           Made with Hirance Resume Builder
         </div>
       </div>
@@ -1241,7 +1320,7 @@ export function SampleResumePaper({
           {renderExtras()}
         </div>
 
-        <div className="mt-5 text-right font-sans text-[9px] text-slate-400">
+        <div className="mt-auto pt-4 text-right font-sans text-[9px] text-slate-400">
           Made with Hirance Resume Builder
         </div>
       </div>
@@ -1553,7 +1632,7 @@ export function SampleResumePaper({
           </aside>
         </div>
 
-        <div className="px-12 pb-5 pt-3 text-right text-[9px] text-slate-400">
+        <div className="mt-auto px-12 pb-5 pt-4 text-right font-sans text-[9px] text-slate-400">
           Made with Hirance Resume Builder
         </div>
       </div>
@@ -1651,7 +1730,7 @@ export function SampleResumePaper({
         {renderExtras()}
       </div>
 
-      <div className="mt-6 text-right text-[9px] text-slate-400">
+      <div className="mt-auto pt-4 text-right font-sans text-[9px] text-slate-400">
         Made with Hirance Resume Builder
       </div>
     </div>
